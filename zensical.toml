@@ -1,0 +1,93 @@
+# Converted from mkdocs.yml
+[project]
+site_name = "Conquer Chess"
+site_url = "https://richelbilderbeek.github.io/conquer_chess/"
+repo_url = "https://github.com/richelbilderbeek/conquer_chess"
+edit_uri = "blob/main/docs/"
+extra_javascript = ["javascripts/mathjax.js", "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"]
+
+nav = [
+  { "Start" = "index.md" },
+  { "Screenshots" = "screenshots/README.md" },
+  { "Build and run" = "build_and_run.md" },
+  { "Gameplay" = "gameplay.md" },
+  { "Lauch on Steam" = "launch_on_steam/README.md" },
+  { "Report a bug" = "report_a_bug.md" },
+  { "Community" = "community.md" },
+  { "Misc" = [
+    { "Acknowledgements" = "acknowledgements.md" },
+    { "Architecture" = "architecture/README.md" },
+    { "Code of conduct" = "code_of_conduct.md" },
+    { "Contributing" = "contributing.md" },
+    { "Developer documentation" = "developer_guide/README.md" },
+    { "FAQ" = "faq.md" },
+    { "Roadmap" = "roadmap.md" },
+    { "Rulebook" = "rulebook/README.md" },
+    { "Videos" = "videos.md" },
+  ]},
+]
+
+[project.theme]
+variant = "classic"
+logo = "screenshots/title.png"
+features = [
+  "toc.integrate",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.sections",
+  "navigation.path",
+  "navigation.footer",
+  "navigation.expand",
+  "search.suggest",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.tabs.link",
+  "content.action.edit",
+  "content.action.view",
+]
+
+[project.theme.font]
+text = "Lato"
+code = "JetBrains Mono"
+
+[project.theme.palette]
+primary = "black"
+
+[project.markdown_extensions.toc]
+toc_depth = 3
+permalink = true
+permalink_title = "Anchor link to this section for reference"
+
+[project.markdown_extensions.admonition]
+
+[project.markdown_extensions.tables]
+
+[project.markdown_extensions.attr_list]
+
+[project.markdown_extensions.footnotes]
+
+[project.markdown_extensions.pymdownx.details]
+
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
+
+[project.markdown_extensions.pymdownx.highlight]
+anchor_linenums = true
+
+[project.markdown_extensions.pymdownx.inlinehilite]
+
+[project.markdown_extensions.pymdownx.snippets]
+
+[project.markdown_extensions.pymdownx.arithmatex]
+generic = true
+
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [{ "name" = "mermaid", "class" = "mermaid", "format" = "pymdownx.superfences.fence_code_format" }]
+
+[project.markdown_extensions.pymdownx.keys]
+
+[project.markdown_extensions.md_in_html]
+
+[project.markdown_extensions.pymdownx.emoji]
+emoji_index = "zensical.extensions.emoji.twemoji"
+emoji_generator = "zensical.extensions.emoji.to_svg"

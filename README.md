@@ -34,10 +34,10 @@ Chess variant.
 | [`Doxyfile`](Doxyfile)                      | Doxygen documentation file                                                                                                                  |
 | [`game.pri`](game.pri)                      | Conquer Chess project include file                                                                                                          |
 | [`game.pro`](game.pro)                      | Conquer Chess project file                                                                                                                  |
-| [`mkdocs.yml`](mkdocs.yml)                  | Conquer Chess MkDocs website settings                                                                                                       |
+| [`zensical.toml`](zensical.toml)                | Conquer Chess Zensical website settings                                                                                                     |
 | [`mlc_config.json`](mlc_config.json)        | Configuration of the link checker, use `markdown-link-check --config mlc_config.json --quiet docs/**/*.md` to do link checking locally      |
 | [`qt_quick_style.xml`](qt_quick_style.xml)  | C++ code style file, unsure if it is applied anywhere                                                                                       |
-| [`requirements.txt`](requirements.txt)      | Conquer Chess MkDocs website requirements file                                                                                              |
+| [`requirements.txt`](requirements.txt)      | Conquer Chess Zensical website requirements file                                                                                            |
 | [`vcpkg.json`](vcpkg.json)                  | Windows build package manager configuration file                                                                                            |
 
 <!-- markdownlint-enable MD013 -->
