@@ -4,7 +4,7 @@ site_name = "Conquer Chess"
 site_url = "https://richelbilderbeek.github.io/conquer_chess/"
 repo_url = "https://github.com/richelbilderbeek/conquer_chess"
 edit_uri = "blob/main/docs/"
-extra_javascript = ["javascripts/mathjax.js", "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"]
+extra_javascript = ["javascripts/mathjax.js", "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js", "javascripts/goatcounter.js"]
 
 nav = [
   { "Start" = "index.md" },
