@@ -113,6 +113,7 @@ void test()
   test_controls_view_layout();
   test_cli_options();
   test_delta_t();
+  test_diagnostics_file();
   test_fen_string();
   test_fps_clock();
   test_game();

@@ -7,6 +7,7 @@
 #include "piece.h"
 #include "piece_actions.h"
 
+#include <algorithm>
 #include <cassert>
 #include <iostream>
 #include <sstream>
@@ -91,8 +92,8 @@ void start_en_passant_attack(
         p.get_color(),
         p.get_type(),
         piece_action_type::attack_en_passant,
-        square(from),
-        square(to)
+        from,
+        to
       );
       if (is_in(action, actions))
       {
@@ -128,8 +129,8 @@ void start_attack(
         p.get_color(),
         p.get_type(),
         piece_action_type::attack,
-        square(from),
-        square(to)
+        from,
+        to
       );
       if (is_in(action, actions))
       {
@@ -169,8 +170,8 @@ void start_move_unit(
             p.get_color(),
             p.get_type(),
             piece_action_type::move,
-            square(from),
-            square(to)
+            from,
+            to
           )
         };
         p.add_action(action);
@@ -182,6 +183,16 @@ void start_move_unit(
 void test_user_inputs()
 {
 #ifndef NDEBUG
+  // start_attack and start_en_passant_attack on an invalid target
+  {
+    game_controller c;
+    c.set_selected_piece_id(side::lhs, get_piece_at(c, "e2").get_id());
+    game g{c.get_game()};
+    start_attack(g, c, to_coordinat(square("e5")), chess_color::white);
+    start_en_passant_attack(g, c, to_coordinat(square("e5")), chess_color::white);
+    const auto messages{get_piece_at(g, square("e2")).get_messages()};
+    assert(std::count(std::begin(messages), std::end(messages), message_type::cannot) == 2);
+  }
   // Empty on construction
   {
     const user_inputs c;

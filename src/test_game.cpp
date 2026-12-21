@@ -26,6 +26,42 @@ void test_game() //!OCLINT tests may be many
 void test_game_class()
 {
 #ifndef NDEBUG // no tests in release
+  // A white pawn can capture en passant to both sides
+  {
+    game g(
+      {
+        piece(chess_color::white, piece_type::king, square("a1")),
+        piece(chess_color::black, piece_type::king, square("a8")),
+        piece(chess_color::white, piece_type::pawn, square("e5")),
+        piece(chess_color::black, piece_type::pawn, square("d7")),
+        piece(chess_color::black, piece_type::pawn, square("f7"))
+      }
+    );
+    for (const std::string file: { "d", "f" })
+    {
+      get_piece_at(g, file + "7").add_action(
+        piece_action(chess_color::black, piece_type::pawn, piece_action_type::move, square(file + "7"), square(file + "5"))
+      );
+    }
+    tick_until_idle(g);
+    g.tick(delta_t(0.1));
+    const auto actions{collect_all_pawn_en_passant_actions(g, get_piece_at(g, "e5"))};
+    assert(actions.size() == 2);
+  }
+  // is_first_attacker ignores pieces that do something else than attacking
+  {
+    game g(get_pieces_bishop_and_knight_end_game());
+    const square from{"c4"};
+    const square to{"d2"};
+    get_piece_at(g, from).add_action(
+      piece_action(chess_color::white, piece_type::knight, piece_action_type::attack, from, to)
+    );
+    get_piece_at(g, to).add_action(
+      piece_action(chess_color::black, piece_type::king, piece_action_type::move, to, square("d3"))
+    );
+    g.tick(delta_t(0.01));
+    assert(is_first_attacker(get_piece_at(g, from), to, g));
+  }
   // Constructor
   {
 

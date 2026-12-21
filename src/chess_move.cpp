@@ -362,6 +362,23 @@ void test_chess_move()
     assert(pgn_str == m.get_pgn_str());
   }
   // Individual functions
+  // get_from, pawn, e2-e4: a double step
+  {
+    const fen_string g{create_fen_string_of_standard_starting_position()};
+    const pgn_move_string m("e4");
+    assert(get_from(g, m).value() == square("e2"));
+  }
+  // en passant
+  {
+    const fen_string g{"rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3"};
+    const chess_move m{pgn_move_string("exf6"), g};
+    assert(m.get_action_type().value() == piece_action_type::attack_en_passant);
+  }
+  // get_promotion_type
+  {
+    assert(get_promotion_type(pgn_move_string("e8=Q")).value() == piece_type::queen);
+    assert(!get_promotion_type(pgn_move_string("e4")).has_value());
+  }
   // get_from, pawn, e2-e3
   {
     const fen_string g{create_fen_string_of_standard_starting_position()};

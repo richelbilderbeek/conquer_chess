@@ -124,6 +124,12 @@ const screen_rect& menu_view_layout::get_selectable_rect(const menu_view_item it
 void test_menu_view_layout()
 {
   #ifndef NDEBUG
+  // get_selectable_rect for the options items
+  {
+    const menu_view_layout layout;
+    assert(&layout.get_selectable_rect(menu_view_item::controls) != &layout.get_selectable_rect(menu_view_item::laws));
+    assert(&layout.get_selectable_rect(menu_view_item::video_and_audio) != &layout.get_selectable_rect(menu_view_item::laws));
+  }
   // get_panels
   {
     const menu_view_layout layout;

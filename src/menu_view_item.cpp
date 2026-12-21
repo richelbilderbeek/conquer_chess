@@ -112,6 +112,16 @@ bool is_in_options_submenu(const menu_view_item i) noexcept
 void test_menu_view_item()
 {
   #ifndef NDEBUG
+  // get_up for the options items
+  {
+    assert(get_up(menu_view_item::options) == menu_view_item::start);
+    assert(get_up(menu_view_item::about) == menu_view_item::options);
+    assert(get_up(menu_view_item::quit) == menu_view_item::about);
+    assert(get_up(menu_view_item::start) == menu_view_item::quit);
+    assert(get_up(menu_view_item::controls) == menu_view_item::laws);
+    assert(get_up(menu_view_item::video_and_audio) == menu_view_item::controls);
+    assert(get_up(menu_view_item::laws) == menu_view_item::video_and_audio);
+  }
   // get_down
   {
     assert(get_down(menu_view_item::about) == menu_view_item::quit);

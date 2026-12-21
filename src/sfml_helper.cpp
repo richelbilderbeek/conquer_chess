@@ -162,6 +162,7 @@ void set_rect(sf::RectangleShape& rectangle, const screen_rect& screen_rect)
   );
 }
 
+#ifndef LOGIC_ONLY
 void set_text_position(sf::Text& text, const screen_rect& screen_rect)
 {
   assert(text.getString().getSize() > 0);
@@ -184,6 +185,7 @@ void set_text_position(sf::Text& text, const screen_rect& screen_rect)
   ));
 
 }
+#endif // LOGIC_ONLY
 
 void test_sfml_helper()
 {

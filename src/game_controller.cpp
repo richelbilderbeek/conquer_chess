@@ -597,12 +597,6 @@ bool can_castle_kingside(
     return false;
   }
 
-  if (selected_piece.get_current_action_progress() != delta_t(0.0))
-  {
-    // Already castling
-    return false;
-  }
-
   // 'can_castle_kingside' will check if it is a king
   return can_castle_kingside(selected_piece, c.get_game());
 }
@@ -1164,6 +1158,14 @@ void test_game_controller() //!OCLINT tests may be many
 {
 
   #ifndef NDEBUG // no tests in release
+  // get_cursor_square and to_board_str
+  {
+    game_controller c;
+    move_cursor_to(c, "e8", side::rhs);
+    assert(get_cursor_square(c, side::rhs) == square("e8"));
+    assert(!to_board_str(c, board_to_text_options()).empty());
+    assert(to_board_str(c, board_to_text_options()) == to_board_str(c.get_game(), board_to_text_options()));
+  }
   // game::add_user_input
   {
     game_controller c;
@@ -1216,6 +1218,24 @@ void test_game_controller() //!OCLINT tests may be many
   {
     game_controller c;
     assert(count_user_inputs(c) == 0);
+  }
+  // get_user_inputs_to_move_cursor_from_to, to another file
+  {
+    game_controller c;
+    const auto inputs{
+      get_user_inputs_to_move_cursor_from_to(
+        c, square("e2"), square("g2"), side::lhs,
+        physical_controller_type::keyboard
+      )
+    };
+    assert(!inputs.get_user_inputs().empty());
+  }
+  // can_attack_en_passant is false when already attacking en passant
+  {
+    game_controller c;
+    c.set_selected_piece_id(side::lhs, get_piece_at(c, "e2").get_id());
+    get_piece_at(c, "e2").add_message(message_type::start_en_passant_attack);
+    assert(!can_attack_en_passant(c, side::lhs));
   }
   // get_user_inputs_to_move_cursor_from_to
   {

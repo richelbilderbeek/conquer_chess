@@ -440,6 +440,30 @@ void piece::set_current_action_progress(const delta_t& t) noexcept
 void test_piece()
 {
 #ifndef NDEBUG
+  // tick_attack_en_passant, when en passant is not possible
+  {
+    game g;
+    piece& p{get_piece_at(g, square("e2"))};
+    p.add_action(piece_action(chess_color::white, piece_type::pawn, piece_action_type::attack_en_passant, square("e2"), square("d3")));
+    tick_attack_en_passant(p, delta_t(0.1), g);
+    assert(p.get_actions().empty());
+    assert(p.get_messages().back() == message_type::cannot);
+  }
+  // tick_castle_kingside and tick_castle_queenside, when the target square is taken
+  for (const auto t: { piece_action_type::castle_kingside, piece_action_type::castle_queenside })
+  {
+    const square target{t == piece_action_type::castle_kingside ? "g1" : "c1"};
+    auto pieces{get_pieces_ready_to_castle()};
+    pieces.push_back(piece(chess_color::black, piece_type::knight, target));
+    game g(pieces);
+    piece& king{get_piece_at(g, square("e1"))};
+    king.add_action(piece_action(chess_color::white, piece_type::king, t, square("e1"), target));
+    if (t == piece_action_type::castle_kingside) tick_castle_kingside(king, delta_t(0.1), g);
+    else tick_castle_queenside(king, delta_t(0.1), g);
+    assert(king.get_messages().back() == message_type::cannot);
+    assert(king.get_actions().empty());
+    assert(king.get_current_square() == square("e1"));
+  }
   ////////////////////////////////////////////////////////////////////////////
   // Member functions
   ////////////////////////////////////////////////////////////////////////////
@@ -1200,7 +1224,8 @@ void tick_castle_kingside(
 )
 {
   assert(!p.get_actions().empty());
-  const auto& first_action{p.get_actions()[0]};
+  // A copy, as the actions may be cleared below
+  const auto first_action{p.get_actions()[0]};
   assert(first_action.get_action_type() == piece_action_type::castle_kingside);
 
   // Increase the progress of the action
@@ -1245,18 +1270,11 @@ void tick_castle_kingside(
     }
     else
     {
-      // Too bad, need to go back
+      // Too bad, the castling is cancelled.
+      // The king is still on its original square,
+      // as it cannot move back like a normal move
       p.get_actions().clear();
-      p.add_action(
-        piece_action(
-          get_piece_at(g, first_action.get_from()).get_color(),
-          get_piece_at(g, first_action.get_from()).get_type(),
-          piece_action_type::move,
-          first_action.get_to(), // Reverse
-          first_action.get_from()
-        )
-      );
-      p.set_current_action_progress(delta_t(1.0) - p.get_current_action_progress()); // Keep progress
+      p.set_current_action_progress(delta_t(0.0));
       p.add_message(message_type::cannot);
       return;
     }
@@ -1282,7 +1300,8 @@ void tick_castle_queenside(
 )
 {
   assert(!p.get_actions().empty());
-  const auto& first_action{p.get_actions()[0]};
+  // A copy, as the actions may be cleared below
+  const auto first_action{p.get_actions()[0]};
   assert(first_action.get_action_type() == piece_action_type::castle_queenside);
 
   // Increase the progress of the action
@@ -1327,18 +1346,11 @@ void tick_castle_queenside(
     }
     else
     {
-      // Too bad, need to go back
+      // Too bad, the castling is cancelled.
+      // The king is still on its original square,
+      // as it cannot move back like a normal move
       p.get_actions().clear();
-      p.add_action(
-        piece_action(
-          get_piece_at(g, first_action.get_from()).get_color(),
-          get_piece_at(g, first_action.get_from()).get_type(),
-          piece_action_type::move,
-          first_action.get_to(), // Reverse
-          first_action.get_from()
-        )
-      );
-      p.set_current_action_progress(delta_t(1.0) - p.get_current_action_progress()); // Keep progress
+      p.set_current_action_progress(delta_t(0.0));
       p.add_message(message_type::cannot);
       return;
     }
@@ -1363,7 +1375,8 @@ void tick_move(
 )
 {
   assert(!p.get_actions().empty());
-  const auto& first_action{p.get_actions()[0]};
+  // A copy, as the actions may be cleared below
+  const auto first_action{p.get_actions()[0]};
   assert(first_action.get_action_type() == piece_action_type::move);
 
   // Increase the progress of the action

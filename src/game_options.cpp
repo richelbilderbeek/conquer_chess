@@ -113,6 +113,15 @@ void game_options::reset()
 void test_game_options()
 {
 #ifndef NDEBUG
+  // increase_when_to_make_a_move and decrease_when_to_make_a_move
+  {
+    game_options g;
+    const auto before{g.get_when_to_make_a_move_law()};
+    increase_when_to_make_a_move(g);
+    assert(g.get_when_to_make_a_move_law() == get_next(before));
+    decrease_when_to_make_a_move(g);
+    assert(g.get_when_to_make_a_move_law() == before);
+  }
   // contstructor
   {
     game_options g;

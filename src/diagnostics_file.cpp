@@ -3,7 +3,11 @@
 #include "cc_cli_options.h"
 #include "sfml_helper.h"
 
+#include <cassert>
 #include <chrono>
+#include <cstdio>
+#include <iterator>
+#include <string>
 #include <fstream>
 #include <ios>
 
@@ -63,4 +67,22 @@ void diagnostics_file::add_screen_size(const int width, const int height)
 std::string get_default_diagnostics_filename()  noexcept
 {
   return "conquer_chess_error.txt";
+}
+
+void test_diagnostics_file()
+{
+#ifndef NDEBUG
+  const std::string filename{"test_diagnostics_file.txt"};
+  std::remove(filename.c_str());
+  diagnostics_file f(filename);
+  f.add_header();
+  f.add_screen_size(320, 200);
+  f.add_footer();
+  {
+    std::ifstream in(filename);
+    const std::string text{std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
+    assert(text.find("Screen size (width x height): 320 x 200") != std::string::npos);
+  }
+  std::remove(filename.c_str());
+#endif // NDEBUG
 }

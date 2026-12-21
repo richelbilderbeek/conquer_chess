@@ -157,6 +157,11 @@ user_input get_user_input_to_select(
 void test_user_input()
 {
 #ifndef NDEBUG
+  // With a mouse, action 1 and selecting is done by the left mouse button
+  {
+    assert(get_user_input_to_do_action_1(side::lhs, physical_controller_type::mouse) == create_press_lmb_action(side::lhs));
+    assert(get_user_input_to_select(side::lhs, physical_controller_type::mouse) == create_press_lmb_action(side::lhs));
+  }
   {
     assert(create_mouse_move_action(game_coordinate(), side::lhs).get_user_input_type() == user_input_type::mouse_move);
     assert(create_press_action_1(side::lhs).get_user_input_type() == user_input_type::press_action_1);
