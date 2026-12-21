@@ -25,7 +25,8 @@ on:
 
 jobs:
   check_build:
-    runs-on: ubuntu-latest
+    # ubuntu-24.04, as newer GCC versions report some multi-line calls as uncovered
+    runs-on: ubuntu-24.04
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
