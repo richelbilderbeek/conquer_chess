@@ -465,10 +465,7 @@ void test_game_view_layout()
     assert(get_height(layout.get_background()) == 1080);
     const std::string filename{"tmp_game_view_layout_1920_x_1080.wkt"};
 
-    if (std::filesystem::exists(filename))
-    {
-      std::filesystem::remove(filename);
-    }
+    std::filesystem::remove(filename); // Does nothing if absent
     assert(!std::filesystem::exists(filename));
     to_wkt_file(layout, filename);
     assert(std::filesystem::exists(filename));
@@ -481,10 +478,7 @@ void test_game_view_layout()
     assert(get_width(layout.get_background()) == 1600);
     assert(get_height(layout.get_background()) == 900);
     const std::string filename{"tmp_game_view_layout_1600_x_900.wkt"};
-    if (std::filesystem::exists(filename))
-    {
-      std::filesystem::remove(filename);
-    }
+    std::filesystem::remove(filename); // Does nothing if absent
     assert(!std::filesystem::exists(filename));
     to_wkt_file(layout, filename);
     assert(std::filesystem::exists(filename));
