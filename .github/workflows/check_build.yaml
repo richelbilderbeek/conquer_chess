@@ -86,8 +86,9 @@ jobs:
       # and the unfinished options sub-screens (controls and laws)
       - name: Measure code coverage, fail if below 100%
         run: |
+          set -o pipefail
           pip install gcovr
-          gcovr --root . --object-directory debug --filter 'src/' --filter 'include/' --exclude-noncode-lines --merge-lines --exclude 'src/(main|songs|fonts|loading_screen_.*|options_(controls|laws)_.*|options_video_and_audio_item|menu_view_options_item)\.cpp' --exclude 'include/options_(controls|laws)_.*' --print-summary --fail-under-line 100
+          gcovr --root . --object-directory debug --filter 'src/' --filter 'include/' --exclude-noncode-lines --merge-lines --exclude 'src/(main|songs|fonts|loading_screen_.*|options_(controls|laws)_.*|options_video_and_audio_item|menu_view_options_item)\.cpp' --exclude 'include/options_(controls|laws)_.*' --txt - --fail-under-line 100 | grep -v ' 100%$'
 
       - name: Show help
         run: ./conquer_chess --help
