@@ -687,6 +687,136 @@ void test_rule_3_7()
 }
 
 
+/// Let a piece move from one square to another, and wait until it is done
+void do_move_and_wait(game& g, const std::string& from, const std::string& to)
+{
+  const piece& p{get_piece_at(g, from)};
+  get_piece_at(g, from).add_action(
+    piece_action(p.get_color(), p.get_type(), piece_action_type::move, square(from), square(to))
+  );
+  tick_until_idle(g);
+}
+
+void test_rule_3_8()
+{
+  const chess_color white{chess_color::white};
+  /// `[3.8]` There are two different ways of moving the king:
+  /// `[3.8.1]` by moving to an adjoining square
+  {
+    for (const std::string to: { "d3", "d4", "d5", "e3", "e5", "f3", "f4", "f5" })
+    {
+      assert(can_move_on_empty_board(white, piece_type::king, square("e4"), square(to)));
+    }
+    assert(!can_move_on_empty_board(white, piece_type::king, square("e4"), square("e6")));
+    assert(!can_move_on_empty_board(white, piece_type::king, square("e4"), square("c4")));
+  }
+  /// `[3.8.2]` by 'castling'.
+  {
+    const game g(get_pieces_ready_to_castle());
+    assert(can_do_castle_kingside(g, get_piece_at(g, "e1"), white));
+    assert(can_do_castle_queenside(g, get_piece_at(g, "e1"), white));
+  }
+  /// `[3.8.2.1]` The right to castle has been lost:
+  /// `[3.8.2.1.1]` If the king has already moved, or
+  {
+    game g(get_pieces_ready_to_castle());
+    do_move_and_wait(g, "e1", "f1");
+    do_move_and_wait(g, "f1", "e1");
+    assert(!can_do_castle_kingside(g, get_piece_at(g, "e1"), white));
+    assert(!can_do_castle_queenside(g, get_piece_at(g, "e1"), white));
+  }
+  /// `[3.8.2.1.2]` With a rook that has already moved.
+  {
+    game g(get_pieces_ready_to_castle());
+    do_move_and_wait(g, "h1", "h2");
+    do_move_and_wait(g, "h2", "h1");
+    assert(!can_do_castle_kingside(g, get_piece_at(g, "e1"), white));
+    assert(can_do_castle_queenside(g, get_piece_at(g, "e1"), white));
+  }
+  /// `[3.8.2.2]` Castling is prevented temporarily:
+  /// `[3.8.2.2.3]` If the square on which the king stands,
+  /// or the square which it must cross, or the square which it is to occupy,
+  /// is attacked by one or more of the opponent's pieces, or
+  for (const std::string attacked_file: { "e", "f", "g" })
+  {
+    const game g(
+      {
+        piece(chess_color::white, piece_type::king, square("e1")),
+        piece(chess_color::white, piece_type::rook, square("h1")),
+        piece(chess_color::black, piece_type::king, square("a8")),
+        piece(chess_color::black, piece_type::rook, square(attacked_file + "5"))
+      }
+    );
+    assert(!can_do_castle_kingside(g, get_piece_at(g, "e1"), white));
+  }
+  /// `[3.8.2.2.4]` If there is any piece between the king and the rook with
+  /// which castling is to be effected.
+  {
+    const game g(
+      {
+        piece(chess_color::white, piece_type::king, square("e1")),
+        piece(chess_color::white, piece_type::rook, square("a1")),
+        piece(chess_color::white, piece_type::rook, square("h1")),
+        piece(chess_color::white, piece_type::knight, square("g1")),
+        piece(chess_color::black, piece_type::king, square("e8"))
+      }
+    );
+    assert(!can_do_castle_kingside(g, get_piece_at(g, "e1"), white));
+    assert(can_do_castle_queenside(g, get_piece_at(g, "e1"), white));
+  }
+}
+
+void test_rule_3_9()
+{
+  /// `[3.9]` The king in check:
+  /// `[3.9.1]` The king is said to be 'in check'
+  /// if it is attacked by one or more of the opponent's pieces,
+  /// even if such pieces are constrained from moving to the square
+  /// occupied by the king because they would then leave or expose
+  /// their own king to check.
+  {
+    const std::vector<piece> in_check{
+      piece(chess_color::white, piece_type::king, square("e1")),
+      piece(chess_color::black, piece_type::king, square("a8")),
+      piece(chess_color::black, piece_type::rook, square("e5"))
+    };
+    assert(is_king_under_attack(in_check, chess_color::white));
+    const std::vector<piece> not_in_check{
+      piece(chess_color::white, piece_type::king, square("e1")),
+      piece(chess_color::black, piece_type::king, square("a8")),
+      piece(chess_color::black, piece_type::rook, square("d5"))
+    };
+    assert(!is_king_under_attack(not_in_check, chess_color::white));
+  }
+  /// `[3.9.2]` No piece can be moved that will either expose
+  /// the king of the same colour to check or leave that king in check.
+  {
+    const std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::king, square("e1")),
+      piece(chess_color::white, piece_type::bishop, square("e2")),
+      piece(chess_color::white, piece_type::knight, square("b1")),
+      piece(chess_color::black, piece_type::king, square("a8")),
+      piece(chess_color::black, piece_type::rook, square("e8"))
+    };
+    // Expose the king
+    assert(would_leave_king_under_attack(pieces, square("e2"), square("d3")));
+    // A move by another piece is fine
+    assert(!would_leave_king_under_attack(pieces, square("b1"), square("c3")));
+  }
+  {
+    const std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::king, square("e1")),
+      piece(chess_color::white, piece_type::knight, square("b1")),
+      piece(chess_color::black, piece_type::king, square("a8")),
+      piece(chess_color::black, piece_type::rook, square("e8"))
+    };
+    // Leave the king in check
+    assert(would_leave_king_under_attack(pieces, square("b1"), square("c3")));
+    // Moving out of check is fine
+    assert(!would_leave_king_under_attack(pieces, square("e1"), square("d1")));
+  }
+}
+
 void test_rules()
 {
 #ifndef NDEBUG // no tests in release
@@ -703,6 +833,8 @@ void test_rules()
   test_rule_3_5();
   test_rule_3_6();
   test_rule_3_7();
+  test_rule_3_8();
+  test_rule_3_9();
 #endif // NDEBUG // no tests in release
 }
 
