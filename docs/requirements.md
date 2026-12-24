@@ -9,9 +9,16 @@ This file is used to communicate about the game:
 add, change or remove requirements here.
 Requirements that are no longer needed are removed.
 
-These requirements are copied from
-[the requirements of Punl: a 2D Journey](https://richelbilderbeek.github.io/super_ardean_brothers/requirements/),
-leaving out those that are specific to that game.
+These requirements come from three places:
+
+- the requirements copied from
+  [the requirements of Punl: a 2D Journey](https://richelbilderbeek.github.io/super_ardean_brothers/requirements/),
+  leaving out those that are specific to that game
+- the rules of the game, in section '9. Rules of the game',
+  which were the 'Rulebook' page and keep their own numbering for now
+- the requirements found on the other pages of this website,
+  such as the FAQ, the gameplay page and the roadmap, in sections 10 to 14
+
 They have not been worked on yet: all of them are 'To do'.
 
 ## 1. Requirements
@@ -105,6 +112,8 @@ These requirements come from [the guidelines for humans to contribute](contribut
 | R7.12 | If a Pull Request does not conflict with the requirements of this repo, it is accepted. In case of conflict, the repo owner, `richelbilderbeek`, is notified and he gets to decide | To do | - |
 | R7.13 | All CI scripts must pass for any contribution to be accepted | To do | - |
 | R7.14 | Contributions are not allowed to reduce the amount of testing in CI scripts | To do | - |
+| R7.15 | The community meets at [the Conquer Chess Discord server](https://discord.gg/ExXmWjkmbp), where questions, ideas, graphics and audio can be shared too | To do | - |
+| R7.16 | A bug report of a bug that happens before the game starts includes the error message shown when running the game from a terminal. A bug report of a crash includes the error log, see R13.6 | To do | - |
 
 ## 8. AI collaboration
 
@@ -1964,3 +1973,79 @@ Castling can fail in the first half chess move under these conditions:
 when in check, going through check, when the king has moved
 or when the partnering rook has moved.
 
+<!-- markdownlint-disable MD013 -->
+
+## 10. Game
+
+These requirements come from the 'FAQ' and 'Gameplay' pages.
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R10.1 | Conquer Chess is a real-time strategy game that is a mix between chess and classic real-time strategy games | To do | - |
+| R10.2 | The full name of the game is 'Conquer Chess: Battle for Liberty', a mix of 'Command and Conquer', 'Dune 2: Battle for Arrakis' and 'Starcraft 2: Wings of Liberty' | To do | - |
+| R10.3 | Conquer Chess follows the rules of chess, in such a way that regular games of chess can be played with it. The rules are in section '9. Rules of the game' | To do | - |
+| R10.4 | There are four races, as in rule `[1.2.CC.3]`: Classic (regular chess pieces), Kingdom (a human-like race), Rooxx (an advanced alien race) and Spawn (a primitive alien race). How the races differ is in rules `[1.2.CC.4]` to `[1.2.CC.10]` | To do | - |
+| R10.5 | The races are not those of Starcraft, to avoid problems with copyright and intellectual property, and not those of the Starcraft 2 Scion mod, as [its makers preferred this](https://github.com/richelbilderbeek/conquer_chess/issues/113) | To do | - |
+| R10.6 | The goal of the game is to checkmate the king of the opponent, as in regular chess, or to kill the king of the opponent, by attacking it until its health reaches zero | To do | - |
+| R10.7 | The game is timed in chess moves, as in rule `[1.1.CC.0]`. This time is shown directly below the board | To do | - |
+| R10.8 | The pieces move exactly the same as in regular chess | To do | - |
+| R10.9 | Moving a piece takes one chess move, as in regular chess: moving a pawn one square forward takes as long as moving a queen across the board | To do | - |
+| R10.10 | If two pieces move to the same square, the piece that arrives first stays on that square, and the other piece goes back to the square it came from | To do | - |
+| R10.11 | Capturing a piece takes one chess move, as in regular chess: an attack lowers the health of the attacked piece to zero in one chess move. When its health reaches zero, the attacker moves to the square of the captured piece at once | To do | - |
+| R10.12 | If multiple pieces attack the same piece, the attacked piece loses health faster. The piece that started its attack first moves to the square, as in rule `[3.1.1.CC.1]` | To do | - |
+| R10.13 | A move, once started, cannot be stopped or undone, as in regular chess | To do | - |
+| R10.14 | Castling works the same as in regular chess: a king cannot castle when in check, when going through check, when it has moved, or when the partnering rook has moved | To do | - |
+| R10.15 | The game speed is set as the time a chess move takes, such as '8 seconds per chess move' | To do | - |
+| R10.16 | The example games are taken from [the Lichess database](https://database.lichess.org/): the earliest games, played in January 2013 | To do | - |
+
+## 11. Menus
+
+These requirements come from the 'Gameplay' page.
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R11.1 | The game starts at the main menu. From there, the players can go to the lobby, change the settings of the game, or view information about the game | To do | - |
+| R11.2 | From the main menu, the lobby is reached by pressing 'S', by going to the 'Start' button with the arrow keys and pressing Enter, or by clicking on the 'Start' button | To do | - |
+| R11.3 | In the lobby, the two players pick which side and which race they play with | To do | - |
+| R11.4 | White can start at once, where Black has to wait one chess move | To do | - |
+| R11.5 | When both players are ready, there is a countdown, after which the game starts | To do | - |
+
+## 12. Controls
+
+These requirements come from the 'FAQ' page.
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R12.1 | Each player controls the game with a keyboard or a mouse. At most one player uses a mouse | To do | - |
+| R12.2 | A keyboard player has 4 action keys | To do | - |
+| R12.3 | A mouse player has 2 action buttons | To do | - |
+| R12.4 | The game shows what each action key and action button does, depending on what can be done at that moment | To do | - |
+| R12.5 | When there are more actions than action keys or buttons, the actions that do not fit cannot be chosen. For example, a keyboard player with a selected pawn that is ready to promote cannot promote to a knight, and a mouse player with a selected king that can castle both ways cannot castle queenside | To do | - |
+
+## 13. Platforms and distribution
+
+These requirements come from the 'Build and run', 'Launch on Steam', 'Report a bug' and 'Roadmap' pages.
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R13.1 | Conquer Chess can be played on Linux and Windows | To do | - |
+| R13.2 | Conquer Chess builds under Ubuntu, which the `check_build` CI script tests | To do | - |
+| R13.3 | Conquer Chess is available on Steam, and launches from Steam without any extra steps | To do | - |
+| R13.4 | Conquer Chess is provided as a stand-alone Linux executable, so that players need not install any libraries | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/120) |
+| R13.5 | When the game cannot start, running it from a terminal shows an error message | To do | - |
+| R13.6 | When the game crashes, it writes an error log, `conquer_chess_error.txt`, in the folder of the game | To do | - |
+
+## 14. Future features
+
+These requirements come from the 'Roadmap' page, and from the 'Help as a graphical artist' and 'Help as an audio artist' pages.
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R14.1 | Conquer Chess supports all Laws of Chess that can apply to a real-time computer game | To do | - |
+| R14.2 | Conquer Chess has a first set of extensions to the Laws of Chess that can be balance tested | To do | - |
+| R14.3 | Conquer Chess allows Chess960 | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/128) |
+| R14.4 | Conquer Chess allows a match played on multiple boards | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/122) |
+| R14.5 | Conquer Chess has a computer opponent | To do | - |
+| R14.6 | Conquer Chess allows online 1 versus 1 games, with an online Elo rating system | To do | - |
+| R14.7 | Conquer Chess has Steam achievements | To do | - |
+| R14.8 | The textures, songs and sound effects, which are placeholders now, are replaced by final versions | To do | - |
