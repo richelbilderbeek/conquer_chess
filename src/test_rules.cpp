@@ -6,6 +6,8 @@
 #include <cassert>
 #include <cmath>
 
+#ifndef NDEBUG // no tests in release
+
 void test_rule_1_2()
 {
   /// [1.2] The player with the light-coloured pieces (White) makes the first move,
@@ -1116,6 +1118,8 @@ void test_real_time()
     assert(!is_piece_at(g, square("e2")));
   }
 }
+
+#endif // NDEBUG
 
 void test_rules()
 {

@@ -1362,25 +1362,14 @@ void tick_castle_kingside(
   // Allow for duplicate squares
   const auto occupied_squares{get_occupied_squares(g)};
   const bool is_target_occupied{is_occupied(first_action.get_to(), occupied_squares)};
-  const bool is_focal_piece_at_target{p.get_current_square() == first_action.get_to()};
 
   if (is_target_occupied)
   {
-    if (is_focal_piece_at_target)
-    {
-      // Moving the last half
-      assert(f > 0.5);
-    }
-    else
-    {
-      // Too bad, the castling is cancelled.
-      // The king is still on its original square,
-      // as it cannot move back like a normal move
-      p.get_actions().clear();
-      p.set_current_action_progress(delta_t(0.0));
-      p.add_message(message_type::cannot);
-      return;
-    }
+    // Castling has been cancelled by is_castling_blocked
+    // if the target became occupied in the first half
+    assert(p.get_current_square() == first_action.get_to());
+    // Moving the last half
+    assert(f > 0.5);
   }
   else
   {
@@ -1448,25 +1437,14 @@ void tick_castle_queenside(
   // Allow for duplicate squares
   const auto occupied_squares{get_occupied_squares(g)};
   const bool is_target_occupied{is_occupied(first_action.get_to(), occupied_squares)};
-  const bool is_focal_piece_at_target{p.get_current_square() == first_action.get_to()};
 
   if (is_target_occupied)
   {
-    if (is_focal_piece_at_target)
-    {
-      // Moving the last half
-      assert(f > 0.5);
-    }
-    else
-    {
-      // Too bad, the castling is cancelled.
-      // The king is still on its original square,
-      // as it cannot move back like a normal move
-      p.get_actions().clear();
-      p.set_current_action_progress(delta_t(0.0));
-      p.add_message(message_type::cannot);
-      return;
-    }
+    // Castling has been cancelled by is_castling_blocked
+    // if the target became occupied in the first half
+    assert(p.get_current_square() == first_action.get_to());
+    // Moving the last half
+    assert(f > 0.5);
   }
   else
   {
