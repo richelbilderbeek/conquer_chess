@@ -1049,6 +1049,10 @@ void game::do_captures()
         p.set_current_square(first_action.get_to()); // Capture
       }
       remove_first(p.get_actions());
+      if (p.get_actions().empty())
+      {
+        p.add_message(message_type::done);
+      }
     }
   }
 }

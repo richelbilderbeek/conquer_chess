@@ -1325,10 +1325,12 @@ void test_game_controller() //!OCLINT tests may be many
     assert(is_selected(get_piece_at(c.get_game(), "d1")));
     assert(!is_selected(get_piece_at(c.get_game(), "e1")));
   }
-  #ifdef FIX_SELECTEDNESS
   // selectedness is transferred, for black
   {
     game_controller c;
+    // Black has to wait one chess move before it can do anything (1.2)
+    c.tick(delta_t(1.0));
+    assert(get_in_game_time(c) >= in_game_time(1.0));
     move_cursor_to(c, "e8", side::rhs);
     assert(get_cursor_square(c, side::rhs) == square("e8"));
     assert(count_selected_units(c, chess_color::black) == 0);
@@ -1342,7 +1344,6 @@ void test_game_controller() //!OCLINT tests may be many
     c.tick(delta_t(0.01));
     assert(count_selected_units(c, chess_color::black) == 1);
   }
-  #endif // FIX_SELECTEDNESS
   // Selecting a unit twice with action 1 selects and unselects it
   {
     game_controller c;
@@ -2634,13 +2635,15 @@ void test_game_controller() //!OCLINT tests may be many
     assert(white_queen_messages[1] == message_type::start_attack);
     assert(white_queen_messages[2] == message_type::cannot);
   }
-  //#define FIX_INTERRUPT_WHITE_KINGSIDE_CASTLING_BY_CAPTURING_WHITE_ROOK
-  #ifdef FIX_INTERRUPT_WHITE_KINGSIDE_CASTLING_BY_CAPTURING_WHITE_ROOK
   // Interrupt white king-side castling, by capturing the white rook
   {
     game_controller c(
       create_game_with_starting_position(starting_position_type::ready_to_castle)
     );
+
+    // Black has to wait one chess move before it can do anything (1.2)
+    c.tick(delta_t(1.0));
+    assert(get_in_game_time(c) >= in_game_time(1.0));
 
     // Black attacks king-side rook
     do_select(c, "h8", side::rhs);
@@ -2649,7 +2652,7 @@ void test_game_controller() //!OCLINT tests may be many
     add_user_input(c, create_press_action_1(side::rhs));
     c.apply_user_inputs_to_game();
 
-    // Get that black pawn attacking
+    // Get that black rook attacking
     c.tick(delta_t(0.75));
 
     // White starts king-side castle
@@ -2664,8 +2667,6 @@ void test_game_controller() //!OCLINT tests may be many
     {
       c.tick(delta_t(0.25));
     }
-
-    std::clog << to_board_str(c) << '\n';
 
     assert(is_piece_at(c, square("h1")));
     assert(is_piece_at(c, square("e1")));
@@ -2683,9 +2684,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(white_king_messages[0] == message_type::select);
     assert(white_king_messages[1] == message_type::start_castling_kingside);
     assert(white_king_messages[2] == message_type::cannot);
-    assert(!"Yay");
   }
-  #endif // FIX_INTERRUPT_WHITE_KINGSIDE_CASTLING_BY_CAPTURING_WHITE_ROOK
   #endif // NDEBUG // no tests in release
 }
 

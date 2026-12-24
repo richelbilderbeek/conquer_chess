@@ -1217,6 +1217,39 @@ void tick_attack_en_passant(
   }
   #endif // DO_NOT_CAPTURE_HERE_ANYMORE_157
 }
+/// Is the rook that castles with this king still there,
+/// on its starting square or on the square it castles to?
+bool has_castling_rook(const piece& king, const piece_action& castling, const game& g)
+{
+  assert(king.get_type() == piece_type::king);
+  const castling_type ct{
+    castling.get_action_type() == piece_action_type::castle_kingside
+    ? castling_type::king_side
+    : castling_type::queen_side
+  };
+  const square rook_from{get_initial_rook_square(king.get_color(), ct)};
+  const square rook_to{get_rook_target_square(king.get_color(), castling.get_action_type())};
+  for (const auto& s: { rook_from, rook_to })
+  {
+    if (!is_piece_at(g, s)) continue;
+    const piece& other{get_piece_at(g, s)};
+    if (other.get_color() == king.get_color() && other.get_type() == piece_type::rook)
+    {
+      return true;
+    }
+  }
+  return false;
+}
+
+/// Cancel a castling: the piece goes back to where it started
+void cancel_castling(piece& p, const piece_action& castling)
+{
+  p.set_current_square(castling.get_from());
+  p.get_actions().clear();
+  p.set_current_action_progress(delta_t(0.0));
+  p.add_message(message_type::cannot);
+}
+
 void tick_castle_kingside(
   piece& p,
   const delta_t& dt,
@@ -1227,6 +1260,13 @@ void tick_castle_kingside(
   // A copy, as the actions may be cleared below
   const auto first_action{p.get_actions()[0]};
   assert(first_action.get_action_type() == piece_action_type::castle_kingside);
+
+  // When the rook has been captured, the king cannot castle anymore
+  if (p.get_type() == piece_type::king && !has_castling_rook(p, first_action, g))
+  {
+    cancel_castling(p, first_action);
+    return;
+  }
 
   // Increase the progress of the action
   const double new_progress{
@@ -1303,6 +1343,13 @@ void tick_castle_queenside(
   // A copy, as the actions may be cleared below
   const auto first_action{p.get_actions()[0]};
   assert(first_action.get_action_type() == piece_action_type::castle_queenside);
+
+  // When the rook has been captured, the king cannot castle anymore
+  if (p.get_type() == piece_type::king && !has_castling_rook(p, first_action, g))
+  {
+    cancel_castling(p, first_action);
+    return;
+  }
 
   // Increase the progress of the action
   const double new_progress{
