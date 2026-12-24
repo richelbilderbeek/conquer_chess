@@ -121,3 +121,15 @@ Formalisms
 boxplot
 pre
 md
+GoatCounter
+Punl
+README
+SFML
+Zensical
+acknowledgements
+goatcounter
+macOS
+repo
+richelbilderbeek
+timeplot
+timepoint
