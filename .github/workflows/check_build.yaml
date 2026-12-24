@@ -12,7 +12,8 @@ on:
       - "**.pro"
       - "**.pri"
       - "resources/**"
-      - "scripts/get_codecov.sh"
+      - "patches/**"
+      - scripts/get_code_cov.sh
   pull_request:
     paths:
       - .github/workflows/check_build.yaml
@@ -21,7 +22,8 @@ on:
       - "**.pro"
       - "**.pri"
       - "resources/**"
-      - "scripts/get_codecov.sh"
+      - "patches/**"
+      - scripts/get_code_cov.sh
 
 jobs:
   check_build:

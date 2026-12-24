@@ -13,12 +13,15 @@ on:
     - cron: "0 0 3 * *"
   workflow_run:
     workflows: ["Check build"]
+    branches:
+      - main
     types:
       - completed
 
 jobs:
   get_runtime_speed_profile:
-
+    # After 'Check build', only when that succeeded
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}

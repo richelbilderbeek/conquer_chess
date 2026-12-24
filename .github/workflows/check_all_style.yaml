@@ -6,14 +6,15 @@ name: Check all style
 on:
   push:
     paths:
-      - .github/workflows/check_style.yaml
+      - .github/workflows/check_all_style.yaml
       # - "**.md" # Done by Markdown checker
       - "**.cpp"
       - "**.h"
       - "**.pro"
       - "**.pri"
   pull_request:
-      - .github/workflows/check_style.yaml
+    paths:
+      - .github/workflows/check_all_style.yaml
       # - "**.md" # Done by Markdown checker
       - "**.cpp"
       - "**.h"
