@@ -197,8 +197,7 @@ void game_controller::apply_action_type_attack_to_game(game& g, const side s)
   assert(is_cursor_on_enemy_piece);
 
   assert(m_selected_piece_id.at(s).has_value());
-  //assert(has_selected_pieces(g, s));
-  //assert(has_selected_pieces(g, player_color));
+  assert(has_selected_pieces(*this, s));
   assert(!get_selected_pieces(*this, s).empty());
   assert(get_selected_pieces(*this, s).size() == 1);
   const auto selected_piece{get_selected_pieces(*this, s)[0]};
@@ -398,7 +397,7 @@ void game_controller::apply_action_type_promote_to_game(
   assert(can_promote(get_piece_at(g, selected_square)));
 
   auto& p{get_piece_at(g, selected_square)};
-  //assert(p.is_selected());
+  assert(is_selected(p, *this));
   assert(can_promote(p));
 
   piece_action_type pat{piece_action_type::attack_en_passant};
@@ -1408,12 +1407,12 @@ void test_game_controller() //!OCLINT tests may be many
     c.tick(delta_t(0.01)); // Ignores invalid action, adds sound effect
 
     // No effect, so unit stays selected
-    //assert(count_selected_units(c, chess_color::white) == 0);
+    assert(count_selected_units(c, chess_color::white) == 1);
 
     assert(get_closest_piece_to(c.get_game(), to_coordinat("e4")).get_type() == piece_type::pawn);
 
     // Cannot be done, so no message
-    // assert(collect_messages(g).at(1).get_message_type() == message_type::cannot);
+    assert(collect_messages(c.get_game()).size() == 1);
   }
   // white castles kingside
   {

@@ -371,7 +371,7 @@ square get_en_passant_capture_square(
        are_en_passant_capture_squares(attacker_square, target_square, chess_color::white)
     || are_en_passant_capture_squares(attacker_square, target_square, chess_color::black)
   );
-  // assert(get_rank(attacker_square) == 4 || get_rank(attacker_square) == 5);
+  assert(get_rank(attacker_square) == 4 || get_rank(attacker_square) == 5);
   return square(get_file(target_square) + std::to_string(get_rank(attacker_square)));
 }
 

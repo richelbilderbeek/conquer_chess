@@ -328,6 +328,12 @@ bool is_king_under_attack(
   const chess_color player_color
 );
 
+/// Determine if there is a piece with that ID among the pieces
+bool has_piece_with_id(
+  const std::vector<piece>& pieces,
+  const piece_id& id
+);
+
 /// Determine if moving the piece at `from` to `to`
 /// would leave its own king under attack,
 /// as forbidden by rules 1.4.1b and 1.4.1c.
