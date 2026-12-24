@@ -476,7 +476,28 @@ void test_rule_3_5()
 {
   /// `[3.5]` When making these moves, the bishop, rook or queen may not move over
   /// any intervening pieces.
-  // TODO
+  const chess_color white{chess_color::white};
+  game g(
+    {
+      piece(chess_color::white, piece_type::king, square("e1")),
+      piece(chess_color::black, piece_type::king, square("e8")),
+      piece(chess_color::white, piece_type::rook, square("a1")),
+      piece(chess_color::white, piece_type::pawn, square("a2")),
+      piece(chess_color::white, piece_type::bishop, square("c1")),
+      piece(chess_color::white, piece_type::queen, square("d1")),
+      piece(chess_color::white, piece_type::pawn, square("d2")),
+      piece(chess_color::black, piece_type::pawn, square("a5"))
+    }
+  );
+  // Rook: not over its own pawn, not even to capture
+  assert(can_do_move(g, get_piece_at(g, "a1"), square("b1"), white));
+  assert(!can_do_move(g, get_piece_at(g, "a1"), square("a3"), white));
+  assert(!can_do_attack(g, get_piece_at(g, "a1"), square("a5"), white));
+  // Bishop: not over the pawn on d2
+  assert(!can_do_move(g, get_piece_at(g, "c1"), square("e3"), white));
+  // Queen: not over the pawn on d2, but diagonally along e2 is fine
+  assert(!can_do_move(g, get_piece_at(g, "d1"), square("d3"), white));
+  assert(can_do_move(g, get_piece_at(g, "d1"), square("e2"), white));
 }
 
 void test_rule_3_6()
@@ -507,12 +528,40 @@ void test_rule_3_7()
   ///  alternatively it may advance two squares along the same file,
   ///  provided that both squares are unoccupied, or
   {
-    // TOOD
+    const chess_color white{chess_color::white};
+    game g(
+      {
+        piece(chess_color::white, piece_type::king, square("e1")),
+        piece(chess_color::black, piece_type::king, square("e8")),
+        piece(chess_color::white, piece_type::pawn, square("a2")), // Free to advance
+        piece(chess_color::white, piece_type::pawn, square("c2")), // c3 is occupied
+        piece(chess_color::black, piece_type::knight, square("c3")),
+        piece(chess_color::white, piece_type::pawn, square("g2")), // g4 is occupied
+        piece(chess_color::black, piece_type::knight, square("g4")),
+        piece(chess_color::white, piece_type::pawn, square("h3"))  // Not on its first move
+      }
+    );
+    assert(can_do_move(g, get_piece_at(g, "a2"), square("a4"), white));
+    assert(!can_do_move(g, get_piece_at(g, "c2"), square("c4"), white));
+    assert(!can_do_move(g, get_piece_at(g, "g2"), square("g4"), white));
+    assert(!can_do_move(g, get_piece_at(g, "h3"), square("h5"), white));
   }
   /// `[3.7.3]` the pawn may move to a square occupied by an opponent's piece
   ///  diagonally in front of it on an adjacent file, capturing that piece.
   {
-    // TOOD
+    const chess_color white{chess_color::white};
+    game g(
+      {
+        piece(chess_color::white, piece_type::king, square("e1")),
+        piece(chess_color::black, piece_type::king, square("e8")),
+        piece(chess_color::white, piece_type::pawn, square("e4")),
+        piece(chess_color::black, piece_type::knight, square("d5")),
+        piece(chess_color::black, piece_type::knight, square("e5"))
+      }
+    );
+    assert(can_do_attack(g, get_piece_at(g, "e4"), square("d5"), white)); // Diagonally
+    assert(!can_do_attack(g, get_piece_at(g, "e4"), square("e5"), white)); // Not straight ahead
+    assert(!can_do_move(g, get_piece_at(g, "e4"), square("f5"), white)); // Not diagonally without capturing
   }
 
   /// `[3.7.3.1]` A pawn occupying a square on the same rank as and
@@ -520,13 +569,52 @@ void test_rule_3_7()
   ///  two squares in one move from its original square may capture
   ///  this opponent's pawn as though the latter had been moved only one square.
   {
-    // TOOD
+    game g(
+      {
+        piece(chess_color::white, piece_type::king, square("a1")),
+        piece(chess_color::black, piece_type::king, square("a8")),
+        piece(chess_color::white, piece_type::pawn, square("e5")),
+        piece(chess_color::black, piece_type::pawn, square("d7")),
+        piece(chess_color::black, piece_type::knight, square("f5"))
+      }
+    );
+    // d7-d5
+    get_piece_at(g, "d7").add_action(
+      piece_action(chess_color::black, piece_type::pawn, piece_action_type::move, square("d7"), square("d5"))
+    );
+    tick_until_idle(g);
+    g.tick(delta_t(0.1));
+    assert(can_do_en_passant(g, get_piece_at(g, "e5"), square("d6"), chess_color::white));
+    // Not a piece that is not a pawn
+    assert(!can_do_en_passant(g, get_piece_at(g, "e5"), square("f6"), chess_color::white));
   }
 
   /// `[3.7.3.2]` This capture is only legal on the move following
   ///  this advance and is called an ‘en passant' capture.
+  ///
+  /// In Conquer Chess, 'the move following' is the chess move
+  /// after the pawn has advanced
   {
-    // TOOD
+    game g(
+      {
+        piece(chess_color::white, piece_type::king, square("a1")),
+        piece(chess_color::black, piece_type::king, square("a8")),
+        piece(chess_color::white, piece_type::pawn, square("e5")),
+        piece(chess_color::black, piece_type::pawn, square("d7")),
+        piece(chess_color::black, piece_type::knight, square("f5"))
+      }
+    );
+    // d7-d5
+    get_piece_at(g, "d7").add_action(
+      piece_action(chess_color::black, piece_type::pawn, piece_action_type::move, square("d7"), square("d5"))
+    );
+    tick_until_idle(g);
+    g.tick(delta_t(0.1));
+    assert(can_do_en_passant(g, get_piece_at(g, "e5"), square("d6"), chess_color::white));
+    // More than one chess move later, the chance is gone
+    g.tick(delta_t(1.0));
+    g.tick(delta_t(0.5));
+    assert(!can_do_en_passant(g, get_piece_at(g, "e5"), square("d6"), chess_color::white));
   }
 
   /// `[3.7.3.3]` When a player, having the move, plays a pawn to
@@ -536,19 +624,65 @@ void test_rule_3_7()
   ///  on the intended square of arrival.
   ///  This is called the square of ‘promotion'.
   {
-    // TOOD
+    assert(can_promote(piece(chess_color::white, piece_type::pawn, square("e8"))));
+    assert(!can_promote(piece(chess_color::white, piece_type::pawn, square("e7"))));
+    assert(can_promote(piece(chess_color::black, piece_type::pawn, square("e1"))));
+    assert(!can_promote(piece(chess_color::black, piece_type::pawn, square("e2"))));
+
+    // A pawn at the square of promotion can only become a queen, rook, bishop or knight
+    game_controller c{game(get_pieces_pawns_at_promotion())};
+    do_select(c, "a8", side::lhs);
+    move_cursor_to(c, "e4", side::lhs); // An empty square
+    const auto actions{get_piece_actions(c, side::lhs)};
+    assert(actions.size() == 4);
+    assert(actions[0] == piece_action_type::promote_to_queen);
+    assert(actions[1] == piece_action_type::promote_to_rook);
+    assert(actions[2] == piece_action_type::promote_to_bishop);
+    assert(actions[3] == piece_action_type::promote_to_knight);
   }
 
   /// `[3.7.3.4]` The player's choice is not restricted to pieces
   ///  that have been captured previously.
   {
-    // TOOD
+    game_controller c{
+      game(
+        {
+          piece(chess_color::white, piece_type::king, square("e1")),
+          piece(chess_color::white, piece_type::queen, square("d1")), // White still has its queen
+          piece(chess_color::white, piece_type::pawn, square("a8")),
+          piece(chess_color::black, piece_type::king, square("e8"))
+        }
+      )
+    };
+    do_select(c, "a8", side::lhs);
+    move_cursor_to(c, "e4", side::lhs); // An empty square
+    const auto actions{get_piece_actions(c, side::lhs)};
+    assert(!actions.empty());
+    assert(actions[0] == piece_action_type::promote_to_queen);
   }
 
   /// `[3.7.3.5]` This exchange of a pawn for another piece is
   ///  called promotion, and the effect of the new piece is immediate.
   {
-    // TOOD
+    game_controller c{
+      game(
+        {
+          piece(chess_color::white, piece_type::king, square("e1")),
+          piece(chess_color::white, piece_type::queen, square("d1")), // White still has its queen
+          piece(chess_color::white, piece_type::pawn, square("a8")),
+          piece(chess_color::black, piece_type::king, square("e8"))
+        }
+      )
+    };
+    do_select(c, "a8", side::lhs);
+    move_cursor_to(c, "e4", side::lhs); // An empty square
+    add_user_input(c, create_press_action_1(side::lhs)); // Promote to queen
+    c.apply_user_inputs_to_game();
+    const piece new_queen{get_piece_at(c.get_game(), square("a8"))};
+    assert(new_queen.get_type() == piece_type::queen);
+    assert(new_queen.get_color() == chess_color::white);
+    // It can move as a queen at once
+    assert(can_do_move(c.get_game(), new_queen, square("a2"), chess_color::white));
   }
 }
 

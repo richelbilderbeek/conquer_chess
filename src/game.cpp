@@ -202,9 +202,13 @@ bool can_do_en_passant(
   };
   if (!is_piece_at(g, en_passant_capture_square)) return false;
 
-  if (get_piece_at(g, en_passant_capture_square).get_color() == player_color) return false;
+  const piece& target{get_piece_at(g, en_passant_capture_square)};
+  if (target.get_color() == player_color) return false;
 
-  return true;
+  // Only a pawn that has just advanced two squares can be captured
+  // en passant (3.7.3.1), and only in the chess move after that (3.7.3.2)
+  if (target.get_type() != piece_type::pawn) return false;
+  return is_enpassantable(target, g.get_in_game_time());
 }
 
 bool can_do_move(
