@@ -7,7 +7,8 @@ These are the requirements of Conquer Chess.
 The status of a requirement is 'Done', 'To do' or 'Conflict'.
 'Conflict' means that the requirement conflicts with another requirement,
 which is named in the 'Proof' column: these are resolved later.
-Its proof links to the proof that it is done, or to its GitHub issue.
+Its proof links to the proof that it is done.
+A requirement that is 'To do' may link to a GitHub issue, but this is not required.
 This file is used to communicate about the game:
 add, change or remove requirements here.
 Requirements that are no longer needed are removed.
@@ -31,7 +32,7 @@ The requirements of these requirements.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R1.1 | All requirements are kept in `docs/requirements.md`, in a table for each section, with the columns 'ID' (such as `R1.1`), 'Requirement' (its text), 'Status' and 'Proof'. The status is 'Done' or 'To do'. The 'Proof' column links to one or more pieces of proof that the requirement is done: a test in the code, a screenshot or a GitHub issue that has been closed with success. The pieces of proof are numbered, e.g. '1, 2, 3'. The proof for a requirement with the 'To do' status always links to a GitHub issue | To do | - |
+| R1.1 | All requirements are kept in `docs/requirements.md`, in a table for each section, with the columns 'ID' (such as `R1.1`), 'Requirement' (its text), 'Status' and 'Proof'. The status is 'Done', 'To do' or 'Conflict'. The 'Proof' column links to one or more pieces of proof that the requirement is done: a test in the code, a screenshot or a GitHub issue that has been closed with success. The pieces of proof are numbered, e.g. '1, 2, 3'. For a requirement with the 'Conflict' status, the 'Proof' column names the requirement it conflicts with | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/main/docs/requirements.md) |
 | R1.2 | Each requirement has a number, `Ra.b`, where `a` is its section and `b` its place in the section (and `Ra.b.c` for a part of a requirement). Each requirement that is done is tested by one minimal test, of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...` | Conflict | Conflicts with section 9, whose rules keep their own numbering for now, and whose tests name rules as `[1.2]` |
 | R1.3 | The section headings are numbered successively, starting at 1, such as '1. Requirements'. The requirements of a section start with the number of their section, such as `R1.`, and are numbered successively, as are their parts | Conflict | Conflicts with section 9, whose rules keep their own numbering for now, and whose tests name rules as `[1.2]` |
 
