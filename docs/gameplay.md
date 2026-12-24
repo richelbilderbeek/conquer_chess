@@ -63,10 +63,10 @@ Spawn   |0.5                |0.0               |Regenerates 0.25 health per ches
 
 <!-- markdownlint-enable MD013 -->
 
-- `[1]` From [the rulebook](rulebook/README.md) rule `[1.2.CC.4]`
-- `[2]` From [the rulebook](rulebook/README.md) rule `[1.2.CC.5]`
-- `[3]` From [the rulebook](rulebook/README.md) rule `[1.2.CC.6]`
-- `[4]` From [the rulebook](rulebook/README.md) rule `[1.2.CC.7]`
+- `[1]` From [the requirements](requirements.md#9-rules-of-the-game) rule `[1.2.CC.4]`
+- `[2]` From [the requirements](requirements.md#9-rules-of-the-game) rule `[1.2.CC.5]`
+- `[3]` From [the requirements](requirements.md#9-rules-of-the-game) rule `[1.2.CC.6]`
+- `[4]` From [the requirements](requirements.md#9-rules-of-the-game) rule `[1.2.CC.7]`
 
 
 The second difference between the races is the ability to move and attack:
@@ -78,8 +78,8 @@ Kingdom |1.0                |1.0
 Rooxx   |0.9                |1.1
 Spawn   |1.1                |0.9
 
-- `[1]` From [the rulebook](rulebook/README.md) rule `[1.2.CC.8]`
-- `[2]` From [the rulebook](rulebook/README.md) rule `[1.2.CC.9]`
+- `[1]` From [the requirements](requirements.md#9-rules-of-the-game) rule `[1.2.CC.8]`
+- `[2]` From [the requirements](requirements.md#9-rules-of-the-game) rule `[1.2.CC.9]`
 
 The third difference between the races is the effect of a piece being
 protected by another piece:
@@ -91,7 +91,7 @@ protected by another piece:
   Kingdom |Heal at a rate of 0.25 health per time unit
   Spawn   |Increase attack rate by 20%
 
-- `[1]` From [the rulebook](rulebook/README.md) rule `[1.2.CC.10]`
+- `[1]` From [the requirements](requirements.md#9-rules-of-the-game) rule `[1.2.CC.10]`
 
 When both players are ready, there is a countdown and the game starts.
 
@@ -135,4 +135,4 @@ Castling works the same as in regular chess: one cannot castle
 when in check, going through check, when the king has moved
 or when the partnering rook has moved.
 
-Detailed rules can be found in [the rulebook](rulebook/README.md).
+Detailed rules can be found in [the requirements](requirements.md#9-rules-of-the-game).

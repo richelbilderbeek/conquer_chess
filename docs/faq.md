@@ -66,7 +66,7 @@ Because the people from the Starcraft 2 Scion mod
 Conquer Chess follows the rules of chess
 in such a way that regular games can be played with it.
 
-All rules can be found [in the rulebook](rulebook/README.md).
+All rules can be found [in the requirements](requirements.md#9-rules-of-the-game).
 
 ### Where did you get you example games from?
 
@@ -80,7 +80,7 @@ from (the now expired link)
 ### What is the game speed?
 
 In a game of Conquer Chess, time unit is measured in chess moves
-([rulebook](rulebook/README.md) article `[1.1.CC.0]`).
+([requirements](requirements.md#9-rules-of-the-game) article `[1.1.CC.0]`).
 For example, one can say that 'it takes 8 seconds per chess move'.
 
 ## Controls

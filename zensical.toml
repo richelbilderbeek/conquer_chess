@@ -23,7 +23,6 @@ nav = [
     { "FAQ" = "faq.md" },
     { "Roadmap" = "roadmap.md" },
     { "Requirements" = "requirements.md" },
-    { "Rulebook" = "rulebook/README.md" },
     { "Videos" = "videos.md" },
   ]},
 ]
