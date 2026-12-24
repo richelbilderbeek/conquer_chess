@@ -13,7 +13,7 @@
 #include "lobby_options.h"
 #include "lobby_view.h"
 #include "menu_view.h"
-#include "options_view.h"
+//#include "options_view.h"
 #include "options_controls_view.h"
 #include "options_laws_view.h"
 #include "options_video_and_audio_view.h"
@@ -46,7 +46,12 @@ main_window::main_window(const cc_cli_options& options)
   m_views[program_state::replay] = std::make_unique<replay_view>();
   m_views[program_state::right_controls] = std::make_unique<controls_view>(side::rhs);
 
+  #define REPLAY_SIMPLE_GAME
+  #ifdef REPLAY_SIMPLE_GAME
   m_replay = get_played_scholars_mate();
+  #else
+  m_replay = get_played_kasparov_vs_topalov();
+  #endif
 
   // All programs states have a view
   for (const auto s: get_all_program_states())
