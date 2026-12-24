@@ -114,6 +114,10 @@ public:
   /// @param damage a positive value
   void receive_damage(const double damage);
 
+  /// Regenerate health and shield, as far as the race allows,
+  /// as in rules `[1.2.CC.6]`, `[1.2.CC.7]` and `[1.2.CC.10]`
+  void regenerate(const delta_t& dt, const game& g);
+
   /// Set the current progres an action has passed
   void set_current_action_progress(const delta_t& t) noexcept;
 

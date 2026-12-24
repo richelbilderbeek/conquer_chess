@@ -32,6 +32,11 @@ double get_attack_speed(const race r) noexcept
   }
 }
 
+double get_health_regeneration_rate(const race r) noexcept
+{
+  return r == race::spawn ? 0.25 : 0.0;
+}
+
 double get_max_health(const race r)
 {
   switch (r)
@@ -75,6 +80,21 @@ double get_movement_speed(const race r) noexcept
 }
 
 
+double get_protected_attack_speed_factor(const race r) noexcept
+{
+  return r == race::spawn ? 1.2 : 1.0;
+}
+
+double get_protected_health_regeneration_rate(const race r) noexcept
+{
+  return r == race::kingdom ? 0.25 : 0.0;
+}
+
+double get_shield_regeneration_rate(const race r) noexcept
+{
+  return r == race::rooxx ? 0.25 : 0.0;
+}
+
 race get_next(const race r) noexcept
 {
   const auto v{get_all_races()};
@@ -106,12 +126,40 @@ race get_previous(const race r) noexcept
 void test_race()
 {
 #ifndef NDEBUG
-  // get_attack_speed
+  // get_attack_speed, rule `[1.2.CC.9]`
   {
-    for (const auto c: get_all_races())
-    {
-      assert(get_attack_speed(c) > 0.0);
-    }
+    assert(get_attack_speed(race::classic) == 1.0);
+    assert(get_attack_speed(race::kingdom) == 1.0);
+    assert(get_attack_speed(race::rooxx) == 1.1);
+    assert(get_attack_speed(race::spawn) == 0.9);
+  }
+  // get_health_regeneration_rate, rule `[1.2.CC.6]`
+  {
+    assert(get_health_regeneration_rate(race::classic) == 0.0);
+    assert(get_health_regeneration_rate(race::rooxx) == 0.0);
+    assert(get_health_regeneration_rate(race::kingdom) == 0.0);
+    assert(get_health_regeneration_rate(race::spawn) == 0.25);
+  }
+  // get_shield_regeneration_rate, rule `[1.2.CC.7]`
+  {
+    assert(get_shield_regeneration_rate(race::classic) == 0.0);
+    assert(get_shield_regeneration_rate(race::rooxx) == 0.25);
+    assert(get_shield_regeneration_rate(race::kingdom) == 0.0);
+    assert(get_shield_regeneration_rate(race::spawn) == 0.0);
+  }
+  // get_protected_health_regeneration_rate, rule `[1.2.CC.10]`
+  {
+    assert(get_protected_health_regeneration_rate(race::classic) == 0.0);
+    assert(get_protected_health_regeneration_rate(race::rooxx) == 0.0);
+    assert(get_protected_health_regeneration_rate(race::kingdom) == 0.25);
+    assert(get_protected_health_regeneration_rate(race::spawn) == 0.0);
+  }
+  // get_protected_attack_speed_factor, rule `[1.2.CC.10]`
+  {
+    assert(get_protected_attack_speed_factor(race::classic) == 1.0);
+    assert(get_protected_attack_speed_factor(race::rooxx) == 1.0);
+    assert(get_protected_attack_speed_factor(race::kingdom) == 1.0);
+    assert(get_protected_attack_speed_factor(race::spawn) == 1.2);
   }
   // get_max_health
   {

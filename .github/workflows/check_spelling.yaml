@@ -1,0 +1,34 @@
+# Check the spelling of all Markdown files, as in requirement R3.3
+name: Check spelling
+
+on:
+  push:
+    paths:
+      - .github/workflows/check_spelling.yaml
+      - "**.md"
+      - "!docs/ai_communication/**" # R8.4
+      - .spellcheck.yml
+      - .wordlist.txt
+  pull_request:
+    paths:
+      - .github/workflows/check_spelling.yaml
+      - "**.md"
+      - "!docs/ai_communication/**" # R8.4
+      - .spellcheck.yml
+      - .wordlist.txt
+
+permissions:
+  contents: read
+
+jobs:
+  check_spelling:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install the spellchecker
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y aspell aspell-en
+          pip install pyspelling
+      - name: Check spelling
+        run: pyspelling -c .spellcheck.yml

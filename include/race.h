@@ -21,6 +21,10 @@ std::vector<race> get_all_races() noexcept;
 /// The value of 1.0 is the baseline.
 double get_attack_speed(const race r) noexcept;
 
+/// Get the health regeneration rate of a race,
+/// in health units per chess move, as in rule `[1.2.CC.6]`
+double get_health_regeneration_rate(const race r) noexcept;
+
 /// Get the maximum health for a piece
 double get_max_health(const race r);
 
@@ -33,6 +37,18 @@ double get_max_shield(const race r);
 double get_movement_speed(const race r) noexcept;
 
 race get_next(const race r) noexcept;
+
+/// Get the factor by which the attack speed of a piece that is protected
+/// increases, as in rule `[1.2.CC.10]`
+double get_protected_attack_speed_factor(const race r) noexcept;
+
+/// Get the health regeneration rate of a piece that is protected,
+/// in health units per chess move, as in rule `[1.2.CC.10]`
+double get_protected_health_regeneration_rate(const race r) noexcept;
+
+/// Get the shield regeneration rate of a race,
+/// in shield units per chess move, as in rule `[1.2.CC.7]`
+double get_shield_regeneration_rate(const race r) noexcept;
 
 race get_previous(const race r) noexcept;
 

@@ -8,10 +8,12 @@ on:
     paths:
       - .github/workflows/check_links.yaml
       - "**.md"
+      - "!docs/ai_communication/**" # R8.4
       - mlc_config.json
   pull_request:
     paths:
       - "**.md"
+      - "!docs/ai_communication/**" # R8.4
       - .github/workflows/check_links.yaml
       - mlc_config.json
   schedule:

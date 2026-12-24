@@ -60,3 +60,17 @@ you will be mentioned in [the acknowledgements](acknowledgements.md).
 
 - The `main` branch should always build successfully
 - The `develop` branch is for developers
+
+## Accepting contributions
+
+- Content is suggested via Pull Requests
+- All CI scripts must pass for any contribution to be accepted
+- Contributions are not allowed to reduce the amount of testing in CI scripts
+- If a Pull Request does not conflict with
+  [the requirements](requirements.md), it is accepted.
+  In case of conflict, the repo owner,
+  [`richelbilderbeek`](https://github.com/richelbilderbeek),
+  is notified and he gets to decide
+- In case of disagreement, the repo owner,
+  [`richelbilderbeek`](https://github.com/richelbilderbeek),
+  is asked for a deciding vote

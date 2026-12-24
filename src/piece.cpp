@@ -432,6 +432,25 @@ void piece::receive_damage(const double damage)
   m_health -= physical_damage;
 }
 
+void piece::regenerate(const delta_t& dt, const game& g)
+{
+  if (is_dead(*this)) return;
+  double health_rate{::get_health_regeneration_rate(get_race())};
+  const double protected_health_rate{::get_protected_health_regeneration_rate(get_race())};
+  if (protected_health_rate > 0.0
+    && m_health < m_max_health
+    && is_square_protected(g.get_pieces(), m_current_square, get_color())
+  )
+  {
+    health_rate += protected_health_rate;
+  }
+  m_health = std::min(m_max_health, m_health + (health_rate * dt.get()));
+  m_shield = std::min(
+    m_max_shield,
+    m_shield + (::get_shield_regeneration_rate(get_race()) * dt.get())
+  );
+}
+
 void piece::set_current_action_progress(const delta_t& t) noexcept
 {
   m_current_action_progress = t;
@@ -1087,6 +1106,7 @@ void piece::tick(
   game& g
 )
 {
+  regenerate(dt, g);
   if (m_actions.empty())
   {
     m_in_game_time += dt;
@@ -1148,6 +1168,19 @@ void piece::tick(
   m_in_game_time += dt;
 }
 
+/// The damage a piece does per chess move,
+/// as in rules `[1.2.CC.9]` and `[1.2.CC.10]`
+double get_attack_speed(const piece& p, const game& g)
+{
+  const double speed{::get_attack_speed(p.get_race())};
+  const double factor{::get_protected_attack_speed_factor(p.get_race())};
+  if (factor != 1.0 && is_square_protected(g.get_pieces(), p.get_current_square(), p.get_color()))
+  {
+    return speed * factor;
+  }
+  return speed;
+}
+
 void tick_attack(
   piece& p,
   const delta_t& dt,
@@ -1168,8 +1201,7 @@ void tick_attack(
   piece& target{get_piece_at(g, first_action.get_to())};
 
   assert(p.get_color() != target.get_color());
-  const double damage_per_chess_move{1.0};
-  const auto damage{damage_per_chess_move * dt.get()};
+  const auto damage{get_attack_speed(p, g) * dt.get()};
   target.receive_damage(damage);
   #ifdef DO_NOT_CAPTURE_HERE_ANYMORE_157
   // Capture the piece if destroyed
@@ -1204,8 +1236,7 @@ void tick_attack_en_passant(
   piece& target{get_piece_at(g, attack_square)};
 
   assert(p.get_color() != target.get_color());
-  const double damage_per_chess_move{1.0};
-  const auto damage{damage_per_chess_move * dt.get()};
+  const auto damage{get_attack_speed(p, g) * dt.get()};
   target.receive_damage(damage);
   #ifdef DO_NOT_CAPTURE_HERE_ANYMORE_157
   // Capture the piece if destroyed
@@ -1241,6 +1272,35 @@ bool has_castling_rook(const piece& king, const piece_action& castling, const ga
   return false;
 }
 
+/// Is a castling, that is still in its first half, blocked?
+///
+/// This is the case when the target square of the king or the rook
+/// has become occupied, as in rules `[3.8.CC.3.1]` and `[3.8.CC.3.2]`,
+/// or when the target square of the king has become attacked,
+/// as in rule `[3.8.CC.3.3]`
+bool is_castling_blocked(const piece& p, const piece_action& castling, const game& g)
+{
+  // Only in the first half, as then the pieces are still at their initial squares
+  if (p.get_current_square() != castling.get_from()) return false;
+  const chess_color color{p.get_color()};
+  const square king_to{get_king_target_square(color, castling.get_action_type())};
+  const square rook_to{get_rook_target_square(color, castling.get_action_type())};
+  // The castling king or rook may already be at its target square
+  const auto is_occupied_by_other = [&g, color](const square& s, const piece_type castling_piece)
+  {
+    if (!is_piece_at(g, s)) return false;
+    const piece& other{get_piece_at(g, s)};
+    return other.get_color() != color || other.get_type() != castling_piece;
+  };
+  if (is_occupied_by_other(king_to, piece_type::king)
+    || is_occupied_by_other(rook_to, piece_type::rook)
+  )
+  {
+    return true;
+  }
+  return is_square_attacked(g.get_pieces(), king_to, get_other_color(color));
+}
+
 /// Cancel a castling: the piece goes back to where it started
 void cancel_castling(piece& p, const piece_action& castling)
 {
@@ -1261,8 +1321,11 @@ void tick_castle_kingside(
   const auto first_action{p.get_actions()[0]};
   assert(first_action.get_action_type() == piece_action_type::castle_kingside);
 
-  // When the rook has been captured, the king cannot castle anymore
-  if (p.get_type() == piece_type::king && !has_castling_rook(p, first_action, g))
+  // When the rook has been captured, the king cannot castle anymore.
+  // When a target square is occupied or attacked, castling fails
+  if ((p.get_type() == piece_type::king && !has_castling_rook(p, first_action, g))
+    || is_castling_blocked(p, first_action, g)
+  )
   {
     cancel_castling(p, first_action);
     return;
@@ -1344,8 +1407,11 @@ void tick_castle_queenside(
   const auto first_action{p.get_actions()[0]};
   assert(first_action.get_action_type() == piece_action_type::castle_queenside);
 
-  // When the rook has been captured, the king cannot castle anymore
-  if (p.get_type() == piece_type::king && !has_castling_rook(p, first_action, g))
+  // When the rook has been captured, the king cannot castle anymore.
+  // When a target square is occupied or attacked, castling fails
+  if ((p.get_type() == piece_type::king && !has_castling_rook(p, first_action, g))
+    || is_castling_blocked(p, first_action, g)
+  )
   {
     cancel_castling(p, first_action);
     return;

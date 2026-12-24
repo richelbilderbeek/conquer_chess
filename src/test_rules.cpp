@@ -1,8 +1,10 @@
 #include "test_rules.h"
 
 #include "game_controller.h"
+#include "lobby_options.h"
 
 #include <cassert>
+#include <cmath>
 
 void test_rule_1_2()
 {
@@ -30,6 +32,124 @@ void test_rule_1_2()
     assert(!get_piece_actions(c, side::lhs).empty());
     // Can move now
     assert(!get_piece_actions(c, side::rhs).empty());
+  }
+}
+
+/// Are two doubles about equal?
+bool is_about_equal(const double a, const double b)
+{
+  return std::abs(a - b) < 0.0001;
+}
+
+void test_rule_1_2_cc()
+{
+  const chess_color white{chess_color::white};
+  const chess_color black{chess_color::black};
+  /// `[1.2.CC.2]` It is allowed that different colors play with a same race.
+  /// When this is the case, the match is called a 'mirror match'.
+  for (const race r: get_all_races())
+  {
+    lobby_options options;
+    options.set_race(r, side::lhs);
+    options.set_race(r, side::rhs);
+    assert(options.get_race(white) == options.get_race(black));
+    const game g(get_standard_starting_pieces(r, r));
+    assert(get_piece_at(g, "e1").get_race() == r);
+    assert(get_piece_at(g, "e8").get_race() == r);
+  }
+  /// `[1.2.CC.6]` A piece of the Spawn race can regenerate its health.
+  for (const race r: get_all_races())
+  {
+    game g(
+      {
+        piece(white, piece_type::king, square("e1"), r),
+        piece(black, piece_type::king, square("e8"), r)
+      }
+    );
+    piece& king{get_piece_at(g, "e1")};
+    king.receive_damage(get_max_shield(r) + 0.25);
+    const double health_before{king.get_health()};
+    g.tick(delta_t(1.0));
+    const double health_after{get_piece_at(g, "e1").get_health()};
+    if (r == race::spawn)
+    {
+      assert(is_about_equal(health_after, get_max_health(r)));
+    }
+    else
+    {
+      assert(is_about_equal(health_after, health_before));
+    }
+  }
+  /// `[1.2.CC.7]` A piece of the Rooxx race can regenerate its shield.
+  {
+    game g(
+      {
+        piece(white, piece_type::king, square("e1"), race::rooxx),
+        piece(black, piece_type::king, square("e8"), race::rooxx)
+      }
+    );
+    piece& king{get_piece_at(g, "e1")};
+    king.receive_damage(0.25);
+    assert(is_about_equal(king.get_shield(), 0.25));
+    g.tick(delta_t(0.5));
+    assert(is_about_equal(get_piece_at(g, "e1").get_shield(), 0.375));
+    g.tick(delta_t(1.0));
+    assert(is_about_equal(get_piece_at(g, "e1").get_shield(), get_max_shield(race::rooxx)));
+  }
+  /// `[1.2.CC.9]` All pieces of a race do an equal amount of damage
+  /// to a piece-to-be-captured
+  for (const race r: get_all_races())
+  {
+    game g(
+      {
+        piece(white, piece_type::king, square("e1"), r),
+        piece(white, piece_type::rook, square("a1"), r),
+        piece(black, piece_type::king, square("e8")),
+        piece(black, piece_type::rook, square("a8"))
+      }
+    );
+    get_piece_at(g, "a1").add_action(
+      piece_action(white, piece_type::rook, piece_action_type::attack, square("a1"), square("a8"))
+    );
+    g.tick(delta_t(0.25));
+    const double damage{1.0 - get_piece_at(g, "a8").get_health()};
+    assert(is_about_equal(damage, 0.25 * get_attack_speed(r)));
+  }
+  /// `[1.2.CC.10]` A piece that is protected by another piece of its color
+  /// may receive a benefit, depending on the race of that piece.
+  /// Kingdom: heal at a rate of 0.25 health per time unit
+  for (const bool is_protected: { true, false })
+  {
+    std::vector<piece> pieces{
+      piece(white, piece_type::king, square("e1"), race::kingdom),
+      piece(white, piece_type::pawn, square("b2"), race::kingdom),
+      piece(black, piece_type::king, square("e8"))
+    };
+    if (is_protected) pieces.push_back(piece(white, piece_type::rook, square("b1"), race::kingdom));
+    game g(pieces);
+    get_piece_at(g, "b2").receive_damage(0.5);
+    g.tick(delta_t(0.5));
+    const double health{get_piece_at(g, "b2").get_health()};
+    assert(is_about_equal(health, is_protected ? 0.375 : 0.25));
+  }
+  /// Spawn: increase attack rate by 20%
+  for (const bool is_protected: { true, false })
+  {
+    std::vector<piece> pieces{
+      piece(white, piece_type::king, square("e1"), race::spawn),
+      piece(white, piece_type::rook, square("a1"), race::spawn),
+      piece(black, piece_type::king, square("e8")),
+      piece(black, piece_type::rook, square("a8"))
+    };
+    if (is_protected) pieces.push_back(piece(white, piece_type::rook, square("b1"), race::spawn));
+    game g(pieces);
+    get_piece_at(g, "a1").add_action(
+      piece_action(white, piece_type::rook, piece_action_type::attack, square("a1"), square("a8"))
+    );
+    g.tick(delta_t(0.25));
+    const double damage{1.0 - get_piece_at(g, "a8").get_health()};
+    const double expected{0.25 * 0.9 * (is_protected ? 1.2 : 1.0)};
+    assert(is_about_equal(damage, expected));
   }
 }
 
@@ -817,10 +937,191 @@ void test_rule_3_9()
   }
 }
 
+void test_rule_3_1_3()
+{
+  /// `[3.1.3]` A piece is considered to attack a square even if this piece
+  /// is constrained from moving to that square because it would then leave
+  /// or place the king of its own colour under attack.
+  const std::vector<piece> pieces{
+    piece(chess_color::white, piece_type::king, square("e1")),
+    piece(chess_color::black, piece_type::king, square("a8")),
+    piece(chess_color::black, piece_type::rook, square("e8")),
+    piece(chess_color::white, piece_type::bishop, square("e2"))
+  };
+  // The white bishop is pinned, so cannot move to d3
+  assert(would_leave_king_under_attack(pieces, square("e2"), square("d3")));
+  // Yet it attacks d3
+  assert(is_square_attacked(pieces, square("d3"), chess_color::white));
+}
+
+void test_rule_3_8_cc()
+{
+  const chess_color white{chess_color::white};
+  const chess_color black{chess_color::black};
+  /// `[3.8.CC.3.2]` Castling fails when the rook's destination square
+  /// becomes occupied by another piece
+  {
+    game g(
+      {
+        piece(white, piece_type::king, square("e1")),
+        piece(white, piece_type::rook, square("h1")),
+        piece(white, piece_type::knight, square("g3")),
+        piece(black, piece_type::king, square("e8"))
+      }
+    );
+    // The knight jumps to f1, the destination square of the rook
+    get_piece_at(g, "g3").add_action(
+      piece_action(white, piece_type::knight, piece_action_type::move, square("g3"), square("f1"))
+    );
+    // Castling starts while the knight is on its way
+    g.tick(delta_t(0.25));
+    get_piece_at(g, "e1").add_action(
+      piece_action(white, piece_type::king, piece_action_type::castle_kingside, square("e1"), square("g1"))
+    );
+    get_piece_at(g, "h1").add_action(
+      piece_action(white, piece_type::rook, piece_action_type::castle_kingside, square("h1"), square("f1"))
+    );
+    tick_until_idle(g);
+    assert(get_piece_at(g, "f1").get_type() == piece_type::knight);
+    assert(get_piece_at(g, "e1").get_type() == piece_type::king);
+    assert(get_piece_at(g, "h1").get_type() == piece_type::rook);
+    assert(!is_piece_at(g, square("g1")));
+  }
+  /// `[3.8.CC.3.3]` Castling fails when the king's destination square
+  /// becomes attacked
+  {
+    game g(
+      {
+        piece(white, piece_type::king, square("e1")),
+        piece(white, piece_type::rook, square("h1")),
+        piece(black, piece_type::king, square("e8")),
+        piece(black, piece_type::rook, square("a6"))
+      }
+    );
+    // Wait for black to be allowed to move
+    g.tick(delta_t(1.0));
+    // The black rook moves to g6, from where it attacks g1
+    get_piece_at(g, "a6").add_action(
+      piece_action(black, piece_type::rook, piece_action_type::move, square("a6"), square("g6"))
+    );
+    // Castling starts while the rook is on its way
+    g.tick(delta_t(0.25));
+    get_piece_at(g, "e1").add_action(
+      piece_action(white, piece_type::king, piece_action_type::castle_kingside, square("e1"), square("g1"))
+    );
+    get_piece_at(g, "h1").add_action(
+      piece_action(white, piece_type::rook, piece_action_type::castle_kingside, square("h1"), square("f1"))
+    );
+    tick_until_idle(g);
+    assert(get_piece_at(g, "e1").get_type() == piece_type::king);
+    assert(get_piece_at(g, "h1").get_type() == piece_type::rook);
+    assert(!is_piece_at(g, square("g1")));
+  }
+}
+
+void test_rule_3_10()
+{
+  /// `[3.10.1]` A move is legal when all the relevant requirements of
+  /// Articles `[3.1 - 3.9]` have been fulfilled.
+  /// `[3.10.2]` A move is illegal when it fails to meet the relevant
+  /// requirements of Articles `[3.1 - 3.9]`.
+  const game g;
+  const chess_color white{chess_color::white};
+  const piece pawn{get_piece_at(g, "e2")};
+  assert(can_do_move(g, pawn, square("e3"), white));
+  assert(can_do_move(g, pawn, square("e4"), white));
+  assert(!can_do_move(g, pawn, square("e5"), white));
+  assert(!can_do_move(g, pawn, square("d3"), white));
+  const piece knight{get_piece_at(g, "g1")};
+  assert(can_do_move(g, knight, square("f3"), white));
+  assert(!can_do_move(g, knight, square("e2"), white)); // Occupied by own piece
+  assert(!can_do_move(g, knight, square("g3"), white));
+}
+
+void test_real_time()
+{
+  const chess_color white{chess_color::white};
+  const chess_color black{chess_color::black};
+  /// `R10.9` Moving a piece takes one chess move, as in regular chess:
+  /// moving a pawn one square forward takes as long as moving a queen
+  /// across the board
+  {
+    game g(
+      {
+        piece(white, piece_type::king, square("e1")),
+        piece(white, piece_type::queen, square("a1")),
+        piece(white, piece_type::pawn, square("h2")),
+        piece(black, piece_type::king, square("e8"))
+      }
+    );
+    get_piece_at(g, "a1").add_action(
+      piece_action(white, piece_type::queen, piece_action_type::move, square("a1"), square("g7"))
+    );
+    get_piece_at(g, "h2").add_action(
+      piece_action(white, piece_type::pawn, piece_action_type::move, square("h2"), square("h3"))
+    );
+    g.tick(delta_t(0.75));
+    assert(!get_piece_at(g, "g7").get_actions().empty());
+    assert(!get_piece_at(g, "h3").get_actions().empty());
+    g.tick(delta_t(0.25));
+    assert(get_piece_at(g, "g7").get_actions().empty());
+    assert(get_piece_at(g, "h3").get_actions().empty());
+  }
+  /// `R10.12` If multiple pieces attack the same piece,
+  /// the attacked piece loses health faster.
+  {
+    game g(
+      {
+        piece(white, piece_type::king, square("e1")),
+        piece(white, piece_type::rook, square("a1")),
+        piece(white, piece_type::rook, square("h7")),
+        piece(black, piece_type::king, square("e8")),
+        piece(black, piece_type::rook, square("a7"))
+      }
+    );
+    get_piece_at(g, "a1").add_action(
+      piece_action(white, piece_type::rook, piece_action_type::attack, square("a1"), square("a7"))
+    );
+    g.tick(delta_t(0.25));
+    const double damage_by_one{1.0 - get_piece_at(g, "a7").get_health()};
+    get_piece_at(g, "h7").add_action(
+      piece_action(white, piece_type::rook, piece_action_type::attack, square("h7"), square("a7"))
+    );
+    const double health_before{get_piece_at(g, "a7").get_health()};
+    g.tick(delta_t(0.25));
+    const double damage_by_two{health_before - get_piece_at(g, "a7").get_health()};
+    assert(damage_by_two > damage_by_one);
+    /// The piece that started its attack first moves to the square
+    tick_until_idle(g);
+    assert(get_piece_at(g, "a7").get_color() == white);
+    assert(!is_piece_at(g, square("a1")));
+    assert(is_piece_at(g, square("h7")));
+  }
+  /// `R10.13` A move, once started, cannot be stopped or undone,
+  /// as in regular chess
+  {
+    game g;
+    piece& pawn{get_piece_at(g, "e2")};
+    pawn.add_action(
+      piece_action(white, piece_type::pawn, piece_action_type::move, square("e2"), square("e4"))
+    );
+    g.tick(delta_t(0.25));
+    // A new action, like moving one square only, does not stop the move
+    get_piece_at(g, "e2").add_action(
+      piece_action(white, piece_type::pawn, piece_action_type::move, square("e2"), square("e3"))
+    );
+    // After one chess move, the first move is done
+    g.tick(delta_t(0.75));
+    assert(is_piece_at(g, square("e4")));
+    assert(!is_piece_at(g, square("e2")));
+  }
+}
+
 void test_rules()
 {
 #ifndef NDEBUG // no tests in release
   test_rule_1_2();
+  test_rule_1_2_cc();
   test_rule_1_4_1();
   test_rule_1_5();
   test_rule_2_1();
@@ -834,7 +1135,11 @@ void test_rules()
   test_rule_3_6();
   test_rule_3_7();
   test_rule_3_8();
+  test_rule_3_8_cc();
   test_rule_3_9();
+  test_rule_3_10();
+  test_rule_3_1_3();
+  test_real_time();
 #endif // NDEBUG // no tests in release
 }
 

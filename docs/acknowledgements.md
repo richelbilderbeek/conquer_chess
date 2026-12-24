@@ -21,6 +21,13 @@ tags:
     - [Saira Atta](https://github.com/sairaatta)
     - [Saraj Aswani](https://github.com/aswanisaraj)
 
+## AI agents
+
+AI agents that contributed to this project, with their human owner:
+
+- Claude, an AI agent by [Anthropic](https://www.anthropic.com),
+  owned by [`richelbilderbeek`](https://github.com/richelbilderbeek)
+
 ## Fellow programmers
 
 Name                                                     |Library

@@ -32,7 +32,7 @@ Mix those names and you'll get 'Conquer Chess: Battle for Liberty'.
 
 ### How did you get the idea for Conquer Chess?
 
-As a Dutch Starcraft II fan, I regularily watch videos
+As a Dutch Starcraft II fan, I regularly watch videos
 from Simon 'Lowko' Heijnen (e.g. at [Lowko](https://lowko.tv/)).
 He sometimes calls Starcraft II 'high-speed chess'.
 Because I incompletely agree with him,
@@ -54,7 +54,7 @@ Spawn         |A primitive alien species
 To avoid problems in areas I am unfamiliar with,
 i.e. copyright and intellectual property.
 
-## Why did you not pick the races from the Starcraf 2 Scion mod?
+## Why did you not pick the races from the Starcraft 2 Scion mod?
 
 Because the people from the Starcraft 2 Scion mod
 [preferred me not to](https://github.com/richelbilderbeek/conquer_chess/issues/113).
@@ -71,7 +71,7 @@ All rules can be found [in the requirements](requirements.md#9-rules-of-the-game
 ### Where did you get you example games from?
 
 From [https://database.lichess.org/](https://database.lichess.org/).
-There I took the earliest games played in january 2013
+There I took the earliest games played in January 2013
 from (the now expired link)
 `https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.bz2`.
 

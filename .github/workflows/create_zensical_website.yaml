@@ -9,6 +9,7 @@ on:
     paths:
       - .github/workflows/create_zensical_website.yaml
       - 'docs/**'
+      - "!docs/ai_communication/**" # R8.4
       - zensical.toml
 
 permissions:

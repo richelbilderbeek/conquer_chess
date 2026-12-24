@@ -111,7 +111,7 @@ The pieces move exactly the same as in regular chess.
 
 Moving a piece takes one chess move (as per regular chess):
 it takes just as long to move a pawn one square forward,
-as to move a queen accross the board.
+as to move a queen across the board.
 
 If two pieces attempt to move to the same square (due to realtime speed),
 the earlier piece will arrive at that square,
