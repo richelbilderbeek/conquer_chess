@@ -16,11 +16,16 @@ permissions:
   pages: write
   id-token: write
 
+# Only one deployment at a time: a newer one waits for an older one
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  create_zensical_website:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Building and deploying are separate jobs, as in GitHub's own Pages
+  # workflows: deploying in the same job as the upload could fail to
+  # find the uploaded site
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/configure-pages@v6
@@ -33,5 +38,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - uses: actions/deploy-pages@v5
         id: deployment
