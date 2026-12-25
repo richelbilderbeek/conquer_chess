@@ -337,6 +337,8 @@ int main(int argc, char **argv) //!OCLINT tests may be long
     return 0;
   }
 
+  // Find the resources, wherever the game is started from (R2.4)
+  std::filesystem::current_path(find_game_folder(std::filesystem::current_path()));
 
   diagnostics_file file;
 
