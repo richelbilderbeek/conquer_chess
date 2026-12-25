@@ -216,3 +216,6 @@ FI
 FII
 FIII
 gprof
+Altera
+FPGAs
+LLVM

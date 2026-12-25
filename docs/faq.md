@@ -39,12 +39,15 @@ Because I incompletely agree with him,
 I pondered on what high-speed chess would look like.
 Conquer Chess is the result of those thoughts.
 
-## What are the three races in Conquer Chess?
+## What are the four races in Conquer Chess?
 
-These are the three races in Conquer Chess:
+These are the four races in Conquer Chess
+(rule `F1.2.CC.3` of
+[the requirements](requirements.md#f1-the-nature-and-objectives-of-the-game-of-chess)):
 
 Race name     |Description
 --------------|-------------------------
+Classic       |Regular chess pieces
 Kingdom       |A human-like species
 Rooxx         |An advanced alien species
 Spawn         |A primitive alien species
@@ -66,7 +69,7 @@ Because the people from the Starcraft 2 Scion mod
 Conquer Chess follows the rules of chess
 in such a way that regular games can be played with it.
 
-All rules can be found [in the requirements](requirements.md#9-rules-of-the-game).
+All rules can be found [in the requirements](requirements.md#fide-requirements).
 
 ### Where did you get you example games from?
 
@@ -80,7 +83,7 @@ from (the now expired link)
 ### What is the game speed?
 
 In a game of Conquer Chess, time unit is measured in chess moves
-([requirements](requirements.md#9-rules-of-the-game) article `F1.1.CC.0`).
+([requirements](requirements.md#fide-requirements) article `F1.1.CC.0`).
 For example, one can say that 'it takes 8 seconds per chess move'.
 
 ## Controls
