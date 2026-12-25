@@ -3,6 +3,7 @@
 
 /// @file Functions to work on collections of pieces
 
+#include "check_checkmate_method.h"
 #include "ccfwd.h"
 #include "board_to_text_options.h"
 #include "piece.h"
@@ -313,8 +314,22 @@ bool has_king(
   const chess_color c
 );
 
-/// Determine if the player is mated
+/// Determine if the player is mated,
+/// using the algorithm as set by the internal option `check_checkmate_method` (R9.18)
 bool is_checkmate(
+  const std::vector<piece>& pieces,
+  const chess_color player_in_checkmate,
+  const check_checkmate_method method = get_default_check_checkmate_method()
+);
+
+/// Determine if the player is mated, using a hand-coded algorithm (R9.21)
+bool is_checkmate_claude(
+  const std::vector<piece>& pieces,
+  const chess_color player_in_checkmate
+);
+
+/// Determine if the player is mated, using the chess library by Disservin (R9.19)
+bool is_checkmate_disservin(
   const std::vector<piece>& pieces,
   const chess_color player_in_checkmate
 );
