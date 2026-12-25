@@ -12,6 +12,7 @@ on:
       - .markdownlintignore
       - .markdownlint.jsonc
       - scripts/check_website_links.py
+      - zensical.toml
   pull_request:
     paths:
       - .github/workflows/check_markdown.yaml
@@ -20,6 +21,7 @@ on:
       - .markdownlintignore
       - .markdownlint.jsonc
       - scripts/check_website_links.py
+      - zensical.toml
   schedule:
     - cron: "0 0 3 * *"
 

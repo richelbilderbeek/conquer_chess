@@ -9,6 +9,8 @@ This checks the requirements:
 - R4.12: Every mention of a file of the repository, in `monospace`,
   links to that file
 
+It also checks that every page in the navigation exists.
+
 Usage, from the project root:
 
     python3 scripts/check_website_links.py        # Check
@@ -110,11 +112,20 @@ def process(path, files, basenames, problems):
     return '\n'.join(lines)
 
 
+def check_navigation(problems):
+    """Every page in the navigation of zensical.toml must exist."""
+    for i, line in enumerate(pathlib.Path('zensical.toml').read_text(encoding='utf-8').split('\n')):
+        m = re.search(r'=\s*"([^"]+\.md)"', line)
+        if m and not (pathlib.Path('docs') / m[1]).exists():
+            problems.append(f'zensical.toml:{i + 1}: page docs/{m[1]} does not exist')
+
+
 def main():
     do_fix = '--fix' in sys.argv
     files, basenames = get_repo_files()
     pages = sorted(pathlib.Path('docs').rglob('*.md'))
     problems = []
+    check_navigation(problems)
     for page in pages:
         if str(page).startswith(SKIPPED):
             continue
