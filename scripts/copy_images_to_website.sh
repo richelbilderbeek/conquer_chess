@@ -19,3 +19,21 @@ for race in classic kingdom rooxx spawn
 do
   cp "resources/textures/race_logos/${race}_logo_128_x_128.jpg" "docs/${race}_logo_128_x_128.jpg"
 done
+
+# The in-game sprites that the themes of the website use (R4.13.5),
+# made smaller, as the website shows these small
+mkdir -p docs/images/sprites
+for sprite in classic_white_king classic_black_rook \
+  kingdom_white_king kingdom_white_rook \
+  rooxx_white_king rooxx_white_rook \
+  spawn_white_king spawn_white_rook
+do
+  from="resources/textures/pieces/${sprite}.png"
+  to="docs/images/sprites/${sprite}.png"
+  if command -v convert > /dev/null
+  then
+    convert "${from}" -resize 128x128 "${to}"
+  else
+    cp "${from}" "${to}"
+  fi
+done

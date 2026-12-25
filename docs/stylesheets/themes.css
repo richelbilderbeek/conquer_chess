@@ -51,15 +51,6 @@
   color: #000;
 }
 
-/* A chess piece before the headings: the king for the title, a rook for the sections */
-[data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset h1::before {
-  content: "\265A\00a0";
-}
-
-[data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset h2::before {
-  content: "\265C\00a0";
-}
-
 /* Links are underlined as the lines of a board */
 [data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset a {
   text-decoration: underline;
@@ -314,4 +305,64 @@
 [data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-typeset table:not([class]) th {
   background-color: #1d0a2b;
   color: #c77dff;
+}
+
+/*
+ * In-game sprites (R4.13.5): each theme shows pieces of its race,
+ * as these look in the game. The sprites are copied from
+ * resources/textures/pieces by scripts/copy_images_to_website.sh (R4.9)
+ */
+[data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset h1::before,
+[data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset h2::before,
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-typeset h2::before,
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-typeset h1::before,
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-typeset h2::before,
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-typeset h2::before {
+  content: "";
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  margin-right: 0.35em;
+  vertical-align: -0.25em;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Classic: the king before the title, a rook before the sections */
+[data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset h1::before {
+  background-image: url("../images/sprites/classic_white_king.png");
+  background-size: contain;
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset h2::before {
+  background-image: url("../images/sprites/classic_black_rook.png");
+  background-size: contain;
+}
+
+/* Kingdom: a rook, framed in metal, before the sections; the crown stays before the title */
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-typeset h2::before {
+  background-image: url("../images/sprites/kingdom_white_rook.png");
+  border: 2px solid #8a96a8;
+  border-radius: 4px;
+}
+
+/* Rooxx: the king before the title, a rook before the sections, both glowing */
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-typeset h1::before {
+  background-image: url("../images/sprites/rooxx_white_king.png");
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00e5ff;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-typeset h2::before {
+  background-image: url("../images/sprites/rooxx_white_rook.png");
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ffee00;
+}
+
+/* Spawn: a rook in a dark cell before the sections; the spider stays before the title */
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-typeset h2::before {
+  background-image: url("../images/sprites/spawn_white_rook.png");
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+  filter: drop-shadow(0 0 4px #b14dff);
 }
