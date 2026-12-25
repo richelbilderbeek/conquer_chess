@@ -505,7 +505,7 @@ void test_chess_move()
     assert(is_promotion(chess_move(pgn_move_string("a8=Q"), create_fen_string_with_starting_position(starting_position_type::pawns_near_promotion))));
     assert(!is_promotion(chess_move(pgn_move_string("a7"), create_fen_string_with_starting_position(starting_position_type::pawns_nearly_near_promotion))));
   }
-  // '1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6?? Qxf7# 1-0'
+  // '1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6?? Qxf7# 1-0' (`R9.3`)
   {
     const chess_move m(pgn_move_string("e4"), create_fen_string_of_standard_starting_position());
     assert(m.get_to().has_value());

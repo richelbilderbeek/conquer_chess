@@ -10,6 +10,7 @@ created by [Doxygen](https://www.doxygen.nl) at every change of the code:
 - [All files](https://richelbilderbeek.github.io/conquer_chess/doxygen/files.html)
 - [All free functions](https://richelbilderbeek.github.io/conquer_chess/doxygen/globals_func.html)
 - [All member functions](https://richelbilderbeek.github.io/conquer_chess/doxygen/functions_func.html)
+- [All requirements that the tests make come true](https://richelbilderbeek.github.io/conquer_chess/doxygen/requirements.html) (R2.10)
 
 ## Class diagrams
 
@@ -1043,6 +1044,297 @@ Classes that are not related to another class are only in the list of classes be
 <title>classvolume&#45;&gt;classgame__options</title>
 <path fill="none" stroke="black" stroke-dasharray="5,2" d="M1464.59,-324.3C1471.01,-332.19 1478.75,-341.7 1485.88,-350.45"/>
 <polygon fill="black" stroke="black" points="1486,-350.59 1492.89,-352.72 1493.57,-359.9 1486.68,-357.77 1486,-350.59"/>
+</g>
+</g>
+</svg>
+
+### Group 2: `artwork_textures`, `board_game_textures`, `fonts` and 19 more
+
+<svg style="max-width: 100%; height: auto;"
+ viewBox="0.00 0.00 2827.50 116.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 112)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-112 2823.5,-112 2823.5,4 -4,4"/>
+<g id="node1" class="node">
+<title>classartwork__textures</title>
+<g id="a_node1"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classartwork__textures.html" xlink:title="artwork_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="105,-36 0,-36 0,0 105,0 105,-36"/>
+<text text-anchor="middle" x="52.5" y="-15.2" font-family="Lato" font-size="11.00">artwork_textures</text>
+</a>
+</g>
+</g>
+<g id="node4" class="node">
+<title>classgame__resources</title>
+<g id="a_node4"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classgame__resources.html" xlink:title="game_resources" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="1445.5,-108 1341.5,-108 1341.5,-72 1445.5,-72 1445.5,-108"/>
+<text text-anchor="middle" x="1393.5" y="-87.2" font-family="Lato" font-size="11.00">game_resources</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>classartwork__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M105.24,-34.5C108.02,-35.06 110.79,-35.57 113.5,-36 351.49,-73.57 1103.43,-85.51 1328.95,-88.29"/>
+<polygon fill="black" stroke="black" points="1329.17,-88.29 1335.22,-84.37 1341.17,-88.44 1335.12,-92.37 1329.17,-88.29"/>
+</g>
+<g id="node2" class="node">
+<title>classboard__game__textures</title>
+<g id="a_node2"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classboard__game__textures.html" xlink:title="board_game_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="252,-36 123,-36 123,0 252,0 252,-36"/>
+<text text-anchor="middle" x="187.5" y="-15.2" font-family="Lato" font-size="11.00">board_game_textures</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>classboard__game__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M252.35,-34.59C255.43,-35.11 258.5,-35.59 261.5,-36 470.19,-64.62 1121.73,-82.44 1329.3,-87.51"/>
+<polygon fill="black" stroke="black" points="1329.46,-87.51 1335.55,-83.66 1341.45,-87.8 1335.36,-91.65 1329.46,-87.51"/>
+</g>
+<g id="node3" class="node">
+<title>classfonts</title>
+<g id="a_node3"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classfonts.html" xlink:title="fonts" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="324.5,-36 270.5,-36 270.5,0 324.5,0 324.5,-36"/>
+<text text-anchor="middle" x="297.5" y="-15.2" font-family="Lato" font-size="11.00">fonts</text>
+</a>
+</g>
+</g>
+<g id="edge3" class="edge">
+<title>classfonts&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M324.61,-33.14C327.55,-34.27 330.55,-35.26 333.5,-36 523.57,-83.64 1129.48,-88.7 1329.06,-89.05"/>
+<polygon fill="black" stroke="black" points="1329.34,-89.05 1335.34,-85.06 1341.34,-89.07 1335.33,-93.06 1329.34,-89.05"/>
+</g>
+<g id="node5" class="node">
+<title>classinput__prompt__textures</title>
+<g id="a_node5"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classinput__prompt__textures.html" xlink:title="input_prompt_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="476.5,-36 342.5,-36 342.5,0 476.5,0 476.5,-36"/>
+<text text-anchor="middle" x="409.5" y="-15.2" font-family="Lato" font-size="11.00">input_prompt_textures</text>
+</a>
+</g>
+</g>
+<g id="edge4" class="edge">
+<title>classinput__prompt__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M476.53,-34.61C479.55,-35.12 482.55,-35.59 485.5,-36 799.79,-80.03 1180.22,-87.59 1329.25,-88.81"/>
+<polygon fill="black" stroke="black" points="1329.26,-88.81 1335.29,-84.85 1341.26,-88.9 1335.23,-92.85 1329.26,-88.81"/>
+</g>
+<g id="node6" class="node">
+<title>classloading__screen__fonts</title>
+<g id="a_node6"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classloading__screen__fonts.html" xlink:title="loading_screen_fonts" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="624,-36 495,-36 495,0 624,0 624,-36"/>
+<text text-anchor="middle" x="559.5" y="-15.2" font-family="Lato" font-size="11.00">loading_screen_fonts</text>
+</a>
+</g>
+</g>
+<g id="edge5" class="edge">
+<title>classloading__screen__fonts&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M624.36,-34.5C627.44,-35.05 630.5,-35.55 633.5,-36 889.19,-74.05 1197.44,-84.89 1328.97,-87.89"/>
+<polygon fill="black" stroke="black" points="1329.14,-87.9 1335.22,-84.03 1341.13,-88.16 1335.05,-92.03 1329.14,-87.9"/>
+</g>
+<g id="node7" class="node">
+<title>classloading__screen__songs</title>
+<g id="a_node7"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classloading__screen__songs.html" xlink:title="loading_screen_songs" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="776.5,-36 642.5,-36 642.5,0 776.5,0 776.5,-36"/>
+<text text-anchor="middle" x="709.5" y="-15.2" font-family="Lato" font-size="11.00">loading_screen_songs</text>
+</a>
+</g>
+</g>
+<g id="edge6" class="edge">
+<title>classloading__screen__songs&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M776.54,-34.5C779.56,-35.04 782.56,-35.55 785.5,-36 982.31,-66.45 1217.86,-80.76 1329.18,-86.21"/>
+<polygon fill="black" stroke="black" points="1329.18,-86.21 1335.37,-82.5 1341.17,-86.79 1334.98,-90.49 1329.18,-86.21"/>
+</g>
+<g id="node8" class="node">
+<title>classloading__screen__textures</title>
+<g id="a_node8"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classloading__screen__textures.html" xlink:title="loading_screen_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="940,-36 795,-36 795,0 940,0 940,-36"/>
+<text text-anchor="middle" x="867.5" y="-15.2" font-family="Lato" font-size="11.00">loading_screen_textures</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<title>classloading__screen__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M940.32,-34.43C943.42,-34.98 946.49,-35.51 949.5,-36 1084.01,-57.93 1242.83,-74.71 1329.37,-83.08"/>
+<polygon fill="black" stroke="black" points="1329.4,-83.09 1335.76,-79.68 1341.35,-84.24 1334.99,-87.64 1329.4,-83.09"/>
+</g>
+<g id="node9" class="node">
+<title>classlobby__menu__textures</title>
+<g id="a_node9"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classlobby__menu__textures.html" xlink:title="lobby_menu_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="1086.5,-36 958.5,-36 958.5,0 1086.5,0 1086.5,-36"/>
+<text text-anchor="middle" x="1022.5" y="-15.2" font-family="Lato" font-size="11.00">lobby_menu_textures</text>
+</a>
+</g>
+</g>
+<g id="edge8" class="edge">
+<title>classlobby__menu__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1086.55,-34.12C1089.57,-34.77 1092.57,-35.4 1095.5,-36 1175.8,-52.48 1268.9,-68.56 1329.37,-78.6"/>
+<polygon fill="black" stroke="black" points="1329.55,-78.63 1336.13,-75.66 1341.39,-80.59 1334.82,-83.56 1329.55,-78.63"/>
+</g>
+<g id="node10" class="node">
+<title>classmap__textures</title>
+<g id="a_node10"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classmap__textures.html" xlink:title="map_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="1192,-36 1105,-36 1105,0 1192,0 1192,-36"/>
+<text text-anchor="middle" x="1148.5" y="-15.2" font-family="Lato" font-size="11.00">map_textures</text>
+</a>
+</g>
+</g>
+<g id="edge9" class="edge">
+<title>classmap__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1192.14,-33.44C1194.97,-34.32 1197.77,-35.18 1200.5,-36 1243.29,-48.86 1291.78,-62.17 1329.46,-72.24"/>
+<polygon fill="black" stroke="black" points="1329.69,-72.3 1336.52,-69.98 1341.29,-75.39 1334.46,-77.71 1329.69,-72.3"/>
+</g>
+<g id="node11" class="node">
+<title>classmisc__textures</title>
+<g id="a_node11"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classmisc__textures.html" xlink:title="misc_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="1299,-36 1210,-36 1210,0 1299,0 1299,-36"/>
+<text text-anchor="middle" x="1254.5" y="-15.2" font-family="Lato" font-size="11.00">misc_textures</text>
+</a>
+</g>
+</g>
+<g id="edge10" class="edge">
+<title>classmisc__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1288.5,-36.12C1306.59,-45.23 1329.07,-56.55 1348.58,-66.38"/>
+<polygon fill="black" stroke="black" points="1348.65,-66.41 1355.81,-65.54 1359.37,-71.81 1352.21,-72.68 1348.65,-66.41"/>
+</g>
+<g id="node12" class="node">
+<title>classoptions__controls__textures</title>
+<g id="a_node12"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classoptions__controls__textures.html" xlink:title="options_controls_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="1469.5,-36 1317.5,-36 1317.5,0 1469.5,0 1469.5,-36"/>
+<text text-anchor="middle" x="1393.5" y="-15.2" font-family="Lato" font-size="11.00">options_controls_textures</text>
+</a>
+</g>
+</g>
+<g id="edge11" class="edge">
+<title>classoptions__controls__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1393.5,-36.3C1393.5,-43.42 1393.5,-51.87 1393.5,-59.89"/>
+<polygon fill="black" stroke="black" points="1393.5,-59.9 1397.5,-65.9 1393.5,-71.9 1389.5,-65.9 1393.5,-59.9"/>
+</g>
+<g id="node13" class="node">
+<title>classoptions__laws__textures</title>
+<g id="a_node13"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classoptions__laws__textures.html" xlink:title="options_laws_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="1621.5,-36 1487.5,-36 1487.5,0 1621.5,0 1621.5,-36"/>
+<text text-anchor="middle" x="1554.5" y="-15.2" font-family="Lato" font-size="11.00">options_laws_textures</text>
+</a>
+</g>
+</g>
+<g id="edge12" class="edge">
+<title>classoptions__laws__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1515.11,-36.12C1493.69,-45.44 1466.96,-57.06 1444.02,-67.04"/>
+<polygon fill="black" stroke="black" points="1443.76,-67.15 1439.85,-73.21 1432.76,-71.93 1436.66,-65.87 1443.76,-67.15"/>
+</g>
+<g id="node14" class="node">
+<title>classoptions__video__and__audio__textures</title>
+<g id="a_node14"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classoptions__video__and__audio__textures.html" xlink:title="options_video_and_audio_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="1837,-36 1640,-36 1640,0 1837,0 1837,-36"/>
+<text text-anchor="middle" x="1738.5" y="-15.2" font-family="Lato" font-size="11.00">options_video_and_audio_textures</text>
+</a>
+</g>
+</g>
+<g id="edge13" class="edge">
+<title>classoptions__video__and__audio__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1654.54,-36.03C1593.78,-48.36 1512.91,-64.77 1457.37,-76.04"/>
+<polygon fill="black" stroke="black" points="1457.33,-76.05 1452.25,-81.16 1445.57,-78.44 1450.65,-73.32 1457.33,-76.05"/>
+</g>
+<g id="node15" class="node">
+<title>classphysical__controller__textures</title>
+<g id="a_node15"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classphysical__controller__textures.html" xlink:title="physical_controller_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="2019.5,-36 1855.5,-36 1855.5,0 2019.5,0 2019.5,-36"/>
+<text text-anchor="middle" x="1937.5" y="-15.2" font-family="Lato" font-size="11.00">physical_controller_textures</text>
+</a>
+</g>
+</g>
+<g id="edge14" class="edge">
+<title>classphysical__controller__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1855.2,-34.63C1852.27,-35.11 1849.36,-35.57 1846.5,-36 1708.5,-56.94 1545.77,-74.17 1457.79,-82.87"/>
+<polygon fill="black" stroke="black" points="1457.57,-82.89 1451.99,-87.46 1445.63,-84.07 1451.21,-79.5 1457.57,-82.89"/>
+</g>
+<g id="node16" class="node">
+<title>classpiece__action__textures</title>
+<g id="a_node16"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classpiece__action__textures.html" xlink:title="piece_action_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="2169,-36 2038,-36 2038,0 2169,0 2169,-36"/>
+<text text-anchor="middle" x="2103.5" y="-15.2" font-family="Lato" font-size="11.00">piece_action_textures</text>
+</a>
+</g>
+</g>
+<g id="edge15" class="edge">
+<title>classpiece__action__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2037.75,-34.45C2034.63,-35.01 2031.53,-35.53 2028.5,-36 1821.21,-67.98 1572.67,-81.66 1457.68,-86.61"/>
+<polygon fill="black" stroke="black" points="1457.64,-86.61 1451.81,-90.86 1445.65,-87.11 1451.47,-82.86 1457.64,-86.61"/>
+</g>
+<g id="node17" class="node">
+<title>classpiece__portrait__textures</title>
+<g id="a_node17"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classpiece__portrait__textures.html" xlink:title="piece_portrait_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="2325.5,-36 2187.5,-36 2187.5,0 2325.5,0 2325.5,-36"/>
+<text text-anchor="middle" x="2256.5" y="-15.2" font-family="Lato" font-size="11.00">piece_portrait_textures</text>
+</a>
+</g>
+</g>
+<g id="edge16" class="edge">
+<title>classpiece__portrait__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2187.27,-34.64C2184.32,-35.13 2181.38,-35.59 2178.5,-36 1912.6,-73.74 1592.1,-84.77 1457.71,-87.86"/>
+<polygon fill="black" stroke="black" points="1457.67,-87.86 1451.76,-91.99 1445.67,-88.13 1451.58,-83.99 1457.67,-87.86"/>
+</g>
+<g id="node18" class="node">
+<title>classpiece__textures</title>
+<g id="a_node18"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classpiece__textures.html" xlink:title="piece_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="2437.5,-36 2343.5,-36 2343.5,0 2437.5,0 2437.5,-36"/>
+<text text-anchor="middle" x="2390.5" y="-15.2" font-family="Lato" font-size="11.00">piece_textures</text>
+</a>
+</g>
+</g>
+<g id="edge17" class="edge">
+<title>classpiece__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2343.34,-34.18C2340.36,-34.87 2337.4,-35.49 2334.5,-36 2165.49,-65.97 1641.47,-82.41 1457.86,-87.37"/>
+<polygon fill="black" stroke="black" points="1457.74,-87.38 1451.85,-91.53 1445.75,-87.7 1451.64,-83.54 1457.74,-87.38"/>
+</g>
+<g id="node19" class="node">
+<title>classsongs</title>
+<g id="a_node19"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classsongs.html" xlink:title="songs" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="2509.5,-36 2455.5,-36 2455.5,0 2509.5,0 2509.5,-36"/>
+<text text-anchor="middle" x="2482.5" y="-15.2" font-family="Lato" font-size="11.00">songs</text>
+</a>
+</g>
+</g>
+<g id="edge18" class="edge">
+<title>classsongs&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2455.39,-33.14C2452.45,-34.27 2449.45,-35.26 2446.5,-36 2257.8,-83.33 1656.47,-88.6 1457.85,-89.03"/>
+<polygon fill="black" stroke="black" points="1457.64,-89.03 1451.64,-93.04 1445.64,-89.05 1451.63,-85.04 1457.64,-89.03"/>
+</g>
+<g id="node20" class="node">
+<title>classsound__effects</title>
+<g id="a_node20"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classsound__effects.html" xlink:title="sound_effects" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="2619.5,-36 2527.5,-36 2527.5,0 2619.5,0 2619.5,-36"/>
+<text text-anchor="middle" x="2573.5" y="-15.2" font-family="Lato" font-size="11.00">sound_effects</text>
+</a>
+</g>
+</g>
+<g id="edge19" class="edge">
+<title>classsound__effects&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2527.49,-34.14C2524.47,-34.85 2521.45,-35.48 2518.5,-36 2312.42,-72.1 1664.72,-84.88 1457.76,-88.1"/>
+<polygon fill="black" stroke="black" points="1457.63,-88.11 1451.69,-92.2 1445.63,-88.29 1451.57,-84.2 1457.63,-88.11"/>
+</g>
+<g id="node21" class="node">
+<title>classtextures</title>
+<g id="a_node21"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classtextures.html" xlink:title="textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="2697,-36 2638,-36 2638,0 2697,0 2697,-36"/>
+<text text-anchor="middle" x="2667.5" y="-15.2" font-family="Lato" font-size="11.00">textures</text>
+</a>
+</g>
+</g>
+<g id="edge20" class="edge">
+<title>classtextures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2637.64,-33.31C2634.6,-34.38 2631.52,-35.3 2628.5,-36 2402.61,-88.17 1678.34,-90.03 1457.82,-89.34"/>
+<polygon fill="black" stroke="black" points="1457.55,-89.34 1451.54,-93.32 1445.55,-89.3 1451.57,-85.32 1457.55,-89.34"/>
+</g>
+<g id="node22" class="node">
+<title>classthemba__textures</title>
+<g id="a_node22"><a xlink:href="https://richelbilderbeek.github.io/conquer_chess/doxygen/classthemba__textures.html" xlink:title="themba_textures" target="_top">
+<polygon fill="#f5f5f5" stroke="black" points="2819.5,-36 2715.5,-36 2715.5,0 2819.5,0 2819.5,-36"/>
+<text text-anchor="middle" x="2767.5" y="-15.2" font-family="Lato" font-size="11.00">themba_textures</text>
+</a>
+</g>
+</g>
+<g id="edge21" class="edge">
+<title>classthemba__textures&#45;&gt;classgame__resources</title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M2715.43,-34.37C2712.42,-34.99 2709.43,-35.54 2706.5,-36 2461.69,-74.52 1686.78,-85.83 1457.81,-88.37"/>
+<polygon fill="black" stroke="black" points="1457.73,-88.37 1451.77,-92.44 1445.73,-88.5 1451.69,-84.44 1457.73,-88.37"/>
 </g>
 </g>
 </svg>

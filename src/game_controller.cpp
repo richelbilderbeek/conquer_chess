@@ -1385,7 +1385,7 @@ void test_game_controller() //!OCLINT tests may be many
     const int n_turns{2};
     play_random_game(n_turns);
   }
-  // measure_frame_durations
+  // measure_frame_durations (`R5.3`)
   {
     const int n_frames{3};
     const auto durations{measure_frame_durations(n_frames)};
@@ -1401,7 +1401,7 @@ void test_game_controller() //!OCLINT tests may be many
     move_cursor_to(c, "f6", side::rhs);
     assert(get_cursor_pos(c, side::rhs) == to_coordinat(square("f6")));
   }
-  // Keyboard: select white king
+  // Keyboard: select white king (`R11.1`)
   {
     game_controller c;
     //game_controller c{
@@ -1415,7 +1415,7 @@ void test_game_controller() //!OCLINT tests may be many
     c.apply_user_inputs_to_game();
     assert(count_selected_units(c, chess_color::white) == 1);
   }
-  // 60: selectedness is transferred, for white
+  // 60: selectedness is transferred, for white (`F4.5`)
   {
     game_controller c;
     //game_controller c{
@@ -1443,7 +1443,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(is_selected(get_piece_at(c.get_game(), "d1")));
     assert(!is_selected(get_piece_at(c.get_game(), "e1")));
   }
-  // selectedness is transferred, for black
+  // selectedness is transferred, for black (`F4.5`)
   {
     game_controller c;
     // Black has to wait one chess move before it can do anything (F1.2)
@@ -1482,7 +1482,7 @@ void test_game_controller() //!OCLINT tests may be many
     do_select(c, "e2", side::lhs);
     assert(count_selected_units(c, chess_color::white) == 1);
   }
-  // Keyboard: can move pawn forward
+  // Keyboard: can move pawn forward (`F3.7.1`, `R11.1`)
   {
     game_controller c;
     move_cursor_to(c, "e2", side::lhs);
@@ -1506,7 +1506,7 @@ void test_game_controller() //!OCLINT tests may be many
     const auto message{messages.at(1)};
     assert(message.get_message_type() == message_type::start_move);
   }
-  // Keyboard: cannot move pawn backward
+  // Keyboard: cannot move pawn backward (`F3.7.1`)
   {
     game_controller c{
       game(get_pieces_pawn_all_out_assault()),
@@ -1533,7 +1533,7 @@ void test_game_controller() //!OCLINT tests may be many
     // Cannot be done, so no message
     assert(collect_messages(c.get_game()).size() == 1);
   }
-  // white castles kingside
+  // white castles kingside (`F3.8.2`)
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -1548,7 +1548,7 @@ void test_game_controller() //!OCLINT tests may be many
     const auto msg{collect_messages(c.get_game())};
     assert(msg.at(1).get_message_type() == message_type::start_castling_kingside);
   }
-  // white castles queenside
+  // white castles queenside (`F3.8.2`)
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -1570,7 +1570,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(msg.at(0).get_message_type() == message_type::start_castling_queenside);
     assert(msg.at(2).get_message_type() == message_type::start_castling_queenside);
   }
-  // Clicking a unit once with LMB selects it
+  // Clicking a unit once with LMB selects it (`R11.1`)
   {
     game_controller c{
       game(get_standard_starting_pieces())
@@ -1623,7 +1623,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(count_selected_units(c, chess_color::black) != 0);
     assert(count_selected_units(c, chess_color::black) == 1);
   }
-  // Ke8e7 works by LMB, LMB
+  // Ke8e7 works by LMB, LMB (`F3.8.1`, `R11.1`)
   {
     game_controller c{
       game(get_pieces_kings_only())
@@ -1640,7 +1640,7 @@ void test_game_controller() //!OCLINT tests may be many
     c.tick(delta_t(0.01));
     assert(count_piece_actions(c.get_game(), chess_color::black) >= 1);
   }
-  // nothing selected, cursor at empty square -> no actions, lhs
+  // nothing selected, cursor at empty square -> no actions, lhs (`R11.4`)
   {
     game_controller c{
       game(get_standard_starting_pieces()),
@@ -1651,7 +1651,7 @@ void test_game_controller() //!OCLINT tests may be many
     const auto actions{get_piece_actions(c, side::lhs)};
     assert(actions.empty());
   }
-  // nothing selected, cursor at empty square -> no actions, rhs
+  // nothing selected, cursor at empty square -> no actions, rhs (`R11.4`)
   {
     game_controller c;
     //game_controller c{create_game_controller_with_two_keyboards(create_game_with_starting_position(starting_position_type::standard))};
@@ -1659,7 +1659,7 @@ void test_game_controller() //!OCLINT tests may be many
     const auto actions{get_piece_actions(c, side::rhs)};
     assert(actions.empty());
   }
-  // nothing selected, cursor at square with opponent piece -> no actions, lhs
+  // nothing selected, cursor at square with opponent piece -> no actions, lhs (`F4.3.2`, `R11.4`)
   {
     game_controller c;
     //game_controller c{create_game_controller_with_two_keyboards(create_game_with_starting_position(starting_position_type::standard))};
@@ -1667,7 +1667,7 @@ void test_game_controller() //!OCLINT tests may be many
     const auto actions{get_piece_actions(c, side::lhs)};
     assert(actions.empty());
   }
-  // 53: nothing selected, cursor at square with opponent piece -> no actions, rhs
+  // 53: nothing selected, cursor at square with opponent piece -> no actions, rhs (`F4.3.2`, `R11.4`)
   {
     game_controller c;
     //game_controller c{create_game_controller_with_two_keyboards(create_game_with_starting_position(starting_position_type::standard))};
@@ -1675,7 +1675,7 @@ void test_game_controller() //!OCLINT tests may be many
     const auto actions{get_piece_actions(c, side::rhs)};
     assert(actions.empty());
   }
-  // nothing selected, cursor at square of own color -> select, lhs
+  // nothing selected, cursor at square of own color -> select, lhs (`R11.4`)
   {
     game_controller c;
     //game_controller c{create_game_controller_with_two_keyboards(create_game_with_starting_position(starting_position_type::standard))};
@@ -1684,7 +1684,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.size() == 1);
     assert(actions[0] == piece_action_type::select);
   }
-  // 53: nothing selected, cursor at square of own color -> select, rhs
+  // 53: nothing selected, cursor at square of own color -> select, rhs (`R11.4`)
   {
     game_controller c;
     c.tick(delta_t(1.0)); // Black can move after 1 chess move
@@ -1693,7 +1693,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.size() == 1);
     assert(actions[0] == piece_action_type::select);
   }
-  // 53: selected piece, cursor still there -> unselect, lhs
+  // 53: selected piece, cursor still there -> unselect, lhs (`R11.4`)
   {
     game_controller c;
     //game_controller c{create_game_controller_with_two_keyboards(create_game_with_starting_position(starting_position_type::standard))};
@@ -1706,7 +1706,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.size() == 1);
     assert(actions[0] == piece_action_type::unselect);
   }
-  // Selected piece, cursor still there -> unselect, rhs
+  // Selected piece, cursor still there -> unselect, rhs (`R11.4`)
   {
     game_controller c;
     c.tick(delta_t(1.0)); // Black can move after 1 chess move
@@ -1720,7 +1720,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::unselect);
   }
 
-  // 53: Piece selected, cursor at valid other selection target, lhs
+  // 53: Piece selected, cursor at valid other selection target, lhs (`R11.4`)
   {
     game_controller c;
     c.set_touch_move(false); // To test transferring the selection
@@ -1731,7 +1731,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.size() == 1);
     assert(actions[0] == piece_action_type::select);
   }
-  // Piece selected, cursor at valid other selection target, rhs
+  // Piece selected, cursor at valid other selection target, rhs (`R11.4`)
   {
     game_controller c;
     c.set_touch_move(false); // To test without touch-move
@@ -1742,7 +1742,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.size() == 1);
     assert(actions[0] == piece_action_type::select);
   }
-  // 53: Piece selected, cursor at valid target square -> move, lhs
+  // 53: Piece selected, cursor at valid target square -> move, lhs (`R11.4`)
   {
     game_controller c;
     do_select(c, "d2", side::lhs);
@@ -1751,7 +1751,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.size() == 1);
     assert(actions[0] == piece_action_type::move);
   }
-  // Piece selected, cursor at valid target square -> move, rhs
+  // Piece selected, cursor at valid target square -> move, rhs (`R11.4`)
   {
     game_controller c;
     c.tick(delta_t(1.0)); // Black can move after 1 chess move
@@ -1761,7 +1761,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.size() == 1);
     assert(actions[0] == piece_action_type::move);
   }
-  // 53: Piece selected, opponent at target square -> attack, lhs
+  // 53: Piece selected, opponent at target square -> attack, lhs (`R11.4`)
   {
     game_controller c{
       game(get_pieces_queen_endgame())
@@ -1773,7 +1773,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.size() == 1);
     assert(actions[0] == piece_action_type::attack);
   }
-  // Piece selected, opponent at target square -> attack, rhs
+  // Piece selected, opponent at target square -> attack, rhs (`R11.4`)
   {
     game_controller c{
       game(get_pieces_queen_endgame())
@@ -1785,7 +1785,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.size() == 1);
     assert(actions[0] == piece_action_type::attack);
   }
-  // King-side castle, cursor on empty square, lhs
+  // King-side castle, cursor on empty square, lhs (`F3.8.2`, `R11.4`)
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -1797,7 +1797,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::castle_kingside);
     assert(actions[1] == piece_action_type::castle_queenside);
   }
-  // King-side castle, cursor on empty square, rhs
+  // King-side castle, cursor on empty square, rhs (`F3.8.2`, `R11.4`)
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -1811,7 +1811,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[1] == piece_action_type::castle_queenside);
   }
 
-  // King-side castle, cursor on friendly square, lhs
+  // King-side castle, cursor on friendly square, lhs (`F3.8.2`, `R11.4`)
   {
     game_controller c{
       game(get_pieces_ready_to_castle()),
@@ -1826,7 +1826,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[1] == piece_action_type::castle_kingside);
     assert(actions[2] == piece_action_type::castle_queenside);
   }
-  // King-side castle, cursor on friendly square, rhs
+  // King-side castle, cursor on friendly square, rhs (`F3.8.2`, `R11.4`)
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -1841,7 +1841,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[1] == piece_action_type::castle_kingside);
     assert(actions[2] == piece_action_type::castle_queenside);
   }
-  // Pawns move to the square where they are promoted -> move, lhs
+  // Pawns move to the square where they are promoted -> move, lhs (`F3.7.3.3`, `R11.4`)
   {
     game_controller c{
       game(get_pieces_pawns_near_promotion())
@@ -1852,7 +1852,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.size() == 1);
     assert(actions[0] == piece_action_type::move);
   }
-  // 53: Pawns move to the square where they are promoted -> move, rhs
+  // 53: Pawns move to the square where they are promoted -> move, rhs (`F3.7.3.3`, `R11.4`)
   {
     game_controller c{
       game(get_pieces_pawns_near_promotion())
@@ -1864,7 +1864,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.size() == 1);
     assert(actions[0] == piece_action_type::move);
   }
-  // Selected pawns at a promotion square, empty square selected -> promote, lhs
+  // Selected pawns at a promotion square, empty square selected -> promote, lhs (`F3.7.3.3`, `R11.4`)
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1878,7 +1878,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[2] == piece_action_type::promote_to_bishop);
     assert(actions[3] == piece_action_type::promote_to_knight);
   }
-  // Selected pawns at a promotion square, empty square selected -> promote, rhs
+  // Selected pawns at a promotion square, empty square selected -> promote, rhs (`F3.7.3.3`, `R11.4`)
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1893,7 +1893,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[2] == piece_action_type::promote_to_bishop);
     assert(actions[3] == piece_action_type::promote_to_knight);
   }
-  // Promote to queen, from black pawn at h1, using keyboard
+  // Promote to queen, from black pawn at h1, using keyboard (`F3.7.3.3`, `R11.1`)
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1912,7 +1912,7 @@ void test_game_controller() //!OCLINT tests may be many
     c.apply_user_inputs_to_game();
     assert(get_piece_at(c.get_game(), square("h1")).get_type() == piece_type::queen);
   }
-  // Promote to queen, from black pawn at h1, using mouse
+  // Promote to queen, from black pawn at h1, using mouse (`F3.7.3.3`, `R11.1`)
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1931,7 +1931,7 @@ void test_game_controller() //!OCLINT tests may be many
     c.apply_user_inputs_to_game();
     assert(get_piece_at(c.get_game(), square("h1")).get_type() == piece_type::queen);
   }
-  // Promote to rook, from black pawn at h1, using keyboard
+  // Promote to rook, from black pawn at h1, using keyboard (`F3.7.3.3`, `R11.1`)
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1950,7 +1950,7 @@ void test_game_controller() //!OCLINT tests may be many
     c.apply_user_inputs_to_game();
     assert(get_piece_at(c.get_game(), square("h1")).get_type() == piece_type::rook);
   }
-  // Promote to rook, from black pawn at h1, using mouse
+  // Promote to rook, from black pawn at h1, using mouse (`F3.7.3.3`, `R11.1`)
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1969,7 +1969,7 @@ void test_game_controller() //!OCLINT tests may be many
     c.apply_user_inputs_to_game();
     assert(get_piece_at(c.get_game(), square("h1")).get_type() == piece_type::rook);
   }
-  // Promote to bishop, from black pawn at h1
+  // Promote to bishop, from black pawn at h1 (`F3.7.3.3`)
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1988,7 +1988,7 @@ void test_game_controller() //!OCLINT tests may be many
     c.apply_user_inputs_to_game();
     assert(get_piece_at(c.get_game(), square("h1")).get_type() == piece_type::bishop);
   }
-  // Promote to bishop, from black pawn at h1
+  // Promote to bishop, from black pawn at h1 (`F3.7.3.3`)
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -2028,7 +2028,7 @@ void test_game_controller() //!OCLINT tests may be many
     const auto m{get_piece_actions(c, side::lhs)};
     assert(!m.empty());
   }
-  // a2-a3 takes 1 time unit
+  // a2-a3 takes 1 time unit (`R9.9`)
   {
     game_controller c;
     //game_controller c{create_game_controller_with_keyboard_mouse(create_game_with_starting_position(starting_position_type::standard))};
@@ -2053,7 +2053,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(!is_piece_at(c, square("a2")));
     assert(is_piece_at(c, square("a3")));
   }
-  // a2-a4 takes 1 time unit, after which the pawn is en-passantable
+  // a2-a4 takes 1 time unit, after which the pawn is en-passantable (`F3.7.2`, `R9.9`)
   {
     game_controller c;
     //game_controller c{create_game_controller_with_keyboard_mouse(create_game_with_starting_position(starting_position_type::standard))};
@@ -2074,7 +2074,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(!is_piece_at(c, square("a2")));
     assert(is_piece_at(c, square("a4")));
   }
-  // a2-a4 makes the pawn en-passantable
+  // a2-a4 makes the pawn en-passantable (`F3.7.3.1`)
   {
     game_controller c;
     //game_controller c{create_game_controller_with_keyboard_mouse(create_game_with_starting_position(starting_position_type::standard))};
@@ -2096,7 +2096,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(has_just_double_moved(get_piece_at(c.get_game(), "a4"), c.get_game().get_in_game_time()));
     assert(is_enpassantable(get_piece_at(c.get_game(), "a4"), c.get_game().get_in_game_time()));
   }
-  // a2-a5 does nothing
+  // a2-a5 does nothing (`F3.7.2`)
   {
     game_controller c;
     //game_controller c{create_game_controller_with_keyboard_mouse(create_game_with_starting_position(starting_position_type::standard))};
@@ -2121,7 +2121,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(is_piece_at(c, square("a2")));
     assert(!is_piece_at(c, square("a5")));
   }
-  // En-passant capture
+  // En-passant capture (`F3.7.3.1`, `F3.7.3.2`)
   {
     game_controller c{
       game(get_pieces_before_en_passant())
@@ -2166,7 +2166,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(!is_piece_at(c, square("g4"))); // White pawn is captured
     assert(is_piece_at(c, square("g3"))); // Black pawn has moved here
   }
-  // castling kingside works when allowed
+  // castling kingside works when allowed (`F3.8.2`)
   {
     game_controller c{
       game(get_pieces_ready_to_castle()),
@@ -2210,7 +2210,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(is_piece_at(c, square("f1")));  // Rook
   }
 
-  // cannot castle through check
+  // cannot castle through check (`F3.8.2.2.3`, `R9.14`)
   {
     game_controller c{
       game(get_pieces_ready_to_not_castle())
@@ -2230,7 +2230,7 @@ void test_game_controller() //!OCLINT tests may be many
     const auto actions = get_piece_actions(c, side::lhs);
     assert(actions.empty());
   }
-  // cannot castle when king is in check
+  // cannot castle when king is in check (`F3.8.2.2.3`, `R9.14`)
   {
     game_controller c{
       game(create_pieces_from_fen_string(fen_string("4k3/4q3/8/8/8/8/8/R3K2R w KQ - 0 1")))
@@ -2250,7 +2250,7 @@ void test_game_controller() //!OCLINT tests may be many
     const auto actions = get_piece_actions(c, side::lhs);
     assert(actions.empty());
   }
-  // cannot castle when d and f are attacked
+  // cannot castle when d and f are attacked (`F3.8.2.2.3`, `R9.14`)
   {
     game_controller c{
       game(create_pieces_from_fen_string(fen_string("4k3/3r1r2/8/8/8/8/8/R3K2R w KQ - 0 1")))
@@ -2270,7 +2270,7 @@ void test_game_controller() //!OCLINT tests may be many
     const auto actions = get_piece_actions(c, side::lhs);
     assert(actions.empty());
   }
-  // castling queenside
+  // castling queenside (`F3.8.2`)
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -2298,7 +2298,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(is_piece_at(c, square("d1")));  // Rook
     assert(!is_piece_at(c, square("e1"))); // Empty
   }
-  // A piece under attack must have decreasing health
+  // A piece under attack must have decreasing health (`R9.11`)
   {
     game_controller c{
       game(get_pieces_bishop_and_knight_end_game()),
@@ -2321,7 +2321,7 @@ void test_game_controller() //!OCLINT tests may be many
     const double health_after{get_piece_at(c.get_game(), square("d2")).get_health()};
     assert(health_after < health_before);
   }
-  // Cannot attack a piece of one's own color
+  // Cannot attack a piece of one's own color (`F3.1`)
   {
     game_controller c;
     //game_controller c{create_game_controller_with_keyboard_mouse(create_game_with_starting_position(starting_position_type::standard))};
@@ -2340,7 +2340,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(get_piece_at(c.get_game(), square("d2")).get_action_history().get().empty());
   }
 
-  // A queen cannot attack over pieces
+  // A queen cannot attack over pieces (`F3.5`)
   {
     game_controller c;
     assert(is_piece_at(c, square("d1")));
@@ -2357,7 +2357,7 @@ void test_game_controller() //!OCLINT tests may be many
     }
     assert(is_piece_at(c, square("d1")));
   }
-  // Detect mate
+  // Detect mate (`F1.4.1`)
   {
     game_controller c{
       game(get_pieces_before_scholars_mate()),
@@ -2487,7 +2487,7 @@ void test_game_controller() //!OCLINT tests may be many
     // Cannot stop the movement
     assert(get_piece_actions(c, side::lhs).empty());
   }
-  // A selected piece that is moving, cannot attack an enemy
+  // A selected piece that is moving, cannot attack an enemy (`R9.13`)
   {
     game_controller c(
       create_game_with_starting_position(starting_position_type::queen_end_game)
@@ -2509,7 +2509,7 @@ void test_game_controller() //!OCLINT tests may be many
     move_cursor_to(c, "d8", side::lhs);
     assert(get_piece_actions(c, side::lhs).empty());
   }
-  // A selected piece that is attacking, has no actions
+  // A selected piece that is attacking, has no actions (`R9.13`)
   {
     game_controller c(
       create_game_with_starting_position(starting_position_type::queen_end_game)
@@ -2531,7 +2531,7 @@ void test_game_controller() //!OCLINT tests may be many
     // Cannot stop the attack
     assert(get_piece_actions(c, side::lhs).empty());
   }
-  // A selected piece doing an en-passant capture, cannot attack anymore
+  // A selected piece doing an en-passant capture, cannot attack anymore (`R9.13`)
   {
     game_controller c{
       game(get_pieces_before_en_passant())
@@ -2572,7 +2572,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::unselect);
   }
 
-  // a selected white king cannot castle when castling kingside
+  // a selected white king cannot castle when castling kingside (`R9.13`)
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -2594,7 +2594,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.size() == 1);
     assert(actions[0] == piece_action_type::unselect);
   }
-  // a selected white king cannot castle when castling queenside
+  // a selected white king cannot castle when castling queenside (`R9.13`)
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -2663,7 +2663,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(knight_messages[3] == message_type::cannot);
     assert(knight_messages[4] == message_type::done);
   }
-  // When two pieces of the same color want to move to the same square, one will go back
+  // When two pieces of the same color want to move to the same square, one will go back (`R9.10`)
   {
     game_controller c(
       create_game_with_starting_position(starting_position_type::queen_end_game)
@@ -2711,7 +2711,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(black_queen_messages[4] == message_type::done);
   }
   // When a piece is attacking a piece that is fleeing successfully,
-  // there is no capture
+  // there is no capture (`R9.1`)
   {
     game_controller c(
       create_game_with_starting_position(starting_position_type::kasparov_vs_topalov)
@@ -2757,7 +2757,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(white_queen_messages[1] == message_type::start_attack);
     assert(white_queen_messages[2] == message_type::cannot);
   }
-  // Interrupt white king-side castling, by capturing the white rook
+  // Interrupt white king-side castling, by capturing the white rook (`F3.8.CC.3.4`)
   {
     game_controller c(
       create_game_with_starting_position(starting_position_type::ready_to_castle)

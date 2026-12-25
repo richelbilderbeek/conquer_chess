@@ -176,14 +176,14 @@ void test_race()
     assert(get_protected_attack_speed_factor(race::kingdom) == 1.0);
     assert(get_protected_attack_speed_factor(race::spawn) == 1.2);
   }
-  // get_max_health
+  // get_max_health (`F1.2.CC.4`)
   {
     assert(get_max_health(race::classic) == 1.0);
     assert(get_max_health(race::rooxx) == 0.5);
     assert(get_max_health(race::kingdom) == 0.75);
     assert(get_max_health(race::spawn) == 0.5);
   }
-  // get_max_shield
+  // get_max_shield (`F1.2.CC.5`)
   {
     assert(get_max_shield(race::classic) == 0.0);
     assert(get_max_shield(race::rooxx) == 0.5);
@@ -191,7 +191,7 @@ void test_race()
     assert(get_max_shield(race::spawn) == 0.0);
 
   }
-  // get_movement_speed
+  // get_movement_speed (`F1.2.CC.8`)
   {
     for (const auto c: get_all_races())
     {

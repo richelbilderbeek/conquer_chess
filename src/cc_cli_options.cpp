@@ -204,7 +204,7 @@ void test_cli_options()
     }
     assert(has_thrown);
   }
-  // --assert_to_log
+  // --assert_to_log (`R12.6`)
   {
     const cc_cli_options options_1;
     assert(!options_1.get_do_assert_to_log());
@@ -225,7 +225,7 @@ void test_cli_options()
     const cc_cli_options options_2( { "--play_standard_random_game" } );
     assert(options_2.get_do_play_standard_random_game());
   }
-  // --profile
+  // --profile (`R5.3`)
   {
     const cc_cli_options options_1( { "--profile" } );
     assert(options_1.get_do_profile());

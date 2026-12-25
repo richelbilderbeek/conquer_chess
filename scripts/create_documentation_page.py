@@ -132,6 +132,7 @@ def main():
         f'- [All files]({DOXYGEN_URL}files.html)',
         f'- [All free functions]({DOXYGEN_URL}globals_func.html)',
         f'- [All member functions]({DOXYGEN_URL}functions_func.html)',
+        f'- [All requirements that the tests make come true]({DOXYGEN_URL}requirements.html) (R2.10)',
         '',
         '## Class diagrams',
         '',

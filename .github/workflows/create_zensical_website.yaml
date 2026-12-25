@@ -20,6 +20,7 @@ on:
       - scripts/copy_images_to_website.sh
       - scripts/create_documentation.sh
       - scripts/create_documentation_page.py
+      - scripts/add_requirements_to_doxygen.py
       - scripts/create_runtime_speed_profile.sh
       - scripts/create_runtime_speed_profile_page.py
       - game.pro

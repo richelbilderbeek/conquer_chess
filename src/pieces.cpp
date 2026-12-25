@@ -1490,7 +1490,7 @@ void test_pieces()
       assert(get_possible_moves(pieces, get_piece_at(pieces, square("g4"))).size() == 6);
     }
   }
-  // get_standard_starting_pieces
+  // get_standard_starting_pieces (`F2.3`)
   {
     const auto pieces_1{get_standard_starting_pieces()};
     assert(pieces_1.size() == 32);
@@ -1546,19 +1546,19 @@ void test_pieces()
     pieces.pop_back();
     assert(!has_king(pieces, chess_color::black));
   }
-  // is_checkmate
+  // is_checkmate (`F1.4.1`)
   {
     const auto pieces{get_standard_starting_pieces()};
     assert(!is_checkmate(pieces, chess_color::black));
     assert(!is_checkmate(pieces, chess_color::white));
   }
-  // is_king_under_attack
+  // is_king_under_attack (`F3.9.1`)
   {
     auto pieces{get_pieces_queen_endgame()};
     assert(!is_king_under_attack(pieces, chess_color::black));
     assert(!is_king_under_attack(pieces, chess_color::white));
   }
-  // would_leave_king_under_attack, 1.4.1b: king cannot move into check
+  // would_leave_king_under_attack, 1.4.1b: king cannot move into check (`F3.9.2`)
   {
     const auto pieces{
       create_pieces_from_fen_string(fen_string("4k3/8/4q3/8/8/8/8/4K3 w - - 0 1"))
@@ -1567,7 +1567,7 @@ void test_pieces()
     assert(!would_leave_king_under_attack(pieces, square("e1"), square("d1")));
     assert(!would_leave_king_under_attack(pieces, square("e1"), square("f2")));
   }
-  // would_leave_king_under_attack, 1.4.1c: pinned piece cannot expose king
+  // would_leave_king_under_attack, 1.4.1c: pinned piece cannot expose king (`F3.9.2`)
   {
     const auto pieces{
       create_pieces_from_fen_string(fen_string("4k3/8/4q3/8/8/4Q3/8/4K3 w - - 0 1"))
@@ -1577,14 +1577,14 @@ void test_pieces()
     // Capturing the pinning piece is fine
     assert(!would_leave_king_under_attack(pieces, square("e3"), square("e6")));
   }
-  // would_leave_king_under_attack, king may capture an unprotected attacker
+  // would_leave_king_under_attack, king may capture an unprotected attacker (`F3.9.2`)
   {
     const auto pieces{
       create_pieces_from_fen_string(fen_string("4k3/8/8/8/8/8/4q3/4K3 w - - 0 1"))
     };
     assert(!would_leave_king_under_attack(pieces, square("e1"), square("e2")));
   }
-  // would_leave_king_under_attack, king may not capture a protected attacker
+  // would_leave_king_under_attack, king may not capture a protected attacker (`F3.9.2`)
   {
     const auto pieces{
       create_pieces_from_fen_string(fen_string("4k3/8/8/7b/8/8/4q3/4K3 w - - 0 1"))
@@ -1628,7 +1628,7 @@ void test_pieces()
       assert(is_piece_looking_at_square(pieces, square("d1"), square("d3")));
     }
   }
-  // is_square_protected
+  // is_square_protected (`F1.2.CC.10`)
   {
     // standard
     {
@@ -1720,7 +1720,7 @@ void test_pieces()
 
     }
   }
-  // is_square_attacked
+  // is_square_attacked (`F3.1.2`)
   {
     const auto pieces{get_pieces_kasparov_vs_topalov()};
 
