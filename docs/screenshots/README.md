@@ -1,5 +1,30 @@
 # Screenshots
 
+## v0.16
+
+[![The Options screen](20261225_11.jpg)](20261225_11.jpg)
+
+> The new 'Options' screen, reached from the main menu,
+> leads to the 'Clock', 'Laws', 'Controls' and 'Audio and video' screens
+
+[![The Laws screen](20261225_12.jpg)](20261225_12.jpg)
+
+> In the 'Laws' screen, the player chooses if selecting a piece
+> means touching a piece (touch-move),
+> which is 'No' by default, to accommodate beginners
+
+[![A screen section of the Requirements page](20261225_13.jpg)](20261225_13.jpg)
+
+> The 'Requirements' page has a section per screen, with a screenshot of that screen
+
+[![The starting positions on the Requirements page](20261225_14.jpg)](20261225_14.jpg)
+
+> The 'Requirements' page shows all starting positions
+
+[![The Requirements page of the Doxygen documentation](20261225_15.jpg)](20261225_15.jpg)
+
+> The Doxygen documentation shows which requirements each test makes come true
+
 ## v0.15
 
 [![A Spawn pawn arrives before a Rooxx pawn](20261225_8.jpg)](20261225_8.jpg)

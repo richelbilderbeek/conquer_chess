@@ -49,6 +49,12 @@ public:
   /// Get the law when a move can be made
   when_to_make_a_move_law get_when_to_make_a_move_law() const noexcept { return m_when_to_make_a_move_law; }
 
+  /// Does selecting a piece mean touching a piece, as in rule `F4.2.2` and requirement R16.3?
+  bool get_touch_move() const noexcept { return m_touch_move; }
+
+  /// Set if selecting a piece means touching a piece, as in rule `F4.2.2` and requirement R16.3
+  void set_touch_move(const bool touch_move) noexcept { m_touch_move = touch_move; }
+
   /// Get the music volume, as a percentage
   const auto& get_music_volume() const noexcept { return m_music_volume; }
 
@@ -101,6 +107,10 @@ private:
 
   /// The starting position
   starting_position_type m_starting_position;
+
+  /// Does selecting a piece mean touching a piece (R16.3)?
+  /// By default, it does not, to accommodate beginners
+  bool m_touch_move{false};
 
   /// The starting position
   when_to_make_a_move_law m_when_to_make_a_move_law{when_to_make_a_move_law::rts};
@@ -170,6 +180,9 @@ void increase_when_to_make_a_move(game_options& g) noexcept;
 
 /// Test this class and its free functions
 void test_game_options();
+
+/// Toggle if selecting a piece means touching a piece, as in requirement R16.3
+void toggle_touch_move(game_options& g) noexcept;
 
 bool operator==(const game_options& lhs, const game_options& rhs) noexcept;
 bool operator!=(const game_options& lhs, const game_options& rhs) noexcept;

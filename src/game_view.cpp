@@ -709,6 +709,8 @@ void game_view::reset()
     ),
     m_lobby_options
   );
+  // R16.3: does selecting a piece mean touching a piece?
+  m_game_controller.set_touch_move(m_game_options.get_touch_move());
 }
 
 void game_view::set_lobby_options(const lobby_options& lo) noexcept

@@ -48,7 +48,7 @@ void options_laws_view::decrease_selected()
   switch (m_selected)
   {
     case options_laws_view_item::when_to_make_a_move: decrease_when_to_make_a_move(m_game_options); break;
-    case options_laws_view_item::music_volume: decrease_music_volume(m_game_options); break;
+    case options_laws_view_item::touch_move: toggle_touch_move(m_game_options); break;
     case options_laws_view_item::sound_effects_volume: decrease_sound_effects_volume(m_game_options); break;
     case options_laws_view_item::starting_position: decrease_starting_position(m_game_options); break;
     case options_laws_view_item::left_controls:
@@ -70,7 +70,7 @@ void options_laws_view::increase_selected()
   switch (m_selected)
   {
     case options_laws_view_item::when_to_make_a_move: increase_when_to_make_a_move(m_game_options); break;
-    case options_laws_view_item::music_volume: increase_music_volume(m_game_options); break;
+    case options_laws_view_item::touch_move: toggle_touch_move(m_game_options); break;
     case options_laws_view_item::sound_effects_volume: increase_sound_effects_volume(m_game_options); break;
     case options_laws_view_item::starting_position: increase_starting_position(m_game_options); break;
     case options_laws_view_item::left_controls:
@@ -134,16 +134,9 @@ bool options_laws_view::process_event_impl(sf::Event& event)
       }
       return false;
     }
-    if (key_pressed == sf::Keyboard::Key::M)
+    if (key_pressed == sf::Keyboard::Key::P)
     {
-      if (is_shift_pressed())
-      {
-        decrease_music_volume(m_game_options);
-      }
-      else
-      {
-        increase_music_volume(m_game_options);
-      }
+      toggle_touch_move(m_game_options); // R16.3
       return false;
     }
     if (key_pressed == sf::Keyboard::Key::Q)
@@ -196,7 +189,7 @@ bool options_laws_view::process_event_impl(sf::Event& event)
         case options_laws_view_item::when_to_make_a_move:
         default:
         assert(m_selected == options_laws_view_item::when_to_make_a_move);
-        case options_laws_view_item::music_volume:
+        case options_laws_view_item::touch_move:
         case options_laws_view_item::sound_effects_volume:
         case options_laws_view_item::starting_position:
           increase_selected();
@@ -218,7 +211,7 @@ bool options_laws_view::process_event_impl(sf::Event& event)
         case options_laws_view_item::when_to_make_a_move:
         default:
         assert(m_selected == options_laws_view_item::when_to_make_a_move);
-        case options_laws_view_item::music_volume:
+        case options_laws_view_item::touch_move:
         case options_laws_view_item::sound_effects_volume:
         case options_laws_view_item::starting_position:
           decrease_selected();
@@ -242,7 +235,7 @@ bool options_laws_view::process_event_impl(sf::Event& event)
     if (is_in(mouse_screen_pos, m_layout.get_chess_board().get_board())) { set_selected(options_laws_view_item::starting_position);
     } else if (is_in(mouse_screen_pos, m_layout.get_when_to_make_a_move_value())) { set_selected(options_laws_view_item::when_to_make_a_move);
     } else if (is_in(mouse_screen_pos, m_layout.get_controller_type_value(side::lhs))) { set_selected(options_laws_view_item::left_controls);
-    } else if (is_in(mouse_screen_pos, m_layout.get_music_volume_value())) { set_selected(options_laws_view_item::music_volume);
+    } else if (is_in(mouse_screen_pos, m_layout.get_touch_move_value())) { set_selected(options_laws_view_item::touch_move);
     } else if (is_in(mouse_screen_pos, m_layout.get_controller_type_value(side::rhs))) { set_selected(options_laws_view_item::right_controls);
     } else if (is_in(mouse_screen_pos, m_layout.get_sound_effects_volume_value())) { set_selected(options_laws_view_item::sound_effects_volume);
     } else if (is_in(mouse_screen_pos, m_layout.get_starting_pos_value())) { set_selected(options_laws_view_item::starting_position);
@@ -305,7 +298,7 @@ void options_laws_view::draw_impl()
   // Update the controls bar
   m_controls_bar.set_draw_left_right_increase_descrease(
        m_selected == options_laws_view_item::when_to_make_a_move
-    || m_selected == options_laws_view_item::music_volume
+    || m_selected == options_laws_view_item::touch_move
     || m_selected == options_laws_view_item::sound_effects_volume
     || m_selected == options_laws_view_item::starting_position
   );
@@ -392,7 +385,7 @@ void draw_top(options_laws_view& v)
   assert(!to_str(get_starting_position(v.get_game_options())).empty());
 
   draw_when_to_make_a_move(v);
-  draw_music_volume(v);
+  draw_touch_move(v);
   draw_sound_effects_volume(v);
   draw_starting_position(v);
 
@@ -411,11 +404,25 @@ void draw_layout_panels(options_laws_view& v)
   }
 }
 
-void draw_music_volume(options_laws_view& v)
+void draw_touch_move(options_laws_view& v)
 {
   const auto& layout = v.get_layout();
-  draw_music_volume_label(layout.get_music_volume_label());
-  draw_music_volume_value(layout.get_music_volume_value(), v.get_game_options().get_music_volume());
+  // R16.3: the option 'Selecting a piece means touching a piece'
+  const screen_rect& label{layout.get_touch_move_label()};
+  draw_texture(get_strip_texture(chess_color::black), label);
+  draw_normal_texts({sf::String("        Selecting a piece"), sf::String("        means touching a piece")}, label);
+  constexpr int key_margin{16};
+  constexpr int key_size{64};
+  draw_input_prompt_symbol_on_background(
+    sf::Keyboard::Key::P,
+    screen_rect(
+      screen_coordinate(label.get_tl().get_x() + key_margin, label.get_tl().get_y() + key_margin),
+      screen_coordinate(label.get_tl().get_x() + key_margin + key_size, label.get_tl().get_y() + key_margin + key_size)
+    ),
+    semi_transparent_grey
+  );
+  draw_texture(get_strip_texture(chess_color::white), layout.get_touch_move_value());
+  draw_normal_text(v.get_game_options().get_touch_move() ? "Yes" : "No", layout.get_touch_move_value());
 }
 
 void draw_selected_panel(options_laws_view& v)

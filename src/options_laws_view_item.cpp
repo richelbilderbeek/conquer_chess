@@ -25,8 +25,8 @@ options_laws_view_item get_above(const options_laws_view_item item) noexcept
   switch (item)
   {
     case options_laws_view_item::when_to_make_a_move: return options_laws_view_item::right_controls;
-    case options_laws_view_item::music_volume: return options_laws_view_item::when_to_make_a_move;
-    case options_laws_view_item::sound_effects_volume: return options_laws_view_item::music_volume;
+    case options_laws_view_item::touch_move: return options_laws_view_item::when_to_make_a_move;
+    case options_laws_view_item::sound_effects_volume: return options_laws_view_item::touch_move;
     case options_laws_view_item::starting_position: return options_laws_view_item::sound_effects_volume;
     case options_laws_view_item::left_controls: return options_laws_view_item::starting_position;
     default:
@@ -40,8 +40,8 @@ options_laws_view_item get_below(const options_laws_view_item item) noexcept
 {
   switch (item)
   {
-    case options_laws_view_item::when_to_make_a_move: return options_laws_view_item::music_volume;
-    case options_laws_view_item::music_volume: return options_laws_view_item::sound_effects_volume;
+    case options_laws_view_item::when_to_make_a_move: return options_laws_view_item::touch_move;
+    case options_laws_view_item::touch_move: return options_laws_view_item::sound_effects_volume;
     case options_laws_view_item::sound_effects_volume: return options_laws_view_item::starting_position;
     case options_laws_view_item::starting_position: return options_laws_view_item::left_controls;
     case options_laws_view_item::left_controls: return options_laws_view_item::right_controls;
@@ -58,8 +58,8 @@ options_laws_view_item get_left_of(const options_laws_view_item item)
   switch (item)
   {
     case options_laws_view_item::when_to_make_a_move: return options_laws_view_item::right_controls;
-    case options_laws_view_item::music_volume: return options_laws_view_item::when_to_make_a_move;
-    case options_laws_view_item::sound_effects_volume: return options_laws_view_item::music_volume;
+    case options_laws_view_item::touch_move: return options_laws_view_item::when_to_make_a_move;
+    case options_laws_view_item::sound_effects_volume: return options_laws_view_item::touch_move;
     case options_laws_view_item::starting_position: return options_laws_view_item::sound_effects_volume;
     case options_laws_view_item::left_controls: return options_laws_view_item::starting_position;
     default:
@@ -74,8 +74,8 @@ options_laws_view_item get_right_of(const options_laws_view_item item)
 {
   switch (item)
   {
-    case options_laws_view_item::when_to_make_a_move: return options_laws_view_item::music_volume;
-    case options_laws_view_item::music_volume: return options_laws_view_item::sound_effects_volume;
+    case options_laws_view_item::when_to_make_a_move: return options_laws_view_item::touch_move;
+    case options_laws_view_item::touch_move: return options_laws_view_item::sound_effects_volume;
     case options_laws_view_item::sound_effects_volume: return options_laws_view_item::starting_position;
     case options_laws_view_item::starting_position: return options_laws_view_item::left_controls;
     case options_laws_view_item::left_controls: return options_laws_view_item::right_controls;
@@ -90,6 +90,10 @@ options_laws_view_item get_right_of(const options_laws_view_item item)
 void test_options_laws_view_item()
 {
 #ifndef NDEBUG
+  // The 'Laws' screen has the option 'Selecting a piece means touching a piece' (`R16.3`)
+  {
+    assert(get_below(options_laws_view_item::when_to_make_a_move) == options_laws_view_item::touch_move);
+  }
   // get_all_options_laws_view_items
   {
     const auto v{get_all_options_laws_view_items()};
@@ -98,16 +102,16 @@ void test_options_laws_view_item()
   // Game speed
   {
     assert(get_above(options_laws_view_item::when_to_make_a_move) == options_laws_view_item::right_controls);
-    assert(get_right_of(options_laws_view_item::when_to_make_a_move) == options_laws_view_item::music_volume);
-    assert(get_below(options_laws_view_item::when_to_make_a_move) == options_laws_view_item::music_volume);
+    assert(get_right_of(options_laws_view_item::when_to_make_a_move) == options_laws_view_item::touch_move);
+    assert(get_below(options_laws_view_item::when_to_make_a_move) == options_laws_view_item::touch_move);
     assert(get_left_of(options_laws_view_item::when_to_make_a_move) == options_laws_view_item::right_controls);
   }
   // Music volume
   {
-    assert(get_above(options_laws_view_item::music_volume) == options_laws_view_item::when_to_make_a_move);
-    assert(get_right_of(options_laws_view_item::music_volume) == options_laws_view_item::sound_effects_volume);
-    assert(get_below(options_laws_view_item::music_volume) == options_laws_view_item::sound_effects_volume);
-    assert(get_left_of(options_laws_view_item::music_volume) == options_laws_view_item::when_to_make_a_move);
+    assert(get_above(options_laws_view_item::touch_move) == options_laws_view_item::when_to_make_a_move);
+    assert(get_right_of(options_laws_view_item::touch_move) == options_laws_view_item::sound_effects_volume);
+    assert(get_below(options_laws_view_item::touch_move) == options_laws_view_item::sound_effects_volume);
+    assert(get_left_of(options_laws_view_item::touch_move) == options_laws_view_item::when_to_make_a_move);
   }
   // Starting position
   {
