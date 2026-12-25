@@ -230,6 +230,9 @@ These requirements come from the 'Gameplay' page.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R15.1 | In the 'Clock' screen, the player sets up the settings of the chess clock | To do | - |
+| R15.2 | In the 'Clock' screen, there is an option called 'Use clock?'. Its values can be 'Yes' or 'No'. In case of 'No', the more detailed chess clock options are disabled, which is indicated visually | To do | - |
+| R15.3 | In the 'Clock' screen, there is an option called 'Time on the clock'. Possible times are '1 minute', '3 minutes', '5 minutes', '10 minutes' and '15 minutes' | To do | - |
+| R15.4 | In the 'Clock' screen, there is an option called 'Increment per move'. Possible times are 'None', '1 second', '3 seconds' and '10 seconds' | To do | - |
 
 ### R16. Laws screen
 
