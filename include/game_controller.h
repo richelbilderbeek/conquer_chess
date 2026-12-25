@@ -61,6 +61,13 @@ public:
   /// Get the game users' inputs
   const auto& get_user_inputs() const noexcept { return m_user_inputs; }
 
+  /// Is the touch-move rule active, as in rule `F4.2.2`?
+  bool get_touch_move() const noexcept { return m_touch_move; }
+
+  /// Turn the touch-move rule on or off, as in rule `F4.2.2`:
+  /// for new players, this can be turned off
+  void set_touch_move(const bool touch_move) noexcept { m_touch_move = touch_move; }
+
   /// Get a player's physical controller
   const physical_controller& get_physical_controller(const side player_side) const noexcept;
 
@@ -92,6 +99,9 @@ private:
 
   /// The user inputs that need to be processed
   user_inputs m_user_inputs;
+
+  /// Is the touch-move rule active, as in rule `F4.2.2`?
+  bool m_touch_move{true};
 
   /// Apply an action type to a game
   void apply_action_type_to_game(game& g, const piece_action_type t, const side s);

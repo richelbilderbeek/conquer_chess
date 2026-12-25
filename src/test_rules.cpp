@@ -1142,6 +1142,65 @@ void test_rule_3_10()
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+
+namespace
+{
+/// Let the player at the left-hand side press action 1 at a square
+void press_at(game_controller& c, const std::string& square_str)
+{
+  move_cursor_to(c, square_str, side::lhs);
+  add_user_input(c, create_press_action_1(side::lhs));
+  c.apply_user_inputs_to_game();
+  c.tick(delta_t(0.0));
+}
+} // namespace
+
+// Tests use literal values, assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+void test_rule_4_3()
+{
+#ifndef NDEBUG
+  /// `F4.2.2` In Conquer Chess, selecting a piece is considered
+  /// physical contact with a piece.
+  /// `F4.3.1` In Conquer Chess, a player that has selected one of his/her pieces
+  /// must give it an action before he/she can select another piece
+  {
+    game_controller c;
+    assert(c.get_touch_move());
+    press_at(c, "e2");
+    assert(is_selected(get_piece_at(c.get_game(), "e2"), c));
+    // Cannot select another piece
+    press_at(c, "d2");
+    assert(is_selected(get_piece_at(c.get_game(), "e2"), c));
+    assert(!is_selected(get_piece_at(c.get_game(), "d2"), c));
+    // F4.3: Cannot unselect the piece
+    press_at(c, "e2");
+    assert(is_selected(get_piece_at(c.get_game(), "e2"), c));
+    // Give the selected piece an action, then select another piece
+    press_at(c, "e4");
+    press_at(c, "d2");
+    assert(is_selected(get_piece_at(c.get_game(), "d2"), c));
+  }
+  /// `F4.2.2` For new players, this can be turned off
+  {
+    game_controller c;
+    c.set_touch_move(false);
+    assert(!c.get_touch_move());
+    press_at(c, "e2");
+    press_at(c, "d2");
+    assert(is_selected(get_piece_at(c.get_game(), "d2"), c));
+  }
+  /// `F4.5` In Conquer Chess, a player that has selected a piece that
+  /// cannot move or capture, may select another piece
+  {
+    game_controller c;
+    press_at(c, "d1"); // The queen cannot move at the start
+    press_at(c, "d2");
+    assert(is_selected(get_piece_at(c.get_game(), "d2"), c));
+  }
+#endif // NDEBUG
+}
+// NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_real_time()
 {
@@ -1247,6 +1306,7 @@ void test_rules()
   test_rule_3_8_cc();
   test_rule_3_9();
   test_rule_3_10();
+  test_rule_4_3();
   test_rule_3_1_3();
   test_real_time();
 #endif // NDEBUG // no tests in release
