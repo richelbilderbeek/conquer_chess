@@ -77,18 +77,9 @@ public:
   /// Main menu, options
   const auto& get_options() const noexcept { return m_options; }
 
-  /// Submenu of options, controls
-  const auto& get_options_controls() const noexcept { return m_options_controls; }
-
-  /// Submenu of options, laws
-  const auto& get_options_laws() const noexcept { return m_options_laws; }
-
-  /// Submenu of options, video and audio
-  const auto& get_options_video_and_audio() const noexcept { return m_options_video_and_audio; }
 
   const auto& get_quit() const noexcept { return m_quit; }
   const auto& get_start() const noexcept { return m_start; }
-  const auto& get_sub_menu_panel() const noexcept { return m_sub_menu_panel; }
   const auto& get_subtitle() const noexcept { return m_subtitle; }
   const auto& get_title() const noexcept { return m_title; }
 
@@ -98,13 +89,9 @@ private:
   screen_rect m_background_image;
   screen_rect m_menu_panel;
   screen_rect m_options;
-  screen_rect m_options_controls;
-  screen_rect m_options_laws;
-  screen_rect m_options_video_and_audio;
   screen_rect m_quit;
   screen_rect m_start;
   screen_rect m_subtitle;
-  screen_rect m_sub_menu_panel;
   screen_rect m_title;
 };
 

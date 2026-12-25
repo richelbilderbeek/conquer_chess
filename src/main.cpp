@@ -62,6 +62,7 @@
 #include "menu_view_item.h"
 #include "menu_view_layout.h"
 #include "menu_view_options_item.h"
+#include "options_menu_view_layout.h"
 #include "message.h"
 #include "message_type.h"
 #include "mouse_bindings.h"
@@ -209,6 +210,7 @@ void test()
   test_mouse_bindings();
   test_navigation_controls_layout();
   test_menu_view_options_item();
+  test_options_menu_view_layout();
   test_options_controls_item();
   test_options_controls_view_item();
   test_options_controls_view_layout();
@@ -260,7 +262,7 @@ void test()
     assert(to_winner_str(game()) == "None");
     assert(to_winner_str(get_played_scholars_mate().get_game()) == "white");
   }
-  // handle_abort_signal, used to write an error log when the game crashes (`R12.6`)
+  // handle_abort_signal, used to write an error log when the game crashes (`R25.6`)
   {
     const std::stringstream out;
     auto * const old_buf{std::cout.rdbuf(out.rdbuf())};

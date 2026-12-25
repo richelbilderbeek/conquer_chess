@@ -204,7 +204,7 @@ void test_cli_options()
     }
     assert(has_thrown);
   }
-  // --assert_to_log (`R12.6`)
+  // --assert_to_log (`R25.6`)
   {
     const cc_cli_options options_1;
     assert(!options_1.get_do_assert_to_log());

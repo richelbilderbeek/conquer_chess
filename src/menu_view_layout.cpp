@@ -18,10 +18,6 @@ menu_view_layout::menu_view_layout(
   const int x3{x2 + panel_width};
   const int x4{x3 + margin_width};
   const int x5{x4 + margin_width};
-  const int x6{x5 + margin_width};
-  const int x7{x6 + margin_width};
-  const int x8{x7 + panel_width};
-  const int x9{x8 + margin_width};
   const int x10{get_width(r) - margin_width};
   assert(x4 < x5);
   assert(x5 < x10);
@@ -72,23 +68,6 @@ menu_view_layout::menu_view_layout(
     screen_coordinate(x3, y15)
   );
 
-  // Options sub-menu
-  m_sub_menu_panel = screen_rect(
-    screen_coordinate(x6, y7),
-    screen_coordinate(x9, y14)
-  );
-  m_options_laws = screen_rect(
-    screen_coordinate(x7, y8),
-    screen_coordinate(x8, y9)
-  );
-  m_options_controls = screen_rect(
-    screen_coordinate(x7, y10),
-    screen_coordinate(x8, y11)
-  );
-  m_options_video_and_audio = screen_rect(
-    screen_coordinate(x7, y12),
-    screen_coordinate(x8, y13)
-  );
 
 }
 
@@ -111,9 +90,6 @@ const screen_rect& menu_view_layout::get_selectable_rect(const menu_view_item it
 {
   switch (item)
   {
-    case menu_view_item::controls: return m_options_controls;
-    case menu_view_item::laws: return m_options_laws;
-    case menu_view_item::video_and_audio: return m_options_video_and_audio;
     case menu_view_item::start: return m_start;
     case menu_view_item::options: return m_options;
     case menu_view_item::about: return m_about;
@@ -128,31 +104,19 @@ const screen_rect& menu_view_layout::get_selectable_rect(const menu_view_item it
 void test_menu_view_layout()
 {
   #ifndef NDEBUG
-  // get_selectable_rect for the options items
-  {
-    const menu_view_layout layout;
-    assert(&layout.get_selectable_rect(menu_view_item::controls) != &layout.get_selectable_rect(menu_view_item::laws));
-    assert(&layout.get_selectable_rect(menu_view_item::video_and_audio) != &layout.get_selectable_rect(menu_view_item::laws));
-  }
   // get_panels
   {
     const menu_view_layout layout;
     assert(!get_panels(layout).empty());
 
-    // Menu and submenu panel
+    // Menu panel
     assert(is_in(layout.get_menu_panel(), layout.get_background_image()));
-    assert(is_in(layout.get_sub_menu_panel(), layout.get_background_image()));
 
     // Main menu panels
     assert(is_in(layout.get_about(), layout.get_menu_panel()));
     assert(is_in(layout.get_start(), layout.get_menu_panel()));
     assert(is_in(layout.get_quit(), layout.get_menu_panel()));
     assert(is_in(layout.get_options(), layout.get_menu_panel()));
-
-    // Sub menu panels
-    assert(is_in(layout.get_options_controls(), layout.get_sub_menu_panel()));
-    assert(is_in(layout.get_options_laws(), layout.get_sub_menu_panel()));
-    assert(is_in(layout.get_options_video_and_audio(), layout.get_sub_menu_panel()));
   }
   // get_selectable_rect
   {

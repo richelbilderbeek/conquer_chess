@@ -581,7 +581,6 @@ void draw_cursor(
   const int x{
     static_cast<int>(std::trunc(get_cursor_pos(c, player).get_x()))
   };
-  constexpr int board_size{8};
   if (x < 0 || x >= board_size)
   {
     return;

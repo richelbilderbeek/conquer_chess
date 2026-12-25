@@ -856,7 +856,11 @@ void test_rule_3_7()
   /// `F3.7.3.3` In Conquer Chess, when a player plays a pawn to the rank
   /// furthest from its starting position, the pawn moves to the square of promotion.
   /// At the moment the pawn arrives, the pawn can instantaneously be exchanged
-  /// for a queen, rook, bishop or knight of the same colour on that square
+  /// for a queen, rook, bishop or knight of the same colour on that square.
+  /// `F4.4.4` In Conquer Chess, the player must select the pawn,
+  /// then select what to promote it to. The promotion is then instantaneous
+  /// `F4.6` In Conquer Chess, there is only one way to promote:
+  /// select the pawn, then select what to promote the pawn to
   {
     game_controller c{game(get_pieces_pawns_at_promotion())};
     do_select(c, "a8", side::lhs);

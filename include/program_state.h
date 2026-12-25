@@ -14,6 +14,7 @@ enum class program_state {
   option_controls,
   option_laws,
   option_video_and_audio,
+  options,
   replay,
   right_controls
 };

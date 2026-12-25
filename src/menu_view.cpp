@@ -64,23 +64,10 @@ void menu_view::draw_impl()
   draw_title_panel(*this);
   draw_subtitle_panel(*this);
   draw_start_panel(*this);
-  draw_options_panel(*this); // Also draws the sub-menu if needed
+  draw_options_panel(*this);
   draw_about_panel(*this);
   draw_quit_panel(*this);
   m_controls_bar.draw();
-
-  switch (this->get_selected())
-  {
-    case menu_view_item::about: break;
-    case menu_view_item::laws:
-    case menu_view_item::controls:
-    case menu_view_item::video_and_audio:
-    case menu_view_item::options:
-      draw_options_sub_menu(*this);
-      break;
-    case menu_view_item::quit: break;
-    case menu_view_item::start: break;
-  }
 
   draw_selected_panel(*this);
 
@@ -107,22 +94,9 @@ void draw_menu_outline(menu_view& v)
   draw_outline(v.get_layout().get_menu_panel());
 }
 
-void draw_options_sub_menu(menu_view&  /*unused*/)
-{
-
-}
-
 void draw_options_panel(menu_view& v)
 {
   draw_options_button(v.get_layout().get_options());
-
-  if (v.get_selected() == menu_view_item::options || is_in_options_submenu(v.get_selected()))
-  {
-    draw_outline(v.get_layout().get_sub_menu_panel());
-    draw_options_controls_button(v.get_layout().get_options_controls());
-    draw_options_laws_button(v.get_layout().get_options_laws());
-    draw_options_video_and_audio_button(v.get_layout().get_options_video_and_audio());
-  }
 }
 
 void draw_layout_panels(menu_view& v)
@@ -216,7 +190,7 @@ bool menu_view::process_event_impl(sf::Event& event)
       }
       else if (m_selected == menu_view_item::options)
       {
-        // Nothing
+        set_next_state(program_state::options);
       }
       else if (m_selected == menu_view_item::about)
       {
@@ -233,8 +207,7 @@ bool menu_view::process_event_impl(sf::Event& event)
     }
     else if (key_pressed == sf::Keyboard::Key::O)
     {
-      // Nothing
-      //set_next_state(program_state::options);
+      set_next_state(program_state::options);
     }
     else if (key_pressed == sf::Keyboard::Key::S)
     {
@@ -266,9 +239,6 @@ bool menu_view::process_event_impl(sf::Event& event)
     };
     if (is_in(mouse_screen_pos, m_layout.get_start())) { set_selected(menu_view_item::start);
     } else if (is_in(mouse_screen_pos, m_layout.get_options())) { set_selected(menu_view_item::options);
-    } else if (is_in(mouse_screen_pos, m_layout.get_options_controls())) { set_selected(menu_view_item::controls);
-    } else if (is_in(mouse_screen_pos, m_layout.get_options_laws())) { set_selected(menu_view_item::laws);
-    } else if (is_in(mouse_screen_pos, m_layout.get_options_video_and_audio())) { set_selected(menu_view_item::video_and_audio);
     } else if (is_in(mouse_screen_pos, m_layout.get_about())) { set_selected(menu_view_item::about);
     } else if (is_in(mouse_screen_pos, m_layout.get_quit()))
     {
@@ -288,22 +258,7 @@ bool menu_view::process_event_impl(sf::Event& event)
       }
       else if (is_in(mouse_screen_pos, m_layout.get_options()))
       {
-        // Do nothing, #169
-        // set_next_state(program_state::options);
-        // But do select it
-        set_selected(menu_view_item::options);
-      }
-      else if (is_in(mouse_screen_pos, m_layout.get_options_controls()))
-      {
-        set_next_state(program_state::option_controls);
-      }
-      else if (is_in(mouse_screen_pos, m_layout.get_options_laws()))
-      {
-        set_next_state(program_state::option_laws);
-      }
-      else if (is_in(mouse_screen_pos, m_layout.get_options_video_and_audio()))
-      {
-        set_next_state(program_state::option_video_and_audio);
+        set_next_state(program_state::options);
       }
       else if (is_in(mouse_screen_pos, m_layout.get_about()))
       {

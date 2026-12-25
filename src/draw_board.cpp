@@ -123,7 +123,6 @@ void draw_squares(
   const bool semi_transparent
 )
 {
-  constexpr int board_size{8};
   for (int x = 0; x != board_size; ++x)
   {
     for (int y = 0; y != board_size; ++y)
