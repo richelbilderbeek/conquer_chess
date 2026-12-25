@@ -250,7 +250,7 @@ void test()
   test_volume();
   test_when_to_make_a_move_law();
 
-  // summarize_frame_durations
+  // summarize_frame_durations (`R5.3`)
   {
     const std::string s{summarize_frame_durations({1.0, 2.0, 6.0})};
     assert(s == "Average frame (ms): 3\nMedian frame (ms): 2\nSlowest frame (ms): 6\n");
@@ -260,7 +260,7 @@ void test()
     assert(to_winner_str(game()) == "None");
     assert(to_winner_str(get_played_scholars_mate().get_game()) == "white");
   }
-  // handle_abort_signal
+  // handle_abort_signal, used to write an error log when the game crashes (`R12.6`)
   {
     const std::stringstream out;
     auto * const old_buf{std::cout.rdbuf(out.rdbuf())};

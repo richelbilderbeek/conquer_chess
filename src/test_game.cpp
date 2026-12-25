@@ -40,7 +40,7 @@ void test_game() //!OCLINT tests may be many
 void test_game_class()
 {
 #ifndef NDEBUG // no tests in release
-  // A white pawn can capture en passant to both sides
+  // A white pawn can capture en passant to both sides (`F3.7.3.1`)
   {
     game g(
       {
@@ -62,7 +62,7 @@ void test_game_class()
     const auto actions{collect_all_pawn_en_passant_actions(g, get_piece_at(g, "e5"))};
     assert(actions.size() == 2);
   }
-  // is_first_attacker ignores pieces that do something else than attacking
+  // is_first_attacker ignores pieces that do something else than attacking (`F3.1.1.CC.1`)
   {
     game g(get_pieces_bishop_and_knight_end_game());
     const square from{"c4"};
@@ -288,7 +288,7 @@ void test_game_functions()
 #ifndef NDEBUG // no tests in release
   const chess_color white{chess_color::white};
   const chess_color black{chess_color::black};
-  // can_castle_queenside: not when the rook has moved
+  // can_castle_queenside: not when the rook has moved (`F3.8.2.1.2`)
   {
     game g(
       {
@@ -304,7 +304,7 @@ void test_game_functions()
     assert(has_moved(get_piece_at(g, "a1")));
     assert(!can_castle_queenside(get_piece_at(g, "e1"), g));
   }
-  // can_castle_queenside: not when the king passes an attacked square
+  // can_castle_queenside: not when the king passes an attacked square (`F3.8.2.2.3`)
   {
     const game g(
       {
@@ -316,7 +316,7 @@ void test_game_functions()
     );
     assert(!can_castle_queenside(get_piece_at(g, "e1"), g));
   }
-  // can_castle_queenside: not when there is a piece in between
+  // can_castle_queenside: not when there is a piece in between (`F3.8.2.2.4`)
   {
     const game g(
       {
@@ -334,7 +334,7 @@ void test_game_functions()
     assert(!can_do_castle_kingside(g, get_piece_at(g, "h1"), white));
     assert(!can_do_castle_queenside(g, get_piece_at(g, "a1"), white));
   }
-  // can_do_en_passant: not when there is no piece to capture
+  // can_do_en_passant: not when there is no piece to capture (`F3.7.3.1`)
   {
     const game g(
       {
@@ -345,7 +345,7 @@ void test_game_functions()
     );
     assert(!can_do_en_passant(g, get_piece_at(g, "e5"), square("d6"), white));
   }
-  // can_do_en_passant: not of a piece of the same color
+  // can_do_en_passant: not of a piece of the same color (`F3.7.3.1`)
   {
     const game g(
       {
@@ -357,7 +357,7 @@ void test_game_functions()
     );
     assert(!can_do_en_passant(g, get_piece_at(g, "e5"), square("d6"), white));
   }
-  // is_first_attacker: only attacks on the same target count
+  // is_first_attacker: only attacks on the same target count (`F3.1.1.CC.1`)
   {
     game g(
       {
@@ -374,19 +374,19 @@ void test_game_functions()
     g.tick(delta_t(0.1));
     assert(is_first_attacker(get_piece_at(g, "a1"), square("a8"), g));
   }
-  // can_castle_kingside
+  // can_castle_kingside (`F3.8.2`)
   {
     const game g(get_pieces_ready_to_castle());
     assert(can_castle_kingside(get_piece_at(g, "e1"), g));
     assert(can_castle_kingside(get_piece_at(g, "e8"), g));
   }
-  // can_castle_queenside
+  // can_castle_queenside (`F3.8.2`)
   {
     const game g(get_pieces_ready_to_castle());
     assert(can_castle_queenside(get_piece_at(g, "e1"), g));
     assert(can_castle_queenside(get_piece_at(g, "e8"), g));
   }
-  // can_do_attack: Qd1 cannot attack c8, even not on an empty board
+  // can_do_attack: Qd1 cannot attack c8, even not on an empty board (`F3.4`)
   {
     game g{create_game_with_standard_starting_position()};
     auto& white_queen{get_piece_at(g, "d1")};
@@ -394,7 +394,7 @@ void test_game_functions()
     // Wrong file
     assert(!can_do_attack(g, white_queen, square("c8"), lobby_options().get_color(side::lhs)));
   }
-  // can_do_attack: Qd1 cannot attack d2, as this is a friendly piece
+  // can_do_attack: Qd1 cannot attack d2, as this is a friendly piece (`F3.1`)
   {
     game g{create_game_with_standard_starting_position()};
     auto& white_queen{get_piece_at(g, "d1")};
@@ -402,21 +402,21 @@ void test_game_functions()
     // Cannot attack own pieces
     assert(!can_do_attack(g, white_queen, square("d2"), lobby_options().get_color(side::lhs)));
   }
-  // can_do_promote: a pawn can promote at last rank
+  // can_do_promote: a pawn can promote at last rank (`F3.7.3.3`)
   {
     game g(get_pieces_pawns_at_promotion());
     auto& white_pawn{get_piece_at(g, "a8")};
     //white_pawn.set_selected(true);
     assert(can_do_promote(white_pawn, chess_color::white));
   }
-  // can_do_castle_kingside
+  // can_do_castle_kingside (`F3.8.2`)
   {
     game g(get_pieces_ready_to_castle());
     auto& white_king{get_piece_at(g, "e1")};
     //white_king.set_selected(true);
     assert(can_do_castle_kingside(g, white_king, chess_color::white));
   }
-  // can_do_castle_queenside
+  // can_do_castle_queenside (`F3.8.2`)
   {
     game g(get_pieces_ready_to_castle());
     auto& white_king{get_piece_at(g, "e1")};

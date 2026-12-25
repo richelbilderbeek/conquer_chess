@@ -336,7 +336,7 @@ void test_rule_1_5()
   /// F1.5. If the position is such that neither player can possibly checkmate
   /// the opponent’s king, the game is drawn (see Article 5.2.2).
 
-  // Position without checkmate possible
+  // Position without checkmate possible (`F1.5`)
   {
     const game_controller c{
       game(create_game_from_fen_string(fen_string("4k3/8/8/8/8/8/8/4K3 w - - 0 1")))
@@ -345,7 +345,7 @@ void test_rule_1_5()
     assert(is_draw(c));
 
   }
-  // Position with checkmate possible
+  // Position with checkmate possible (`F1.5`)
   {
     const game_controller c;
     assert(!has_winner(c));
@@ -515,7 +515,7 @@ void test_rule_3_1()
     // Must be captured
     assert(get_piece_at(c, square("f7")).get_color() == chess_color::white);
   }
-  /// 3.1.1.CC.1
+  /// `F3.1.1.CC.1`
   /// If two pieces attack the same piece,
   /// the piece that started the attack first, will end up
   /// on the square of the captured piece.
@@ -543,7 +543,7 @@ void test_rule_3_1()
     assert(!is_piece_at(c.get_game(), square("a4")));
     assert(is_piece_at(c.get_game(), square("c4")));
   }
-  // scenario 2: c4xb5, beats a4xb5
+  // scenario 2: c4xb5, beats a4xb5 (`F3.1.1.CC.1`)
   {
     game_controller c{
       create_game_with_starting_position(starting_position_type::pawn_all_out_assault)

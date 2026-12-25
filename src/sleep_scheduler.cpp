@@ -29,6 +29,7 @@ void sleep_scheduler::tick()
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_sleep_scheduler()
 {
+  // The scheduler keeps the game at a target frame rate, such as 60 frames per second (`R9.17`)
   sleep_scheduler s;
   const double target_fps{69.0};
   s.set_target_fps(target_fps);

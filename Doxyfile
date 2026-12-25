@@ -32,3 +32,10 @@ QUIET                  = YES
 WARNINGS               = NO
 WARN_LOGFILE           = build/doxygen/warnings.log
 DOT_GRAPH_MAX_NODES    = 100
+
+# R2.10: show which requirements each test makes come true,
+# by adding the requirement IDs mentioned inside a test function
+# to its documentation, and collect these in a 'Requirements' page
+ALIASES                = "requirements=\xrefitem requirements \"Requirements\" \"Requirements\""
+FILTER_PATTERNS        = "*.cpp=python3 scripts/add_requirements_to_doxygen.py"
+FILTER_SOURCE_FILES    = NO
