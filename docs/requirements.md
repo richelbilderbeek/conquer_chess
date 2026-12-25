@@ -93,6 +93,7 @@ Requirements about the code of the game.
 | R4.13.2 | The Kingdom theme has a royal theme, with blue and metal: a royal blue header edged with brushed steel, a page of brushed metal, engraved headings in a royal font, with a crown before the title | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/3d846847d676f1046e87fbcef922584d0460660f/docs/stylesheets/themes.css#L80) |
 | R4.13.3 | The Rooxx theme has an advanced theme, with fluorescing blue and yellow: a dark grid of glowing blue lines, a glowing header, and blue and yellow headings in a futuristic font that fluoresce | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/3d846847d676f1046e87fbcef922584d0460660f/docs/stylesheets/themes.css#L155) |
 | R4.13.4 | The Spawn theme has a primal, insect and horror theme, with purple and black: a black honeycomb of insect cells with creeping purple shadows, headings in a dripping horror font, with a spider before the title | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/3d846847d676f1046e87fbcef922584d0460660f/docs/stylesheets/themes.css#L238) |
+| R4.13.5 | The website themes use in-game sprites as part of the theme: each theme shows pieces of its race, as these look in the game | To do | - |
 
 ### R5. Runtime speed profile
 
@@ -183,6 +184,7 @@ These requirements come from the 'FAQ' and 'Gameplay' pages.
 | R9.14 | Castling works the same as in regular chess: a king cannot castle when in check, when going through check, when it has moved, or when the partnering rook has moved | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/c70d52837e501e0b235d0359672b9d300c32e57a/src/test_rules.cpp#L891), [2](https://github.com/richelbilderbeek/conquer_chess/blob/c70d52837e501e0b235d0359672b9d300c32e57a/src/test_rules.cpp#L908) |
 | R9.15 | The game speed is set as the time a chess move takes, such as '8 seconds per chess move' | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/c70d52837e501e0b235d0359672b9d300c32e57a/src/game_options.cpp#L227) |
 | R9.16 | The example games are taken from [the Lichess database](https://database.lichess.org/): the earliest games, played in January 2013 | To do | - |
+| R9.17 | Conquer Chess runs at 60 frames per second | To do | - |
 
 ### R10. Menus
 
