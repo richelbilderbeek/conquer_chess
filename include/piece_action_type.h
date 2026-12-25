@@ -25,6 +25,11 @@ enum class piece_action_type
 std::vector<piece_action_type> get_all_piece_action_types() noexcept;
 
 /// Test the piece_action_type functions
+/// Get the filename of the image of a piece action type.
+/// Piece action types that look the same share an image,
+/// so that no image is stored twice (R4.9)
+std::string get_image_filename(const piece_action_type t) noexcept;
+
 void test_piece_action_type();
 
 /// Convert to short, human-readable, string

@@ -2,6 +2,8 @@
 
 #ifndef LOGIC_ONLY
 
+#include "helper.h"
+
 #include <cassert>
 #include <sstream>
 
@@ -27,8 +29,8 @@ std::string options_laws_textures::get_filename(
 ) const noexcept
 {
   std::stringstream s;
-  s << item << ".jpg";
-  return s.str();
+  s << item;
+  return get_options_menu_image_filename(s.str());
 }
 
 sf::Texture& options_laws_textures::get_texture(

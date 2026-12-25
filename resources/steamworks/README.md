@@ -1,8 +1,10 @@
 # Steamworks resources
 
-![`title_482_x_281.png`](title_482_x_281.png)
+![The title, 482 x 281 pixels](../textures/title.png)
 
-> `title_482_x_281.png`
+> The title, 482 x 281 pixels, is
+> [`resources/textures/title.png`](../textures/title.png),
+> as no image is stored twice
 
 These are the resources needed for the Steam Store page.
 

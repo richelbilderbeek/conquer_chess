@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <filesystem>
 #include <iostream>
 #include <iterator>
 #include <sstream>
@@ -18,9 +19,32 @@ std::vector<piece_action_type> get_all_piece_action_types() noexcept
   return v;
 }
 
+std::string get_image_filename(const piece_action_type t) noexcept
+{
+  switch (t)
+  {
+    case piece_action_type::attack_en_passant: return "resources/textures/piece_actions/attack.png";
+    case piece_action_type::promote_to_bishop: return "resources/textures/pieces/classic_white_bishop.png";
+    case piece_action_type::promote_to_knight: return "resources/textures/pieces/classic_white_knight.png";
+    case piece_action_type::promote_to_queen: return "resources/textures/pieces/classic_white_queen.png";
+    case piece_action_type::promote_to_rook: return "resources/textures/pieces/classic_white_rook.png";
+    default: return "resources/textures/piece_actions/" + to_str(t) + ".png";
+  }
+}
+
 void test_piece_action_type()
 {
 #ifndef NDEBUG
+  // get_image_filename: all images exist, and some are shared
+  {
+    for (const auto t: get_all_piece_action_types())
+    {
+      assert(std::filesystem::exists(get_image_filename(t)));
+    }
+    assert(get_image_filename(piece_action_type::attack_en_passant)
+      == get_image_filename(piece_action_type::attack)
+    );
+  }
   // to_human_str
   {
     assert(to_human_str(piece_action_type::attack) == "Attack");

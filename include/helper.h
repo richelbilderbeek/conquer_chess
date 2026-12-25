@@ -85,6 +85,11 @@ std::vector<int> make_sequence(
 /// @note Adapted from \url{https://github.com/richelbilderbeek/cpp/blob/master/content/CppFileToVector.md}
 std::vector<std::string> read_lines(const std::string& filename);
 
+/// Get the filename of the image of an options menu item.
+/// Items that look the same share an image,
+/// so that no image is stored twice (R4.9)
+std::string get_options_menu_image_filename(const std::string& item_name);
+
 /// Remove the first element from a collection.
 ///
 /// Remove the first element from a collection.

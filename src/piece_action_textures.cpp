@@ -25,9 +25,7 @@ std::string piece_action_textures::get_filename(
   const piece_action_type t
 ) const noexcept
 {
-  std::stringstream s;
-  s << "resources/textures/piece_actions/" << t << ".png";
-  return s.str();
+  return get_image_filename(t);
 }
 
 sf::Texture& piece_action_textures::get_texture(

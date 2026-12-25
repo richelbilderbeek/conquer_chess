@@ -89,9 +89,25 @@ std::vector<std::string> split_str(
   return v;
 }
 
+std::string get_options_menu_image_filename(const std::string& item_name)
+{
+  if (item_name == "right_controls" || item_name == "when_to_make_a_move")
+  {
+    return "left_controls.jpg";
+  }
+  return item_name + ".jpg";
+}
+
 void test_helper()
 {
 #ifndef NDEBUG
+  // get_options_menu_image_filename
+  {
+    assert(get_options_menu_image_filename("game_speed") == "game_speed.jpg");
+    assert(get_options_menu_image_filename("left_controls") == "left_controls.jpg");
+    assert(get_options_menu_image_filename("right_controls") == "left_controls.jpg");
+    assert(get_options_menu_image_filename("when_to_make_a_move") == "left_controls.jpg");
+  }
   // bool_to_str
   {
     assert(bool_to_str(true) == "true");
