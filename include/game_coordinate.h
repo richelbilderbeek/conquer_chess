@@ -112,7 +112,7 @@ bool operator==(const game_coordinate& lhs, const game_coordinate& rhs) noexcept
 bool operator!=(const game_coordinate& lhs, const game_coordinate& rhs) noexcept;
 game_coordinate operator-(const game_coordinate& lhs, const game_coordinate& rhs) noexcept;
 game_coordinate operator+(const game_coordinate& lhs, const game_coordinate& rhs) noexcept;
-game_coordinate operator*(const game_coordinate& c, const double x) noexcept;
+game_coordinate operator*(const game_coordinate& c, const double factor) noexcept;
 game_coordinate& operator+=(game_coordinate& lhs, const game_coordinate& rhs) noexcept;
 game_coordinate operator/(const game_coordinate& coordinat, const double factor) noexcept;
 

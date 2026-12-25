@@ -1,12 +1,11 @@
 #include "artwork_textures.h"
+#include <SFML/Graphics/Texture.hpp>
 
 #ifndef LOGIC_ONLY
 
 #include "game_resources.h"
-#include <SFML/Graphics.hpp>
 
 #include <cassert>
-#include <sstream>
 
 artwork_textures::artwork_textures()
 {

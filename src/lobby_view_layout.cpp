@@ -1,8 +1,11 @@
 #include "lobby_view_layout.h"
 
+#include "lobby_view_item.h"
+#include "screen_rect.h"
+#include "side.h"
 #include <cassert>
 #include <cmath>
-#include "controls_bar.h"
+#include <vector>
 
 lobby_view_layout::lobby_view_layout(
   const screen_rect& r,

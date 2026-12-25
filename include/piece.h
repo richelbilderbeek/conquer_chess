@@ -196,7 +196,7 @@ private:
 /// This function assumes the board is empty
 bool can_attack_on_empty_board(
   const chess_color color,
-  const piece_type& p,
+  const piece_type& type,
   const square& from,
   const square& to
 );
@@ -214,7 +214,7 @@ bool can_capture(
 /// This function assumes the board is empty
 bool can_move_on_empty_board(
   const chess_color color,
-  const piece_type& p,
+  const piece_type& type,
   const square& from,
   const square& to
 );
@@ -222,7 +222,7 @@ bool can_move_on_empty_board(
 /// Can this piece promote?
 bool can_promote(
   const chess_color color,
-  const piece_type& p,
+  const piece_type& type,
   const square& s
 ) noexcept;
 

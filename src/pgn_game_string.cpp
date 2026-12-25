@@ -2,8 +2,11 @@
 
 #include "helper.h"
 
+#include <algorithm>
 #include <cassert>
 #include <iterator>
+#include <string>
+#include <vector>
 
 
 pgn_game_string::pgn_game_string(const std::string& pgn_str)

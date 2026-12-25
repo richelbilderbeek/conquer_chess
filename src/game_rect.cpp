@@ -1,4 +1,5 @@
 #include "game_rect.h"
+#include "game_coordinate.h"
 
 #include <cassert>
 #include <iostream>

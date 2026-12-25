@@ -2,9 +2,11 @@
 
 #include <algorithm>
 #include <cassert>
+#include <cctype>
 #include <iostream>
 #include <iterator>
 #include <sstream>
+#include <vector>
 
 #include "magic_enum/magic_enum.hpp" // https://github.com/Neargye/magic_enum
 
@@ -107,7 +109,8 @@ std::string to_human_str(const starting_position_type t) noexcept
   assert(!s.empty());
   s[0] = std::toupper(s[0]);
   std::replace(s.begin(), s.end(), '_', ' ');
-  if (t == starting_position_type::kasparov_vs_topalov) s[12] = std::toupper(s[12]);
+  if (t == starting_position_type::kasparov_vs_topalov) { s[12] = std::toupper(s[12]);
+}
   return s;
 }
 

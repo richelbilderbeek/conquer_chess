@@ -13,8 +13,8 @@ enum class menu_view_options_item
 
 std::vector<menu_view_options_item> get_all_menu_view_options_items() noexcept;
 
-menu_view_options_item get_next(const menu_view_options_item there);
-menu_view_options_item get_previous(const menu_view_options_item& there);
+menu_view_options_item get_next(const menu_view_options_item item);
+menu_view_options_item get_previous(const menu_view_options_item& item);
 
 void test_menu_view_options_item();
 

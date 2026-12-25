@@ -1,4 +1,24 @@
 #include "game_view.h"
+#include "action_history.h"
+#include "action_number.h"
+#include "chess_color.h"
+#include "delta_t.h"
+#include "game_controller.h"
+#include "game_coordinate.h"
+#include "game_log.h"
+#include "physical_controller_type.h"
+#include "piece.h"
+#include "piece_type.h"
+#include "program_state.h"
+#include "side.h"
+#include "square.h"
+#include "user_inputs.h"
+#include <SFML/Graphics/CircleShape.hpp>
+#include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/System/Angle.hpp>
+#include <SFML/Window/Event.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <vector>
 
 #ifndef LOGIC_ONLY
 
@@ -14,17 +34,14 @@
 #include "lobby_options.h"
 #include "physical_controller.h"
 #include "physical_controllers.h"
-#include "replay.h"
 #include "render_window.h"
-#include "physical_controller.h"
+#include "replay.h"
 #include "screen_coordinate.h"
-#include "screen_rect.h"
 #include "screen_rect.h"
 #include "sfml_helper.h"
 
-#include <algorithm>
-#include <SFML/Graphics.hpp>
 #include <SFML/Graphics/Text.hpp>
+#include <algorithm>
 
 #include <cassert>
 #include <cmath>
@@ -33,7 +50,7 @@
 #include <sstream>
 
 game_view::game_view(
-) : m_game_controller{},
+) : 
     m_log{get_default_message_display_time_secs()},
     m_statistics_output_file("tmp.txt")
 {
@@ -163,7 +180,7 @@ bool game_view::process_event_impl(sf::Event& event)
       set_next_state(program_state::lobby);
       return false;
   }
-  else if (event.is<sf::Event::KeyPressed>())
+  if (event.is<sf::Event::KeyPressed>())
   {
     sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
@@ -360,7 +377,8 @@ void draw_controls(
     // Black can do nothing for one chess move
     if (view.get_game_controller().get_lobby_options().get_color(player_side) == chess_color::black
       && view.get_game().get_in_game_time() < in_game_time(1.0)
-    ) continue;
+    ) { continue;
+}
 
     const int i{n.get_number() - 1};
     assert(i >= 0);
@@ -401,12 +419,12 @@ void show_debug(game_view& view, const side player_side)
   const auto& g{view.get_game()};
   const auto& c{view.get_game_controller()};
   const auto& layout{view.get_layout()};
-  sf::Text text(game_resources::get().get_fonts().get_arial_font());
+  const sf::Text text(game_resources::get().get_fonts().get_arial_font());
   const piece& closest_piece{
     get_closest_piece_to(g, get_cursor_pos(c, player_side))
   };
 
-  std::vector<sf::String> texts =
+  const std::vector<sf::String> texts =
   {
     "Game position: " + to_notation(get_cursor_pos(c, player_side)),
     "Screen position: " + to_str(convert_to_screen_coordinate(get_cursor_pos(c, player_side), layout)),
@@ -514,7 +532,8 @@ void draw_possible_moves(game_view& view)
   const auto actions{collect_all_piece_actions(g)};
   for (const auto& action: actions)
   {
-    if (!is_selected(get_piece_at(g, action.get_from()), c)) continue;
+    if (!is_selected(get_piece_at(g, action.get_from()), c)) { continue;
+}
     sf::RectangleShape rectangle;
     set_rect(
       rectangle,
@@ -550,11 +569,13 @@ void draw_cursor(
   const int x{
     static_cast<int>(std::trunc(get_cursor_pos(c, player).get_x()))
   };
-  if (x < 0 || x >= 8) return;
+  if (x < 0 || x >= 8) { return;
+}
   const int y{
     static_cast<int>(std::trunc(get_cursor_pos(c, player).get_y()))
   };
-  if (y < 0 || y >= 8) return;
+  if (y < 0 || y >= 8) { return;
+}
 
   assert(x >= 0 && x < 8 && y >= 0 && y < 8);
   sf::RectangleShape s;
@@ -615,7 +636,8 @@ void draw_unit_info(game_view& view, const side player_side)
   const auto player_color{view.get_game_controller().get_lobby_options().get_color(player_side)};
 
   const auto selected_pieces{get_selected_pieces(c, player_color)};
-  if (selected_pieces.empty()) return;
+  if (selected_pieces.empty()) { return;
+}
   assert(selected_pieces.size() == 1);
   const auto& piece{selected_pieces[0]};
 

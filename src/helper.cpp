@@ -7,6 +7,7 @@
 #include <cmath>
 #include <fstream>
 #include <sstream>
+#include <string>
 #include <vector>
 
 std::string bool_to_str(const bool b) noexcept
@@ -207,13 +208,13 @@ void test_helper()
   }
   // to_comma_seperated_str
   {
-    std::vector<std::string> v1;
-    assert(to_comma_seperated_str(v1) == "");
-    std::vector<std::string> v2 = { "A" };
+    const std::vector<std::string> v1;
+    assert(to_comma_seperated_str(v1).empty());
+    const std::vector<std::string> v2 = { "A" };
     assert(to_comma_seperated_str(v2) == "A");
-    std::vector<std::string> v3 = { "A", "B" };
+    const std::vector<std::string> v3 = { "A", "B" };
     assert(to_comma_seperated_str(v3) == "A,B");
-    std::vector<std::string> v4 = { "A", "B", "C" };
+    const std::vector<std::string> v4 = { "A", "B", "C" };
     assert(to_comma_seperated_str(v4) == "A,B,C");
   }
 #endif
@@ -228,7 +229,8 @@ std::string to_comma_seperated_str_impl(const std::vector<T>& v)
     s << t << ',';
   }
   std::string t{s.str()};
-  if (!t.empty()) t.pop_back();
+  if (!t.empty()) { t.pop_back();
+}
   return t;
 }
 

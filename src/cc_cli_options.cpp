@@ -5,14 +5,20 @@
 
 #include <algorithm>
 #include <cassert>
-#include <sstream>
 #include <iostream>
+#include <iterator>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <utility>
+#include <vector>
 
 cc_cli_options::cc_cli_options(const std::vector<std::string>& args) :
   m_args{args}
 {
   const int n_args = args.size();
-  if (n_args) m_conquer_chess_exe_path = args[0];
+  if (n_args) { m_conquer_chess_exe_path = args[0];
+}
   for (int i{1}; i<n_args; ++i)
   {
     if (!is_valid_cli_arg(args[i]))
@@ -37,8 +43,10 @@ cc_cli_options::cc_cli_options(const std::vector<std::string>& args) :
     || std::count(std::begin(args), std::end(args), "--no_profile")
   };
   assert(!(do_profile && do_not_profile));
-  if (do_profile) m_do_profile = true;
-  if (do_not_profile) m_do_profile = false;
+  if (do_profile) { m_do_profile = true;
+}
+  if (do_not_profile) { m_do_profile = false;
+}
 
   const bool do_test = std::count(std::begin(args), std::end(args), "--test");
   const bool do_not_test{
@@ -46,23 +54,30 @@ cc_cli_options::cc_cli_options(const std::vector<std::string>& args) :
     || std::count(std::begin(args), std::end(args), "--no_test")
   };
   assert(!(do_test && do_not_test));
-  if (do_test) m_do_test = true;
-  if (do_not_test) m_do_test = false;
+  if (do_test) { m_do_test = true;
+}
+  if (do_not_test) { m_do_test = false;
+}
 
   const bool do_assert_to_log = std::count(std::begin(args), std::end(args), "--assert_to_log");
-  if (do_assert_to_log) m_do_assert_to_log = true;
+  if (do_assert_to_log) { m_do_assert_to_log = true;
+}
 
   const bool do_play_standard_random_game = std::count(std::begin(args), std::end(args), "--play_standard_random_game");
-  if (do_play_standard_random_game) m_do_play_standard_random_game = true;
+  if (do_play_standard_random_game) { m_do_play_standard_random_game = true;
+}
 
   const bool do_show_debug_info = std::count(std::begin(args), std::end(args), "--show_debug_info");
-  if (do_show_debug_info) m_do_show_debug_info = true;
+  if (do_show_debug_info) { m_do_show_debug_info = true;
+}
 
   const bool do_show_help = std::count(std::begin(args), std::end(args), "--help");
-  if (do_show_help) m_do_show_help = true;
+  if (do_show_help) { m_do_show_help = true;
+}
 
   const bool is_vbf_mode = std::count(std::begin(args), std::end(args), "--vbf_mode");
-  if (is_vbf_mode) m_is_vbf_mode = true;
+  if (is_vbf_mode) { m_is_vbf_mode = true;
+}
 }
 
 std::vector<std::string> collect_args(int argc, char **argv)

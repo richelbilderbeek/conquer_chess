@@ -1,4 +1,17 @@
 #include "draw_board.h"
+#include "chess_color.h"
+#include "piece.h"
+#include "piece_action_type.h"
+#include "pieces.h"
+#include "race.h"
+#include "screen_rect.h"
+#include "square_layout.h"
+#include <SFML/Graphics/CircleShape.hpp>
+#include <SFML/Graphics/Color.hpp>
+#include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/System/Angle.hpp>
+#include <stdexcept>
+#include <vector>
 
 #ifndef LOGIC_ONLY
 
@@ -174,7 +187,8 @@ void draw_unit_paths(
 {
   for (const auto& piece: pieces)
   {
-    if (is_idle(piece)) continue;
+    if (is_idle(piece)) { continue;
+}
 
     const auto square_piece{
       layout.get_square(

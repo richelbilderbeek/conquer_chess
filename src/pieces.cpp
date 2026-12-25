@@ -1,7 +1,20 @@
 #include "pieces.h"
 
-#include "game_coordinate.h"
+#include "action_history.h"
+#include "board_to_text_options.h"
+#include "chess_color.h"
 #include "fen_string.h"
+#include "game_coordinate.h"
+#include "piece.h"
+#include "piece_id.h"
+#include "piece_type.h"
+#include "race.h"
+#include "square.h"
+#include "starting_position_type.h"
+#include <cctype>
+#include <string>
+#include <utility>
+#include <vector>
 
 // Ignore warnings on Windows, thanks https://stackoverflow.com/a/5850405/3364162
 #ifndef _MSC_VER
@@ -62,15 +75,15 @@ std::vector<std::string> add_coordinats(
   // Step 2: add the ranks, strs_with_files -> t
   std::vector<std::string> t;
   t.reserve(12);
-  t.push_back("  12345678  ");
-  t.push_back(" +--------+ ");
+  t.emplace_back("  12345678  ");
+  t.emplace_back(" +--------+ ");
   std::copy(
     std::begin(strs_with_files),
     std::end(strs_with_files),
     std::back_insert_iterator(t)
   );
-  t.push_back(" +--------+ ");
-  t.push_back("  12345678  ");
+  t.emplace_back(" +--------+ ");
+  t.emplace_back("  12345678  ");
   return t;
 }
 
@@ -142,7 +155,8 @@ bool can_move(
   // Inclusive
   auto squares{get_intermediate_squares(selected_piece_square, destination_square)};
   assert(squares.size() >= 2); // includes start and end
-  if (squares.size() == 2) return true;
+  if (squares.size() == 2) { return true;
+}
 
   // Only keep the middle
   squares.erase(squares.begin());
@@ -150,7 +164,8 @@ bool can_move(
   assert(!squares.empty());
   for (const auto s: squares)
   {
-    if (is_piece_at(pieces, s)) return false;
+    if (is_piece_at(pieces, s)) { return false;
+}
   }
   return true;
 }
@@ -208,14 +223,14 @@ int count_piece_actions(
 
 std::vector<piece> create_pieces_from_fen_string(const fen_string& fen_str)
 {
-  const std::string s{fen_str.get()};
+  const std::string& s{fen_str.get()};
   assert(!s.empty());
 
   std::vector<piece> pieces;
 
   int square_index{0}; // a8, a7, a6, etc...
   int str_index{0};
-  while(1)
+  while(true)
   {
     const char c{s[str_index]};
     if (c >= '1' && c <= '8')
@@ -380,7 +395,7 @@ std::vector<square> get_possible_bishop_moves(
   const int y{focal_piece.get_current_square().get_y()};
 
   std::vector<square> moves;
-  std::vector<std::pair<int, int>> delta_pairs{
+  const std::vector<std::pair<int, int>> delta_pairs{
     std::make_pair( 1, -1), // NE
     std::make_pair( 1,  1), // SE
     std::make_pair(-1,  1), // SW
@@ -392,7 +407,8 @@ std::vector<square> get_possible_bishop_moves(
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
-      if (!is_valid_square_xy(new_x, new_y)) break;
+      if (!is_valid_square_xy(new_x, new_y)) { break;
+}
       const square there(new_x, new_y);
       if (is_piece_at(pieces, there)
         && get_piece_at(pieces, there).get_color() == focal_piece.get_color()
@@ -417,7 +433,7 @@ std::vector<square> get_possible_king_moves(
   const int x{focal_piece.get_current_square().get_x()};
   const int y{focal_piece.get_current_square().get_y()};
   const auto enemy_color{get_other_color(focal_piece.get_color())};
-  std::vector<std::pair<int, int>> xys{
+  const std::vector<std::pair<int, int>> xys{
     std::make_pair(x + 0, y - 1),
     std::make_pair(x + 1, y - 1),
     std::make_pair(x + 1, y - 0),
@@ -454,7 +470,7 @@ std::vector<square> get_possible_knight_moves(
   const int x{focal_piece.get_current_square().get_x()};
   const int y{focal_piece.get_current_square().get_y()};
   std::vector<square> moves;
-  std::vector<std::pair<int, int>> delta_pairs{
+  const std::vector<std::pair<int, int>> delta_pairs{
     std::make_pair( 1, -2), // 1 o'clock
     std::make_pair( 2, -1), // 2 o'clock
     std::make_pair( 2,  1), // 4 o'clock
@@ -470,7 +486,8 @@ std::vector<square> get_possible_knight_moves(
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
-      if (!is_valid_square_xy(new_x, new_y)) break;
+      if (!is_valid_square_xy(new_x, new_y)) { break;
+}
       const square there(new_x, new_y);
       if (is_piece_at(pieces, there)
         && get_piece_at(pieces, there).get_color() == focal_piece.get_color()
@@ -550,7 +567,8 @@ std::vector<square> get_possible_pawn_moves(
   for (const auto s: move_squares)
   {
     // Move until a piece
-    if (is_piece_at(pieces, s)) break;
+    if (is_piece_at(pieces, s)) { break;
+}
     valid_move_squares.push_back(s) ;
   }
 
@@ -570,7 +588,7 @@ std::vector<square> get_possible_queen_moves(
   const int y{focal_piece.get_current_square().get_y()};
 
   std::vector<square> moves;
-  std::vector<std::pair<int, int>> delta_pairs{
+  const std::vector<std::pair<int, int>> delta_pairs{
     std::make_pair( 0, -1), // N
     std::make_pair( 1, -1), // NE
     std::make_pair( 1,  0), // E
@@ -586,7 +604,8 @@ std::vector<square> get_possible_queen_moves(
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
-      if (!is_valid_square_xy(new_x, new_y)) break;
+      if (!is_valid_square_xy(new_x, new_y)) { break;
+}
       const square there(new_x, new_y);
       if (is_piece_at(pieces, there)
         && get_piece_at(pieces, there).get_color() == focal_piece.get_color()
@@ -613,7 +632,7 @@ std::vector<square> get_possible_rook_moves(
   const int y{focal_piece.get_current_square().get_y()};
 
   std::vector<square> moves;
-  std::vector<std::pair<int, int>> delta_pairs{
+  const std::vector<std::pair<int, int>> delta_pairs{
     std::make_pair( 0, -1), // N
     std::make_pair( 1,  0), // E
     std::make_pair( 0,  1), // S
@@ -625,7 +644,8 @@ std::vector<square> get_possible_rook_moves(
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
-      if (!is_valid_square_xy(new_x, new_y)) break;
+      if (!is_valid_square_xy(new_x, new_y)) { break;
+}
       const square there(new_x, new_y);
       if (is_piece_at(pieces, there)
         && get_piece_at(pieces, there).get_color() == focal_piece.get_color()
@@ -1038,8 +1058,10 @@ int get_total_pieces_value(
   int sum{0};
   for (const auto& p: pieces)
   {
-    if (p.get_color() != c) continue;
-    if (p.get_type() == piece_type::king) continue;
+    if (p.get_color() != c) { continue;
+}
+    if (p.get_type() == piece_type::king) { continue;
+}
     sum += get_piece_value(p.get_type());
   }
   return sum;
@@ -1097,7 +1119,8 @@ bool would_leave_king_under_attack(
 {
   assert(is_piece_at(pieces, from));
   const chess_color player_color{get_piece_at(pieces, from).get_color()};
-  if (!has_king(pieces, player_color)) return false;
+  if (!has_king(pieces, player_color)) { return false;
+}
 
   // The square of the piece that would be captured, if any
   const square capture_square{captured_square.value_or(to)};
@@ -1192,7 +1215,8 @@ bool is_piece_looking_at_square(
   assert(squares.size() >= 2); // includes start and end
 
   // They are adjacent
-  if (squares.size() == 2) return true;
+  if (squares.size() == 2) { return true;
+}
 
   // Only keep the middle
   squares.erase(squares.begin());
@@ -1200,7 +1224,8 @@ bool is_piece_looking_at_square(
   assert(!squares.empty());
   for (const auto s: squares)
   {
-    if (is_piece_at(pieces, s)) return false;
+    if (is_piece_at(pieces, s)) { return false;
+}
   }
   return true;
 }
@@ -1213,7 +1238,8 @@ bool is_square_attacked(
 {
   for (const auto& p: pieces)
   {
-    if (p.get_color() != attacker_color) continue;
+    if (p.get_color() != attacker_color) { continue;
+}
 
     if (p.get_current_square() == s)
     {
@@ -1236,7 +1262,8 @@ bool is_square_protected(
 {
   for (const auto& p: pieces)
   {
-    if (p.get_color() != c) continue;
+    if (p.get_color() != c) { continue;
+}
 
     if (p.get_current_square() == s)
     {
@@ -1359,14 +1386,14 @@ void test_pieces()
     // At the start, only knights can move, but they can move far
     {
       const auto pieces{get_standard_starting_pieces()};
-      assert(get_possible_moves(pieces, get_piece_at(pieces, square("a1"))).size() == 0);
+      assert(get_possible_moves(pieces, get_piece_at(pieces, square("a1"))).empty());
       assert(get_possible_moves(pieces, get_piece_at(pieces, square("b1"))).size() == 4);
-      assert(get_possible_moves(pieces, get_piece_at(pieces, square("c1"))).size() == 0);
-      assert(get_possible_moves(pieces, get_piece_at(pieces, square("d1"))).size() == 0);
-      assert(get_possible_moves(pieces, get_piece_at(pieces, square("e1"))).size() == 0);
-      assert(get_possible_moves(pieces, get_piece_at(pieces, square("f1"))).size() == 0);
+      assert(get_possible_moves(pieces, get_piece_at(pieces, square("c1"))).empty());
+      assert(get_possible_moves(pieces, get_piece_at(pieces, square("d1"))).empty());
+      assert(get_possible_moves(pieces, get_piece_at(pieces, square("e1"))).empty());
+      assert(get_possible_moves(pieces, get_piece_at(pieces, square("f1"))).empty());
       assert(get_possible_moves(pieces, get_piece_at(pieces, square("g1"))).size() == 4);
-      assert(get_possible_moves(pieces, get_piece_at(pieces, square("h1"))).size() == 0);
+      assert(get_possible_moves(pieces, get_piece_at(pieces, square("h1"))).empty());
       // pawns can move forward as much as they can
       assert(get_possible_moves(pieces, get_piece_at(pieces, square("a2"))).size() == 4);
       assert(get_possible_moves(pieces, get_piece_at(pieces, square("b2"))).size() == 4);
@@ -1795,7 +1822,8 @@ std::string to_board_str(
 {
   const auto strs{to_board_strs(pieces, options)};
   std::string s;
-  for (const auto& str: strs) s += str + '\n';
+  for (const auto& str: strs) { s += str + '\n';
+}
   assert(!s.empty());
   s.pop_back();
   return s;

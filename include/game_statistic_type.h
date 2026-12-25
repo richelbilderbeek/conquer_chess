@@ -18,11 +18,11 @@ std::vector<game_statistic_type> get_all_game_statistic_types() noexcept;
 
 /// Get the next controller type,
 /// i.e. when the player presses right
-game_statistic_type get_next(const game_statistic_type t) noexcept;
+game_statistic_type get_next(const game_statistic_type item) noexcept;
 
 /// Get the previous controller type,
 /// i.e. when the player presses left
-game_statistic_type get_previous(const game_statistic_type t) noexcept;
+game_statistic_type get_previous(const game_statistic_type item) noexcept;
 
 /// Test this class and its free functions
 void test_game_statistic_type();

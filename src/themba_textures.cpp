@@ -1,4 +1,7 @@
 #include "themba_textures.h"
+#include <SFML/Graphics/Texture.hpp>
+#include <stdexcept>
+#include <string>
 
 #ifndef LOGIC_ONLY
 
@@ -11,7 +14,7 @@ themba_textures::themba_textures()
     const std::string filename_str{get_filename(i)};
     const auto filename{
       std::string("resources/textures/themba/")
-      + filename_str.c_str()
+      + filename_str
     };
     if (!m_textures[i].loadFromFile(filename))
     {

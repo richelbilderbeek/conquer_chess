@@ -1,11 +1,18 @@
 #include "game_statistics.h"
 
+#include "chess_color.h"
 #include "game.h"
-#include "lobby_options.h"
-#include "pieces.h"
 #include "game_controller.h"
+#include "game_statistic_type.h"
+#include "lobby_options.h"
+#include "piece.h"
+#include "pieces.h"
+#include "side.h"
 
 #include <cassert>
+#include <map>
+#include <string>
+#include <vector>
 
 game_statistics::game_statistics(const game_controller& c)
 {
@@ -93,9 +100,11 @@ double get_f_active(
   int n_active{0};
   for (const auto& p: pieces)
   {
-    if (p.get_color() != c) continue;
+    if (p.get_color() != c) { continue;
+}
     ++n_total;
-    if (!p.get_actions().empty()) ++n_active;
+    if (!p.get_actions().empty()) { ++n_active;
+}
   }
   assert(n_total > 0);
   return static_cast<double>(n_active) / static_cast<double>(n_total);
@@ -111,9 +120,11 @@ double get_f_protected(
   int n_protected{0};
   for (const auto& p: pieces)
   {
-    if (p.get_color() != c) continue;
+    if (p.get_color() != c) { continue;
+}
     ++n_total;
-    if (is_square_protected(pieces, p.get_current_square(), c)) ++n_protected;
+    if (is_square_protected(pieces, p.get_current_square(), c)) { ++n_protected;
+}
   }
   assert(n_total > 0);
   return static_cast<double>(n_protected) / static_cast<double>(n_total);
@@ -136,7 +147,7 @@ void test_game_statistics()
 #ifndef NDEBUG
   // Calc relative
   {
-    game_controller c{
+    const game_controller c{
       game(get_pieces_bishop_and_knight_end_game()),
       lobby_options()
     };

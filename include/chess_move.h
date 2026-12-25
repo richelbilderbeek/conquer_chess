@@ -108,7 +108,7 @@ private:
 ///
 /// Even with, e.g., castling, it is the king at e1 that
 /// needed to be selected to do that move
-std::optional<square> get_from(const fen_string& s, const pgn_move_string& m);
+std::optional<square> get_from(const fen_string& g, const pgn_move_string& m);
 
 /// Get the square the bishop doing the move came from.
 square get_from_for_bishop(const fen_string& s, const pgn_move_string& m);

@@ -1,4 +1,5 @@
 #include "resource_loader.h"
+#include <string>
 
 #ifndef LOGIC_ONLY
 
@@ -40,7 +41,8 @@ bool resource_loader::is_done() const noexcept
 
 void resource_loader::process_next()
 {
-  if (is_done()) return;
+  if (is_done()) { return;
+}
   game_resources& resources{game_resources::get()};
 
   // The loading takes place when the number of resources in that

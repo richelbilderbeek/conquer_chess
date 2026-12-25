@@ -1,8 +1,12 @@
 #include "message.h"
+#include "chess_color.h"
+#include "message_type.h"
+#include "piece_type.h"
 
 #include <cassert>
 #include <iostream>
 #include <sstream>
+#include <vector>
 
 message::message(
   const message_type set,
@@ -29,7 +33,7 @@ std::vector<message> get_all_messages() noexcept
     {
       for (const auto pt: pts)
       {
-        v.push_back(message(mt, c, pt));
+        v.emplace_back(mt, c, pt);
       }
     }
   }

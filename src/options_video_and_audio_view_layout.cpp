@@ -1,8 +1,11 @@
 #include "options_video_and_audio_view_layout.h"
 
 #include "options_video_and_audio_view_item.h"
+#include "screen_rect.h"
+#include "side.h"
 #include <cassert>
 #include <cmath>
+#include <vector>
 
 options_video_and_audio_view_layout::options_video_and_audio_view_layout(
   const screen_rect& r,

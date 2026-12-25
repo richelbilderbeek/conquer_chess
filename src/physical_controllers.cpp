@@ -1,7 +1,12 @@
 #include "physical_controllers.h"
+#include "physical_controller.h"
+#include "physical_controller_type.h"
+#include "side.h"
 
 #include <algorithm>
 #include <cassert>
+#include <iterator>
+#include <vector>
 
 physical_controllers::physical_controllers(
   const std::vector<physical_controller> controllers

@@ -1,7 +1,10 @@
 #include "menu_view_layout.h"
+#include "menu_view_item.h"
+#include "screen_rect.h"
 
 #include <cassert>
 #include <cmath>
+#include <vector>
 
 menu_view_layout::menu_view_layout(
   const screen_rect& r,

@@ -1,9 +1,18 @@
 #include "sound_effects.h"
 
+#include "message.h"
+#include "message_type.h"
+#include "piece_type.h"
 #include "volume.h"
 
+#include <SFML/Audio/Sound.hpp>
+#include <SFML/Audio/SoundBuffer.hpp>
 #include <cassert>
 #include <functional>
+#include <stdexcept>
+#include <string>
+#include <tuple>
+#include <vector>
 
 #ifndef LOGIC_ONLY
 
@@ -15,7 +24,7 @@ sound_effects::sound_effects()
   {
     const auto filename{
       std::string("resources/sound_effects/")
-      + std::get<2>(p).c_str()
+      + std::get<2>(p)
     };
     if (!std::get<1>(p).get().loadFromFile(filename))
     {

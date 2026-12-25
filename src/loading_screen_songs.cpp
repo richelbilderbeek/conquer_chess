@@ -14,7 +14,7 @@ loading_screen_songs::loading_screen_songs()
 void test_loading_screen_songs()
 {
 #ifndef NDEBUG
-  loading_screen_songs s;
+  const loading_screen_songs s;
   assert(s.get_n_songs() == 1);
 #endif // NDEBUG
 }

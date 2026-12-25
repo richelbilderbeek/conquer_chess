@@ -1,11 +1,13 @@
 #include "game_coordinate.h"
 
+#include "chess_color.h"
 #include "helper.h"
 #include "square.h"
 
 #include <cassert>
 #include <cmath>
 #include <iostream>
+#include <random>
 #include <sstream>
 #include <string>
 
@@ -303,8 +305,10 @@ std::string to_str(const game_coordinate& c) noexcept
 {
   std::string x{std::to_string(c.get_x() + 0.05)};
   std::string y{std::to_string(c.get_y() + 0.05)};
-  if (x.size() > 3) x.resize(3);
-  if (y.size() > 3) y.resize(3);
+  if (x.size() > 3) { x.resize(3);
+}
+  if (y.size() > 3) { y.resize(3);
+}
   return
       "("
     + x

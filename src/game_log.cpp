@@ -1,10 +1,18 @@
 #include "game_log.h"
 
+#include "chess_color.h"
 #include "message.h"
+#include "message_type.h"
+#include "piece_type.h"
 
+#include <SFML/System/Sleep.hpp>
+#include <SFML/System/Time.hpp>
 #include <algorithm>
 #include <cassert>
+#include <iterator>
 #include <sstream>
+#include <string>
+#include <utility>
 
 game_log::game_log(const double display_time_secs)
   : m_display_time_secs{display_time_secs}
@@ -36,11 +44,13 @@ std::string game_log::get_last_messages(const chess_color color) const
   std::stringstream s;
   for (const auto& m: m_timed_messages)
   {
-    if (m.second.get_color() != color) continue;
+    if (m.second.get_color() != color) { continue;
+}
     s << m.second << '\n';
   }
   std::string t{s.str()};
-  if (t.empty()) return t;
+  if (t.empty()) { return t;
+}
   t.pop_back(); // Remove newline
   return t;
 }
@@ -51,31 +61,31 @@ void test_log()
   // log::log
   {
     const game_log l(0.00001);
-    assert(l.get_last_messages(chess_color::black) == "");
-    assert(l.get_last_messages(chess_color::white) == "");
+    assert(l.get_last_messages(chess_color::black).empty());
+    assert(l.get_last_messages(chess_color::white).empty());
   }
   // log::add_message
   {
     game_log l(0.001);
     l.add_message(message(message_type::select, chess_color::white, piece_type::pawn));
-    assert(l.get_last_messages(chess_color::black) == "");
-    assert(l.get_last_messages(chess_color::white) != "");
+    assert(l.get_last_messages(chess_color::black).empty());
+    assert(!l.get_last_messages(chess_color::white).empty());
   }
   // log::get_last_messages: messages expire
   {
     game_log l(0.001);
     l.add_message(message(message_type::select, chess_color::white, piece_type::pawn));
-    assert(l.get_last_messages(chess_color::black) == "");
-    assert(l.get_last_messages(chess_color::white) != "");
+    assert(l.get_last_messages(chess_color::black).empty());
+    assert(!l.get_last_messages(chess_color::white).empty());
     sf::sleep(sf::milliseconds(3));
     l.tick();
-    assert(l.get_last_messages(chess_color::white) == "");
+    assert(l.get_last_messages(chess_color::white).empty());
   }
   // get_last_log_messages
   {
     const game_log l(0.001);
-    assert(get_last_log_messages(l, chess_color::black) == "");
-    assert(get_last_log_messages(l, chess_color::white) == "");
+    assert(get_last_log_messages(l, chess_color::black).empty());
+    assert(get_last_log_messages(l, chess_color::white).empty());
   }
 #endif // NDEBUG
 }

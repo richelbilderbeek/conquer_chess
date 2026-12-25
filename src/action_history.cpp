@@ -1,21 +1,30 @@
 #include "action_history.h"
 
-#include "delta_t.h"
-#include "game_controller.h"
-#include "pgn_game_string.h"
+#include "castling_type.h"
+#include "chess_color.h"
 #include "chess_move.h"
+#include "delta_t.h"
+#include "fen_string.h"
+#include "game_controller.h"
+#include "in_game_time.h"
 #include "pgn_game_string.h"
 //#include "pieces.h"
 #include "game.h"
+#include "piece_action.h"
+#include "piece_action_type.h"
+#include "piece_type.h"
+#include "square.h"
 
 
 #include <algorithm>
 #include <cassert>
-#include <fstream>
 #include <iostream>
 #include <iterator>
+#include <optional>
 #include <regex>
 #include <sstream>
+#include <utility>
+#include <vector>
 
 action_history::action_history(
   const std::vector<std::pair<in_game_time, piece_action>>& timed_actions
@@ -35,7 +44,7 @@ action_history::action_history(
 
 void action_history::add_action(const in_game_time& in_game_time, const piece_action& action) noexcept
 {
-  m_timed_actions.push_back(std::make_pair(in_game_time, action));
+  m_timed_actions.emplace_back(in_game_time, action);
 }
 
 action_history create_action_history_from_game(const game& g)
@@ -148,7 +157,8 @@ std::vector<piece_action> collect_actions_in_timespan(
   for (const auto& p: history.get())
   {
     const in_game_time& t{p.first};
-    if (t >= from && t <= to) actions.push_back(p.second);
+    if (t >= from && t <= to) { actions.push_back(p.second);
+}
   }
   return actions;
 }
@@ -187,7 +197,8 @@ bool has_just_double_moved(
   };
   for (const piece_action a: actions)
   {
-    if (is_double_move(a)) return true;
+    if (is_double_move(a)) { return true;
+}
   }
   return false;
 }
@@ -224,7 +235,7 @@ action_history merge_action_histories(const std::vector<action_history> historie
   std::vector<std::pair<in_game_time, piece_action>> timed_actions;
   for (const auto& history: histories)
   {
-    const auto tas{history.get()};
+    const auto& tas{history.get()};
     std::copy(std::begin(tas), std::end(tas), std::back_inserter(timed_actions));
   }
   std::sort(
@@ -356,7 +367,8 @@ std::string to_str(const action_history& history) noexcept
     s << to_human_str(timed_action.first) << ": " << timed_action.second << '\n';
   }
   std::string t{s.str()};
-  if (!t.empty()) t.pop_back();
+  if (!t.empty()) { t.pop_back();
+}
   return t;
 }
 

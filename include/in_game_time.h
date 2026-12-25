@@ -16,7 +16,7 @@
 class in_game_time
 {
 public:
-  explicit in_game_time(const double in_game_time);
+  explicit in_game_time(const double dt);
 
   double get() const noexcept { return m_in_game_time; }
 
@@ -44,10 +44,10 @@ bool operator<=(const in_game_time& lhs, const in_game_time& rhs) noexcept;
 bool operator>(const in_game_time& lhs, const in_game_time& rhs) noexcept;
 bool operator>=(const in_game_time& lhs, const in_game_time& rhs) noexcept;
 
-in_game_time& operator+=(in_game_time& game_time, const delta_t& dt) noexcept;
-in_game_time operator+(const in_game_time& game_time, const delta_t& dt) noexcept;
-in_game_time operator-(const in_game_time& game_time, const delta_t& dt) noexcept;
-delta_t operator-(const in_game_time& lhs, const in_game_time& rhs) noexcept;
+in_game_time& operator+=(in_game_time& lhs, const delta_t& dt) noexcept;
+in_game_time operator+(const in_game_time& lhs, const delta_t& dt) noexcept;
+in_game_time operator-(const in_game_time& lhs, const delta_t& dt) noexcept;
+delta_t operator-(const in_game_time& lhs, const in_game_time& dt) noexcept;
 
 std::ostream& operator<<(std::ostream& os, const in_game_time& dt) noexcept;
 

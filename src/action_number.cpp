@@ -3,6 +3,7 @@
 #include <cassert>
 #include <iostream>
 #include <sstream>
+#include <vector>
 
 action_number::action_number(const int number)
   : m_number{number}
@@ -16,7 +17,7 @@ std::vector<action_number> get_all_action_numbers() noexcept
   v.reserve(4);
   for (int i{1}; i <= 4; ++i)
   {
-    v.push_back(action_number(i));
+    v.emplace_back(i);
   }
   assert(v.size() == 4);
   return v;

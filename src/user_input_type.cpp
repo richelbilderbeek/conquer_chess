@@ -3,8 +3,12 @@
 #include "magic_enum/magic_enum.hpp" // https://github.com/Neargye/magic_enum
 
 #include <algorithm>
+#include <cassert>
 #include <iostream>
 #include <iterator>
+#include <random>
+#include <string>
+#include <vector>
 
 user_input_type create_random_user_input_type(
   std::default_random_engine& rng_engine

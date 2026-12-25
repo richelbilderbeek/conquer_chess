@@ -1,4 +1,7 @@
 #include "game_statistics_widget_layout.h"
+#include "game_statistic_type.h"
+#include "screen_rect.h"
+#include "side.h"
 
 #include <cassert>
 

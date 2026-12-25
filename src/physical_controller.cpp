@@ -2,11 +2,22 @@
 
 #include "action_number.h"
 #include "game_view_layout.h"
+#include "key_bindings.h"
+#include "mouse_bindings.h"
+#include "physical_controller_type.h"
+#include "screen_coordinate.h"
 #include "sfml_helper.h"
+#include "side.h"
+#include "user_input.h"
 #include "user_inputs.h"
+#include <SFML/Window/Event.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <SFML/Window/Mouse.hpp>
 #include <cassert>
 #include <iostream>
 #include <sstream>
+#include <string>
+#include <vector>
 
 physical_controller::physical_controller(
   const physical_controller_type type,
@@ -210,9 +221,10 @@ user_inputs physical_controller::process_key_press(
   assert(event.is<sf::Event::KeyPressed>());
   std::vector<user_input> v;
   const auto actions_types{m_key_bindings.create_actions(event.getIf<sf::Event::KeyPressed>()->code)};
-  for (const auto t: actions_types)
+  v.reserve(actions_types.size());
+for (const auto t: actions_types)
   {
-     v.push_back(user_input(t, player_side));
+     v.emplace_back(t, player_side);
   }
   return v;
 }
@@ -507,17 +519,17 @@ void test_controller()
 
 bool operator==(const physical_controller& lhs, const physical_controller& rhs) noexcept
 {
-  if (lhs.get_type() != rhs.get_type()) return false;
+  if (lhs.get_type() != rhs.get_type()) { return false;
+}
 
   if (lhs.get_type() == physical_controller_type::keyboard)
   {
     return lhs.get_key_bindings() == rhs.get_key_bindings();
   }
-  else
-  {
-    assert(lhs.get_type() == physical_controller_type::mouse);
+  
+      assert(lhs.get_type() == physical_controller_type::mouse);
     return lhs.get_mouse_bindings() == rhs.get_mouse_bindings();
-  }
+ 
 }
 
 bool operator!=(const physical_controller& lhs, const physical_controller& rhs) noexcept

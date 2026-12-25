@@ -1,7 +1,9 @@
 #include "game_statistics_view_layout.h"
+#include "screen_rect.h"
 
 #include <cassert>
 #include <cmath>
+#include <vector>
 
 game_statistics_view_layout::game_statistics_view_layout(const screen_rect& r) : m_background{r}
 {

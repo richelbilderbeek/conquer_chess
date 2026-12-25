@@ -1,4 +1,10 @@
 #include "input_prompt_textures.h"
+#include <SFML/Graphics/Texture.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <SFML/Window/Mouse.hpp>
+#include <stdexcept>
+#include <string>
+#include <vector>
 
 #ifndef LOGIC_ONLY
 
@@ -91,7 +97,8 @@ std::vector<std::string> read_texture_names(const std::string& filename)
   {
     std::smatch match;
     std::regex_search(sentence, match, re);
-    if (match.empty()) continue;
+    if (match.empty()) { continue;
+}
     const std::string t{match[1]};
     assert(!t.empty());
     assert(t[0] != '\'');

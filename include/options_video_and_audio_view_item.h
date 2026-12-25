@@ -37,7 +37,7 @@ options_video_and_audio_view_item get_left_of(const options_video_and_audio_view
 /// i.e. the item when the user presses right
 options_video_and_audio_view_item get_right_of(const options_video_and_audio_view_item item) noexcept;
 
-std::string to_str(const options_video_and_audio_view_item item) noexcept;
+std::string to_str(const options_video_and_audio_view_item t) noexcept;
 
 /// Test this class and free functions
 void test_options_video_and_audio_view_item();

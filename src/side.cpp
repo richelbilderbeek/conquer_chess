@@ -2,7 +2,10 @@
 
 #include <cassert>
 #include <iostream>
+#include <random>
 #include <sstream>
+#include <string>
+#include <vector>
 
 side create_random_side(
   std::default_random_engine& rng_engine
@@ -31,7 +34,8 @@ std::vector<side> get_all_sides() noexcept
 
 side get_other_side(const side s) noexcept
 {
-  if (s == side::lhs) return side::rhs;
+  if (s == side::lhs) { return side::rhs;
+}
   assert(s == side::rhs);
   return side::lhs;
 }
@@ -73,7 +77,8 @@ void test_side()
 
 std::string to_str(const side& s) noexcept
 {
-  if (s == side::lhs) return "lhs";
+  if (s == side::lhs) { return "lhs";
+}
   assert(s == side::rhs);
   return "rhs";
 }

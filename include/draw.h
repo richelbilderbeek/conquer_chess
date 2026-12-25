@@ -169,7 +169,7 @@ void draw_controls_bar(const screen_rect& r);
 /// ```
 void draw_navigation_controls(
   const physical_controllers& pc,
-  const navigation_controls_layout& r,
+  const navigation_controls_layout& layout,
   const side p
 );
 

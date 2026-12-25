@@ -1,4 +1,9 @@
 #include "lobby_menu_textures.h"
+#include "chess_color.h"
+#include "race.h"
+#include <SFML/Graphics/Texture.hpp>
+#include <stdexcept>
+#include <string>
 
 #ifndef LOGIC_ONLY
 
@@ -14,7 +19,7 @@ lobby_menu_textures::lobby_menu_textures()
     const std::string filename_str{get_head_filename(r)};
     const auto filename{
       std::string("resources/textures/lobby_menu/")
-      + filename_str.c_str()
+      + filename_str
     };
     if (!m_heads[r].loadFromFile(filename))
     {
@@ -28,7 +33,7 @@ lobby_menu_textures::lobby_menu_textures()
     const std::string filename_str{get_color_filename(r)};
     const auto filename{
       std::string("resources/textures/lobby_menu/")
-      + filename_str.c_str()
+      + filename_str
     };
     if (!m_color[r].loadFromFile(filename))
     {
@@ -41,7 +46,7 @@ lobby_menu_textures::lobby_menu_textures()
   {
     const std::string filename_str{get_ready_filename(b)};
     const auto filename{std::string("resources/textures/lobby_menu/")
-      + filename_str.c_str()
+      + filename_str
     };
     if (!m_ready[b].loadFromFile(filename))
     {
@@ -87,7 +92,8 @@ std::string lobby_menu_textures::get_ready_filename(
   const bool is_ready
 ) const noexcept
 {
-  if (is_ready) return "ready_yes.jpg";
+  if (is_ready) { return "ready_yes.jpg";
+}
   return "ready_no.jpg";
 }
 

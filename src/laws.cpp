@@ -1,4 +1,5 @@
 #include "laws.h"
+#include "when_to_make_a_move_law.h"
 
 #include <cassert>
 

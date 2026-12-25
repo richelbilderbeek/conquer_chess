@@ -1,4 +1,8 @@
 #include "map_textures.h"
+#include "race.h"
+#include <SFML/Graphics/Texture.hpp>
+#include <stdexcept>
+#include <string>
 
 #ifndef LOGIC_ONLY
 

@@ -23,7 +23,7 @@ class replay
 {
 public:
   explicit replay(
-    const action_history& h = action_history(),
+    const action_history& r = action_history(),
     const game_controller& c = game_controller()
   );
 

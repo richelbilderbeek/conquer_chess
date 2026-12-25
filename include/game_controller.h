@@ -98,12 +98,12 @@ private:
   /// Apply a specific action type to a game
   void apply_action_type_attack_to_game(game& g, const side s);
   void apply_action_type_attack_en_passant_to_game(game& g, const side s);
-  void apply_action_type_castle_kingside_to_game(game& g, const side s);
-  void apply_action_type_castle_queenside_to_game(game& g, const side s);
-  void apply_action_type_move_to_game(game& g, const side s);
-  void apply_action_type_promote_to_game(game& g, const piece_type promote_to_type, const side s);
-  void apply_action_type_select_to_game(game& g, const side s);
-  void apply_action_type_unselect_to_game(game& g, const side s);
+  void apply_action_type_castle_kingside_to_game(game& g, const side player_side);
+  void apply_action_type_castle_queenside_to_game(game& g, const side player_side);
+  void apply_action_type_move_to_game(game& g, const side player_side);
+  void apply_action_type_promote_to_game(game& g, const piece_type promote_to_type, const side player_side);
+  void apply_action_type_select_to_game(game& g, const side player_side);
+  void apply_action_type_unselect_to_game(game& g, const side player_side);
 
   /// Check that the pieces that are selected (by m_selected_piece_id)
   /// actually exist in m_game

@@ -1,4 +1,5 @@
 #include "navigation_controls_layout.h"
+#include "screen_rect.h"
 
 #include <cassert>
 
@@ -35,7 +36,7 @@ void test_navigation_controls_layout()
       screen_coordinate(0, 0),
       screen_coordinate(3 * 64, 2 * 64)
     );
-    navigation_controls_layout layout(r);
+    const navigation_controls_layout layout(r);
     assert(r == layout.get_background());
   }
   // operator==
@@ -44,8 +45,8 @@ void test_navigation_controls_layout()
       screen_coordinate(0, 0),
       screen_coordinate(3 * 64, 2 * 64)
     );
-    navigation_controls_layout layout_1(r);
-    navigation_controls_layout layout_2(r);
+    const navigation_controls_layout layout_1(r);
+    const navigation_controls_layout layout_2(r);
     assert(layout_1 == layout_2);
   }
   // operator!=
@@ -58,8 +59,8 @@ void test_navigation_controls_layout()
       screen_coordinate(1 * 64, 1 * 64),
       screen_coordinate(4 * 64, 3 * 64)
     );
-    navigation_controls_layout layout_1(r1);
-    navigation_controls_layout layout_2(r2);
+    const navigation_controls_layout layout_1(r1);
+    const navigation_controls_layout layout_2(r2);
     assert(layout_1 != layout_2);
   }
 #endif // NDEBUG

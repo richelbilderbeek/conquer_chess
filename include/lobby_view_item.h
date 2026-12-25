@@ -13,8 +13,8 @@ enum class lobby_view_item
 
 std::vector<lobby_view_item> get_all_lobby_view_items() noexcept;
 
-lobby_view_item get_next(const lobby_view_item there);
-lobby_view_item get_previous(const lobby_view_item& there);
+lobby_view_item get_next(const lobby_view_item item);
+lobby_view_item get_previous(const lobby_view_item& item);
 
 void test_lobby_view_item();
 

@@ -1,4 +1,20 @@
 #include "main_window.h"
+#include "cc_cli_options.h"
+#include "delta_t.h"
+#include "game_speed.h"
+#include "program_state.h"
+#include "race.h"
+#include "replay.h"
+#include "side.h"
+#include <SFML/Graphics/Rect.hpp>
+#include <SFML/Graphics/View.hpp>
+#include <SFML/System/Vector2.hpp>
+#include <SFML/Window/Event.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <algorithm>
+#include <iterator>
+#include <memory>
+#include <string>
 
 #ifndef LOGIC_ONLY
 
@@ -92,7 +108,8 @@ void main_window::exec()
   {
     // Process user input and play game until instructed to exit
     const bool must_quit{process_events()};
-    if (must_quit) return;
+    if (must_quit) { return;
+}
 
     // Go to the next state
     tick();
@@ -108,7 +125,8 @@ bool main_window::process_events()
   while (std::optional<sf::Event> event = get_render_window().pollEvent())
   {
     const bool stop_program{process_event(*event)};
-    if (stop_program == true) return true;
+    if (stop_program) { return true;
+}
   }
   return false; // Do not close the window :-)
 }
@@ -123,7 +141,7 @@ bool main_window::process_event(sf::Event& event)
   }
   if (event.is<sf::Event::KeyPressed>())
   {
-    sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
+    const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::F3)
     {
       m_game_options.set_show_debug_info(
@@ -145,7 +163,7 @@ void main_window::process_resize_event(sf::Event& event)
 
   // From https://www.sfml-dev.org/tutorials/2.2/graphics-view.php#showing-more-when-the-window-is-resized
   const sf::FloatRect visible_area(
-    {0.0f, 0.0f},
+    {0.0F, 0.0F},
     sf::Vector2f(event.getIf<sf::Event::Resized>()->size)
   );
   get_render_window().setView(sf::View(visible_area));
@@ -165,14 +183,14 @@ void main_window::set_new_state(const program_state s)
     // Get the replay of a played game
     if (m_program_state == program_state::game)
     {
-      const auto p{dynamic_cast<game_view*>(m_views[program_state::game].get())};
+      auto *const p{dynamic_cast<game_view*>(m_views[program_state::game].get())};
       assert(p);
       m_replay = p->get_replay();
     }
     // Get the lobby options
     else if (m_program_state == program_state::lobby)
     {
-      const auto p{dynamic_cast<lobby_view*>(m_views[program_state::lobby].get())};
+      auto *const p{dynamic_cast<lobby_view*>(m_views[program_state::lobby].get())};
       assert(p);
       if (p->has_accepted())
       {
@@ -185,7 +203,7 @@ void main_window::set_new_state(const program_state s)
     }
     else if (m_program_state == program_state::option_controls)
     {
-      const auto p{dynamic_cast<options_controls_view*>(m_views[program_state::option_controls].get())};
+      auto *const p{dynamic_cast<options_controls_view*>(m_views[program_state::option_controls].get())};
       assert(p);
       if (p->has_accepted())
       {
@@ -194,7 +212,7 @@ void main_window::set_new_state(const program_state s)
     }
     else if (m_program_state == program_state::option_laws)
     {
-      const auto p{dynamic_cast<options_laws_view*>(m_views[program_state::option_laws].get())};
+      auto *const p{dynamic_cast<options_laws_view*>(m_views[program_state::option_laws].get())};
       assert(p);
       if (p->has_accepted())
       {
@@ -203,7 +221,7 @@ void main_window::set_new_state(const program_state s)
     }
     else if (m_program_state == program_state::option_video_and_audio)
     {
-      const auto p{dynamic_cast<option_video_and_audio_view*>(m_views[program_state::option_video_and_audio].get())};
+      auto *const p{dynamic_cast<option_video_and_audio_view*>(m_views[program_state::option_video_and_audio].get())};
       assert(p);
       if (p->has_accepted())
       {
@@ -225,7 +243,7 @@ void main_window::set_new_state(const program_state s)
     // Re-/set the game options
     if (s == program_state::game)
     {
-      const auto p{dynamic_cast<game_view*>(m_views[program_state::game].get())};
+      auto *const p{dynamic_cast<game_view*>(m_views[program_state::game].get())};
       assert(p);
       p->set_game_options(m_game_options);
       p->set_lobby_options(m_lobby_options);
@@ -234,26 +252,26 @@ void main_window::set_new_state(const program_state s)
     // Re-/set the game options
     else if (s == program_state::option_controls)
     {
-      const auto p{dynamic_cast<options_controls_view*>(m_views[program_state::option_controls].get())};
+      auto *const p{dynamic_cast<options_controls_view*>(m_views[program_state::option_controls].get())};
       assert(p);
       p->set_game_options(m_game_options);
     }
     else if (s == program_state::option_laws)
     {
-      const auto p{dynamic_cast<options_laws_view*>(m_views[program_state::option_laws].get())};
+      auto *const p{dynamic_cast<options_laws_view*>(m_views[program_state::option_laws].get())};
       assert(p);
       p->set_game_options(m_game_options);
     }
     else if (s == program_state::option_video_and_audio)
     {
-      const auto p{dynamic_cast<option_video_and_audio_view*>(m_views[program_state::option_video_and_audio].get())};
+      auto *const p{dynamic_cast<option_video_and_audio_view*>(m_views[program_state::option_video_and_audio].get())};
       assert(p);
       p->set_game_options(m_game_options);
     }
     // Set the replay of the last game
     else if (s == program_state::replay)
     {
-      const auto p{dynamic_cast<replay_view*>(m_views[program_state::replay].get())};
+      auto *const p{dynamic_cast<replay_view*>(m_views[program_state::replay].get())};
       assert(p);
       p->set_replay(m_replay);
     }
@@ -311,8 +329,8 @@ void test_main_window()
 {
   #ifndef NDEBUG
   {
-    cc_cli_options options;
-    main_window w(options);
+    const cc_cli_options options;
+    const main_window w(options);
     assert(w.get_program_state() == program_state::loading);
   }
 

@@ -1,7 +1,11 @@
 #include "in_game_controls_layout.h"
+#include "action_number.h"
+#include "screen_rect.h"
 
 #include <cassert>
+#include <ostream>
 #include <sstream>
+#include <string>
 
 in_game_controls_layout::in_game_controls_layout(const screen_rect& r)
   : m_background{r}

@@ -15,7 +15,7 @@ piece_id::piece_id()
 
 piece_id create_new_id() noexcept
 {
-  return piece_id();
+  return {};
 }
 
 void test_id()

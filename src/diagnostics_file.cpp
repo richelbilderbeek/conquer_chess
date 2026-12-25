@@ -6,12 +6,12 @@
 #include <cassert>
 #include <chrono>
 #include <cstdio>
-#include <iterator>
-#include <string>
+#include <ctime>
 #include <fstream>
 #include <ios>
+#include <iterator>
+#include <string>
 
-#include <SFML/Config.hpp>
 
 diagnostics_file::diagnostics_file(
   const std::string filename

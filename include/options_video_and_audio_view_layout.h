@@ -57,7 +57,7 @@ class options_video_and_audio_view_layout
 public:
   explicit options_video_and_audio_view_layout(
     const screen_rect& r = get_default_screen_rect(),
-    const int margin_width = get_default_margin_width()
+    const int margin_size = get_default_margin_width()
   );
 
   const screen_rect& get_background() const noexcept { return m_background; }

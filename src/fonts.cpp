@@ -1,12 +1,14 @@
 #include "fonts.h"
 
+#include <SFML/Graphics/Font.hpp>
 #include <SFML/System/Err.hpp>
 
 #include <cassert>
-#include <sstream>
 #include <filesystem>
 #include <functional>
+#include <sstream>
 #include <stdexcept>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -50,7 +52,7 @@ void test_fonts()
     sf::Font font;
     bool has_thrown{false};
     // SFML writes an error: hide it, as the game runs without warnings (R2.6)
-    std::stringstream sfml_error;
+    const std::stringstream sfml_error;
     auto * const old_buf{sf::err().rdbuf(sfml_error.rdbuf())};
     try
     {

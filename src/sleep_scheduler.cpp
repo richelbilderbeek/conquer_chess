@@ -1,5 +1,7 @@
 #include "sleep_scheduler.h"
 
+#include <SFML/System/Sleep.hpp>
+#include <SFML/System/Time.hpp>
 #include <cassert>
 
 void sleep_scheduler::set_target_fps(double fps)

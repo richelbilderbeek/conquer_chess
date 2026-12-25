@@ -1,17 +1,29 @@
 #include "draw.h"
+#include "chess_color.h"
+#include "game_speed.h"
+#include "options_controls_item.h"
+#include "options_laws_item.h"
+#include "options_video_and_audio_item.h"
+#include "physical_controller_type.h"
+#include "screen_rect.h"
+#include "side.h"
+#include "starting_position_type.h"
+#include "volume.h"
+#include "when_to_make_a_move_law.h"
+#include <SFML/Graphics/Text.hpp>
+#include <SFML/System/String.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <SFML/Window/Mouse.hpp>
+#include <vector>
 
 #ifndef LOGIC_ONLY
 
-#include "board_layout.h"
 //#include "game_coordinate.h"
-#include "game_options.h"
-#include "square_layout.h"
 #include "game_resources.h"
+#include "navigation_controls_layout.h"
 #include "physical_controllers.h"
-#include "piece.h"
 #include "render_window.h"
 #include "sfml_helper.h"
-#include "navigation_controls_layout.h"
 
 #include <SFML/Graphics/RectangleShape.hpp>
 

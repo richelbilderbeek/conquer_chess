@@ -27,7 +27,7 @@ void test_message_type();
 
 std::string to_str(const message_type t) noexcept;
 
-std::string to_str(const std::vector<message_type>& v) noexcept;
+std::string to_str(const std::vector<message_type>& message_types) noexcept;
 
 std::ostream& operator<<(std::ostream& os, const message_type t) noexcept;
 

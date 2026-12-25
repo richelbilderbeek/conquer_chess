@@ -3,6 +3,7 @@
 #include <cassert>
 #include <iostream>
 #include <sstream>
+#include <vector>
 
 std::vector<piece_type> get_all_piece_types() noexcept
 {

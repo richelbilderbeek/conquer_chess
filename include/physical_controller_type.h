@@ -23,7 +23,7 @@ std::vector<physical_controller_type> get_all_physical_controller_types() noexce
 
 /// Get the next controller type,
 /// i.e. when the player presses right
-physical_controller_type get_next(const physical_controller_type t) noexcept;
+physical_controller_type get_next(const physical_controller_type item) noexcept;
 
 /// Get the physical controller type
 // TODO: remove this, a game controller has nothing to do with a physical
@@ -35,7 +35,7 @@ physical_controller_type get_physical_controller_type(
 
 /// Get the previous controller type,
 /// i.e. when the player presses left
-physical_controller_type get_previous(const physical_controller_type t) noexcept;
+physical_controller_type get_previous(const physical_controller_type item) noexcept;
 
 /// Test this class and its free functions
 void test_physical_controller_type();

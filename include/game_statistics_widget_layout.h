@@ -40,7 +40,7 @@ class game_statistics_widget_layout
 {
 public:
 
-  game_statistics_widget_layout(const screen_rect& square_rect = screen_rect(screen_coordinate(0, 0), screen_coordinate(8, 4)));
+  game_statistics_widget_layout(const screen_rect& r = screen_rect(screen_coordinate(0, 0), screen_coordinate(8, 4)));
 
   const screen_rect& get_background() const noexcept { return m_background; }
 

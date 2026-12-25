@@ -1,13 +1,15 @@
 #include "game_statistics_output_file.h"
 
-#include "game.h"
 #include "game_controller.h"
 #include "game_statistics.h"
 #include "helper.h"
 
 #include <cassert>
-#include <fstream>
 #include <filesystem>
+#include <fstream>
+#include <ios>
+#include <string>
+#include <vector>
 
 game_statistics_output_file::game_statistics_output_file(const std::string& filename)
   : m_filename{filename}

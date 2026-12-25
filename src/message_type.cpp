@@ -5,6 +5,7 @@
 #include <iostream>
 #include <iterator>
 #include <sstream>
+#include <vector>
 
 #include "magic_enum/magic_enum.hpp" // https://github.com/Neargye/magic_enum
 
@@ -55,7 +56,8 @@ std::string to_str(const std::vector<message_type>& message_types) noexcept
     s << message_type << '\n';
   }
   std::string t{s.str()};
-  if (t.empty()) return t;
+  if (t.empty()) { return t;
+}
   t.pop_back();
   return t;
 }

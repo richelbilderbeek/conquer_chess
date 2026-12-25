@@ -1,4 +1,8 @@
 #include "options_controls_textures.h"
+#include "options_controls_item.h"
+#include <SFML/Graphics/Texture.hpp>
+#include <stdexcept>
+#include <string>
 
 #ifndef LOGIC_ONLY
 
@@ -14,7 +18,7 @@ options_controls_textures::options_controls_textures()
     const std::string filename_str{get_filename(r)};
     const auto filename{
       std::string("resources/textures/options_menu/")
-      + filename_str.c_str()
+      + filename_str
     };
     if (!m_textures[r].loadFromFile(filename))
     {

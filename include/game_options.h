@@ -151,7 +151,7 @@ double get_music_volume_as_percentage(const game_options& g) noexcept;
 const volume& get_sound_effects_volume(const game_options& g) noexcept;
 
 /// Get the starting position
-starting_position_type get_starting_position(const game_options& g) noexcept;
+starting_position_type get_starting_position(const game_options& options) noexcept;
 
 /// Increase the game speed
 void increase_game_speed(game_options& g) noexcept;

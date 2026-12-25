@@ -37,7 +37,7 @@ options_controls_view_item get_left_of(const options_controls_view_item item) no
 /// i.e. the item when the user presses right
 options_controls_view_item get_right_of(const options_controls_view_item item) noexcept;
 
-std::string to_str(const options_controls_view_item item) noexcept;
+std::string to_str(const options_controls_view_item t) noexcept;
 
 /// Test this class and free functions
 void test_options_controls_view_item();

@@ -5,8 +5,9 @@
 #include <algorithm>
 #include <cassert>
 #include <iostream>
-#include <sstream>
 #include <iterator>
+#include <sstream>
+#include <vector>
 
 std::vector<options_laws_item> get_all_options_laws_items() noexcept
 {

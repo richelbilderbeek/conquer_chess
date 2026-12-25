@@ -1,9 +1,13 @@
 #include "screen_rect.h"
+#include "screen_coordinate.h"
+#include "side.h"
 
 #include <cassert>
 #include <cmath>
 #include <iostream>
 #include <sstream>
+#include <stdexcept>
+#include <string>
 
 screen_rect::screen_rect(
   const screen_coordinate& top_left,

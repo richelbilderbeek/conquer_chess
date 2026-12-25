@@ -1,4 +1,10 @@
 #include "textures.h"
+#include "chess_color.h"
+#include <SFML/Graphics/Texture.hpp>
+#include <stdexcept>
+#include <string>
+#include <utility>
+#include <vector>
 
 #ifndef LOGIC_ONLY
 
@@ -18,7 +24,7 @@ textures::textures()
   {
     const std::string& filename{
       std::string("resources/textures/")
-      + p.second.c_str()
+      + p.second
     };
     assert(std::filesystem::exists(filename));
     if (!p.first.get().loadFromFile(filename))

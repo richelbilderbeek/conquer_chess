@@ -1,8 +1,15 @@
 #include "pgn_move_string.h"
+#include "chess_color.h"
+#include "piece_type.h"
+#include "square.h"
 
 #include <cassert>
-#include <sstream>
+#include <optional>
+#include <ostream>
 #include <regex>
+#include <sstream>
+#include <string>
+#include <vector>
 
 pgn_move_string::pgn_move_string(const std::string& pgn_str)
   : m_pgn_str{pgn_str}
@@ -12,7 +19,8 @@ pgn_move_string::pgn_move_string(const std::string& pgn_str)
 
 std::optional<piece_type> get_piece_type(const pgn_move_string& s)
 {
-  if (!get_square(s).has_value()) return {};
+  if (!get_square(s).has_value()) { return {};
+}
 
   // Needs to start with a captital,
   // else 'e8=Q' gets interpreted as a queen move
@@ -33,7 +41,8 @@ std::optional<piece_type> get_promotion_type(const pgn_move_string& s)
   const std::regex e("=[BKNQR]");
   std::smatch m;
   const bool is_there{std::regex_search(s.get(), m, e)};
-  if (!is_there) return {};
+  if (!is_there) { return {};
+}
   assert(!m.str().empty());
   assert(m.str().size() == 2);
   assert(m.str()[0] == '=');
@@ -60,8 +69,10 @@ std::optional<square> get_to(const pgn_move_string& pgn_str)
 std::vector<chess_color> get_winner(const pgn_move_string& s)
 {
   assert(std::regex_match(s.get(), std::regex("^(0-1)|1-0|(1/2-1/2)$")));
-  if (s.get() == "1-0") return {  chess_color::white };
-  if (s.get() == "0-1") return {  chess_color::black };
+  if (s.get() == "1-0") { return {  chess_color::white };
+}
+  if (s.get() == "0-1") { return {  chess_color::black };
+}
   assert(s.get() == "1/2-1/2");
   return { chess_color::white, chess_color::black };
 }

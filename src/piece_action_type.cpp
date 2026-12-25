@@ -6,6 +6,8 @@
 #include <iostream>
 #include <iterator>
 #include <sstream>
+#include <string>
+#include <vector>
 
 #include "magic_enum/magic_enum.hpp" // https://github.com/Neargye/magic_enum
 

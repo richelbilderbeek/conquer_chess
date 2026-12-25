@@ -283,7 +283,7 @@ game_coordinate to_coordinat(const square& s) noexcept;
 
 // a1 == (0.5, 0.5)
 // b1 == (0.5, 1.5)
-game_coordinate to_coordinat(const std::string& notation) noexcept;
+game_coordinate to_coordinat(const std::string& pos) noexcept;
 
 
 /// Convert a square to a rectangle

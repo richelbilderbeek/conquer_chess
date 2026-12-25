@@ -1,4 +1,7 @@
 #include "lobby_options.h"
+#include "chess_color.h"
+#include "race.h"
+#include "side.h"
 
 #include <cassert>
 #include <iostream>
@@ -23,7 +26,8 @@ chess_color lobby_options::get_color(const side player_side) const noexcept
 
 race lobby_options::get_race(const chess_color player_color) const noexcept
 {
-  if (get_color(side::lhs) == player_color) return get_race(side::lhs);
+  if (get_color(side::lhs) == player_color) { return get_race(side::lhs);
+}
   assert(get_color(side::rhs) == player_color);
   return get_race(side::rhs);
 }
@@ -35,7 +39,8 @@ race lobby_options::get_race(const side player_side) const noexcept
 
 side lobby_options::get_side(const chess_color player_color) const noexcept
 {
-  if (get_color(side::lhs) == player_color) return side::lhs;
+  if (get_color(side::lhs) == player_color) { return side::lhs;
+}
   assert(get_color(side::rhs) == player_color);
   return side::rhs;
 }
@@ -137,13 +142,13 @@ void test_lobby_options()
   }
   // ::get_color
   {
-    lobby_options options;
+    const lobby_options options;
     assert(options.get_color(side::lhs) == chess_color::white);
     assert(options.get_color(side::rhs) == chess_color::black);
   }
   // get_race_of_color
   {
-    lobby_options options;
+    const lobby_options options;
     assert(options.get_color(side::lhs) == chess_color::white);
     assert(options.get_color(side::rhs) == chess_color::black);
     assert(options.get_race(chess_color::white) == options.get_race(side::lhs));
@@ -153,7 +158,7 @@ void test_lobby_options()
   }
   // operator<<
   {
-    lobby_options options;
+    const lobby_options options;
     std::stringstream s;
     s << options;
     assert(!s.str().empty());

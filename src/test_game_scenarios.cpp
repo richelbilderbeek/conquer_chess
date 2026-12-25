@@ -1,3 +1,4 @@
+#include "chess_color.h"
 #include "test_game.h"
 
 #include "game.h"

@@ -1,11 +1,16 @@
 #include "user_input.h"
 
 #include "game_coordinate.h"
+#include "physical_controller_type.h"
+#include "side.h"
+#include "user_input_type.h"
 
 #include <cassert>
 #include <iostream>
-#include <sstream>
 #include <map>
+#include <optional>
+#include <random>
+#include <sstream>
 
 user_input::user_input(
   const user_input_type type,
@@ -132,10 +137,9 @@ user_input get_user_input_to_do_action_1(
   {
     return create_press_action_1(player_side);
   }
-  else
-  {
-    return create_press_lmb_action(player_side);
-  }
+  
+      return create_press_lmb_action(player_side);
+ 
 }
 
 user_input get_user_input_to_select(
@@ -147,11 +151,10 @@ user_input get_user_input_to_select(
   {
     return create_press_action_1(player_side);
   }
-  else
-  {
-    assert(t == physical_controller_type::mouse);
+  
+      assert(t == physical_controller_type::mouse);
     return create_press_lmb_action(player_side);
-  }
+ 
 }
 
 void test_user_input()
@@ -184,10 +187,11 @@ void test_user_input()
   // create_random_user_input, create a user_input that needs a coordinate
   {
     std::default_random_engine rng_engine;
-    while (1)
+    while (true)
     {
       const auto i{create_random_user_input(rng_engine)};
-      if (i.get_user_input_type() == user_input_type::mouse_move) break;
+      if (i.get_user_input_type() == user_input_type::mouse_move) { break;
+}
     }
   }
   // create_useful_random_user_input
@@ -211,7 +215,8 @@ void test_user_input()
         && tally[user_input_type::press_down]
         && tally[user_input_type::press_left]
         && tally[user_input_type::press_action_1]
-      ) break;
+      ) { break;
+}
     }
     assert(i < 1000);
   }

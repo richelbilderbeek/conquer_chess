@@ -1,16 +1,23 @@
 #include "square.h"
 
+#include "castling_type.h"
+#include "chess_color.h"
 #include "game_coordinate.h"
 #include "game_rect.h"
 #include "helper.h"
+#include "piece_action_type.h"
 
 #include <algorithm>
 #include <cassert>
 #include <cmath>
 #include <iostream>
 #include <iterator>
+#include <random>
 #include <regex>
 #include <sstream>
+#include <string>
+#include <utility>
+#include <vector>
 
 square::square(const std::string& pos)
 {
@@ -37,21 +44,22 @@ square::square(const int x, const int y)
 
 bool are_adjacent(const square& a, const square& b) noexcept
 {
-  return std::abs(static_cast<int>(a.get_x() - b.get_x())) <= 1
-    && std::abs(static_cast<int>(a.get_y() - b.get_y())) <= 1
+  return std::abs((a.get_x() - b.get_x())) <= 1
+    && std::abs((a.get_y() - b.get_y())) <= 1
   ;
 }
 bool are_adjacent_for_knight(const square& a, const square& b) noexcept
 {
-  const int dx{std::abs(static_cast<int>(a.get_x() - b.get_x()))};
-  const int dy{std::abs(static_cast<int>(a.get_y() - b.get_y()))};
+  const int dx{std::abs((a.get_x() - b.get_x()))};
+  const int dy{std::abs((a.get_y() - b.get_y()))};
   return (dx == 2 && dy == 1) || (dx == 1 && dy == 2);
 }
 
 bool are_all_unique(std::vector<square> squares)
 {
   assert(!squares.empty());
-  if (squares.size() == 1) return true;
+  if (squares.size() == 1) { return true;
+}
   std::sort(std::begin(squares), std::end(squares));
   return std::unique(std::begin(squares), std::end(squares))
     == std::end(squares)
@@ -62,7 +70,8 @@ bool are_at_knights_jump_distance(const square& a, const square& b) noexcept
 {
   const int dx{std::abs(a.get_x() - b.get_x())};
   const int dy{std::abs(a.get_y() - b.get_y())};
-  if (dx > 2 || dy > 2) return false;
+  if (dx > 2 || dy > 2) { return false;
+}
   return dx == dy * 2 || dy == dx * 2;
 }
 
@@ -75,8 +84,10 @@ bool are_en_passant_capture_squares(
   const int en_passant_rank_of_attacker {
     player_color == chess_color::black ? 4 : 5
   };
-  if (en_passant_rank_of_attacker != get_rank(attacker_square)) return false;
-  if (!is_forward(player_color, attacker_square, target_square)) return false;
+  if (en_passant_rank_of_attacker != get_rank(attacker_square)) { return false;
+}
+  if (!is_forward(player_color, attacker_square, target_square)) { return false;
+}
   return are_on_adjacent_diagonal(attacker_square, target_square);
 
 }
@@ -84,7 +95,7 @@ bool are_en_passant_capture_squares(
 bool are_on_adjacent_diagonal(const square& a, const square& b) noexcept
 {
   return are_on_same_diagonal(a, b)
-    && std::abs(static_cast<int>(a.get_x() - b.get_x())) == 1
+    && std::abs((a.get_x() - b.get_x())) == 1
   ;
 }
 
@@ -141,7 +152,7 @@ std::vector<std::vector<square>> collect_all_bishop_target_squares(const square&
       const int new_y{y + (delta_pair.second * distance)};
       if (is_valid_square_xy(new_x, new_y))
       {
-        targets.push_back(square(new_x, new_y));
+        targets.emplace_back(new_x, new_y);
       }
     }
     targetses.push_back(targets);
@@ -152,7 +163,7 @@ std::vector<std::vector<square>> collect_all_bishop_target_squares(const square&
 std::vector<square> collect_all_king_target_squares(const square& s) noexcept
 {
   std::vector<square> targets;
-  std::vector<std::pair<int, int>> delta_pairs{
+  const std::vector<std::pair<int, int>> delta_pairs{
     std::make_pair( 0, -1), // N
     std::make_pair( 1, -1), // NE
     std::make_pair( 1,  0), // E
@@ -168,7 +179,7 @@ std::vector<square> collect_all_king_target_squares(const square& s) noexcept
     const int y{s.get_y() + delta_pair.second};
     if (is_valid_square_xy(x, y))
     {
-      targets.push_back(square(x, y));
+      targets.emplace_back(x, y);
     }
   }
   assert(!targets.empty());
@@ -202,7 +213,7 @@ std::vector<square> collect_all_knight_target_squares(const square& s) noexcept
     const int y{s.get_y() + delta_pair.second};
     if (is_valid_square_xy(x, y))
     {
-      targets.push_back(square(x, y));
+      targets.emplace_back(x, y);
     }
   }
   assert(!targets.empty());
@@ -241,7 +252,7 @@ std::vector<std::vector<square>> collect_all_queen_target_squares(const square& 
       const int new_y{y + (delta_pair.second * distance)};
       if (is_valid_square_xy(new_x, new_y))
       {
-        targets.push_back(square(new_x, new_y));
+        targets.emplace_back(new_x, new_y);
       }
     }
     targetses.push_back(targets);
@@ -277,7 +288,7 @@ std::vector<std::vector<square>> collect_all_rook_target_squares(const square& s
       const int new_y{y + (delta_pair.second * distance)};
       if (is_valid_square_xy(new_x, new_y))
       {
-        targets.push_back(square(new_x, new_y));
+        targets.emplace_back(new_x, new_y);
       }
     }
     targetses.push_back(targets);
@@ -340,7 +351,8 @@ square get_behind(
 
 square get_initial_king_square(const chess_color player_color) noexcept
 {
-  if (player_color == chess_color::white) return square("e1");
+  if (player_color == chess_color::white) { return square("e1");
+}
   assert(player_color == chess_color::black);
   return square("e8");
 }
@@ -432,7 +444,7 @@ std::vector<square> get_intermediate_squares(
     squares.reserve(ys.size());
     for (int i{0}; i != n; ++i)
     {
-      squares.push_back(square(xs[i], ys[i]));
+      squares.emplace_back(xs[i], ys[i]);
     }
   }
   else
@@ -451,7 +463,7 @@ std::vector<square> get_intermediate_squares(
     squares.reserve(ys.size());
     for (int i{0}; i != n; ++i)
     {
-      squares.push_back(square(xs[i], ys[i]));
+      squares.emplace_back(xs[i], ys[i]);
     }
   }
   assert(squares.size() >= 2);
@@ -835,7 +847,8 @@ void test_square()
 
 chess_color to_color(const square& s) noexcept
 {
-  if ((s.get_x() + s.get_y()) % 2 == 0) return chess_color::black;
+  if ((s.get_x() + s.get_y()) % 2 == 0) { return chess_color::black;
+}
   return chess_color::white;
 }
 
@@ -904,7 +917,8 @@ std::string to_str(const square& s) noexcept
 
 std::string to_str(const std::vector<square>& squares) noexcept
 {
-  if (squares.empty()) return "";
+  if (squares.empty()) { return "";
+}
   std::stringstream s;
   std::transform(
     std::begin(squares),
@@ -932,8 +946,10 @@ bool operator!=(const square& lhs, const square& rhs) noexcept
 
 bool operator<(const square& lhs, const square& rhs) noexcept
 {
-  if (lhs.get_x() < rhs.get_x()) return true;
-  if (lhs.get_x() > rhs.get_x()) return false;
+  if (lhs.get_x() < rhs.get_x()) { return true;
+}
+  if (lhs.get_x() > rhs.get_x()) { return false;
+}
   return lhs.get_y() < rhs.get_y();
 }
 

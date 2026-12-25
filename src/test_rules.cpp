@@ -1,10 +1,26 @@
 #include "test_rules.h"
 
+#include "chess_color.h"
+#include "delta_t.h"
+#include "fen_string.h"
+#include "game.h"
 #include "game_controller.h"
 #include "lobby_options.h"
+#include "piece.h"
+#include "piece_action_type.h"
+#include "piece_type.h"
+#include "pieces.h"
+#include "race.h"
+#include "side.h"
+#include "square.h"
+#include "starting_position_type.h"
+#include "user_input.h"
+#include "user_inputs.h"
 
 #include <cassert>
 #include <cmath>
+#include <map>
+#include <vector>
 
 #ifndef NDEBUG // no tests in release
 
@@ -127,7 +143,8 @@ void test_rule_1_2_cc()
       piece(white, piece_type::pawn, square("b2"), race::kingdom),
       piece(black, piece_type::king, square("e8"))
     };
-    if (is_protected) pieces.push_back(piece(white, piece_type::rook, square("b1"), race::kingdom));
+    if (is_protected) { pieces.emplace_back(white, piece_type::rook, square("b1"), race::kingdom);
+}
     game g(pieces);
     get_piece_at(g, "b2").receive_damage(0.5);
     g.tick(delta_t(0.5));
@@ -143,7 +160,8 @@ void test_rule_1_2_cc()
       piece(black, piece_type::king, square("e8")),
       piece(black, piece_type::rook, square("a8"))
     };
-    if (is_protected) pieces.push_back(piece(white, piece_type::rook, square("b1"), race::spawn));
+    if (is_protected) { pieces.emplace_back(white, piece_type::rook, square("b1"), race::spawn);
+}
     game g(pieces);
     get_piece_at(g, "a1").add_action(
       piece_action(white, piece_type::rook, piece_action_type::attack, square("a1"), square("a8"))
@@ -267,7 +285,7 @@ void test_rule_1_5()
 
   // Position without checkmate possible
   {
-    game_controller c{
+    const game_controller c{
       game(create_game_from_fen_string(fen_string("4k3/8/8/8/8/8/8/4K3 w - - 0 1")))
     };
     assert(!has_winner(c));
@@ -276,7 +294,7 @@ void test_rule_1_5()
   }
   // Position with checkmate possible
   {
-    game_controller c;
+    const game_controller c;
     assert(!has_winner(c));
     assert(!is_draw(c));
   }

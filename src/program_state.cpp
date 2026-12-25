@@ -1,9 +1,13 @@
 #include "program_state.h"
 
-#include <algorithm>
-#include <sstream>
-#include <iterator>
 #include "magic_enum/magic_enum.hpp" // https://github.com/Neargye/magic_enum
+#include <algorithm>
+#include <cassert>
+#include <iterator>
+#include <ostream>
+#include <sstream>
+#include <string>
+#include <vector>
 
 std::vector<program_state> get_all_program_states() noexcept
 {

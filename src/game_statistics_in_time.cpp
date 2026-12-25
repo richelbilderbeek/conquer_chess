@@ -1,17 +1,20 @@
 #include "game_statistics_in_time.h"
 
+#include "delta_t.h"
 #include "game.h"
 #include "game_controller.h"
+#include "game_statistics.h"
 #include "lobby_options.h"
+#include "user_input.h"
 #include <cassert>
+#include <random>
 
 game_statistics_in_time::game_statistics_in_time()
-{
-}
+= default;
 
 void game_statistics_in_time::add(const game_controller& c)
 {
-  m_statistics.push_back(game_statistics(c));
+  m_statistics.emplace_back(c);
 }
 
 void game_statistics_in_time::add(const game_statistics& s)
@@ -48,7 +51,8 @@ game_statistics_in_time play_random_game_to_get_statistics_in_time(const int n_t
     c.apply_user_inputs_to_game();
     c.tick(delta_t(0.1));
     s.add(c);
-    if (get_winner(c).has_value()) break;
+    if (get_winner(c).has_value()) { break;
+}
   }
   return s;
 }
@@ -58,7 +62,7 @@ void test_game_statistics_in_time()
   #ifndef NDEBUG
   {
     game_statistics_in_time s;
-    assert(s.get().size() == 0);
+    assert(s.get().empty());
     const game_controller c;
     s.add(c);
     assert(s.get().size() == 1);

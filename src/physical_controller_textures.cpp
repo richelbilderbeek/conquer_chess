@@ -1,4 +1,8 @@
 #include "physical_controller_textures.h"
+#include "physical_controller_type.h"
+#include <SFML/Graphics/Texture.hpp>
+#include <stdexcept>
+#include <string>
 
 #ifndef LOGIC_ONLY
 

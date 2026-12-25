@@ -1,19 +1,31 @@
 #include "options_video_and_audio_view.h"
+#include "chess_color.h"
+#include "delta_t.h"
+#include "game.h"
+#include "layout.h"
+#include "options_video_and_audio_item.h"
+#include "options_video_and_audio_view_layout.h"
+#include "program_state.h"
+#include "screen_rect.h"
+#include "side.h"
+#include "starting_position_type.h"
+#include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Window/Event.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <SFML/Window/Mouse.hpp>
 
 #ifndef LOGIC_ONLY
 
 #include "draw.h"
 #include "draw_board.h"
-#include "physical_controller.h"
-#include "physical_controllers.h"
-#include "physical_controller_type.h"
 #include "game_controller.h"
-#include "physical_controllers.h"
-#include "game_resources.h"
-#include "screen_coordinate.h"
 #include "game_options.h"
-//#include "pieces.h"
+#include "game_resources.h"
+#include "physical_controller.h"
+#include "physical_controller_type.h"
 #include "physical_controllers.h"
+#include "screen_coordinate.h"
+//#include "pieces.h"
 #include "sfml_helper.h"
 #include "options_video_and_audio_view_item.h"
 #include "render_window.h"
@@ -76,7 +88,7 @@ void option_video_and_audio_view::increase_selected()
 }
 
 void draw_panel(
-  option_video_and_audio_view& ,
+  option_video_and_audio_view&  /*unused*/,
   const screen_rect& panel_position,
   const std::string panel_text,
   const chess_color color
@@ -96,7 +108,7 @@ bool option_video_and_audio_view::process_event_impl(sf::Event& event)
     set_next_state(program_state::main_menu);
     return false;
   }
-  else if (event.is<sf::Event::KeyPressed>())
+  if (event.is<sf::Event::KeyPressed>())
   {
     sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
@@ -356,7 +368,7 @@ void draw_game_speed(option_video_and_audio_view& v)
 
 void draw_pieces(option_video_and_audio_view& view)
 {
-  game_controller c(
+  const game_controller c(
     create_game_with_starting_position(get_starting_position(view.get_game_options()))
   );
   const bool indicate_protectedness{false};
@@ -430,7 +442,7 @@ void option_video_and_audio_view::stop_impl()
   set_is_active(false);
 }
 
-void option_video_and_audio_view::tick_impl(const delta_t)
+void option_video_and_audio_view::tick_impl(const delta_t /*dt*/)
 {
   assert(is_active());
   // Nothing here yet

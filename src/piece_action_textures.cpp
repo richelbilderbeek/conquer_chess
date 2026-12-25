@@ -1,11 +1,14 @@
 #include "piece_action_textures.h"
+#include "piece_action_type.h"
+#include <SFML/Graphics/Texture.hpp>
+#include <stdexcept>
+#include <string>
 
 #ifndef LOGIC_ONLY
 
 
 #include <cassert>
 #include <filesystem>
-#include <sstream>
 
 piece_action_textures::piece_action_textures()
 {

@@ -1,19 +1,42 @@
 #include "game_controller.h"
 
+#include "castling_type.h"
+#include "chess_color.h"
 #include "chess_move.h"
+#include "delta_t.h"
+#include "fen_string.h"
 #include "game.h"
+#include "game_coordinate.h"
 #include "game_options.h"
+#include "in_game_time.h"
 #include "lobby_options.h"
 #include "message.h"
-#include "piece.h"
-#include "pieces.h"
 #include "message_type.h"
+#include "pgn_move_string.h"
+#include "physical_controller_type.h"
+#include "piece.h"
+#include "piece_action_type.h"
+#include "piece_id.h"
+#include "piece_type.h"
+#include "pieces.h"
+#include "side.h"
+#include "square.h"
+#include "starting_position_type.h"
+#include "user_input.h"
+#include "user_input_type.h"
+#include "user_inputs.h"
 
 #include <algorithm>
 #include <cassert>
 #include <chrono>
+#include <iterator>
+#include <map>
+#include <optional>
+#include <ostream>
 #include <random>
+#include <ratio>
 #include <sstream>
+#include <vector>
 
 #ifdef PHYSICAL_CONTROLLERS_H
 #error 'pieces' must know nothing about 'physical_controllers'.
@@ -106,19 +129,21 @@ void game_controller::apply_user_inputs_to_game()
         break;
         case user_input_type::rmb_down:
         {
-          if (actions.size() < 2) continue;
+          if (actions.size() < 2) { continue;
+}
           apply_action_type_to_game(g, actions[1], s);
         }
         break;
         case user_input_type::lmb_down:
         {
-          if (actions.size() < 1) continue;
+          if (actions.empty()) { continue;
+}
           apply_action_type_to_game(g, actions[0], s);
         }
         break;
         case user_input_type::press_action_1:
         {
-          if (actions.size() < 1)
+          if (actions.empty())
           {
             continue;
           }
@@ -134,19 +159,22 @@ void game_controller::apply_user_inputs_to_game()
         break;
         case user_input_type::press_action_2:
         {
-          if (actions.size() < 2) continue;
+          if (actions.size() < 2) { continue;
+}
           apply_action_type_to_game(g, actions[1], s);
         }
         break;
         case user_input_type::press_action_3:
         {
-          if (actions.size() < 3) continue;
+          if (actions.size() < 3) { continue;
+}
           apply_action_type_to_game(g, actions[2], s);
         }
         break;
         case user_input_type::press_action_4:
         {
-          if (actions.size() < 4) continue;
+          if (actions.size() < 4) { continue;
+}
           apply_action_type_to_game(g, actions[3], s);
         }
         break;
@@ -516,7 +544,8 @@ bool can_attack(
 ) noexcept
 {
   const auto selected_pieces{get_selected_pieces(c, player_side)};
-  if (selected_pieces.empty()) return false;
+  if (selected_pieces.empty()) { return false;
+}
   assert(selected_pieces.size() == 1);
   const auto& selected_piece{selected_pieces[0]};
 
@@ -552,7 +581,8 @@ bool can_attack_en_passant(
 ) noexcept
 {
   const auto selected_pieces{get_selected_pieces(c, player_side)};
-  if (selected_pieces.empty()) return false;
+  if (selected_pieces.empty()) { return false;
+}
   assert(selected_pieces.size() == 1);
   const auto& selected_piece{selected_pieces[0]};
 
@@ -589,7 +619,8 @@ bool can_castle_kingside(
 ) noexcept
 {
   const auto selected_pieces{get_selected_pieces(c, player_side)};
-  if (selected_pieces.empty()) return false;
+  if (selected_pieces.empty()) { return false;
+}
   assert(selected_pieces.size() == 1);
   const auto& selected_piece{selected_pieces[0]};
 
@@ -609,7 +640,8 @@ bool can_castle_queenside(
 ) noexcept
 {
   const auto selected_pieces{get_selected_pieces(c, player_side)};
-  if (selected_pieces.empty()) return false;
+  if (selected_pieces.empty()) { return false;
+}
   assert(selected_pieces.size() == 1);
   const auto& selected_piece{selected_pieces[0]};
 
@@ -629,7 +661,8 @@ bool can_move(
 ) noexcept
 {
   const auto selected_pieces{get_selected_pieces(c, player_side)};
-  if (selected_pieces.empty()) return false;
+  if (selected_pieces.empty()) { return false;
+}
   assert(selected_pieces.size() == 1);
   const auto& selected_piece{selected_pieces[0]};
   if (selected_piece.get_current_action_progress() != delta_t(0.0))
@@ -669,7 +702,8 @@ bool can_player_select_piece_at_cursor_pos(
   };
 
   // Cannot select a selected piece
-  if (is_piece_already_selected) return false;
+  if (is_piece_already_selected) { return false;
+}
 
   const bool does_player_own_that_piece{piece.get_color() == cursor_color};
   return does_player_own_that_piece;
@@ -691,7 +725,8 @@ bool can_promote(
 ) noexcept
 {
   const auto selected_pieces{get_selected_pieces(c, player_side)};
-  if (selected_pieces.empty()) return false;
+  if (selected_pieces.empty()) { return false;
+}
   assert(selected_pieces.size() == 1);
   const auto& selected_piece{selected_pieces[0]};
 
@@ -719,7 +754,8 @@ void game_controller::check_selected_pieces_exist()
 {
   for (const side s: get_all_sides())
   {
-    if (!m_selected_piece_id[s].has_value()) continue;
+    if (!m_selected_piece_id[s].has_value()) { continue;
+}
     assert(has_piece_with_id(m_game, m_selected_piece_id[s].value()) && "#137");
   }
 }
@@ -744,7 +780,8 @@ user_inputs convert_move_to_user_inputs(
 )
 {
   // The moves '0-1', or '1-0' have no user inputs
-  if (!m.get_winner().empty()) return user_inputs();
+  if (!m.get_winner().empty()) { return user_inputs();
+}
 
   const auto player_side{c.get_lobby_options().get_side(m.get_color())};
 
@@ -903,7 +940,8 @@ std::vector<square> get_possible_moves(
 )
 {
   const auto maybe_selected_piece_id{c.get_selected_piece_id(player_side)};
-  if (!maybe_selected_piece_id.has_value()) return {};
+  if (!maybe_selected_piece_id.has_value()) { return {};
+}
   const piece_id& selected_piece_id{maybe_selected_piece_id.value()};
   assert(has_piece_with_id(c.get_game(), selected_piece_id));
   const auto& focal_piece{get_piece_with_id(c.get_game(), selected_piece_id)};
@@ -924,9 +962,11 @@ std::vector<piece> get_selected_pieces(
 )
 {
   const auto maybe_selected_piece_id{c.get_selected_piece_id(player_side)};
-  if (!maybe_selected_piece_id.has_value()) return {};
+  if (!maybe_selected_piece_id.has_value()) { return {};
+}
   const piece_id& selected_piece_id{maybe_selected_piece_id.value()};
-  if (!has_piece_with_id(c.get_game(), selected_piece_id)) return {};
+  if (!has_piece_with_id(c.get_game(), selected_piece_id)) { return {};
+}
   return { get_piece_with_id(c.get_game(), selected_piece_id) };
 }
 
@@ -955,9 +995,8 @@ user_inputs get_user_inputs_to_move_cursor_from_to(
     // regardless of the current cursors' position
     return get_user_inputs_to_move_cursor_to(c, to, player_side, t);
   }
-  else
-  {
-    assert(t == physical_controller_type::keyboard);
+  
+      assert(t == physical_controller_type::keyboard);
     const int n_right{(to.get_x() - from.get_x() + 8) % 8};
     const int n_down{(to.get_y() - from.get_y() + 8) % 8};
     std::vector<user_input> inputs;
@@ -970,7 +1009,7 @@ user_inputs get_user_inputs_to_move_cursor_from_to(
       inputs.push_back(create_press_down_action(player_side));
     }
     return inputs;
-  }
+ 
 }
 
 user_inputs get_user_inputs_to_move_cursor_to(
@@ -993,9 +1032,8 @@ user_inputs get_user_inputs_to_move_cursor_to(
       }
     );
   }
-  else
-  {
-    assert(t == physical_controller_type::keyboard);
+  
+      assert(t == physical_controller_type::keyboard);
     // A keyboard user must move the cursor from its existing position
     const square from{get_cursor_pos(c, player_side)};
     return get_user_inputs_to_move_cursor_from_to(
@@ -1005,7 +1043,7 @@ user_inputs get_user_inputs_to_move_cursor_to(
       player_side,
       t
     );
-  }
+ 
 }
 
 const std::optional<chess_color>& get_winner(const game_controller& c) noexcept
@@ -1039,7 +1077,8 @@ bool is_cursor_on_selected_piece(
   const side player_side
 ) noexcept
 {
-  if (!has_selected_pieces(c, player_side)) return false;
+  if (!has_selected_pieces(c, player_side)) { return false;
+}
   const auto& cursor_coordinate{c.get_cursor_pos(player_side)};
   const square cursor_square(cursor_coordinate);
   const auto selected_pieces{get_selected_pieces(c, player_side)};
@@ -1081,7 +1120,8 @@ bool is_selected(const piece& p, const game_controller& c)
   const chess_color player_color{p.get_color()};
   const auto player_side{c.get_lobby_options().get_side(player_color)};
   const auto maybe_selected_piece_id{c.get_selected_piece_id(player_side)};
-  if (!maybe_selected_piece_id.has_value()) return false;
+  if (!maybe_selected_piece_id.has_value()) { return false;
+}
   const auto piece_id{p.get_id()};
   return maybe_selected_piece_id.value() == piece_id;
 }
@@ -1146,7 +1186,8 @@ game play_random_game(const int n_turns, const int seed)
   for (int i=0; i!=n_turns; ++i)
   {
     do_random_frame(c, rng_engine);
-    if (c.get_game().get_winner().has_value()) break;
+    if (c.get_game().get_winner().has_value()) { break;
+}
   }
   return c.get_game();
 }
@@ -1237,12 +1278,12 @@ void test_game_controller() //!OCLINT tests may be many
 
   // count_user_inputs
   {
-    game_controller c;
+    const game_controller c;
     assert(count_user_inputs(c) == 0);
   }
   // get_user_inputs_to_move_cursor_from_to, to another file
   {
-    game_controller c;
+    const game_controller c;
     const auto inputs{
       get_user_inputs_to_move_cursor_from_to(
         c, square("e2"), square("g2"), side::lhs,
@@ -1260,7 +1301,7 @@ void test_game_controller() //!OCLINT tests may be many
   }
   // get_user_inputs_to_move_cursor_from_to
   {
-    game_controller c;
+    const game_controller c;
     const auto keyboard_inputs{
       get_user_inputs_to_move_cursor_from_to(
         c, square("e2"), square("e4"), side::lhs,
@@ -1915,7 +1956,7 @@ void test_game_controller() //!OCLINT tests may be many
   }
   // get_cursor_pos
   {
-    game_controller c;
+    const game_controller c;
     assert(get_cursor_pos(c, chess_color::white) != get_cursor_pos(c, chess_color::black));
   }
   // get_mouse_player_pos
@@ -1929,7 +1970,7 @@ void test_game_controller() //!OCLINT tests may be many
   }
   // get_piece_actions
   {
-    game_controller c;
+    const game_controller c;
     //game_controller c{create_game_controller_with_keyboard_mouse(create_game_with_starting_position(starting_position_type::standard))};
     const auto m{get_piece_actions(c, side::lhs)};
     assert(!m.empty());
@@ -2080,9 +2121,9 @@ void test_game_controller() //!OCLINT tests may be many
     };
 
     auto& white_king{get_piece_at(c.get_game(), "e1")};
-    assert(white_king.get_messages().size() == 0);
+    assert(white_king.get_messages().empty());
     auto& white_rook{get_piece_at(c.get_game(), "h1")};
-    assert(white_rook.get_messages().size() == 0);
+    assert(white_rook.get_messages().empty());
 
     do_select(c, "e1", side::lhs);
 
@@ -2092,7 +2133,7 @@ void test_game_controller() //!OCLINT tests may be many
 
     assert(count_selected_units(c, chess_color::white) == 1);
     assert(white_king.get_messages().size() == 1); // Selected
-    assert(white_rook.get_messages().size() == 0); // No need to be selected
+    assert(white_rook.get_messages().empty()); // No need to be selected
 
     add_user_input(c, create_press_action_1(side::lhs));
     c.apply_user_inputs_to_game();
@@ -2123,16 +2164,16 @@ void test_game_controller() //!OCLINT tests may be many
     };
 
     auto& white_king{get_piece_at(c.get_game(), "e1")};
-    assert(white_king.get_messages().size() == 0);
+    assert(white_king.get_messages().empty());
     auto& white_rook{get_piece_at(c.get_game(), "h1")};
-    assert(white_rook.get_messages().size() == 0);
+    assert(white_rook.get_messages().empty());
 
     do_select(c, "e1", side::lhs);
 
     move_cursor_to(c, "a4", side::lhs); // Square is irrelevant, as long as it is empty
 
     assert(white_king.get_messages().size() == 1); // Selected
-    assert(white_rook.get_messages().size() == 0); // No need to be selected
+    assert(white_rook.get_messages().empty()); // No need to be selected
     const auto actions = get_piece_actions(c, side::lhs);
     assert(actions.empty());
   }
@@ -2143,16 +2184,16 @@ void test_game_controller() //!OCLINT tests may be many
     };
 
     auto& white_king{get_piece_at(c.get_game(), "e1")};
-    assert(white_king.get_messages().size() == 0);
+    assert(white_king.get_messages().empty());
     auto& white_rook{get_piece_at(c.get_game(), "h1")};
-    assert(white_rook.get_messages().size() == 0);
+    assert(white_rook.get_messages().empty());
 
     do_select(c, "e1", side::lhs);
 
     move_cursor_to(c, "a4", side::lhs); // Square is irrelevant, as long as it is empty
 
     assert(white_king.get_messages().size() == 1); // Selected
-    assert(white_rook.get_messages().size() == 0); // No need to be selected
+    assert(white_rook.get_messages().empty()); // No need to be selected
     const auto actions = get_piece_actions(c, side::lhs);
     assert(actions.empty());
   }
@@ -2163,16 +2204,16 @@ void test_game_controller() //!OCLINT tests may be many
     };
 
     auto& white_king{get_piece_at(c.get_game(), "e1")};
-    assert(white_king.get_messages().size() == 0);
+    assert(white_king.get_messages().empty());
     auto& white_rook{get_piece_at(c.get_game(), "h1")};
-    assert(white_rook.get_messages().size() == 0);
+    assert(white_rook.get_messages().empty());
 
     do_select(c, "e1", side::lhs);
 
     move_cursor_to(c, "a4", side::lhs); // Square is irrelevant, as long as it is empty
 
     assert(white_king.get_messages().size() == 1); // Selected
-    assert(white_rook.get_messages().size() == 0); // No need to be selected
+    assert(white_rook.get_messages().empty()); // No need to be selected
     const auto actions = get_piece_actions(c, side::lhs);
     assert(actions.empty());
   }
@@ -2296,7 +2337,7 @@ void test_game_controller() //!OCLINT tests may be many
   {
     // No moves when nothing selected
     {
-      game_controller c;
+      const game_controller c;
       //game_controller c{create_game_controller_with_two_keyboards(create_game_with_standard_starting_position())};
       assert(get_possible_moves(c, side::lhs).empty());
       assert(get_possible_moves(c, side::rhs).empty());
@@ -2324,7 +2365,7 @@ void test_game_controller() //!OCLINT tests may be many
   // operator<<
   {
     std::stringstream s;
-    game_controller c;
+    const game_controller c;
     //game_controller c{create_game_controller_with_keyboard_mouse()};
     s << c;
     assert(!s.str().empty());
@@ -2391,7 +2432,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(count_selected_units(c, chess_color::white) == 1);
 
     // Cannot stop the movement
-    assert(get_piece_actions(c, side::lhs).size() == 0);
+    assert(get_piece_actions(c, side::lhs).empty());
   }
   // A selected piece that is moving, cannot attack an enemy
   {
@@ -2410,10 +2451,10 @@ void test_game_controller() //!OCLINT tests may be many
     c.tick(delta_t(0.25));
 
     assert(count_selected_units(c, chess_color::white) == 1);
-    assert(get_piece_actions(c, side::lhs).size() == 0);
+    assert(get_piece_actions(c, side::lhs).empty());
 
     move_cursor_to(c, "d8", side::lhs);
-    assert(get_piece_actions(c, side::lhs).size() == 0);
+    assert(get_piece_actions(c, side::lhs).empty());
   }
   // A selected piece that is attacking, has no actions
   {
@@ -2435,7 +2476,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(count_selected_units(c, chess_color::white) == 1);
 
     // Cannot stop the attack
-    assert(get_piece_actions(c, side::lhs).size() == 0);
+    assert(get_piece_actions(c, side::lhs).empty());
   }
   // A selected piece doing an en-passant capture, cannot attack anymore
   {
@@ -2657,7 +2698,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(black_pawn_messages[2] == message_type::done);
 
     const auto white_queen{get_piece_at(c, "f6")};
-    const auto white_queen_messages{white_queen.get_messages()};
+    const auto& white_queen_messages{white_queen.get_messages()};
     assert(white_queen_messages.size() == 3);
     assert(white_queen_messages[0] == message_type::select);
     assert(white_queen_messages[1] == message_type::start_attack);
@@ -2707,7 +2748,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(black_rook_messages[2] == message_type::done);
 
     const auto white_king{get_piece_at(c, "e1")};
-    const auto white_king_messages{white_king.get_messages()};
+    const auto& white_king_messages{white_king.get_messages()};
     assert(white_king_messages.size() == 3);
     assert(white_king_messages[0] == message_type::select);
     assert(white_king_messages[1] == message_type::start_castling_kingside);
@@ -2737,7 +2778,8 @@ void game_controller::update_selectedness_due_to_captures()
 {
   for (const side s: get_all_sides())
   {
-    if (!m_selected_piece_id[s].has_value()) continue;
+    if (!m_selected_piece_id[s].has_value()) { continue;
+}
     // A piece that died
     if (!has_piece_with_id(m_game, m_selected_piece_id[s].value()))
     {

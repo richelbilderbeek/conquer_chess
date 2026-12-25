@@ -1,4 +1,7 @@
 #include "replay_view_layout.h"
+#include "board_layout.h"
+#include "game_statistics_widget_layout.h"
+#include "screen_rect.h"
 
 #include <cassert>
 #include <cmath>

@@ -1,22 +1,19 @@
 #include "view.h"
+#include "delta_t.h"
+#include "program_state.h"
+#include <SFML/Window/Event.hpp>
 
 #ifndef LOGIC_ONLY
 
-#include "helper.h"
 
 #include <cassert>
 #include <iostream>
 
 view::view()
-{
-
-}
+= default;
 
 view::~view()
-{
-
-
-}
+= default;
 
 void view::clear_next_state()
 {

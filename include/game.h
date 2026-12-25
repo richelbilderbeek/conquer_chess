@@ -326,7 +326,7 @@ const piece& get_piece_at(const game& g, const square& coordinat);
 
 /// Get the piece that at that square,
 /// will throw if there is no piece
-const piece& get_piece_at(const game& g, const std::string& square_str);
+const piece& get_piece_at(const game& g, const std::string& coordinat_str);
 
 /// Get the piece that at that square,
 /// will throw if there is no piece
@@ -385,7 +385,7 @@ bool is_empty_between(
 /// to attack the target square.
 /// This is used for rule F3.1.CC.1, where the first attacker
 /// gets to capture the target
-bool is_first_attacker(const piece& p, const square& target, const game& g);
+bool is_first_attacker(const piece& focal_piece, const square& target, const game& g);
 
 /// Are all pieces idle?
 bool is_idle(const game& g) noexcept;
@@ -432,7 +432,7 @@ void tick(game& g, const delta_t dt);
 void tick_until_idle(game& g);
 
 std::string to_board_str(
-  const game& g,
+  const game& c,
   const board_to_text_options& options = board_to_text_options()
 ) noexcept;
 

@@ -1,4 +1,22 @@
 #include "controls_view.h"
+#include "chess_color.h"
+#include "controls_view_item.h"
+#include "controls_view_layout.h"
+#include "delta_t.h"
+#include "layout.h"
+#include "options_controls_item.h"
+#include "physical_controller_type.h"
+#include "program_state.h"
+#include "screen_rect.h"
+#include "side.h"
+#include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Graphics/Text.hpp>
+#include <SFML/Window/Event.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <SFML/Window/Mouse.hpp>
+#include <string>
+#include <utility>
+#include <vector>
 
 #ifndef LOGIC_ONLY
 
@@ -12,7 +30,6 @@
 
 #include <cassert>
 #include <cmath>
-#include <iostream>
 
 controls_view::controls_view(const side& player_side)
   : m_player_side(player_side),
@@ -47,13 +64,14 @@ void draw_panel(
   rectangle.setTexture(
     &get_strip_texture(color)
   );
-  if (!is_active) rectangle.setFillColor(sf::Color(128, 128, 128, 128));
+  if (!is_active) { rectangle.setFillColor(sf::Color(128, 128, 128, 128));
+}
   get_render_window().draw(rectangle);
 
   draw_normal_text(panel_text, panel_position);
 }
 
-void controls_view::tick_impl(const delta_t)
+void controls_view::tick_impl(const delta_t /*dt*/)
 {
   assert(is_active());
 }
@@ -115,7 +133,7 @@ bool controls_view::process_event_impl(sf::Event& event)
     set_next_state(program_state::main_menu);
     return false;
   }
-  else if (event.is<sf::Event::KeyPressed>())
+  if (event.is<sf::Event::KeyPressed>())
   {
     sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
@@ -221,7 +239,7 @@ void draw_background(controls_view& v)
 void draw_keyboard_panel(controls_view& v)
 {
   const auto& layout = v.get_layout();
-  std::vector<std::pair<screen_rect, std::string>> labels =
+  const std::vector<std::pair<screen_rect, std::string>> labels =
   {
     std::make_pair(layout.get_up_label(), "Up"),
     std::make_pair(layout.get_right_label(), "Right"),
@@ -243,7 +261,7 @@ void draw_keyboard_panel(controls_view& v)
     color = get_other_color(color);
   }
 
-  std::vector<std::pair<screen_rect, sf::Keyboard::Key>> values =
+  const std::vector<std::pair<screen_rect, sf::Keyboard::Key>> values =
   {
     std::make_pair(layout.get_up_value(), get_key_for_move_up(v)),
     std::make_pair(layout.get_right_value(), get_key_for_move_right(v)),
@@ -269,7 +287,7 @@ void draw_keyboard_panel(controls_view& v)
 void draw_mouse_panel(controls_view& v)
 {
   const auto& layout = v.get_layout();
-  std::vector<std::pair<screen_rect, std::string>> labels =
+  const std::vector<std::pair<screen_rect, std::string>> labels =
   {
     std::make_pair(layout.get_do_label(), "do"),
     std::make_pair(layout.get_next_label(), "next")
@@ -284,7 +302,7 @@ void draw_mouse_panel(controls_view& v)
     color = get_other_color(color);
   }
 
-  std::vector<std::pair<screen_rect, sf::Mouse::Button>> values =
+  const std::vector<std::pair<screen_rect, sf::Mouse::Button>> values =
   {
     std::make_pair(layout.get_do_value(), get_button_for_do(v)),
     std::make_pair(layout.get_next_value(), get_button_for_next(v)),

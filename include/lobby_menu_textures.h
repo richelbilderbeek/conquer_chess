@@ -20,7 +20,7 @@ public:
   sf::Texture& get_color(const chess_color color) noexcept;
 
   std::string get_color_filename(
-    const chess_color race
+    const chess_color c
   ) const noexcept;
 
   /// Get the head of a representative of the race
@@ -31,7 +31,7 @@ public:
   ) const noexcept;
 
   /// Get a texture to state if the person is ready yes/no
-  sf::Texture& get_ready(const bool is_ready) noexcept;
+  sf::Texture& get_ready(const bool b) noexcept;
 
   std::string get_ready_filename(
     const bool is_ready

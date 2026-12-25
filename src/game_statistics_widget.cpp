@@ -1,4 +1,10 @@
 #include "game_statistics_widget.h"
+#include "game_statistic_type.h"
+#include "in_game_time.h"
+#include "screen_rect.h"
+#include "side.h"
+#include <stdexcept>
+#include <string>
 
 #ifndef LOGIC_ONLY
 
@@ -46,7 +52,8 @@ void draw_game_statistics_widget(
   for (const game_statistic_type statistic: get_all_game_statistic_types())
   {
     // Time is displayed differently
-    if (statistic == game_statistic_type::time) continue;
+    if (statistic == game_statistic_type::time) { continue;
+}
 
     // Relative, the two bars against each other
     {
@@ -90,7 +97,8 @@ void draw_game_statistics_widget(
       if (statistic == game_statistic_type::value)
       {
         // Piece value can go beyond 1.0 if a pawn promotes to a queen
-        if (f >= 1.0) f = 1.0;
+        if (f >= 1.0) { f = 1.0;
+}
       }
       assert(f <= 1.0);
       const auto& r_border{layout.get_absolute(statistic, s)};

@@ -25,7 +25,7 @@ void draw_squares(
 /// Show the pieces' health bars on-screen
 void draw_unit_health_bars(
   const game& g,
-  const board_layout& layout
+  const board_layout& bl
 );
 
 /// Show the paths the units are taking on-screen

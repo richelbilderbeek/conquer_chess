@@ -1,10 +1,24 @@
 #include "game.h"
 
+#include "action_history.h"
+#include "board_to_text_options.h"
+#include "ccfwd.h"
 #include "chess_color.h"
+#include "delta_t.h"
+#include "fen_string.h"
 #include "helper.h"
+#include "message.h"
+#include "message_type.h"
+#include "piece.h"
+#include "piece_action.h"
+#include "piece_action_type.h"
 #include "piece_actions.h"
+#include "piece_id.h"
+#include "piece_type.h"
 #include "pieces.h"
+#include "race.h"
 #include "square.h"
+#include "starting_position_type.h"
 
 #include <algorithm>
 #include <cassert>
@@ -13,6 +27,9 @@
 #include <iterator>
 #include <sstream>
 #include <stdexcept>
+#include <string>
+#include <utility>
+#include <vector>
 
 #ifdef GAME_CONTROLLER_H
 #error 'game' must know nothing about 'game_controller'
@@ -39,34 +56,45 @@ game::game(const std::vector<piece>& pieces)
 
 bool can_castle_kingside(const piece& p, const game& g) noexcept
 {
-  if (p.get_type() != piece_type::king) return false;
+  if (p.get_type() != piece_type::king) { return false;
+}
   const chess_color player_color{p.get_color()};
   const chess_color enemy_color{get_other_color(player_color)};
   assert(p.get_type() == piece_type::king);
   const auto king_square{p.get_current_square()};
-  if (king_square != get_initial_king_square(player_color)) return false;
-  if (has_moved(p)) return false;
+  if (king_square != get_initial_king_square(player_color)) { return false;
+}
+  if (has_moved(p)) { return false;
+}
   assert(to_str(king_square) == "e1" || to_str(king_square) == "e8");
   const int number_index{king_square.get_x()};
   assert(number_index == 0 || number_index == 7); // For 1 or 8
   const int letter_index{king_square.get_y()};
   assert(letter_index == 4); // For e
-  if (is_square_attacked(g.get_pieces(), king_square, enemy_color)) return false;
+  if (is_square_attacked(g.get_pieces(), king_square, enemy_color)) { return false;
+}
   const auto rook_square(square(king_square.get_x(), 7));
   assert(to_str(rook_square) == "h1" || to_str(rook_square) == "h8");
-  if (!is_piece_at(g, rook_square)) return false;
+  if (!is_piece_at(g, rook_square)) { return false;
+}
   const auto rook{get_piece_at(g, rook_square)};
-  if (rook.get_type() != piece_type::rook) return false;
-  if (has_moved(rook)) return false;
+  if (rook.get_type() != piece_type::rook) { return false;
+}
+  if (has_moved(rook)) { return false;
+}
 
   const auto f_pawn_square(square(king_square.get_x(), 5));
   assert(to_str(f_pawn_square) == "f1" || to_str(f_pawn_square) == "f8");
-  if (!is_empty(g, f_pawn_square)) return false;
-  if (is_square_attacked(g.get_pieces(), f_pawn_square, enemy_color)) return false;
+  if (!is_empty(g, f_pawn_square)) { return false;
+}
+  if (is_square_attacked(g.get_pieces(), f_pawn_square, enemy_color)) { return false;
+}
   const auto g_pawn_square(square(king_square.get_x(), 6));
   assert(to_str(g_pawn_square) == "g1" || to_str(g_pawn_square) == "g8");
-  if (!is_empty(g, g_pawn_square)) return false;
-  if (is_square_attacked(g.get_pieces(), g_pawn_square, enemy_color)) return false;
+  if (!is_empty(g, g_pawn_square)) { return false;
+}
+  if (is_square_attacked(g.get_pieces(), g_pawn_square, enemy_color)) { return false;
+}
 
   // Do not check for moving through check or into check,
   // this would give recursions
@@ -75,34 +103,47 @@ bool can_castle_kingside(const piece& p, const game& g) noexcept
 
 bool can_castle_queenside(const piece& p, const game& g) noexcept
 {
-  if (p.get_type() != piece_type::king) return false;
+  if (p.get_type() != piece_type::king) { return false;
+}
   assert(p.get_type() == piece_type::king);
   const chess_color player_color{p.get_color()};
   const chess_color enemy_color{get_other_color(player_color)};
   const auto king_square{p.get_current_square()};
-  if (king_square != get_initial_king_square(player_color)) return false;
+  if (king_square != get_initial_king_square(player_color)) { return false;
+}
   assert(to_str(king_square) == "e1" || to_str(king_square) == "e8");
-  if (has_moved(p)) return false;
-  if (is_square_attacked(g.get_pieces(), king_square, enemy_color)) return false;
+  if (has_moved(p)) { return false;
+}
+  if (is_square_attacked(g.get_pieces(), king_square, enemy_color)) { return false;
+}
   const auto rook_square(square(king_square.get_x(), 0));
   assert(to_str(rook_square) == "a1" || to_str(rook_square) == "a8");
-  if (!is_piece_at(g, rook_square)) return false;
+  if (!is_piece_at(g, rook_square)) { return false;
+}
   const auto rook{get_piece_at(g, rook_square)};
-  if (rook.get_type() != piece_type::rook) return false;
-  if (has_moved(rook)) return false;
+  if (rook.get_type() != piece_type::rook) { return false;
+}
+  if (has_moved(rook)) { return false;
+}
 
   const auto b_pawn_square(square(king_square.get_x(), 1));
   assert(to_str(b_pawn_square) == "b1" || to_str(b_pawn_square) == "b8");
-  if (!is_empty(g, b_pawn_square)) return false;
-  if (is_square_attacked(g.get_pieces(), b_pawn_square, enemy_color)) return false;
+  if (!is_empty(g, b_pawn_square)) { return false;
+}
+  if (is_square_attacked(g.get_pieces(), b_pawn_square, enemy_color)) { return false;
+}
   const auto c_pawn_square(square(king_square.get_x(), 2));
   assert(to_str(c_pawn_square) == "c1" || to_str(c_pawn_square) == "c8");
-  if (!is_empty(g, c_pawn_square)) return false;
-  if (is_square_attacked(g.get_pieces(), c_pawn_square, enemy_color)) return false;
+  if (!is_empty(g, c_pawn_square)) { return false;
+}
+  if (is_square_attacked(g.get_pieces(), c_pawn_square, enemy_color)) { return false;
+}
   const auto d_pawn_square(square(king_square.get_x(), 3));
   assert(to_str(d_pawn_square) == "d1" || to_str(d_pawn_square) == "d8");
-  if (!is_empty(g, d_pawn_square)) return false;
-  if (is_square_attacked(g.get_pieces(), d_pawn_square, enemy_color)) return false;
+  if (!is_empty(g, d_pawn_square)) { return false;
+}
+  if (is_square_attacked(g.get_pieces(), d_pawn_square, enemy_color)) { return false;
+}
 
   // Do not check for moving through check or into check,
   // this would give recursions
@@ -134,7 +175,8 @@ bool can_do_attack(
   assert(get_piece_at(g, selected_piece.get_current_square()).get_color()
     == player_color
   );
-  if (!is_piece_at(g, cursor_square)) return false;
+  if (!is_piece_at(g, cursor_square)) { return false;
+}
   if(get_piece_at(g, cursor_square).get_color() == player_color)
   {
     return false;
@@ -155,7 +197,8 @@ bool can_do_castle_kingside(
 {
   assert(player_color == selected_piece.get_color());
   const square king_square{get_initial_king_square(player_color)};
-  if (selected_piece.get_current_square() != king_square) return false;
+  if (selected_piece.get_current_square() != king_square) { return false;
+}
   return can_castle_kingside(get_piece_at(g, king_square), g);
 }
 
@@ -167,7 +210,8 @@ bool can_do_castle_queenside(
 {
   assert(player_color == selected_piece.get_color());
   const square king_square{get_initial_king_square(player_color)};
-  if (selected_piece.get_current_square() != king_square) return false;
+  if (selected_piece.get_current_square() != king_square) { return false;
+}
   return can_castle_queenside(get_piece_at(g, king_square), g);
 }
 
@@ -182,7 +226,8 @@ bool can_do_en_passant(
   const auto player_square{selected_piece.get_current_square()};
   assert(is_piece_at(g, player_square));
   assert(get_piece_at(g, player_square).get_color() == player_color);
-  if (is_piece_at(g, cursor_square)) return false;
+  if (is_piece_at(g, cursor_square)) { return false;
+}
 
   if (!are_en_passant_capture_squares(
       player_square,
@@ -200,14 +245,17 @@ bool can_do_en_passant(
       cursor_square
     )
   };
-  if (!is_piece_at(g, en_passant_capture_square)) return false;
+  if (!is_piece_at(g, en_passant_capture_square)) { return false;
+}
 
   const piece& target{get_piece_at(g, en_passant_capture_square)};
-  if (target.get_color() == player_color) return false;
+  if (target.get_color() == player_color) { return false;
+}
 
   // Only a pawn that has just advanced two squares can be captured
   // en passant (F3.7.3.1), and only in the chess move after that (F3.7.3.2)
-  if (target.get_type() != piece_type::pawn) return false;
+  if (target.get_type() != piece_type::pawn) { return false;
+}
   return is_enpassantable(target, g.get_in_game_time());
 }
 
@@ -227,13 +275,15 @@ bool can_do_move(
       selected_piece.get_current_square(),
       cursor_square
     )
-  ) return false;
+  ) { return false;
+}
   // Is it possible in this situation?
   assert(is_piece_at(g, selected_piece.get_current_square()));
   assert(get_piece_at(g, selected_piece.get_current_square()).get_color()
     == player_color
   );
-  if (is_piece_at(g, cursor_square)) return false;
+  if (is_piece_at(g, cursor_square)) { return false;
+}
   return is_empty_between(
     g,
     selected_piece.get_current_square(),
@@ -294,7 +344,8 @@ void game::check_if_there_is_a_winner()
 
 void clear_piece_messages(game& g) noexcept
 {
-  for (auto& p: g.get_pieces()) p.clear_messages();
+  for (auto& p: g.get_pieces()) { p.clear_messages();
+}
 }
 
 action_history collect_action_history(const game& g)
@@ -319,7 +370,7 @@ std::vector<piece_action> collect_all_piece_actions(const game& g)
     );
   }
   // 2. collect all attacked squares
-  std::vector<std::pair<square, chess_color>> attacked_squares{
+  const std::vector<std::pair<square, chess_color>> attacked_squares{
     collect_attacked_squares(actions)
   };
 
@@ -381,7 +432,8 @@ std::vector<piece_action> collect_all_piece_actions(
   std::vector<piece_action> actions;
   for (const auto& p: g.get_pieces())
   {
-    if (p.get_color() != player_color) continue;
+    if (p.get_color() != player_color) { continue;
+}
     const auto piece_actions{
       collect_all_piece_actions(g, p)
     };
@@ -438,18 +490,16 @@ std::vector<piece_action> collect_all_bishop_actions(
     {
       if (is_empty(g, to))
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::move, from, to
-          )
+          
         );
       }
       else if (get_piece_at(g, to).get_color() == enemy_color)
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::attack, from, to
-          )
+          
         );
         // Nothing to be done behind an enemy piece
         break;
@@ -481,10 +531,9 @@ std::vector<piece_action> collect_all_king_actions(
   {
     if (is_empty(g, to))
     {
-      actions.push_back(
-        piece_action(
+      actions.emplace_back(
           color, type, piece_action_type::move, from, to
-        )
+        
       );
     }
     else
@@ -493,10 +542,9 @@ std::vector<piece_action> collect_all_king_actions(
       assert(is_piece_at(g, to));
       if (get_piece_at(g, to).get_color() == enemy_color)
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::attack, from, to
-          )
+          
         );
       }
     }
@@ -507,10 +555,9 @@ std::vector<piece_action> collect_all_king_actions(
       p.get_current_square().get_x(),
       p.get_current_square().get_y() + 2,
     };
-    actions.push_back(
-      piece_action(
+    actions.emplace_back(
         color, type, piece_action_type::castle_kingside, from, to
-      )
+      
     );
   }
   if (can_castle_queenside(p, g))
@@ -519,10 +566,9 @@ std::vector<piece_action> collect_all_king_actions(
       p.get_current_square().get_x(),
       p.get_current_square().get_y() - 2,
     };
-    actions.push_back(
-      piece_action(
+    actions.emplace_back(
         color, type, piece_action_type::castle_queenside, from, to
-      )
+      
     );
   }
   return actions;
@@ -545,10 +591,9 @@ std::vector<piece_action> collect_all_knight_actions(
   {
     if (is_empty(g, to))
     {
-      actions.push_back(
-        piece_action(
+      actions.emplace_back(
           color, type, piece_action_type::move, from, to
-        )
+        
       );
     }
     else
@@ -557,10 +602,9 @@ std::vector<piece_action> collect_all_knight_actions(
       assert(is_piece_at(g, to));
       if (get_piece_at(g, to).get_color() == enemy_color)
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::attack, from, to
-          )
+          
         );
       }
     }
@@ -573,7 +617,7 @@ std::vector<piece_action> collect_all_pawn_actions(
   const piece& p
 )
 {
-  std::vector<piece_action> actions;
+  const std::vector<piece_action> actions;
   const auto type{p.get_type()};
   assert(type == piece_type::pawn);
   const auto move_actions{collect_all_pawn_move_actions(g, p)};
@@ -612,7 +656,7 @@ std::vector<piece_action> collect_all_pawn_attack_actions(
         const square enemy_square{square(x - 1, y - 1)};
         if (is_piece_at(g, enemy_square) && get_piece_at(g, enemy_square).get_color() == enemy_color)
         {
-          actions.push_back(piece_action(color, type, piece_action_type::attack, from, enemy_square));
+          actions.emplace_back(color, type, piece_action_type::attack, from, enemy_square);
         }
       }
       if (y < 7)
@@ -620,7 +664,7 @@ std::vector<piece_action> collect_all_pawn_attack_actions(
         const square enemy_square{square(x - 1, y + 1)};
         if (is_piece_at(g, enemy_square) && get_piece_at(g, enemy_square).get_color() == enemy_color)
         {
-          actions.push_back(piece_action(color, type, piece_action_type::attack, from, enemy_square));
+          actions.emplace_back(color, type, piece_action_type::attack, from, enemy_square);
         }
       }
     }
@@ -638,7 +682,7 @@ std::vector<piece_action> collect_all_pawn_attack_actions(
         const square enemy_square{square(x + 1, y - 1)};
         if (is_piece_at(g, enemy_square) && get_piece_at(g, enemy_square).get_color() == enemy_color)
         {
-          actions.push_back(piece_action(color, type, piece_action_type::attack, from, enemy_square));
+          actions.emplace_back(color, type, piece_action_type::attack, from, enemy_square);
         }
       }
       if (y < 7)
@@ -646,7 +690,7 @@ std::vector<piece_action> collect_all_pawn_attack_actions(
         const square enemy_square{square(x + 1, y + 1)};
         if (is_piece_at(g, enemy_square) && get_piece_at(g, enemy_square).get_color() == enemy_color)
         {
-          actions.push_back(piece_action(color, type, piece_action_type::attack, from, enemy_square));
+          actions.emplace_back(color, type, piece_action_type::attack, from, enemy_square);
         }
       }
     }
@@ -670,7 +714,8 @@ std::vector<piece_action> collect_all_pawn_en_passant_actions(
   const auto enemy_color{get_other_color(color)};
   if (color == chess_color::black)
   {
-    if (x != 3) return {};
+    if (x != 3) { return {};
+}
     if (y > 0)
     {
       const square to_square{square(x - 1, y - 1)};
@@ -681,7 +726,7 @@ std::vector<piece_action> collect_all_pawn_en_passant_actions(
         && has_just_double_moved(get_piece_at(g, enemy_square), g.get_in_game_time())
       )
       {
-        actions.push_back(piece_action(color, type, piece_action_type::attack_en_passant, from, to_square));
+        actions.emplace_back(color, type, piece_action_type::attack_en_passant, from, to_square);
       }
     }
     if (y < 7)
@@ -694,14 +739,15 @@ std::vector<piece_action> collect_all_pawn_en_passant_actions(
         && has_just_double_moved(get_piece_at(g, enemy_square), g.get_in_game_time())
       )
       {
-        actions.push_back(piece_action(color, type, piece_action_type::attack_en_passant, from, to_square));
+        actions.emplace_back(color, type, piece_action_type::attack_en_passant, from, to_square);
       }
     }
   }
   else
   {
     assert(color == chess_color::white);
-    if (x != 4) return {};
+    if (x != 4) { return {};
+}
     if (y > 0)
     {
       const square to_square{square(x + 1, y - 1)};
@@ -713,7 +759,7 @@ std::vector<piece_action> collect_all_pawn_en_passant_actions(
       )
       {
         // This code is indeed active, as found out by Virtual Bastard 2025-09-01
-        actions.push_back(piece_action(color, type, piece_action_type::attack_en_passant, from, to_square));
+        actions.emplace_back(color, type, piece_action_type::attack_en_passant, from, to_square);
       }
     }
     if (y < 7)
@@ -727,7 +773,7 @@ std::vector<piece_action> collect_all_pawn_en_passant_actions(
       )
       {
         // This code can be triggered, e.g. by the Virtual Bastard on 2025-09-01
-        actions.push_back(piece_action(color, type, piece_action_type::attack_en_passant, from, to_square));
+        actions.emplace_back(color, type, piece_action_type::attack_en_passant, from, to_square);
       }
     }
   }
@@ -756,35 +802,29 @@ std::vector<piece_action> collect_all_pawn_move_actions(
       // Two forward
       if (is_empty(g, square(4, y)) && is_empty(g, square(5, y)))
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::move, from, square(4, y)
-          )
+          
         );
       }
       // One forward
       if (is_empty(g, square(5, y)))
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::move, from, square(5, y)
-          )
+          
         );
       }
     }
     else if (x == 0)
     {
-      actions.push_back(
-        piece_action(color, piece_type::queen, piece_action_type::promote_to_queen, from, from)
+      actions.emplace_back(color, piece_type::queen, piece_action_type::promote_to_queen, from, from
       );
-      actions.push_back(
-        piece_action(color, piece_type::rook, piece_action_type::promote_to_rook, from, from)
+      actions.emplace_back(color, piece_type::rook, piece_action_type::promote_to_rook, from, from
       );
-      actions.push_back(
-        piece_action(color, piece_type::bishop, piece_action_type::promote_to_bishop, from, from)
+      actions.emplace_back(color, piece_type::bishop, piece_action_type::promote_to_bishop, from, from
       );
-      actions.push_back(
-        piece_action(color, piece_type::knight, piece_action_type::promote_to_knight, from, from)
+      actions.emplace_back(color, piece_type::knight, piece_action_type::promote_to_knight, from, from
       );
     }
     else
@@ -792,10 +832,9 @@ std::vector<piece_action> collect_all_pawn_move_actions(
       assert(x - 1 >= 0);
       if (is_empty(g, square(x - 1, y)))
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::move, from, square(x - 1, y)
-          )
+          
         );
       }
     }
@@ -810,36 +849,29 @@ std::vector<piece_action> collect_all_pawn_move_actions(
       // Two forward
       if (is_empty(g, square(2, y)) && is_empty(g, square(3, y)))
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::move, from, square(3, y)
-          )
+          
         );
       }
       // One forward
       if (is_empty(g, square(2, y)))
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::move, from, square(2, y)
-          )
+          
         );
       }
     }
     else if (get_rank(s) == 8)
     {
-      actions.push_back(
-        piece_action(color, piece_type::queen, piece_action_type::promote_to_queen, from, from)
+      actions.emplace_back(color, piece_type::queen, piece_action_type::promote_to_queen, from, from
       );
-      actions.push_back(
-        piece_action(color, piece_type::rook, piece_action_type::promote_to_rook, from, from)
+      actions.emplace_back(color, piece_type::rook, piece_action_type::promote_to_rook, from, from
       );
-      actions.push_back(
-        piece_action(color, piece_type::bishop, piece_action_type::promote_to_bishop, from, from)
+      actions.emplace_back(color, piece_type::bishop, piece_action_type::promote_to_bishop, from, from
       );
-      actions.push_back(
-
-        piece_action(color, piece_type::knight, piece_action_type::promote_to_knight, from, from)
+      actions.emplace_back(color, piece_type::knight, piece_action_type::promote_to_knight, from, from
       );
     }
     else
@@ -847,10 +879,9 @@ std::vector<piece_action> collect_all_pawn_move_actions(
       assert(x + 1 < 8);
       if (is_empty(g, square(x + 1, y)))
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::move, from, square(x + 1, y)
-          )
+          
         );
       }
     }
@@ -878,18 +909,16 @@ std::vector<piece_action> collect_all_queen_actions(
     {
       if (is_empty(g, to))
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::move, from, to
-          )
+          
         );
       }
       else if (get_piece_at(g, to).get_color() == enemy_color)
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::attack, from, to
-          )
+          
         );
         // Nothing to be done behind an enemy piece
         break;
@@ -924,18 +953,16 @@ std::vector<piece_action> collect_all_rook_actions(
     {
       if (is_empty(g, to))
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::move, from, to
-          )
+          
         );
       }
       else if (get_piece_at(g, to).get_color() == enemy_color)
       {
-        actions.push_back(
-          piece_action(
+        actions.emplace_back(
             color, type, piece_action_type::attack, from, to
-          )
+          
         );
         // Nothing to be done behind an enemy piece
         break;
@@ -1027,7 +1054,8 @@ void game::do_captures()
 {
   for (auto& p: m_pieces)
   {
-    if (p.get_actions().empty()) continue;
+    if (p.get_actions().empty()) { continue;
+}
     const auto& first_action{p.get_actions()[0]};
     if (
          first_action.get_action_type() != piece_action_type::attack
@@ -1040,7 +1068,8 @@ void game::do_captures()
       attack_square = get_en_passant_capture_square(first_action.get_from(), first_action.get_to());
     }
     // Piece can have moved away
-    if (!is_piece_at(*this, attack_square)) continue;
+    if (!is_piece_at(*this, attack_square)) { continue;
+}
 
     const piece& target{get_piece_at(*this, attack_square)};
 
@@ -1099,7 +1128,8 @@ const piece& get_piece_with_id(const game& g, const piece_id& id)
 {
   for (const auto& p: g.get_pieces())
   {
-    if (p.get_id() == id) return p;
+    if (p.get_id() == id) { return p;
+}
   }
   std::stringstream msg;
   msg << "Cannot find piece with id " << id;
@@ -1110,7 +1140,8 @@ piece& get_piece_with_id(game& g, const piece_id& id)
 {
   for (auto& p: g.get_pieces())
   {
-    if (p.get_id() == id) return p;
+    if (p.get_id() == id) { return p;
+}
   }
   std::stringstream msg;
   msg << "Cannot find piece with id " << id;
@@ -1189,7 +1220,8 @@ bool has_piece_with_id(
 {
   for (const auto& p: g.get_pieces())
   {
-    if (p.get_id() == id) return true;
+    if (p.get_id() == id) { return true;
+}
   }
   return false;
 }
@@ -1220,7 +1252,8 @@ bool is_empty_between(
   for (int i{1}; i!=n-1;++i)
   {
     assert(i < n);
-    if (!is_empty(g, squares[i])) return false;
+    if (!is_empty(g, squares[i])) { return false;
+}
   }
   return true;
 }
@@ -1240,7 +1273,8 @@ bool is_first_attacker(const piece& focal_piece, const square& target, const gam
   for (const auto& p: g.get_pieces())
   {
     const auto& actions{p.get_actions()};
-    if (actions.empty()) continue;
+    if (actions.empty()) { continue;
+}
     const auto& action{actions[0]};
     if (
          action.get_action_type() != piece_action_type::attack
@@ -1248,7 +1282,8 @@ bool is_first_attacker(const piece& focal_piece, const square& target, const gam
     ) {
       continue;
     }
-    if (action.get_to() != target) continue;
+    if (action.get_to() != target) { continue;
+}
     assert(!p.get_action_history().get().empty());
     assert(p.get_action_history().get().back().second == action);
     const in_game_time t{p.get_action_history().get().back().first};

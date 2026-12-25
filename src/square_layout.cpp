@@ -1,6 +1,8 @@
 #include "square_layout.h"
 
+#include "race.h"
 #include "screen_coordinate.h"
+#include "screen_rect.h"
 
 #include <cassert>
 #include <cmath>
@@ -51,7 +53,8 @@ screen_rect square_layout::get_health_bar_value(const double f, const race r) co
   assert(f >= 0.0);
   assert(f <= 1.0);
   auto health_bar{create_rect_inside(get_health_bar_outline())};
-  if (r == race::rooxx) health_bar = get_upper_half(health_bar);
+  if (r == race::rooxx) { health_bar = get_upper_half(health_bar);
+}
   return create_partial_rect_from_lhs(health_bar, f);
 }
 

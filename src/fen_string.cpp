@@ -1,8 +1,11 @@
 #include "fen_string.h"
+#include "chess_color.h"
 #include "pieces.h"
+#include "starting_position_type.h"
 
 #include <cassert>
 #include <regex>
+#include <string>
 
 fen_string::fen_string(const std::string& fen_str)
   : m_fen_str{fen_str}
@@ -39,7 +42,8 @@ fen_string create_fen_string_with_starting_position(
 
 chess_color get_color(const fen_string& s)
 {
-  if (std::regex_search(s.get(), std::regex(" w "))) return chess_color::white;
+  if (std::regex_search(s.get(), std::regex(" w "))) { return chess_color::white;
+}
   assert(std::regex_search(s.get(), std::regex(" b ")));
   return chess_color::black;
 }

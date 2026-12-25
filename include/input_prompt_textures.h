@@ -17,7 +17,7 @@ public:
   bool has_texture(const std::string& s) const noexcept;
 
   /// Get an inverted texture from an SFML key
-  sf::Texture& get_inverted_texture(const sf::Keyboard::Key& k);
+  sf::Texture& get_inverted_texture(const sf::Keyboard::Key& s);
 
   /// Get a texture from a std::string.
   ///
@@ -29,10 +29,10 @@ public:
   sf::Texture& get_texture(const std::string& s);
 
   /// Get a texture from an SFML key
-  sf::Texture& get_texture(const sf::Keyboard::Key& k);
+  sf::Texture& get_texture(const sf::Keyboard::Key& s);
 
   /// Get a texture from an SFML mouse button
-  sf::Texture& get_texture(const sf::Mouse::Button& b);
+  sf::Texture& get_texture(const sf::Mouse::Button& s);
 
   int get_n_textures() const noexcept
   {

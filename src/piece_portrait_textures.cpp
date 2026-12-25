@@ -1,4 +1,10 @@
 #include "piece_portrait_textures.h"
+#include "chess_color.h"
+#include "piece_type.h"
+#include "race.h"
+#include <SFML/Graphics/Texture.hpp>
+#include <stdexcept>
+#include <string>
 
 #ifndef LOGIC_ONLY
 
@@ -17,7 +23,7 @@ piece_portrait_textures::piece_portrait_textures()
         const std::string filename_str{get_filename(r, c, p)};
         const auto filename{
           std::string("resources/textures/portraits/")
-           + filename_str.c_str()
+           + filename_str
         };
         if (!m_textures[r][c][p].loadFromFile(filename))
         {

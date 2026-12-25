@@ -3,6 +3,7 @@
 #include "helper.h"
 #include <cassert>
 #include <iostream>
+#include <string>
 
 screen_coordinate::screen_coordinate(const int x, const int y)
   : m_x{x}, m_y{y}

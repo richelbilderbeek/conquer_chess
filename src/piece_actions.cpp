@@ -1,10 +1,17 @@
 #include "piece_actions.h"
+#include "chess_color.h"
+#include "piece_action.h"
+#include "piece_action_type.h"
+#include "piece_type.h"
+#include "square.h"
 
 #include <algorithm>
 #include <cassert>
 #include <iostream>
 #include <iterator>
 #include <sstream>
+#include <utility>
+#include <vector>
 
 std::vector<std::pair<square, chess_color>>
   collect_attacked_squares(const std::vector<piece_action>& actions)
@@ -14,7 +21,7 @@ std::vector<std::pair<square, chess_color>>
   {
      if (action.get_action_type() == piece_action_type::move)
      {
-       v.push_back(std::make_pair(action.get_to(), action.get_color()));
+       v.emplace_back(action.get_to(), action.get_color());
      }
   }
   return v;

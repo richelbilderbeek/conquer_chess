@@ -1,4 +1,17 @@
 #include "about_view.h"
+#include "about_view_layout.h"
+#include "chess_color.h"
+#include "controls_bar.h"
+#include "delta_t.h"
+#include "layout.h"
+#include "options_laws_item.h"
+#include "program_state.h"
+#include "screen_rect.h"
+#include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/System/String.hpp>
+#include <SFML/Window/Event.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <vector>
 
 #ifndef LOGIC_ONLY
 
@@ -21,7 +34,7 @@ about_view::about_view()
   m_controls_bar.set_draw_player_controls(false);
 }
 
-void about_view::tick_impl(const delta_t)
+void about_view::tick_impl(const delta_t /*dt*/)
 {
   assert(is_active());
 }
@@ -35,7 +48,7 @@ bool about_view::process_event_impl(sf::Event& event)
   }
   if (event.is<sf::Event::KeyPressed>())
   {
-    sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
+    const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
     {
       set_next_state(program_state::main_menu);
@@ -91,7 +104,7 @@ void draw_contributors(about_view& v)
   );
 
   std::vector<sf::String> texts;
-  texts.push_back(sf::String("Contributors:"));
+  texts.emplace_back("Contributors:");
   const auto names = get_contributor_names();
   std::transform(
     std::begin(names),

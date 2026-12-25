@@ -1,16 +1,32 @@
 #include "piece.h"
 
+#include "action_history.h"
+#include "castling_type.h"
+#include "chess_color.h"
+#include "delta_t.h"
 #include "game.h"
-#include "game_options.h"
 #include "game_coordinate.h"
 #include "helper.h"
+#include "in_game_time.h"
+#include "message_type.h"
+#include "piece_action.h"
+#include "piece_action_type.h"
+#include "piece_id.h"
 #include "piece_type.h"
+#include "pieces.h"
+#include "race.h"
 #include "square.h"
+#include "starting_position_type.h"
 
 #include <algorithm>
 #include <cassert>
+#include <cctype>
+#include <cstdlib>
 #include <iterator>
+#include <ostream>
 #include <sstream>
+#include <string>
+#include <vector>
 
 #ifdef GAME_CONTROLLER_H
 #error 'pieces' must know nothing about 'game_controller'
@@ -91,10 +107,9 @@ void piece::add_action(const piece_action& action)
       this->add_message(message_type::cannot);
       return;
     }
-    else
-    {
-      this->add_message(message_type::start_move);
-    }
+    
+          this->add_message(message_type::start_move);
+   
   }
   else if (action.get_action_type() == piece_action_type::attack)
   {
@@ -110,10 +125,9 @@ void piece::add_action(const piece_action& action)
       this->add_message(message_type::cannot);
       return;
     }
-    else
-    {
-      this->add_message(message_type::start_attack);
-    }
+    
+          this->add_message(message_type::start_attack);
+   
   }
   else if (action.get_action_type() == piece_action_type::attack_en_passant)
   {
@@ -154,7 +168,8 @@ bool can_attack_on_empty_board(
   const square& to
 )
 {
-  if (from == to) return false;
+  if (from == to) { return false;
+}
   switch (type)
   {
     case piece_type::king:
@@ -200,7 +215,8 @@ bool can_move_on_empty_board(
 )
 {
   // A piece can always move home
-  if (from == to) return true;
+  if (from == to) { return true;
+}
 
   switch (type)
   {
@@ -208,8 +224,10 @@ bool can_move_on_empty_board(
       return are_adjacent(from, to);
     case piece_type::pawn:
     {
-      if (!are_on_same_file(from, to)) return false;
-      if (!is_forward(color, from, to)) return false;
+      if (!are_on_same_file(from, to)) { return false;
+}
+      if (!is_forward(color, from, to)) { return false;
+}
 
       const int n_squares{std::abs(from.get_x() - to.get_x())};
       assert(n_squares > 0);
@@ -218,10 +236,9 @@ bool can_move_on_empty_board(
       {
         return n_squares <= 2;
       }
-      else
-      {
-        return n_squares == 1;
-      }
+      
+              return n_squares == 1;
+     
     }
     case piece_type::rook:
       return are_on_same_rank(from, to)
@@ -248,8 +265,10 @@ bool can_promote(
   const square& s
 ) noexcept
 {
-  if (type != piece_type::pawn) return false;
-  if (color == chess_color::white) return s.get_x() == 7;
+  if (type != piece_type::pawn) { return false;
+}
+  if (color == chess_color::white) { return s.get_x() == 7;
+}
   assert(color == chess_color::black);
   return s.get_x() == 0;
 }
@@ -283,7 +302,8 @@ int count_piece_actions(const piece& p)
 std::string describe_actions(const piece& p)
 {
   const auto& actions = p.get_actions();
-  if (actions.empty()) return "idle";
+  if (actions.empty()) { return "idle";
+}
   std::stringstream s;
   std::transform(
     std::begin(actions),
@@ -425,7 +445,8 @@ void piece::receive_damage(const double damage)
   assert(damage >= 0.0);
   m_shield -= damage;
 
-  if (m_shield >= 0.0) return;
+  if (m_shield >= 0.0) { return;
+}
 
   const double physical_damage{-m_shield};
   m_shield = 0.0;
@@ -434,7 +455,8 @@ void piece::receive_damage(const double damage)
 
 void piece::regenerate(const delta_t& dt, const game& g)
 {
-  if (is_dead(*this)) return;
+  if (is_dead(*this)) { return;
+}
   double health_rate{::get_health_regeneration_rate(get_race())};
   const double protected_health_rate{::get_protected_health_regeneration_rate(get_race())};
   if (protected_health_rate > 0.0
@@ -473,12 +495,13 @@ void test_piece()
   {
     const square target{t == piece_action_type::castle_kingside ? "g1" : "c1"};
     auto pieces{get_pieces_ready_to_castle()};
-    pieces.push_back(piece(chess_color::black, piece_type::knight, target));
+    pieces.emplace_back(chess_color::black, piece_type::knight, target);
     game g(pieces);
     piece& king{get_piece_at(g, square("e1"))};
     king.add_action(piece_action(chess_color::white, piece_type::king, t, square("e1"), target));
-    if (t == piece_action_type::castle_kingside) tick_castle_kingside(king, delta_t(0.1), g);
-    else tick_castle_queenside(king, delta_t(0.1), g);
+    if (t == piece_action_type::castle_kingside) { tick_castle_kingside(king, delta_t(0.1), g);
+    } else { tick_castle_queenside(king, delta_t(0.1), g);
+}
     assert(king.get_messages().back() == message_type::cannot);
     assert(king.get_actions().empty());
     assert(king.get_current_square() == square("e1"));
@@ -562,7 +585,7 @@ void test_piece()
   // piece::get_action_history, non-const
   {
     auto piece{get_test_white_knight()};
-    auto& history{piece.get_action_history()};
+    const auto& history{piece.get_action_history()};
     assert(history.get().empty());
   }
   // piece::get_messages
@@ -1262,7 +1285,8 @@ bool has_castling_rook(const piece& king, const piece_action& castling, const ga
   const square rook_to{get_rook_target_square(king.get_color(), castling.get_action_type())};
   for (const auto& s: { rook_from, rook_to })
   {
-    if (!is_piece_at(g, s)) continue;
+    if (!is_piece_at(g, s)) { continue;
+}
     const piece& other{get_piece_at(g, s)};
     if (other.get_color() == king.get_color() && other.get_type() == piece_type::rook)
     {
@@ -1281,14 +1305,16 @@ bool has_castling_rook(const piece& king, const piece_action& castling, const ga
 bool is_castling_blocked(const piece& p, const piece_action& castling, const game& g)
 {
   // Only in the first half, as then the pieces are still at their initial squares
-  if (p.get_current_square() != castling.get_from()) return false;
+  if (p.get_current_square() != castling.get_from()) { return false;
+}
   const chess_color color{p.get_color()};
   const square king_to{get_king_target_square(color, castling.get_action_type())};
   const square rook_to{get_rook_target_square(color, castling.get_action_type())};
   // The castling king or rook may already be at its target square
   const auto is_occupied_by_other = [&g, color](const square& s, const piece_type castling_piece)
   {
-    if (!is_piece_at(g, s)) return false;
+    if (!is_piece_at(g, s)) { return false;
+}
     const piece& other{get_piece_at(g, s)};
     return other.get_color() != color || other.get_type() != castling_piece;
   };
@@ -1605,6 +1631,6 @@ std::ostream& operator<<(std::ostream& os, const piece& p) noexcept
     << to_str(p.get_messages())
     << p.get_type()
   ;
-  std::vector<square> m_target_square;
+  const std::vector<square> m_target_square;
   return os;
 }

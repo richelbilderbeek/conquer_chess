@@ -1,12 +1,20 @@
 #include "piece_action.h"
 
-#include "piece.h"
+#include "chess_color.h"
 #include "game_coordinate.h"
+#include "piece.h"
+#include "piece_action_type.h"
+#include "piece_type.h"
+#include "square.h"
 
 #include <algorithm>
 #include <cassert>
+#include <cstdlib>
 #include <iostream>
+#include <iterator>
 #include <sstream>
+#include <string>
+#include <vector>
 
 piece_action::piece_action(
   const chess_color color,
@@ -72,14 +80,20 @@ bool is_double_move(const piece_action& a) noexcept
 
 bool is_atomic(const piece_action& a) noexcept
 {
-  if (a.get_from() == a.get_to()) return true;
+  if (a.get_from() == a.get_to()) { return true;
+}
   const int dx{std::abs(a.get_to().get_x() - a.get_from().get_x())};
   const int dy{std::abs(a.get_to().get_y() - a.get_from().get_y())};
-  if (dx == 0 && dy == 1) return true; // Vertical
-  if (dx == 1 && dy == 0) return true; // Horizontal
-  if (dx == 1 && dy == 1) return true; // Diagonal
-  if (dx == 2 && dy == 1) return true; // Knight
-  if (dx == 1 && dy == 2) return true; // Knight
+  if (dx == 0 && dy == 1) { return true; // Vertical
+}
+  if (dx == 1 && dy == 0) { return true; // Horizontal
+}
+  if (dx == 1 && dy == 1) { return true; // Diagonal
+}
+  if (dx == 2 && dy == 1) { return true; // Knight
+}
+  if (dx == 1 && dy == 2) { return true; // Knight
+}
   return false;
 }
 
@@ -338,7 +352,8 @@ std::vector<piece_action> to_atomic(const piece_action& a)
     || a.get_action_type() == piece_action_type::attack
   );
   std::vector<piece_action> atomic_actions;
-  if (a.get_from() == a.get_to()) return atomic_actions;
+  if (a.get_from() == a.get_to()) { return atomic_actions;
+}
 
   const std::vector<square> squares{
     get_intermediate_squares(
@@ -360,20 +375,18 @@ std::vector<piece_action> to_atomic(const piece_action& a)
     if (a.get_action_type() == piece_action_type::attack
       && can_attack_on_empty_board(a.get_color(), a.get_piece_type(), from, a.get_to()))
     {
-      atomic_actions.push_back(
-        piece_action(
+      atomic_actions.emplace_back(
           a.get_color(),
           a.get_piece_type(),
           piece_action_type::attack,
           from,
           a.get_to()
-        )
+        
       );
       break; // Done!
     }
-    else
-    {
-      atomic_actions.push_back(
+    
+          atomic_actions.push_back(
         piece_action(
           a.get_color(),
           a.get_piece_type(),
@@ -382,7 +395,7 @@ std::vector<piece_action> to_atomic(const piece_action& a)
           to
         )
       );
-    }
+   
   }
   return atomic_actions;
 }
@@ -446,7 +459,8 @@ std::string to_str(const std::vector<piece_action>& actions) noexcept
     s << action << '\n';
   }
   std::string t{s.str()};
-  if (t.empty()) return t;
+  if (t.empty()) { return t;
+}
   t.pop_back();
   return t;
 }

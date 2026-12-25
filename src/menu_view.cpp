@@ -1,4 +1,15 @@
 #include "menu_view.h"
+#include "delta_t.h"
+#include "layout.h"
+#include "menu_view_item.h"
+#include "menu_view_layout.h"
+#include "program_state.h"
+#include "screen_rect.h"
+#include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Window/Event.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <SFML/Window/Mouse.hpp>
+#include <random>
 
 #ifndef LOGIC_ONLY
 
@@ -9,8 +20,6 @@
 #include "screen_coordinate.h"
 #include "sfml_helper.h"
 
-#include <SFML/Window/Window.hpp>
-#include <SFML/Window/ContextSettings.hpp>
 
 #include <cassert>
 #include <cmath>
@@ -98,7 +107,7 @@ void draw_menu_outline(menu_view& v)
   draw_outline(v.get_layout().get_menu_panel());
 }
 
-void draw_options_sub_menu(menu_view& )
+void draw_options_sub_menu(menu_view&  /*unused*/)
 {
 
 }
@@ -167,12 +176,12 @@ bool menu_view::process_event_impl(sf::Event& event)
   }
   if (event.is<sf::Event::KeyPressed>())
   {
-    sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
+    const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
     {
       return true; // Close the program
     }
-    else if (key_pressed == sf::Keyboard::Key::F4)
+    if (key_pressed == sf::Keyboard::Key::F4)
     {
       return true; // Close the program
     }
@@ -180,7 +189,7 @@ bool menu_view::process_event_impl(sf::Event& event)
 
   if (event.is<sf::Event::KeyPressed>())
   {
-    sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
+    const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Up)
     {
       set_selected(get_up(m_selected));
@@ -255,13 +264,14 @@ bool menu_view::process_event_impl(sf::Event& event)
     const auto mouse_screen_pos{
       screen_coordinate(event.getIf<sf::Event::MouseMoved>()->position.x, event.getIf<sf::Event::MouseMoved>()->position.y)
     };
-    if (is_in(mouse_screen_pos, m_layout.get_start())) set_selected(menu_view_item::start);
-    else if (is_in(mouse_screen_pos, m_layout.get_options())) set_selected(menu_view_item::options);
-    else if (is_in(mouse_screen_pos, m_layout.get_options_controls())) set_selected(menu_view_item::controls);
-    else if (is_in(mouse_screen_pos, m_layout.get_options_laws())) set_selected(menu_view_item::laws);
-    else if (is_in(mouse_screen_pos, m_layout.get_options_video_and_audio())) set_selected(menu_view_item::video_and_audio);
-    else if (is_in(mouse_screen_pos, m_layout.get_about())) set_selected(menu_view_item::about);
-    else if (is_in(mouse_screen_pos, m_layout.get_quit())) set_selected(menu_view_item::quit);
+    if (is_in(mouse_screen_pos, m_layout.get_start())) { set_selected(menu_view_item::start);
+    } else if (is_in(mouse_screen_pos, m_layout.get_options())) { set_selected(menu_view_item::options);
+    } else if (is_in(mouse_screen_pos, m_layout.get_options_controls())) { set_selected(menu_view_item::controls);
+    } else if (is_in(mouse_screen_pos, m_layout.get_options_laws())) { set_selected(menu_view_item::laws);
+    } else if (is_in(mouse_screen_pos, m_layout.get_options_video_and_audio())) { set_selected(menu_view_item::video_and_audio);
+    } else if (is_in(mouse_screen_pos, m_layout.get_about())) { set_selected(menu_view_item::about);
+    } else if (is_in(mouse_screen_pos, m_layout.get_quit())) { set_selected(menu_view_item::quit);
+}
   }
   else if (event.is<sf::Event::MouseButtonPressed>())
   {
@@ -350,7 +360,7 @@ void menu_view::stop_impl()
   set_is_active(false);
 }
 
-void menu_view::tick_impl(const delta_t)
+void menu_view::tick_impl(const delta_t /*dt*/)
 {
   assert(is_active());
   // Nothing to do yet

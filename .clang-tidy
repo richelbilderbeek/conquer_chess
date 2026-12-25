@@ -1,0 +1,38 @@
+# clang-tidy configuration for Conquer Chess, as in requirement R2.7:
+# all checks are enabled, and every warning is an error.
+#
+# These checks are disabled, for the reasons below:
+#
+# - abseil-*, altera-*, android-*, boost-*, darwin-*, fuchsia-*,
+#   linuxkernel-*, llvm-*, llvmlibc-*, mpi-*, objc-*, openmp-*, zircon-*:
+#   these are the rules of other projects (such as Abseil, Altera FPGAs,
+#   Android, Fuchsia, the Linux kernel, LLVM and its libc),
+#   or for libraries and languages that Conquer Chess does not use.
+#   Some even contradict each other, such as llvmlibc-* requiring all code
+#   to be in the namespace of LLVM's libc
+# - modernize-use-trailing-return-type: a style choice; Conquer Chess uses
+#   the regular return types, as most C++ code does
+# - readability-identifier-length: a style choice; Conquer Chess uses
+#   short names where these are clear, such as 'x' and 'y' for coordinates
+#   and 'g' for a game
+#
+# Use scripts/run_clang_tidy.sh to run clang-tidy
+Checks: >
+  *,
+  -abseil-*,
+  -altera-*,
+  -android-*,
+  -boost-*,
+  -darwin-*,
+  -fuchsia-*,
+  -linuxkernel-*,
+  -llvm-*,
+  -llvmlibc-*,
+  -mpi-*,
+  -objc-*,
+  -openmp-*,
+  -zircon-*,
+  -modernize-use-trailing-return-type,
+  -readability-identifier-length
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/conquer_chess/include/.*'

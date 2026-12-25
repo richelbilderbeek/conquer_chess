@@ -1,13 +1,23 @@
 #include "test_game.h"
 
+#include "chess_color.h"
+#include "delta_t.h"
 #include "game.h"
-#include "piece.h"
-#include "piece_actions.h"
+#include "in_game_time.h"
 #include "lobby_options.h"
-#include "game_options.h"
+#include "message_type.h"
+#include "piece.h"
+#include "piece_action_type.h"
+#include "piece_actions.h"
+#include "piece_id.h"
+#include "piece_type.h"
+#include "pieces.h"
+#include "side.h"
+#include "square.h"
 
 #include <cassert>
 #include <sstream>
+#include <stdexcept>
 
 #ifdef GAME_CONTROLLER_H
 #error 'game' must know nothing about 'game_controller'
@@ -71,7 +81,7 @@ void test_game_class()
   ////////////////////////////////////////////////////////////////////////////
   // game::get_time
   {
-    game g{create_game_with_standard_starting_position()};
+    const game g{create_game_with_standard_starting_position()};
     assert(g.get_in_game_time() == in_game_time(0.0));
   }
   // game::tick
@@ -730,7 +740,7 @@ void test_game_functions()
   {
     const game g{create_game_with_standard_starting_position()};
     const auto pieces{get_pieces(g)};
-    const auto pieces_again{g.get_pieces()};
+    const auto& pieces_again{g.get_pieces()};
     assert(pieces == pieces_again);
   }
   // get_time
@@ -747,7 +757,7 @@ void test_game_functions()
   }
   // to_pgn
   {
-    game g{create_game_with_standard_starting_position()};
+    const game g{create_game_with_standard_starting_position()};
     assert(to_pgn(g).empty());
     // Only a game cannot do much,
     // see 'test_game_controller' for a test where this does create
@@ -755,7 +765,7 @@ void test_game_functions()
   }
   // operator<<
   {
-    game g;
+    const game g;
     std::stringstream s;
     s << g;
     assert(!s.str().empty());

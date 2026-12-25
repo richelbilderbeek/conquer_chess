@@ -1,10 +1,13 @@
 #include "castling_type.h"
 
 #include <algorithm>
+#include <cassert>
 #include <magic_enum/magic_enum.hpp>
 
 
 #include <iterator>
+#include <string>
+#include <vector>
 
 std::vector<castling_type> get_all_castling_types() noexcept
 {

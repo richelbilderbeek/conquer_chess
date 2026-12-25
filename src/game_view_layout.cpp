@@ -2,17 +2,25 @@
 
 #include "action_number.h"
 #include "board_layout.h"
-#include "helper.h"
-#include "game_rect.h"
 #include "game_coordinate.h"
+#include "game_rect.h"
+#include "game_statistics_widget_layout.h"
+#include "helper.h"
+#include "in_game_controls_layout.h"
+#include "layout.h"
+#include "navigation_controls_layout.h"
+#include "screen_rect.h"
+#include "side.h"
 #include "square.h"
 
+#include <algorithm>
 #include <cassert>
 #include <cmath>
-#include <fstream>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <sstream>
+#include <vector>
 
 game_view_layout::game_view_layout(
   const screen_rect& r
@@ -329,7 +337,8 @@ void test_game_view_layout()
     for (const auto r: collect_screen_rects(layout))
     {
       const auto background{layout.get_background()};
-      if (r == background) continue;
+      if (r == background) { continue;
+}
       assert(is_in(r, background));
     }
   }
@@ -374,7 +383,7 @@ void test_game_view_layout()
       ),
       layout
     );
-    const auto expected{layout.get_board()};
+    const auto& expected{layout.get_board()};
     assert(board_rect == expected.get_board());
   }
   // in-game (8,8) must be bottom-right of screen board

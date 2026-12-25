@@ -112,7 +112,7 @@ screen_coordinate convert_to_screen_coordinate(
 
 /// Convert an in-game coordinat to an on-screen coordinat
 screen_rect convert_to_screen_rect(
-  const game_rect& coordinat,
+  const game_rect& r,
   const game_view_layout& layout
 );
 

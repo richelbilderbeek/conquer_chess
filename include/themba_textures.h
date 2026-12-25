@@ -27,7 +27,7 @@ public:
   /// Get an icon that accompanies a game option,
   /// to be used in the Options screen
   sf::Texture& get_texture(
-    const int index
+    const int item
   );
 
 private:

@@ -38,7 +38,7 @@ options_laws_item get_left_of(const options_laws_item item) noexcept;
 /// i.e. the item when the user presses right
 options_laws_item get_right_of(const options_laws_item item) noexcept;
 
-std::string to_str(const options_laws_item item) noexcept;
+std::string to_str(const options_laws_item t) noexcept;
 
 /// Test this class and free functions
 void test_options_laws_item();

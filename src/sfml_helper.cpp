@@ -1,14 +1,27 @@
 #include "sfml_helper.h"
 
+#include "chess_color.h"
 #include "magic_enum/magic_enum.hpp" // https://github.com/Neargye/magic_enum
+#include "piece_action_type.h"
+#include "screen_coordinate.h"
+#include "screen_rect.h"
 
-#include <algorithm>
+#include <SFML/Config.hpp>
+#include <SFML/Graphics/Color.hpp>
+#include <SFML/Graphics/Font.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Graphics/Text.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <SFML/Window/Mouse.hpp>
+#include <algorithm>
 
 #include <cassert>
-#include <iterator>
+#include <cctype>
 #include <cmath>
+#include <iterator>
 #include <sstream>
+#include <string>
+#include <vector>
 
 std::string button_str_to_resource_name(std::string button_str)
 {
@@ -19,7 +32,8 @@ std::string button_str_to_resource_name(std::string button_str)
   {
     return "keyboard_question_outline";
   }
-  if (button_str == "Middle") return "mouse_scroll";
+  if (button_str == "Middle") { return "mouse_scroll";
+}
 
   button_str[0] = std::tolower(button_str[0]);
   return std::string("mouse_") + button_str;
@@ -29,9 +43,12 @@ sf::Color f_health_to_color(const double f)
 {
   assert(f >= 0.0);
   assert(f <= 1.0);
-  if (f < 0.25) return sf::Color::Red;
-  if (f < 0.50) return sf::Color(255, 128, 0);
-  if (f < 0.75) return sf::Color::Yellow;
+  if (f < 0.25) { return sf::Color::Red;
+}
+  if (f < 0.50) { return {255, 128, 0};
+}
+  if (f < 0.75) { return sf::Color::Yellow;
+}
   return sf::Color::Green;
 }
 
@@ -39,10 +56,13 @@ sf::Color f_shield_to_color(const double f)
 {
   assert(f >= 0.0);
   assert(f <= 1.0);
-  if (f < 0.25) return sf::Color(0, 0, 252);
-  if (f < 0.50) return sf::Color(0, 0, 253);
-  if (f < 0.75) return sf::Color(0, 0, 254);
-  return sf::Color(0, 0, 255);
+  if (f < 0.25) { return {0, 0, 252};
+}
+  if (f < 0.50) { return {0, 0, 253};
+}
+  if (f < 0.75) { return {0, 0, 254};
+}
+  return {0, 0, 255};
 }
 
 std::vector<sf::Mouse::Button> get_all_sfml_buttons() noexcept
@@ -98,26 +118,46 @@ std::string key_str_to_resource_name(std::string key_str)
     // Keys without a symbol
     return "keyboard_question_outline";
   }
-  if (key_str == "LAlt" || key_str == "RAlt") return "keyboard_alt";
-  if (key_str == "LControl" || key_str == "RControl") return "keyboard_ctrl";
-  if (key_str == "LShift" || key_str == "RShift") return "keyboard_shift";
-  if (key_str == "LSystem" || key_str == "RSystem") return "keyboard_win";
-  if (key_str == "Menu") return "keyboard_function";
-  if (key_str == "LBracket") return "keyboard_bracket_open";
-  if (key_str == "RBracket") return "keyboard_bracket_close";
-  if (key_str == "Slash" || key_str == "Divide") return "keyboard_slash_forward";
-  if (key_str == "BackSlash" || key_str == "Backslash") return "keyboard_slash_back";
-  if (key_str == "Grave" || key_str == "Hyphen") return "keyboard_apostrophe";
-  if (key_str == "Equal") return "keyboard_equals";
-  if (key_str == "PageUp") return "keyboard_page_up";
-  if (key_str == "PageDown") return "keyboard_page_down";
-  if (key_str == "Add") return "keyboard_plus";
-  if (key_str == "Subtract") return "keyboard_minus";
-  if (key_str == "Multiply") return "keyboard_asterisk";
-  if (key_str == "Up") return "keyboard_arrow_up";
-  if (key_str == "Right") return "keyboard_arrow_right";
-  if (key_str == "Down") return "keyboard_arrow_down";
-  if (key_str == "Left") return "keyboard_arrow_left";
+  if (key_str == "LAlt" || key_str == "RAlt") { return "keyboard_alt";
+}
+  if (key_str == "LControl" || key_str == "RControl") { return "keyboard_ctrl";
+}
+  if (key_str == "LShift" || key_str == "RShift") { return "keyboard_shift";
+}
+  if (key_str == "LSystem" || key_str == "RSystem") { return "keyboard_win";
+}
+  if (key_str == "Menu") { return "keyboard_function";
+}
+  if (key_str == "LBracket") { return "keyboard_bracket_open";
+}
+  if (key_str == "RBracket") { return "keyboard_bracket_close";
+}
+  if (key_str == "Slash" || key_str == "Divide") { return "keyboard_slash_forward";
+}
+  if (key_str == "BackSlash" || key_str == "Backslash") { return "keyboard_slash_back";
+}
+  if (key_str == "Grave" || key_str == "Hyphen") { return "keyboard_apostrophe";
+}
+  if (key_str == "Equal") { return "keyboard_equals";
+}
+  if (key_str == "PageUp") { return "keyboard_page_up";
+}
+  if (key_str == "PageDown") { return "keyboard_page_down";
+}
+  if (key_str == "Add") { return "keyboard_plus";
+}
+  if (key_str == "Subtract") { return "keyboard_minus";
+}
+  if (key_str == "Multiply") { return "keyboard_asterisk";
+}
+  if (key_str == "Up") { return "keyboard_arrow_up";
+}
+  if (key_str == "Right") { return "keyboard_arrow_right";
+}
+  if (key_str == "Down") { return "keyboard_arrow_down";
+}
+  if (key_str == "Left") { return "keyboard_arrow_left";
+}
   if (key_str.size() > 6 && key_str.substr(0, 6) == std::string("Numpad"))
   {
      key_str = key_str.substr(6, key_str.size() - 6);
@@ -324,7 +364,7 @@ void test_sfml_helper()
     assert(to_resource_name(sf::Keyboard::Key::F15) == "keyboard_question_outline");
     assert(to_resource_name(sf::Keyboard::Key::Pause) == "keyboard_question_outline");
     {
-      const auto x{"keyboard_slash_back"};
+      const auto *const x{"keyboard_slash_back"};
       const auto r{to_resource_name(sf::Keyboard::Key::Backslash)};
       assert(x == r);
     }
@@ -584,7 +624,8 @@ std::string to_one_char_str(const sf::Keyboard::Key k)
 
 sf::Color to_sfml_color(const chess_color color) noexcept
 {
-  if (color == chess_color::white) return sf::Color::White;
+  if (color == chess_color::white) { return sf::Color::White;
+}
   assert(color == chess_color::black);
   return sf::Color::Black;
 }
@@ -607,14 +648,14 @@ sf::Color to_sfml_color(
       || t == piece_action_type::promote_to_queen
     )
     {
-      return sf::Color(255 - 64, 255 - 0, 255 - 64);
+      return {255 - 64, 255 - 0, 255 - 64};
     }
     assert(t == piece_action_type::attack
       || t == piece_action_type::attack_en_passant
       || t == piece_action_type::castle_kingside
       || t == piece_action_type::castle_queenside
     );
-    return sf::Color(255 - 0, 255 - 64, 255 - 64);
+    return {255 - 0, 255 - 64, 255 - 64};
   }
   assert(color == chess_color::black);
   if (t == piece_action_type::move
@@ -624,14 +665,14 @@ sf::Color to_sfml_color(
     || t == piece_action_type::promote_to_queen
   )
   {
-    return sf::Color(128 - 64, 128 - 0, 128 - 64);
+    return {128 - 64, 128 - 0, 128 - 64};
   }
   assert(t == piece_action_type::attack
     || t == piece_action_type::attack_en_passant
     || t == piece_action_type::castle_kingside
     || t == piece_action_type::castle_queenside
   );
-  return sf::Color(128 - 0, 128 - 64, 128 - 64);
+  return {128 - 0, 128 - 64, 128 - 64};
 }
 
 std::string to_inverted_resource_name(const sf::Keyboard::Key k)

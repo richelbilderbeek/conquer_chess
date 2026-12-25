@@ -1,11 +1,13 @@
 #include "songs.h"
 
+#include <SFML/Audio/Music.hpp>
 #include <SFML/System/Err.hpp>
 
 #include <cassert>
-#include <sstream>
 #include <functional>
+#include <sstream>
 #include <stdexcept>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -44,7 +46,7 @@ void test_songs()
   // Can load the songs.
   // Whether these loop cannot be tested, as there may be no audio device
   {
-    songs s;
+    const songs s;
     assert(s.get_n_songs() == 6);
   }
   // Cannot load a song that is absent
@@ -52,7 +54,7 @@ void test_songs()
     sf::Music music;
     bool has_thrown{false};
     // SFML writes an error: hide it, as the game runs without warnings (R2.6)
-    std::stringstream sfml_error;
+    const std::stringstream sfml_error;
     auto * const old_buf{sf::err().rdbuf(sfml_error.rdbuf())};
     try
     {

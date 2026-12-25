@@ -1,7 +1,9 @@
 #include "about_view_layout.h"
+#include "screen_rect.h"
 
 #include <cassert>
 #include <cmath>
+#include <vector>
 
 about_view_layout::about_view_layout(
   const screen_rect& r,

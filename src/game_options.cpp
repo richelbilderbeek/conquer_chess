@@ -1,6 +1,9 @@
 #include "game_options.h"
 
-#include "layout.h"
+#include "game_speed.h"
+#include "starting_position_type.h"
+#include "volume.h"
+#include "when_to_make_a_move_law.h"
 
 #include <cassert>
 #include <iostream>
@@ -124,7 +127,7 @@ void test_game_options()
   }
   // contstructor
   {
-    game_options g;
+    const game_options g;
     assert(g.get_click_distance() == get_default_click_distance());
     assert(g.get_game_speed() == get_default_game_speed());
     assert(g.get_starting_position() == get_default_starting_position());
@@ -173,12 +176,12 @@ void test_game_options()
   }
   // game_options::do_show_occupied
   {
-    game_options g;
+    const game_options g;
     assert(!g.get_show_occupied());
   }
   // game_options::do_show_selected
   {
-    game_options g;
+    const game_options g;
     assert(!do_show_selected(g));
   }
   // game_options::set_music_volume
@@ -193,19 +196,19 @@ void test_game_options()
   }
   // get_music_volume_as_percentage
   {
-    game_options g;
+    const game_options g;
     const auto volume_as_percentage{get_music_volume_as_percentage(g)};
     assert(volume_as_percentage >= 0.0);
     assert(volume_as_percentage <= 100.001);
   }
   // get_sound_effects_volume
   {
-    game_options g;
+    const game_options g;
     assert(get_sound_effects_volume(g) == g.get_sound_effects_volume());
   }
   // get_starting_position
   {
-    game_options g;
+    const game_options g;
     assert(get_starting_position(g) == g.get_starting_position());
   }
   // reset
@@ -258,7 +261,7 @@ void test_game_options()
   }
   // 40: operator<<
   {
-    game_options g;
+    const game_options g;
     std::stringstream s;
     s << g;
     assert(!s.str().empty());

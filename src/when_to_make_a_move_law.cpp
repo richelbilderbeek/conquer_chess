@@ -6,7 +6,8 @@
 #include <algorithm>
 #include <cassert>
 #include <iterator>
-#include <iterator>
+#include <string>
+#include <vector>
 
 std::vector<when_to_make_a_move_law> get_all_when_to_make_a_move_laws() noexcept
 {

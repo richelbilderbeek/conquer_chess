@@ -1,6 +1,16 @@
 #include "chess_move.h"
-#include "game.h"
+#include "castling_type.h"
+#include "chess_color.h"
 #include "fen_string.h"
+#include "game.h"
+#include "pgn_move_string.h"
+#include "piece_action_type.h"
+#include "piece_type.h"
+#include "square.h"
+#include "starting_position_type.h"
+#include <exception>
+#include <optional>
+#include <string>
 // Ignore warnings in the chess library, as is done in pieces.cpp
 #ifndef _MSC_VER
 #pragma GCC diagnostic push
@@ -35,11 +45,16 @@ std::string normalize_move_str(std::string s)
 
 piece_type to_piece_type(const chess::PieceType pt) noexcept
 {
-  if (pt == chess::PieceType::BISHOP) return piece_type::bishop;
-  if (pt == chess::PieceType::KING) return piece_type::king;
-  if (pt == chess::PieceType::KNIGHT) return piece_type::knight;
-  if (pt == chess::PieceType::PAWN) return piece_type::pawn;
-  if (pt == chess::PieceType::QUEEN) return piece_type::queen;
+  if (pt == chess::PieceType::BISHOP) { return piece_type::bishop;
+}
+  if (pt == chess::PieceType::KING) { return piece_type::king;
+}
+  if (pt == chess::PieceType::KNIGHT) { return piece_type::knight;
+}
+  if (pt == chess::PieceType::PAWN) { return piece_type::pawn;
+}
+  if (pt == chess::PieceType::QUEEN) { return piece_type::queen;
+}
   assert(pt == chess::PieceType::ROOK);
   return piece_type::rook;
 }
@@ -56,7 +71,8 @@ std::optional<chess::Move> find_legal_move(const fen_string& fen_str, const std:
   {
     const chess::Board board(fen_str.get());
     const chess::Move move{chess::uci::parseSan(board, san)};
-    if (move == chess::Move::NO_MOVE) return {};
+    if (move == chess::Move::NO_MOVE) { return {};
+}
     return move;
   }
   catch (const std::exception&)

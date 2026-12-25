@@ -1,5 +1,13 @@
 #include "loading_view.h"
+#include "delta_t.h"
 #include "game_resources.h"
+#include "program_state.h"
+#include "resource_loader.h"
+#include "screen_rect.h"
+#include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Graphics/Text.hpp>
+#include <SFML/Window/Event.hpp>
+#include <SFML/Window/Keyboard.hpp>
 
 #ifndef LOGIC_ONLY
 
@@ -11,11 +19,9 @@
 #include <cmath>
 
 loading_view::loading_view()
-{
+= default;
 
-}
-
-void loading_view::tick_impl(const delta_t)
+void loading_view::tick_impl(const delta_t /*dt*/)
 {
   assert(is_active());
   if (!m_resource_loader.is_done())
@@ -37,7 +43,7 @@ bool loading_view::process_event_impl(sf::Event& event)
   }
   if (event.is<sf::Event::KeyPressed>())
   {
-    sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
+    const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
     {
       return true; // Close the program
@@ -148,7 +154,7 @@ void loading_view::stop_impl()
 
 void test_loading_view()
 {
-  loading_view v;
+  const loading_view v;
   assert(!v.get_next_state().has_value());
 }
 

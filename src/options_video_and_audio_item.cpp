@@ -5,8 +5,9 @@
 #include <algorithm>
 #include <cassert>
 #include <iostream>
-#include <sstream>
 #include <iterator>
+#include <sstream>
+#include <vector>
 
 std::vector<options_video_and_audio_item> get_all_options_video_and_audio_items() noexcept
 {

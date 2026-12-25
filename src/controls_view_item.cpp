@@ -6,6 +6,7 @@
 #include "magic_enum/magic_enum.hpp" // https://github.com/Neargye/magic_enum
 
 #include <iterator>
+#include <vector>
 
 std::vector<controls_view_item> get_all_controls_view_items() noexcept
 {

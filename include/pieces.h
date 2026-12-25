@@ -68,7 +68,7 @@ std::vector<double> calc_distances(
 /// - There must be no piece at the target
 bool can_move(
   const std::vector<piece>& pieces,
-  const chess_color placer_color,
+  const chess_color player_color,
   const piece_type selected_piece_type,
   const square& selected_piece_square,
   const square& destination_square
@@ -89,7 +89,7 @@ int count_piece_actions(
   const chess_color player
 );
 
-std::vector<piece> create_pieces_from_fen_string(const fen_string& s);
+std::vector<piece> create_pieces_from_fen_string(const fen_string& fen_str);
 
 /// Get the square where the king of that color is
 square get_current_king_square(

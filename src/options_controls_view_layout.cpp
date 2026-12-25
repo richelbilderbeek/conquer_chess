@@ -1,8 +1,11 @@
 #include "options_controls_view_layout.h"
 
 #include "options_controls_view_item.h"
+#include "screen_rect.h"
+#include "side.h"
 #include <cassert>
 #include <cmath>
+#include <vector>
 
 options_controls_view_layout::options_controls_view_layout(
   const screen_rect& r,

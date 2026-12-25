@@ -1,22 +1,35 @@
 #include "lobby_view.h"
+#include "chess_color.h"
+#include "delta_t.h"
+#include "layout.h"
+#include "lobby_view_item.h"
+#include "lobby_view_layout.h"
+#include "piece_type.h"
+#include "program_state.h"
+#include "race.h"
+#include "screen_rect.h"
+#include "side.h"
+#include <SFML/Graphics/Color.hpp>
+#include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Window/Event.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <string>
 
 #ifndef LOGIC_ONLY
 
 #include "render_window.h"
 #include "screen_coordinate.h"
 
+#include "board_layout.h"
 #include "draw.h"
 #include "draw_board.h"
-#include "board_layout.h"
-#include "lobby_options.h"
 #include "game_options.h"
 #include "game_resources.h"
-#include "render_window.h"
+#include "lobby_options.h"
 #include "sfml_helper.h"
 
 #include <cassert>
 #include <cmath>
-#include <iostream>
 
 lobby_view::lobby_view()
   : m_lhs_cursor{lobby_view_item::color},
@@ -35,7 +48,7 @@ lobby_view::lobby_view()
   );
 }
 
-void lobby_view::tick_impl(const delta_t)
+void lobby_view::tick_impl(const delta_t /*dt*/)
 {
   assert(is_active());
   if (m_clock)
@@ -78,7 +91,7 @@ bool lobby_view::process_event_impl(sf::Event& event)
     set_next_state(program_state::main_menu);
     return false;
   }
-  else if (event.is<sf::Event::KeyPressed>())
+  if (event.is<sf::Event::KeyPressed>())
   {
     sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
@@ -302,7 +315,8 @@ void draw_king_portrait(lobby_view& v, const side player_side)
     int index{
       (1 + static_cast<int>(player_color) + (1 + static_cast<int>(player_race)))
     };
-    if (index > 5) index-=5;
+    if (index > 5) { index-=5;
+}
     draw_texture(
       game_resources::get().get_themba_textures().get_texture(index),
       v.get_layout().get_king_portrait(player_side)

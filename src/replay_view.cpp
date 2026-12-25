@@ -1,4 +1,20 @@
 #include "replay_view.h"
+#include "SFGraphing/PlotDataSet.h"
+#include "board_layout.h"
+#include "chess_color.h"
+#include "controls_bar.h"
+#include "delta_t.h"
+#include "game_statistic_type.h"
+#include "message_type.h"
+#include "piece_type.h"
+#include "program_state.h"
+#include "replay.h"
+#include "screen_coordinate.h"
+#include "screen_rect.h"
+#include "side.h"
+#include <SFML/Window/Event.hpp>
+#include <SFML/Window/Keyboard.hpp>
+#include <vector>
 
 #ifndef LOGIC_ONLY
 
@@ -26,7 +42,7 @@ bool replay_view::process_event_impl(sf::Event& event)
     set_next_state(program_state::main_menu);
     return false;
   }
-  else if (event.is<sf::Event::KeyPressed>())
+  if (event.is<sf::Event::KeyPressed>())
   {
     sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
@@ -114,7 +130,8 @@ void draw_board(replay_view& v)
 void draw_statistics(replay_view& v)
 {
   // An empty replay
-  if (v.get_statistics().get().empty()) return;
+  if (v.get_statistics().get().empty()) { return;
+}
 
   const auto screen_rect{v.get_layout().get_statistics()};
 
@@ -137,18 +154,18 @@ void draw_statistics(replay_view& v)
     rhs_protectedness.push_back(s.get(game_statistic_type::protectedness, side::rhs));
   }
 
-  csrc::PlotDataSet lhs_piece_values_in_time(times, lhs_piece_values, sf::Color(255, 128, 128), "", csrc::PlottingType::LINE);
-  csrc::PlotDataSet rhs_piece_values_in_time(times, rhs_piece_values, sf::Color(255, 0, 0), "", csrc::PlottingType::LINE);
-  csrc::PlotDataSet lhs_activity_in_time(times, lhs_activity, sf::Color(128, 255, 128), "", csrc::PlottingType::LINE);
-  csrc::PlotDataSet rhs_activity_in_time(times, rhs_activity, sf::Color(0, 255, 0), "", csrc::PlottingType::LINE);
-  csrc::PlotDataSet lhs_protectedness_in_time(times, lhs_protectedness, sf::Color(128, 128, 255), "", csrc::PlottingType::LINE);
-  csrc::PlotDataSet rhs_protectedness_in_time(times, rhs_protectedness, sf::Color(0, 0, 255), "", csrc::PlottingType::LINE);
+  const csrc::PlotDataSet lhs_piece_values_in_time(times, lhs_piece_values, sf::Color(255, 128, 128), "", csrc::PlottingType::LINE);
+  const csrc::PlotDataSet rhs_piece_values_in_time(times, rhs_piece_values, sf::Color(255, 0, 0), "", csrc::PlottingType::LINE);
+  const csrc::PlotDataSet lhs_activity_in_time(times, lhs_activity, sf::Color(128, 255, 128), "", csrc::PlottingType::LINE);
+  const csrc::PlotDataSet rhs_activity_in_time(times, rhs_activity, sf::Color(0, 255, 0), "", csrc::PlottingType::LINE);
+  const csrc::PlotDataSet lhs_protectedness_in_time(times, lhs_protectedness, sf::Color(128, 128, 255), "", csrc::PlottingType::LINE);
+  const csrc::PlotDataSet rhs_protectedness_in_time(times, rhs_protectedness, sf::Color(0, 0, 255), "", csrc::PlottingType::LINE);
 
   const float t = v.get_replayer().get_game_controller().get_game().get_in_game_time().get();
-  std::vector<float> vertical_bar_xs{ t, t };
-  std::vector<float> vertical_bar_ys{ 0.0, 1.0};
+  const std::vector<float> vertical_bar_xs{ t, t };
+  const std::vector<float> vertical_bar_ys{ 0.0, 1.0};
 
-  csrc::PlotDataSet vertical_bar_at_current_time(vertical_bar_xs, vertical_bar_ys, sf::Color(255, 255, 255), "", csrc::PlottingType::LINE);
+  const csrc::PlotDataSet vertical_bar_at_current_time(vertical_bar_xs, vertical_bar_ys, sf::Color(255, 255, 255), "", csrc::PlottingType::LINE);
 
   //Position, dimension, margin, font
   csrc::SFPlot plot(

@@ -1,4 +1,10 @@
 #include "misc_textures.h"
+#include <SFML/Graphics/Texture.hpp>
+#include <functional>
+#include <stdexcept>
+#include <string>
+#include <utility>
+#include <vector>
 
 #ifndef LOGIC_ONLY
 
@@ -13,7 +19,7 @@ misc_textures::misc_textures()
   for (const auto& p: v)
   {
     const auto filename{
-      std::string("resources/textures/misc/") + p.second.c_str()
+      std::string("resources/textures/misc/") + p.second
     };
     if (!p.first.get().loadFromFile(filename))
     {

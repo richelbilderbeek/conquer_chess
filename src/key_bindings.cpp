@@ -1,10 +1,13 @@
 #include "key_bindings.h"
 
 #include "action_number.h"
+#include "user_input_type.h"
 
+#include <SFML/Window/Keyboard.hpp>
 #include <cassert>
 #include <iostream>
 #include <sstream>
+#include <vector>
 
 key_bindings::key_bindings(
   const sf::Keyboard::Key up,
@@ -32,7 +35,7 @@ std::vector<user_input_type> key_bindings::create_actions(
   {
     return { user_input_type::press_up };
   }
-  else if (key_pressed == get_key_for_move_right())
+  if (key_pressed == get_key_for_move_right())
   {
     return { user_input_type::press_right };
   }

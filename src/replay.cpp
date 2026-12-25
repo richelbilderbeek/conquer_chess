@@ -1,11 +1,20 @@
 #include "replay.h"
 
+#include "action_history.h"
+#include "chess_color.h"
+#include "delta_t.h"
 #include "game.h"
 #include "game_controller.h"
-#include "pieces.h"
+#include "game_statistics_in_time.h"
+#include "in_game_time.h"
 #include "pgn_game_string.h"
+#include "piece_action.h"
+#include "pieces.h"
+#include "square.h"
+#include <algorithm>
 #include <cassert>
 
+#include <ostream>
 #include <sstream>
 
 replay::replay(
@@ -33,7 +42,7 @@ void replay::do_move(const delta_t& dt)
   }
 
   delta_t dt_to_do(dt);
-  while (1)
+  while (true)
   {
     assert(m_index < static_cast<int>(m_action_history.get_value().get().size()));
 
@@ -47,7 +56,7 @@ void replay::do_move(const delta_t& dt)
     }
 
     // Forward to the next move
-    double forward_time_raw{next_action_time.get() - g.get_in_game_time().get()};
+    const double forward_time_raw{next_action_time.get() - g.get_in_game_time().get()};
     assert(forward_time_raw >= -0.00000001);
     const delta_t forward_time{std::max(forward_time_raw, 0.0)};
     m_game_controller.tick(forward_time);

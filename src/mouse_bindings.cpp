@@ -2,6 +2,7 @@
 
 #include "action_number.h"
 
+#include <SFML/Window/Mouse.hpp>
 #include <cassert>
 #include <iostream>
 #include <sstream>

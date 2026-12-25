@@ -30,7 +30,7 @@ public:
   );
 
   /// Add a new user input
-  void add(const user_input& input);
+  void add(const user_input& action);
 
   [[nodiscard]] const auto& get_user_inputs() const noexcept { return m_user_inputs; }
 

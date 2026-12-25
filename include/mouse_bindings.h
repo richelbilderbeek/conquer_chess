@@ -37,6 +37,6 @@ void test_mouse_bindings();
 
 bool operator==(const mouse_bindings& lhs, const mouse_bindings& rhs) noexcept;
 
-std::ostream& operator<<(std::ostream& os, const mouse_bindings& keys) noexcept;
+std::ostream& operator<<(std::ostream& os, const mouse_bindings& mbs) noexcept;
 
 #endif // MOUSE_BINDINGS_H

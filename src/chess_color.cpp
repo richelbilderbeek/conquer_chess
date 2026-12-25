@@ -2,12 +2,14 @@
 
 #include <algorithm>
 #include <cassert>
+#include <cctype>
 #include <iostream>
 #include <sstream>
 
 #include "magic_enum/magic_enum.hpp" // https://github.com/Neargye/magic_enum
 
 #include <iterator>
+#include <vector>
 
 std::vector<chess_color> get_all_chess_colors() noexcept
 {
@@ -26,7 +28,8 @@ chess_color get_next(const chess_color c) noexcept
 
 chess_color get_other_color(const chess_color c) noexcept
 {
-  if (c == chess_color::white) return chess_color::black;
+  if (c == chess_color::white) { return chess_color::black;
+}
   assert(c == chess_color::black);
   return chess_color::white;
 }

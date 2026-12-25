@@ -2,9 +2,12 @@
 
 #include <algorithm>
 #include <cassert>
+#include <cctype>
 #include <iostream>
 #include <iterator>
 #include <sstream>
+#include <string>
+#include <vector>
 
 #include "magic_enum/magic_enum.hpp" // https://github.com/Neargye/magic_enum
 
@@ -122,7 +125,7 @@ double get_speed_multiplier(const game_speed speed) noexcept
 std::string to_human_str(const game_speed speed) noexcept
 {
   std::string s{to_str(speed)};
-  assert(s.size() >= 1);
+  assert(!s.empty());
   s[0] = std::toupper(s[0]);
   return s;
 }

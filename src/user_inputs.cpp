@@ -1,16 +1,27 @@
 #include "user_inputs.h"
 
+#include "chess_color.h"
+#include "delta_t.h"
 #include "game.h"
 #include "game_controller.h"
-#include "square.h"
 #include "game_coordinate.h"
+#include "message_type.h"
+#include "physical_controller_type.h"
 #include "piece.h"
+#include "piece_action.h"
+#include "piece_action_type.h"
 #include "piece_actions.h"
+#include "side.h"
+#include "square.h"
+#include "user_input.h"
 
 #include <algorithm>
 #include <cassert>
 #include <iostream>
+#include <iterator>
 #include <sstream>
+#include <string>
+#include <vector>
 
 user_inputs::user_inputs(const std::vector<user_input>& inputs)
   : m_user_inputs{inputs}
@@ -61,7 +72,7 @@ void do_select_and_move_piece(
     c,
     get_user_input_to_select(player_side, t)
   );
-  user_inputs inputs{c.get_user_inputs()};
+  const user_inputs inputs{c.get_user_inputs()};
   c.apply_user_inputs_to_game();
   c.tick();
 }
@@ -80,7 +91,8 @@ void start_en_passant_attack(
 {
   const auto actions{collect_all_piece_actions(g)};
 
-  if (count_selected_units(c, player_color) == 0) return;
+  if (count_selected_units(c, player_color) == 0) { return;
+}
 
   for (auto& p: g.get_pieces())
   {
@@ -117,7 +129,8 @@ void start_attack(
 {
   const auto actions{collect_all_piece_actions(g)};
 
-  if (count_selected_units(c, player_color) == 0) return;
+  if (count_selected_units(c, player_color) == 0) { return;
+}
 
   for (auto& p: g.get_pieces())
   {
@@ -152,7 +165,8 @@ void start_move_unit(
   const chess_color player_color
 )
 {
-  if (count_selected_units(c, player_color) == 0) return;
+  if (count_selected_units(c, player_color) == 0) { return;
+}
 
   for (auto& p: g.get_pieces())
   {
@@ -314,7 +328,8 @@ bool operator!=(const user_inputs& lhs, const user_inputs& rhs) noexcept
 std::ostream& operator<<(std::ostream& os, const user_inputs& actions) noexcept
 {
   const int n = actions.get_user_inputs().size();
-  if (n == 0) return os;
+  if (n == 0) { return os;
+}
   std::stringstream s;
   for (int i{0}; i!=n; ++i)
   {

@@ -1,7 +1,10 @@
 #include "controls_view_layout.h"
+#include "controls_view_item.h"
+#include "screen_rect.h"
 
 #include <cassert>
 #include <cmath>
+#include <vector>
 
 controls_view_layout::controls_view_layout(
   const screen_rect& r,
