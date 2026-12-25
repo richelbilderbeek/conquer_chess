@@ -21,7 +21,7 @@
 class main_window
 {
 public:
-  main_window(const cc_cli_options& options);
+  main_window(cc_cli_options  options);
 
   /// Run the window, until the user quits
   void exec();

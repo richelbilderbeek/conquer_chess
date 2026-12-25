@@ -580,6 +580,18 @@ bool is_invalid_square_xy(const int x, const int y) noexcept
 void test_square()
 {
 #ifndef NDEBUG
+  // are_all_unique: one square is unique
+  {
+    assert(are_all_unique({square("a1")}));
+  }
+  // are_en_passant_capture_squares: only forward
+  {
+    assert(!are_en_passant_capture_squares(square("e5"), square("d4"), chess_color::white));
+  }
+  // to_str of no squares is empty
+  {
+    assert(to_str(std::vector<square>{}).empty());
+  }
   // square::get_x
   {
     const std::string pos("a2");

@@ -1,9 +1,10 @@
 #include "game_statistics_widget.h"
-#include "sfml_helper.h"
 #include "game_statistic_type.h"
 #include "in_game_time.h"
 #include "screen_rect.h"
+#include "sfml_helper.h"
 #include "side.h"
+#include <SFML/Graphics/Color.hpp>
 #include <stdexcept>
 #include <string>
 

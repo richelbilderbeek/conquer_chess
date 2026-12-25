@@ -513,7 +513,7 @@ std::string to_wkt(const game_view_layout& layout)
   return t;
 }
 
-void to_wkt_file(const game_view_layout& layout, const std::string filename)
+void to_wkt_file(const game_view_layout& layout, const std::string& filename)
 {
   std::ofstream f(filename);
   f << to_wkt(layout);

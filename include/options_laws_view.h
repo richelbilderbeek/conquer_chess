@@ -95,7 +95,7 @@ private:
 void draw_panel(
   options_laws_view& v,
   const screen_rect& panel_position,
-  const std::string panel_text,
+  const std::string& panel_text,
   const chess_color color
 );
 

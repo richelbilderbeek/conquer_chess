@@ -27,7 +27,33 @@
 
 #include <algorithm>
 #include <cassert>
+#include <cstdint>
+#include <functional>
 #include <iterator>
+
+namespace {
+
+/// The fraction of the size of a square that a path or a circle is drawn with
+constexpr double path_fraction{0.05};
+
+/// The fraction of the size of a square of the diameter of a path's circle
+constexpr double circle_fraction{0.25};
+
+/// Draw a bar of a health or shield bar.
+/// A bar that is too small to have a width cannot be created, and is not drawn
+void draw_bar(const std::function<screen_rect()>& create_bar, const sf::Color& color)
+{
+  try
+  {
+    draw_rectangle(create_bar(), color);
+  }
+  catch (const std::logic_error&)
+  {
+    return;
+  }
+}
+
+} // namespace
 
 void draw_pieces(
   const game_controller& c,
@@ -51,17 +77,14 @@ void draw_pieces(
       && piece.get_actions()[0].get_action_type() == piece_action_type::move
     )
     {
+      // A moving piece fades out in the first half of the move,
+      // and fades in in the second half
       const double f{piece.get_current_action_progress().get()};
-      int alpha{0};
-      if (f < 0.5)
-      {
-        alpha = 255 - static_cast<int>(f * 255.0);
-      }
-      else
-      {
-        alpha = static_cast<int>(f * 255.0);
-      }
-      fill_color = sf::Color(255, 255, 255, alpha);
+      constexpr double half{0.5};
+      constexpr double max_alpha{255.0};
+      const double f_alpha{f < half ? 1.0 - f : f};
+      fill_color = sf::Color::White;
+      fill_color.a = static_cast<std::uint8_t>(f_alpha * max_alpha);
     }
 
     const screen_rect sprite_rect(square_layout.get_piece());
@@ -78,7 +101,8 @@ void draw_pieces(
 
     if (is_present_in(piece.get_id(), selected_piece_ids))
     {
-      draw_outline(sprite_rect, to_sfml_color(piece.get_color()), 5);
+      constexpr int outline_thickness{5};
+      draw_outline(sprite_rect, to_sfml_color(piece.get_color()), outline_thickness);
     }
 
     // Show the piece is proteced
@@ -99,9 +123,10 @@ void draw_squares(
   const bool semi_transparent
 )
 {
-  for (int x = 0; x != 8; ++x)
+  constexpr int board_size{8};
+  for (int x = 0; x != board_size; ++x)
   {
-    for (int y = 0; y != 8; ++y)
+    for (int y = 0; y != board_size; ++y)
     {
       const chess_color c{(x + y) % 2 == 0 ? chess_color::black : chess_color::white };
       const screen_rect square_rect{layout.get_square(x, y).get_square()};
@@ -141,41 +166,19 @@ void draw_unit_health_bars(
       sf::Color::Black
     );
 
-    try
-    {
-      const double f_health{get_f_health(piece)};
-
-      // Will be lower for rooxx
-      const auto bar_rect{square_layout.get_health_bar_value(f_health, piece.get_race())};
-      const sf::Color health_color{f_health_to_color(get_f_health(piece))};
-      draw_rectangle(
-        bar_rect,
-        health_color
-      );
-    }
-    catch (std::logic_error&)
-    {
-      // OK
-    }
+    // Will be lower for rooxx
+    const double f_health{get_f_health(piece)};
+    draw_bar(
+      [&square_layout, f_health, &piece]() { return square_layout.get_health_bar_value(f_health, piece.get_race()); },
+      f_health_to_color(f_health)
+    );
     if (piece.get_race() == race::rooxx)
     {
-      try
-      {
-        const double f_shield{get_f_shield(piece)};
-
-        // Will be lower for rooxx
-        const auto bar_rect{square_layout.get_shield_bar_value(f_shield)};
-        const sf::Color shield_color{f_shield_to_color(get_f_shield(piece))};
-        draw_rectangle(
-          bar_rect,
-          shield_color
-        );
-      }
-      catch (std::logic_error&)
-      {
-        // OK
-      }
-
+      const double f_shield{get_f_shield(piece)};
+      draw_bar(
+        [&square_layout, f_shield]() { return square_layout.get_shield_bar_value(f_shield); },
+        f_shield_to_color(f_shield)
+      );
     }
   }
 }
@@ -213,18 +216,15 @@ void draw_unit_paths(
       const auto from_pixel{get_center(square_from)};
       const auto to_pixel{get_center(square_to)};
       const auto center_pixel{(to_pixel + from_pixel) / 2.0};
-      const double length{calc_distance(from_pixel, to_pixel)};
-      const double angle_degrees{calc_angle_degrees(center_pixel, to_pixel)};
+      const auto length{static_cast<float>(calc_distance(from_pixel, to_pixel))};
+      const auto angle_degrees{static_cast<float>(calc_angle_degrees(center_pixel, to_pixel))};
       sf::RectangleShape rect;
       assert(get_width(square_from) == get_width(square_to));
       const double max_square_height{static_cast<double>(get_width(square_piece))};
-      const double height{std::max(2.0, max_square_height * 0.05)};
+      const auto height{static_cast<float>(std::max(2.0, max_square_height * path_fraction))};
       rect.setSize(sf::Vector2f(length, height));
       rect.setOrigin(sf::Vector2f(length / 2, height / 2));
-      rect.setPosition(sf::Vector2f(
-        center_pixel.get_x(),
-        center_pixel.get_y()
-      ));
+      rect.setPosition(to_sfml_vector(center_pixel));
       rect.rotate(sf::degrees(-angle_degrees));
       rect.setOutlineColor(to_sfml_color(get_other_color(piece.get_color())));
       rect.setOutlineThickness(2);
@@ -272,16 +272,11 @@ void draw_unit_paths(
     sf::CircleShape circle;
     for (const auto coordinat: coordinats)
     {
-      const double full_diameter{static_cast<double>(get_width(square_piece))};
-      const double diameter{0.25 * full_diameter};
-      const double radius{diameter / 2.0};
-      const double half_radius{radius/ 2.0};
-      circle.setPosition(
-        sf::Vector2f(
-          coordinat.get_x() - half_radius,
-          coordinat.get_y() - half_radius
-        )
-      );
+      const auto full_diameter{static_cast<float>(get_width(square_piece))};
+      const auto diameter{static_cast<float>(circle_fraction) * full_diameter};
+      const float radius{diameter / 2};
+      const float half_radius{radius / 2};
+      circle.setPosition(to_sfml_vector(coordinat) - sf::Vector2f(half_radius, half_radius));
       circle.setFillColor(to_sfml_color(piece.get_color()));
       circle.setRadius(radius);
       circle.setOrigin(sf::Vector2f(half_radius, half_radius));
@@ -324,18 +319,14 @@ void draw_unit_paths(
       const auto delta_pixel{to_pixel - from_pixel};
       const auto now_pixel{from_pixel + (delta_pixel * f)};
 
-      const double full_diameter{static_cast<double>(get_width(square_piece))};
-      const double diameter{0.25 * full_diameter};
-      const double radius{diameter / 2.0};
-      const double half_radius{radius/ 2.0};
-      circle.setPosition(
-        sf::Vector2f(
-          now_pixel.get_x() - half_radius,
-          now_pixel.get_y() - half_radius
-        )
-      );
+      const auto full_diameter{static_cast<float>(get_width(square_piece))};
+      const auto diameter{static_cast<float>(circle_fraction) * full_diameter};
+      const float radius{diameter / 2};
+      const float half_radius{radius / 2};
+      circle.setPosition(to_sfml_vector(now_pixel) - sf::Vector2f(half_radius, half_radius));
       circle.setOutlineColor(to_sfml_color(get_other_color(piece.get_color())));
-      circle.setOutlineThickness(std::max(2.0, radius / 10.0));
+      constexpr float outline_fraction{0.1F};
+      circle.setOutlineThickness(std::max(static_cast<float>(2), radius * outline_fraction));
       circle.setFillColor(to_sfml_color(piece.get_color()));
       circle.setRadius(radius);
       circle.setOrigin(sf::Vector2f(half_radius, half_radius));

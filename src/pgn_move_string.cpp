@@ -9,10 +9,11 @@
 #include <regex>
 #include <sstream>
 #include <string>
+#include <utility>
 #include <vector>
 
-pgn_move_string::pgn_move_string(const std::string& pgn_str)
-  : m_pgn_str{pgn_str}
+pgn_move_string::pgn_move_string(std::string  pgn_str)
+  : m_pgn_str{std::move(pgn_str)}
 {
 
 }

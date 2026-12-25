@@ -80,7 +80,7 @@ private:
 ///   else use a greyed out color
 void draw_panel(
   const screen_rect& panel_position,
-  const std::string panel_text,
+  const std::string& panel_text,
   const chess_color color,
   const bool is_active
 );

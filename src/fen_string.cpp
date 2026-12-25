@@ -6,9 +6,10 @@
 #include <cassert>
 #include <regex>
 #include <string>
+#include <utility>
 
-fen_string::fen_string(const std::string& fen_str)
-  : m_fen_str{fen_str}
+fen_string::fen_string(std::string  fen_str)
+  : m_fen_str{std::move(fen_str)}
 {
 
 }

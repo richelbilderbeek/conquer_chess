@@ -459,8 +459,8 @@ std::vector<std::string> to_board_strs(
 std::string to_fen_str(
   const std::vector<piece>& pieces,
   const chess_color active_color = chess_color::white,
-  const std::string castling_availability = "KQkq",
-  const std::string en_passant_target_square = "-",
+  const std::string& castling_availability = "KQkq",
+  const std::string& en_passant_target_square = "-",
   const int halfmove_clock = 0,
   const int fullmove_number = 1
 );

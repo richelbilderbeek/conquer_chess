@@ -17,15 +17,16 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <utility>
 #include <vector>
 
 physical_controller::physical_controller(
   const physical_controller_type type,
-  const key_bindings& kbs,
-  const mouse_bindings& mbs
+  key_bindings  kbs,
+  mouse_bindings  mbs
 )
-  : m_key_bindings{kbs},
-    m_mouse_bindings{mbs},
+  : m_key_bindings{std::move(kbs)},
+    m_mouse_bindings{std::move(mbs)},
     m_type{type}
 {
 

@@ -48,7 +48,7 @@ bool is_in(const piece_action& action, const std::vector<piece_action>& actions)
 }
 
 bool is_square_attacked_by(
-  const std::vector<std::pair<square, chess_color>> attacked_squares,
+  const std::vector<std::pair<square, chess_color>>& attacked_squares,
   const square& s,
   const chess_color enemy_color
 )

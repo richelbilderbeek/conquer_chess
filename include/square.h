@@ -11,6 +11,9 @@
 #include <string>
 #include <vector>
 
+/// The number of files and ranks of a chessboard
+inline constexpr int board_size{8};
+
 /// A chess square.
 ///
 /// A chess square, e.g. e4.

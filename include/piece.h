@@ -244,7 +244,7 @@ double get_f_health(const piece& p) noexcept;
 /// Get the fraction of the shield, where 1.0 denotes full shields
 ///
 /// Assumes the piece is a Rooxx
-double get_f_shield(const piece& p) noexcept;
+double get_f_shield(const piece& p);
 
 /// Get the square that this piece occupies now
 square get_occupied_square(const piece& p) noexcept;

@@ -103,6 +103,12 @@ bool is_atomic(const piece_action& a) noexcept
 void test_piece_action()
 {
 #ifndef NDEBUG
+  // is_atomic and to_atomic: an action that stays on its square
+  {
+    const piece_action a(chess_color::white, piece_type::king, piece_action_type::move, square("e1"), square("e1"));
+    assert(is_atomic(a));
+    assert(to_atomic(a).empty());
+  }
   // describe_action
   {
     const piece_action a(chess_color::white, piece_type::rook, piece_action_type::attack, square("d1"), square("d8"));
@@ -392,14 +398,13 @@ std::vector<piece_action> to_atomic(const piece_action& a)
       break; // Done!
     }
     
-          atomic_actions.push_back(
-        piece_action(
+          atomic_actions.emplace_back(
           a.get_color(),
           a.get_piece_type(),
           piece_action_type::move,
           from,
           to
-        )
+        
       );
    
   }

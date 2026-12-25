@@ -234,7 +234,7 @@ bool is_piece_selected(const action_history& h)
   return is_selected;
 }
 
-action_history merge_action_histories(const std::vector<action_history> histories)
+action_history merge_action_histories(const std::vector<action_history>& histories)
 {
   std::vector<std::pair<in_game_time, piece_action>> timed_actions;
   for (const auto& history: histories)

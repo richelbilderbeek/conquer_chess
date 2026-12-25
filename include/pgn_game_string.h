@@ -13,7 +13,7 @@
 class pgn_game_string
 {
 public:
-  pgn_game_string(const std::string& pgn_str = "");
+  pgn_game_string(std::string  pgn_str = "");
 
   const auto& get() const noexcept { return m_pgn_str; }
 

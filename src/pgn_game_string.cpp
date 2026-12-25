@@ -6,11 +6,12 @@
 #include <cassert>
 #include <iterator>
 #include <string>
+#include <utility>
 #include <vector>
 
 
-pgn_game_string::pgn_game_string(const std::string& pgn_str)
-  : m_pgn_str{pgn_str}
+pgn_game_string::pgn_game_string(std::string  pgn_str)
+  : m_pgn_str{std::move(pgn_str)}
 {
 
 }

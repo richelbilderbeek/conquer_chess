@@ -16,10 +16,11 @@
 #include <SFML/Graphics/Color.hpp>
 
 #include <cassert>
+#include <utility>
 
-controls_bar::controls_bar(const physical_controllers& pc)
+controls_bar::controls_bar(physical_controllers  pc)
   : m_background{get_default_screen_rect()},
-    m_pc{pc}
+    m_pc{std::move(pc)}
 {
 
 }
@@ -169,7 +170,7 @@ void controls_bar::draw()
         c.get_key_bindings().get_key_for_move_down(),
         c.get_key_bindings().get_key_for_action(action_number(1))
       };
-      if (m_player_keys.count(player_side))
+      if (m_player_keys.count(player_side) != 0u)
       {
         keys = m_player_keys.at(player_side);
       }

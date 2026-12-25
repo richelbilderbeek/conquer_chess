@@ -8,6 +8,7 @@
 #include "message_type.h"
 #include "piece.h"
 #include "piece_action_type.h"
+#include "piece_action.h"
 #include "piece_actions.h"
 #include "piece_id.h"
 #include "piece_type.h"
@@ -285,6 +286,94 @@ void test_game_class()
 void test_game_functions()
 {
 #ifndef NDEBUG // no tests in release
+  const chess_color white{chess_color::white};
+  const chess_color black{chess_color::black};
+  // can_castle_queenside: not when the rook has moved
+  {
+    game g(
+      {
+        piece(white, piece_type::king, square("e1")),
+        piece(white, piece_type::rook, square("a1")),
+        piece(black, piece_type::king, square("e8"))
+      }
+    );
+    get_piece_at(g, "a1").add_action(piece_action(white, piece_type::rook, piece_action_type::move, square("a1"), square("a2")));
+    tick_until_idle(g);
+    get_piece_at(g, "a2").add_action(piece_action(white, piece_type::rook, piece_action_type::move, square("a2"), square("a1")));
+    tick_until_idle(g);
+    assert(has_moved(get_piece_at(g, "a1")));
+    assert(!can_castle_queenside(get_piece_at(g, "e1"), g));
+  }
+  // can_castle_queenside: not when the king passes an attacked square
+  {
+    const game g(
+      {
+        piece(white, piece_type::king, square("e1")),
+        piece(white, piece_type::rook, square("a1")),
+        piece(black, piece_type::king, square("e8")),
+        piece(black, piece_type::rook, square("c8"))
+      }
+    );
+    assert(!can_castle_queenside(get_piece_at(g, "e1"), g));
+  }
+  // can_castle_queenside: not when there is a piece in between
+  {
+    const game g(
+      {
+        piece(white, piece_type::king, square("e1")),
+        piece(white, piece_type::rook, square("a1")),
+        piece(white, piece_type::queen, square("d1")),
+        piece(black, piece_type::king, square("e8"))
+      }
+    );
+    assert(!can_castle_queenside(get_piece_at(g, "e1"), g));
+  }
+  // can_do_castle_kingside and can_do_castle_queenside: only for the king
+  {
+    const game g(get_pieces_ready_to_castle());
+    assert(!can_do_castle_kingside(g, get_piece_at(g, "h1"), white));
+    assert(!can_do_castle_queenside(g, get_piece_at(g, "a1"), white));
+  }
+  // can_do_en_passant: not when there is no piece to capture
+  {
+    const game g(
+      {
+        piece(white, piece_type::king, square("e1")),
+        piece(white, piece_type::pawn, square("e5")),
+        piece(black, piece_type::king, square("e8"))
+      }
+    );
+    assert(!can_do_en_passant(g, get_piece_at(g, "e5"), square("d6"), white));
+  }
+  // can_do_en_passant: not of a piece of the same color
+  {
+    const game g(
+      {
+        piece(white, piece_type::king, square("e1")),
+        piece(white, piece_type::pawn, square("e5")),
+        piece(white, piece_type::pawn, square("d5")),
+        piece(black, piece_type::king, square("e8"))
+      }
+    );
+    assert(!can_do_en_passant(g, get_piece_at(g, "e5"), square("d6"), white));
+  }
+  // is_first_attacker: only attacks on the same target count
+  {
+    game g(
+      {
+        piece(white, piece_type::king, square("e1")),
+        piece(white, piece_type::rook, square("a1")),
+        piece(white, piece_type::rook, square("h1")),
+        piece(black, piece_type::king, square("e8")),
+        piece(black, piece_type::rook, square("a8")),
+        piece(black, piece_type::rook, square("h8"))
+      }
+    );
+    get_piece_at(g, "a1").add_action(piece_action(white, piece_type::rook, piece_action_type::attack, square("a1"), square("a8")));
+    get_piece_at(g, "h1").add_action(piece_action(white, piece_type::rook, piece_action_type::attack, square("h1"), square("h8")));
+    g.tick(delta_t(0.1));
+    assert(is_first_attacker(get_piece_at(g, "a1"), square("a8"), g));
+  }
   // can_castle_kingside
   {
     const game g(get_pieces_ready_to_castle());

@@ -81,11 +81,7 @@ std::optional<chess::Move> find_legal_move(const fen_string& fen_str, const std:
   {
     const chess::Board board(fen_str.get());
     const chess::Move move{chess::uci::parseSan(board, san)};
-    if (move == chess::Move::NO_MOVE)
-    {
-      return {};
-    }
-    return move;
+    return move == chess::Move::NO_MOVE ? std::optional<chess::Move>{} : std::optional<chess::Move>{move};
   }
   catch (const std::exception&)
   {

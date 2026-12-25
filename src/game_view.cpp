@@ -182,7 +182,7 @@ bool game_view::process_event_impl(sf::Event& event)
   }
   if (event.is<sf::Event::KeyPressed>())
   {
-    sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
+    const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
     {
       set_next_state(program_state::lobby);
@@ -191,10 +191,12 @@ bool game_view::process_event_impl(sf::Event& event)
     if (key_pressed == sf::Keyboard::Key::F7)
     {
       // Use a lower resolution
+      constexpr int low_resolution_width{1600};
+      constexpr int low_resolution_height{900};
       m_layout = game_view_layout(
         screen_rect(
           screen_coordinate(0,0),
-          screen_coordinate(1600, 900)
+          screen_coordinate(low_resolution_width, low_resolution_height)
         )
       );
     }
@@ -218,7 +220,10 @@ void game_view::process_resize_event_impl(sf::Event& event)
   assert(event.is<sf::Event::Resized>());
   const screen_rect w(
     screen_coordinate(0, 0),
-    screen_coordinate(event.getIf<sf::Event::Resized>()->size.x, event.getIf<sf::Event::Resized>()->size.y)
+    screen_coordinate(
+      static_cast<int>(event.getIf<sf::Event::Resized>()->size.x),
+      static_cast<int>(event.getIf<sf::Event::Resized>()->size.y)
+    )
   );
   m_layout = game_view_layout(w);
   m_controls_bar.set_screen_rect(w);
@@ -285,13 +290,13 @@ void game_view::draw_impl()
   }
 
   // Draw winner
-  if (m_game_controller.get_game().get_winner().has_value())
+  if (const auto winner{m_game_controller.get_game().get_winner()}; winner.has_value())
   {
-
+    constexpr int winner_font_size{200};
     draw_text(
-      "Winner: " + to_human_str(m_game_controller.get_game().get_winner().value()),
+      "Winner: " + to_human_str(winner.value()),
       m_layout.get_background(),
-      200
+      winner_font_size
     );
 
     if (m_cli_options.get_is_vbf_mode())
@@ -386,10 +391,11 @@ void draw_controls(
     assert(i >= 0);
     if (i < static_cast<int>(texts.size()))
     {
+      constexpr int action_font_size{26};
       draw_text(
         texts[i],
         layout.get_action_key_text(n),
-        26
+        action_font_size
       );
     }
   }
@@ -433,10 +439,11 @@ void show_debug(game_view& view, const side player_side)
     "Cursor position: " + to_str(get_cursor_pos(c, player_side)),
     "Closest piece: " + to_str(closest_piece.get_type()) + ": " + to_str(to_coordinat(closest_piece.get_current_square()))
   };
+  constexpr int debug_font_size{20};
   draw_texts(
     texts,
     layout.get_debug(player_side),
-    20,
+    debug_font_size,
     sf::Color::White
   );
 }
@@ -445,23 +452,21 @@ void game_view::show_mouse_cursor()
 {
   const auto& layout = m_layout;
 
+  constexpr float cursor_radius{16.0F};
   sf::CircleShape cursor;
-  cursor.setRadius(16.0);
+  cursor.setRadius(cursor_radius);
   cursor.setFillColor(sf::Color::Transparent);
   cursor.setOutlineColor(sf::Color::Black);
-  cursor.setOutlineThickness(2.0);
+  cursor.setOutlineThickness(2);
   cursor.setScale(sf::Vector2f(1.0, 1.0));
-  cursor.setOrigin(sf::Vector2f(16.0, 16.0));
+  cursor.setOrigin(sf::Vector2f(cursor_radius, cursor_radius));
   const screen_coordinate cursor_pos{
     convert_to_screen_coordinate(
       get_cursor_pos(m_game_controller, side::rhs),
       layout
     )
   };
-  cursor.setPosition(sf::Vector2f(
-    cursor_pos.get_x(),
-    cursor_pos.get_y()
-  ));
+  cursor.setPosition(to_sfml_vector(cursor_pos));
   get_render_window().draw(cursor);
 }
 
@@ -472,11 +477,9 @@ void draw_log(game_view& view, const side player)
   std::stringstream s;
   s << get_last_log_messages(view, player);
   text.setString(s.str().c_str());
-  text.setCharacterSize(20);
-  text.setPosition(sf::Vector2f(
-    layout.get_log(player).get_tl().get_x(),
-    layout.get_log(player).get_tl().get_y()
-  ));
+  constexpr unsigned int log_font_size{20};
+  text.setCharacterSize(log_font_size);
+  text.setPosition(to_sfml_vector(layout.get_log(player).get_tl()));
   get_render_window().draw(text);
 }
 
@@ -549,10 +552,15 @@ void draw_possible_moves(game_view& view)
         action.get_action_type()
       )
     );
-    rectangle.setOutlineThickness(get_square_width(layout) / 10.0);
+    // The outline is a tenth of a square, the rectangle is half a square,
+    // and is rotated, so that it looks like a diamond
+    constexpr double outline_fraction{0.1};
+    constexpr float half{0.5F};
+    constexpr float rotation_degrees{30.0F};
+    rectangle.setOutlineThickness(static_cast<float>(get_square_width(layout) * outline_fraction));
     rectangle.setFillColor(sf::Color::Transparent);
-    rectangle.setScale(sf::Vector2f(0.5, 0.5));
-    rectangle.setRotation(sf::degrees(static_cast<float>(action.get_color() == chess_color::white ? 30 : -30)));
+    rectangle.setScale(sf::Vector2f(half, half));
+    rectangle.setRotation(sf::degrees(action.get_color() == chess_color::white ? rotation_degrees : -rotation_degrees));
     get_render_window().draw(rectangle);
   }
 }
@@ -573,14 +581,15 @@ void draw_cursor(
   const int x{
     static_cast<int>(std::trunc(get_cursor_pos(c, player).get_x()))
   };
-  if (x < 0 || x >= 8)
+  constexpr int board_size{8};
+  if (x < 0 || x >= board_size)
   {
     return;
   }
   const int y{
     static_cast<int>(std::trunc(get_cursor_pos(c, player).get_y()))
   };
-  if (y < 0 || y >= 8)
+  if (y < 0 || y >= board_size)
   {
     return;
   }
@@ -589,15 +598,15 @@ void draw_cursor(
   sf::RectangleShape s;
   const double square_width{get_square_width(layout)};
   const double square_height{get_square_height(layout)};
-  s.setSize(sf::Vector2f(square_width + 1, square_height + 1));
-  s.setOrigin(sf::Vector2f(square_width / 2.0, square_height / 2.0));
+  s.setSize(sf::Vector2f(static_cast<float>(square_width + 1), static_cast<float>(square_height + 1)));
+  s.setOrigin(sf::Vector2f(static_cast<float>(square_width / 2), static_cast<float>(square_height / 2)));
   const screen_coordinate square_pos{
     convert_to_screen_coordinate(
       game_coordinate(x + 0.5, y + 0.5),
       layout
     )
   };
-  s.setPosition(sf::Vector2f(square_pos.get_x(), square_pos.get_y()));
+  s.setPosition(to_sfml_vector(square_pos));
   const auto old_fill_color = s.getFillColor();
   const auto old_outline_color = s.getOutlineColor();
   const auto old_thickness = s.getOutlineThickness();
@@ -607,11 +616,17 @@ void draw_cursor(
   const bool valid{would_be_valid(view, player_color)};
   if (valid)
   {
-    s.setOutlineThickness(std::max(4, static_cast<int>(square_height / 10)));
+    // A thick outline: at least 4 pixels, else a tenth of a square
+    constexpr double thick_fraction{0.1};
+    constexpr double min_thick_outline{4.0};
+    s.setOutlineThickness(static_cast<float>(std::max(min_thick_outline, square_height * thick_fraction)));
   }
   else
   {
-    s.setOutlineThickness(std::max(2, static_cast<int>(square_height / 20)));
+    // A thin outline: at least 2 pixels, else a twentieth of a square
+    constexpr double thin_fraction{0.05};
+    constexpr double min_thin_outline{2.0};
+    s.setOutlineThickness(static_cast<float>(std::max(min_thin_outline, square_height * thin_fraction)));
   }
   get_render_window().draw(s);
   s.setFillColor(old_fill_color);
@@ -674,14 +689,15 @@ void draw_unit_info(game_view& view, const side player_side)
     )
   };
   draw_rectangle(text_rect, semi_transparent_grey);
-  draw_text(s.str(), text_rect, 20);
+  constexpr int text_font_size{20};
+  draw_text(s.str(), text_rect, text_font_size);
 }
 
 void game_view::reset()
 {
   m_clock.restart();
   game_resources::get().get_songs().get_wonderful_time().setVolume(
-    get_music_volume_as_percentage(m_game_options)
+    static_cast<float>(get_music_volume_as_percentage(m_game_options))
   );
   game_resources::get().get_sound_effects().set_master_volume(
     get_sound_effects_volume(m_game_options)

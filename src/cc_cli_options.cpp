@@ -17,7 +17,7 @@ cc_cli_options::cc_cli_options(const std::vector<std::string>& args) :
   m_args{args}
 {
   const int n_args = args.size();
-  if (n_args)
+  if (n_args != 0)
   {
     m_conquer_chess_exe_path = args[0];
   }
@@ -39,10 +39,10 @@ cc_cli_options::cc_cli_options(const std::vector<std::string>& args) :
   }
 
 
-  const bool do_profile = std::count(std::begin(args), std::end(args), "--profile");
+  const bool do_profile = std::count(std::begin(args), std::end(args), "--profile") != 0;
   const bool do_not_profile{
-    std::count(std::begin(args), std::end(args), "--no-profile")
-    || std::count(std::begin(args), std::end(args), "--no_profile")
+    (std::count(std::begin(args), std::end(args), "--no-profile") != 0)
+    || (std::count(std::begin(args), std::end(args), "--no_profile") != 0)
   };
   assert(!(do_profile && do_not_profile));
   if (do_profile)
@@ -54,10 +54,10 @@ cc_cli_options::cc_cli_options(const std::vector<std::string>& args) :
     m_do_profile = false;
   }
 
-  const bool do_test = std::count(std::begin(args), std::end(args), "--test");
+  const bool do_test = std::count(std::begin(args), std::end(args), "--test") != 0;
   const bool do_not_test{
-    std::count(std::begin(args), std::end(args), "--no-test")
-    || std::count(std::begin(args), std::end(args), "--no_test")
+    (std::count(std::begin(args), std::end(args), "--no-test") != 0)
+    || (std::count(std::begin(args), std::end(args), "--no_test") != 0)
   };
   assert(!(do_test && do_not_test));
   if (do_test)
@@ -69,31 +69,31 @@ cc_cli_options::cc_cli_options(const std::vector<std::string>& args) :
     m_do_test = false;
   }
 
-  const bool do_assert_to_log = std::count(std::begin(args), std::end(args), "--assert_to_log");
+  const bool do_assert_to_log = std::count(std::begin(args), std::end(args), "--assert_to_log") != 0;
   if (do_assert_to_log)
   {
     m_do_assert_to_log = true;
   }
 
-  const bool do_play_standard_random_game = std::count(std::begin(args), std::end(args), "--play_standard_random_game");
+  const bool do_play_standard_random_game = std::count(std::begin(args), std::end(args), "--play_standard_random_game") != 0;
   if (do_play_standard_random_game)
   {
     m_do_play_standard_random_game = true;
   }
 
-  const bool do_show_debug_info = std::count(std::begin(args), std::end(args), "--show_debug_info");
+  const bool do_show_debug_info = std::count(std::begin(args), std::end(args), "--show_debug_info") != 0;
   if (do_show_debug_info)
   {
     m_do_show_debug_info = true;
   }
 
-  const bool do_show_help = std::count(std::begin(args), std::end(args), "--help");
+  const bool do_show_help = std::count(std::begin(args), std::end(args), "--help") != 0;
   if (do_show_help)
   {
     m_do_show_help = true;
   }
 
-  const bool is_vbf_mode = std::count(std::begin(args), std::end(args), "--vbf_mode");
+  const bool is_vbf_mode = std::count(std::begin(args), std::end(args), "--vbf_mode") != 0;
   if (is_vbf_mode)
   {
     m_is_vbf_mode = true;
@@ -185,6 +185,11 @@ void test_cli_options()
   {
     const cc_cli_options options;
     assert(options.get_do_test());
+  }
+  // --show_debug_info
+  {
+    const cc_cli_options options( { "conquer_chess", "--show_debug_info" } );
+    assert(options.get_do_show_debug_info());
   }
   // constructor with invalid arguments
   {

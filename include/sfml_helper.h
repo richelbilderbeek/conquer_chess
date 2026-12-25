@@ -12,6 +12,12 @@
 
 #include <string>
 
+/// Convert an SFML size, such as of a resized window, to a screen coordinate
+screen_coordinate to_screen_coordinate(const sf::Vector2u& size) noexcept;
+
+/// Convert a screen coordinate to an SFML vector
+sf::Vector2f to_sfml_vector(const screen_coordinate& c) noexcept;
+
 /// A grey that is half transparent, used as a background
 inline constexpr sf::Color semi_transparent_grey{128, 128, 128, 128};
 

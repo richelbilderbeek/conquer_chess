@@ -96,7 +96,7 @@ bool is_enpassantable(
 bool is_piece_selected(const action_history& h);
 
 /// Combine action histories and sort these
-action_history merge_action_histories(const std::vector<action_history> histories);
+action_history merge_action_histories(const std::vector<action_history>& histories);
 
 /// Test this class and its free functions
 void test_action_history();

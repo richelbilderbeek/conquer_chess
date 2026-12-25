@@ -9,7 +9,7 @@
 #include <vector>
 
 physical_controllers::physical_controllers(
-  const std::vector<physical_controller> controllers
+  const std::vector<physical_controller>& controllers
 )
 {
   assert(controllers.size() == 2);
@@ -81,12 +81,12 @@ physical_controller& physical_controllers::get_controller(const side player_side
 
 bool has_keyboard_controller(const physical_controllers& controllers) noexcept
 {
-  return count_keyboard_controllers(controllers);
+  return count_keyboard_controllers(controllers) != 0;
 }
 
 bool has_mouse_controller(const physical_controllers& controllers) noexcept
 {
-  return count_mouse_controllers(controllers);
+  return count_mouse_controllers(controllers) != 0;
 }
 
 void physical_controllers::set(const side player_side, const physical_controller& controller)

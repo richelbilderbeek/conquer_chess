@@ -28,6 +28,13 @@
 #include <string>
 #include <vector>
 
+namespace {
+
+/// Half a chess move: when a moving piece goes to its target square
+constexpr double half_chess_move{0.5};
+
+} // namespace
+
 #ifdef GAME_CONTROLLER_H
 #error 'pieces' must know nothing about 'game_controller'
 #error Instead, it is the other way around...
@@ -183,9 +190,7 @@ bool can_attack_on_empty_board(
         && is_forward(color, from, to)
       ;
     case piece_type::rook:
-      return can_move_on_empty_board(color, type, from, to);
     case piece_type::queen:
-      return can_move_on_empty_board(color, type, from, to);
     case piece_type::bishop:
       return can_move_on_empty_board(color, type, from, to);
     default:
@@ -279,7 +284,8 @@ bool can_promote(
   }
   if (color == chess_color::white)
   {
-    return s.get_x() == 7;
+    constexpr int last_rank_x{7};
+    return s.get_x() == last_rank_x;
   }
   assert(color == chess_color::black);
   return s.get_x() == 0;
@@ -343,7 +349,7 @@ double get_f_health(const piece& p) noexcept
   return p.get_health() / p.get_max_health();
 }
 
-double get_f_shield(const piece& p) noexcept
+double get_f_shield(const piece& p)
 {
   assert(p.get_race() == race::rooxx);
   return p.get_shield() / p.get_max_shield();
@@ -1177,8 +1183,6 @@ void piece::tick(
       tick_attack_en_passant(*this, dt, g);
       break;
     case piece_action_type::unselect:
-      remove_first(m_actions);
-      break;
     case piece_action_type::select:
       remove_first(m_actions);
       break;
@@ -1303,19 +1307,16 @@ bool has_castling_rook(const piece& king, const piece_action& castling, const ga
   };
   const square rook_from{get_initial_rook_square(king.get_color(), ct)};
   const square rook_to{get_rook_target_square(king.get_color(), castling.get_action_type())};
-  for (const auto& s: { rook_from, rook_to })
+  const auto is_own_rook_at = [&g, &king](const square& s)
   {
     if (!is_piece_at(g, s))
     {
-      continue;
+      return false;
     }
     const piece& other{get_piece_at(g, s)};
-    if (other.get_color() == king.get_color() && other.get_type() == piece_type::rook)
-    {
-      return true;
-    }
-  }
-  return false;
+    return other.get_color() == king.get_color() && other.get_type() == piece_type::rook;
+  };
+  return is_own_rook_at(rook_from) || is_own_rook_at(rook_to);
 }
 
 /// Is a castling, that is still in its first half, blocked?
@@ -1421,12 +1422,12 @@ void tick_castle_kingside(
     // if the target became occupied in the first half
     assert(p.get_current_square() == first_action.get_to());
     // Moving the last half
-    assert(f > 0.5);
+    assert(f > half_chess_move);
   }
   else
   {
     assert(!is_target_occupied);
-    if (f >= 0.5)
+    if (f >= half_chess_move)
     {
       // If over halfway, occupy target
       assert(!is_occupied(first_action.get_to(), get_unique_occupied_squares(g)));
@@ -1496,12 +1497,12 @@ void tick_castle_queenside(
     // if the target became occupied in the first half
     assert(p.get_current_square() == first_action.get_to());
     // Moving the last half
-    assert(f > 0.5);
+    assert(f > half_chess_move);
   }
   else
   {
     assert(!is_target_occupied);
-    if (f >= 0.5)
+    if (f >= half_chess_move)
     {
       // If over halfway, occupy target
       assert(!is_occupied(first_action.get_to(), get_unique_occupied_squares(g)));
@@ -1558,7 +1559,7 @@ void tick_move(
     if (is_focal_piece_at_target)
     {
       // Moving the last half
-      assert(f >= 0.5);
+      assert(f >= half_chess_move);
     }
     else
     {
@@ -1581,7 +1582,7 @@ void tick_move(
   else
   {
     assert(!is_target_occupied);
-    if (f >= 0.5)
+    if (f >= half_chess_move)
     {
       // If over halfway, occupy target
       assert(!is_occupied(first_action.get_to(), get_unique_occupied_squares(g)));
@@ -1610,7 +1611,7 @@ char to_fen_char(const piece& p) noexcept
   }
   if (p.get_color() == chess_color::black)
   {
-    c = std::tolower(c);
+    c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
   }
   return c;
 }

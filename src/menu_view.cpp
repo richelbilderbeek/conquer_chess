@@ -323,7 +323,7 @@ void menu_view::process_resize_event_impl(sf::Event& event)
   assert(event.is<sf::Event::Resized>());
   const screen_rect w(
     screen_coordinate(0, 0),
-    screen_coordinate(event.getIf<sf::Event::Resized>()->size.x, event.getIf<sf::Event::Resized>()->size.y)
+    to_screen_coordinate(event.getIf<sf::Event::Resized>()->size)
   );
   m_layout = menu_view_layout(
     w,
