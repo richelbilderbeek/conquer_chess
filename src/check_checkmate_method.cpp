@@ -20,8 +20,7 @@ std::vector<check_checkmate_method> get_all_check_checkmate_methods() noexcept
 
 check_checkmate_method get_default_check_checkmate_method() noexcept
 {
-  // Stub, to be implemented
-  return check_checkmate_method::claude;
+  return check_checkmate_method::disservin;
 }
 
 void test_check_checkmate_method()

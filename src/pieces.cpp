@@ -1112,10 +1112,14 @@ bool has_king(
 bool is_checkmate(
   const std::vector<piece>& pieces,
   const chess_color player_in_checkmate,
-  const check_checkmate_method /* method */
+  const check_checkmate_method method
 )
 {
-  // Stub, to be implemented
+  if (method == check_checkmate_method::claude)
+  {
+    return is_checkmate_claude(pieces, player_in_checkmate);
+  }
+  assert(method == check_checkmate_method::disservin);
   return is_checkmate_disservin(pieces, player_in_checkmate);
 }
 
