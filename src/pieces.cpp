@@ -1124,13 +1124,94 @@ bool is_checkmate(
   return is_checkmate_disservin(pieces, player_in_checkmate);
 }
 
-bool is_checkmate_claude(
-  const std::vector<piece>& /* pieces */,
-  const chess_color /* player_in_checkmate */
+namespace
+{
+/// The squares a pawn can legally go to, ignoring en passant
+/// and ignoring if this leaves the king in check
+std::vector<square> get_pawn_targets(
+  const std::vector<piece>& pieces,
+  const piece& pawn
 )
 {
-  // Stub, to be implemented (R9.21)
-  return false;
+  const int x{pawn.get_current_square().get_x()};
+  const int y{pawn.get_current_square().get_y()};
+  const int dx{pawn.get_color() == chess_color::white ? 1 : -1};
+  const int start_x{pawn.get_color() == chess_color::white ? 1 : board_size - 2};
+  std::vector<square> targets;
+  // Forward, one or two squares
+  if (is_valid_square_xy(x + dx, y) && !is_piece_at(pieces, square(x + dx, y)))
+  {
+    targets.emplace_back(x + dx, y);
+    if (x == start_x && !is_piece_at(pieces, square(x + (2 * dx), y)))
+    {
+      targets.emplace_back(x + (2 * dx), y);
+    }
+  }
+  // Capture diagonally
+  for (const int dy: {-1, 1})
+  {
+    if (is_valid_square_xy(x + dx, y + dy)
+      && is_piece_at(pieces, square(x + dx, y + dy))
+      && get_piece_at(pieces, square(x + dx, y + dy)).get_color() != pawn.get_color()
+    )
+    {
+      targets.emplace_back(x + dx, y + dy);
+    }
+  }
+  return targets;
+}
+
+/// The squares a piece can go to, ignoring if this leaves the king in check
+std::vector<square> get_targets(
+  const std::vector<piece>& pieces,
+  const piece& p
+)
+{
+  if (p.get_type() == piece_type::pawn)
+  {
+    return get_pawn_targets(pieces, p);
+  }
+  std::vector<square> targets;
+  for (const auto& s: get_possible_moves(pieces, p))
+  {
+    // Cannot move to a square occupied by a piece of the same colour (F3.1)
+    if (!is_piece_at(pieces, s) || get_piece_at(pieces, s).get_color() != p.get_color())
+    {
+      targets.push_back(s);
+    }
+  }
+  return targets;
+}
+} // namespace
+
+bool is_checkmate_claude(
+  const std::vector<piece>& pieces,
+  const chess_color player_in_checkmate
+)
+{
+  // R9.21: checkmate is being in check (F1.4), without a legal move
+  // that gets the king out of check
+  if (!has_king(pieces, player_in_checkmate)
+    || !is_king_under_attack(pieces, player_in_checkmate)
+  )
+  {
+    return false;
+  }
+  for (const auto& p: pieces)
+  {
+    if (p.get_color() != player_in_checkmate)
+    {
+      continue;
+    }
+    for (const auto& target: get_targets(pieces, p))
+    {
+      if (!would_leave_king_under_attack(pieces, p.get_current_square(), target))
+      {
+        return false;
+      }
+    }
+  }
+  return true;
 }
 
 bool is_checkmate_disservin(
