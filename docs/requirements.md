@@ -202,7 +202,10 @@ These requirements come from the 'Gameplay' page.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R11.1 | This screen has no requirements yet | To do | - |
+| R11.1 | The 'Loading' screen shows a cool and pretty image, in the same style as the game | To do | - |
+| R11.2 | The 'Loading' screen shows the progress in loading the sprites in memory, using a progress bar | To do | - |
+| R11.3 | Each step in the progress bar of the 'Loading' screen is loading a different group of images. The 'Loading' screen shows exactly how many images are in that group | To do | - |
+| R11.4 | The 'Loading' screen shows 1 cool and pretty image, while the other resources are loaded. Loading this 1 image goes fast, after which the other resources are loaded gradually | To do | - |
 
 ### R12. Main menu screen
 
