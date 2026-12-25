@@ -34,7 +34,7 @@ jobs:
 
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Install system deps
         run: |
@@ -59,7 +59,7 @@ jobs:
 
       - name: Build and install SFML 3
         run: |
-          git clone --depth 1 --branch 3.0.2 https://github.com/SFML/SFML.git /tmp/SFML
+          ./scripts/download_dependencies.sh sfml /tmp/SFML
           cmake -S /tmp/SFML -B /tmp/SFML/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DCMAKE_INSTALL_PREFIX=/usr/local
           cmake --build /tmp/SFML/build -j$(nproc)
           cmake --install /tmp/SFML/build
@@ -101,13 +101,13 @@ jobs:
           tar -czvf conquer_chess_steam.tar.gz -C steam_build .
 
       - name: Upload steam-ready artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: conquer_chess_steam
           path: conquer_chess_steam.tar.gz
 
       - name: Upload ldd diagnostic
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ldd-output
           path: build/ldd.txt
