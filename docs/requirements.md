@@ -188,6 +188,10 @@ These requirements come from the 'FAQ' and 'Gameplay' pages.
 | R9.15 | The game speed is set as the time a chess move takes, such as '8 seconds per chess move' | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/26d5ce7bbd7baf847305f17ba1e2ff0d1fe31622/src/game_options.cpp#L242) |
 | R9.16 | The example games are taken from [the Lichess database](https://database.lichess.org/): the earliest games, played in January 2013 | To do | - |
 | R9.17 | Conquer Chess runs at 60 frames per second | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/26d5ce7bbd7baf847305f17ba1e2ff0d1fe31622/include/sleep_scheduler.h#L31), [2](https://github.com/richelbilderbeek/conquer_chess/blob/26d5ce7bbd7baf847305f17ba1e2ff0d1fe31622/src/main_window.cpp#L312), [3](https://github.com/richelbilderbeek/conquer_chess/blob/26d5ce7bbd7baf847305f17ba1e2ff0d1fe31622/docs/runtime_speed_profile.md) |
+| R9.18 | There are two algorithms to determine if the game is checkmate: `disservin` and `claude`, set by the internal option `check_checkmate_method` | To do | - |
+| R9.19 | The `disservin` algorithm uses [the chess library by Disservin](https://github.com/Disservin/chess-library) | To do | - |
+| R9.20 | The `disservin` algorithm is used by default, for now | To do | - |
+| R9.21 | The `claude` algorithm uses a hand-coded algorithm in this repository (it is only a stub for now) | To do | - |
 
 ### R10. Screens
 
