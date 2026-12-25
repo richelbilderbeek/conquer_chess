@@ -14,6 +14,7 @@
 #include <cctype>
 #include <string>
 #include <utility>
+#include <tuple>
 #include <vector>
 
 // Ignore warnings on Windows, thanks https://stackoverflow.com/a/5850405/3364162
@@ -1583,9 +1584,47 @@ void test_pieces()
     };
     assert(is_checkmate_disservin(pieces, chess_color::white));
     assert(is_checkmate(pieces, chess_color::white, check_checkmate_method::disservin));
-    // The claude algorithm is a stub for now, that never finds a checkmate
-    assert(!is_checkmate(pieces, chess_color::white, check_checkmate_method::claude));
-    assert(!is_checkmate_claude(pieces, chess_color::white));
+  }
+  // The claude algorithm gives the same answers as the disservin algorithm (`R9.21`)
+  {
+    // A FEN string, the color to check for checkmate, and if it is checkmate
+    const std::vector<std::tuple<std::string, chess_color, bool>> cases{
+      // Fool's mate
+      {"rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3", chess_color::white, true},
+      // Scholar's mate
+      {"r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4", chess_color::black, true},
+      // Back rank mate
+      {"R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1", chess_color::black, true},
+      // Smothered mate
+      {"6rk/5Npp/8/8/8/8/8/6K1 b - - 0 1", chess_color::black, true},
+      // Mate by a protected queen
+      {"k7/1Q6/2K5/8/8/8/8/8 b - - 0 1", chess_color::black, true},
+      // The starting position
+      {"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", chess_color::white, false},
+      // In check, but the king can escape
+      {"4k3/8/8/8/8/8/8/4RK2 b - - 0 1", chess_color::black, false},
+      // In check, but a piece can block the check
+      {"k6R/pp6/8/8/8/8/8/2r3K1 b - - 0 1", chess_color::black, false},
+      // In check, but the attacker can be captured
+      {"k6R/pp6/8/8/8/8/8/K6r b - - 0 1", chess_color::black, false},
+      // In check, but the king can capture the unprotected attacker
+      {"k7/1Q6/8/8/8/8/8/K7 b - - 0 1", chess_color::black, false},
+      // In check, but a pawn can capture the attacker
+      {"k7/1pp5/1Q6/8/8/8/8/K7 b - - 0 1", chess_color::black, false},
+      // In check, and a pawn could block the check by moving two squares
+      {"4k3/8/8/8/1b6/8/2P5/r3K2r w - - 0 1", chess_color::white, false},
+      // Stalemate is not checkmate
+      {"k7/2Q5/1K6/8/8/8/8/8 b - - 0 1", chess_color::black, false},
+      // Double check, where only the king can move
+      {"4k3/8/8/8/8/8/3n4/r3K2R w - - 0 1", chess_color::white, false}
+    };
+    for (const auto& [fen, color, expected]: cases)
+    {
+      const std::vector<piece> pieces{create_pieces_from_fen_string(fen_string(fen))};
+      assert(is_checkmate_disservin(pieces, color) == expected);
+      assert(is_checkmate_claude(pieces, color) == expected);
+      assert(is_checkmate(pieces, color, check_checkmate_method::claude) == expected);
+    }
   }
   // is_king_under_attack (`F3.9.1`)
   {
