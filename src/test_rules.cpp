@@ -859,6 +859,8 @@ void test_rule_3_7()
   /// for a queen, rook, bishop or knight of the same colour on that square.
   /// `F4.4.4` In Conquer Chess, the player must select the pawn,
   /// then select what to promote it to. The promotion is then instantaneous
+  /// `F4.6` In Conquer Chess, there is only one way to promote:
+  /// select the pawn, then select what to promote the pawn to
   {
     game_controller c{game(get_pieces_pawns_at_promotion())};
     do_select(c, "a8", side::lhs);
