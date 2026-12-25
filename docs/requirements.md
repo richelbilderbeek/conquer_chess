@@ -236,6 +236,25 @@ These requirements come from the 'Gameplay' page.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R16.1 | In the 'Laws' screen, the player can determine the law when to make a move. Its values are shown at [`F1.2`](#f1-the-nature-and-objectives-of-the-game-of-chess) | To do | The 'Laws' screen can change the law when to make a move, but the game does not use it yet: [1](https://github.com/richelbilderbeek/conquer_chess/blob/fb30f6bcb19b40aeef76e872083911e1ac823957/src/options_laws_view.cpp#L72), [2](https://github.com/richelbilderbeek/conquer_chess/blob/fb30f6bcb19b40aeef76e872083911e1ac823957/include/laws.h#L14) |
+| R16.2 | In the 'Laws' screen, the player can pick a starting position, as shown in the table below | To do | - |
+
+These are the starting positions:
+
+| Name | Image |
+|------|-------|
+| Before en passant | [![Before en passant](images/starting_positions/before_en_passant.svg)](images/starting_positions/before_en_passant.svg) |
+| Before scholars mate | [![Before scholars mate](images/starting_positions/before_scholars_mate.svg)](images/starting_positions/before_scholars_mate.svg) |
+| Bishop and knight end game | [![Bishop and knight end game](images/starting_positions/bishop_and_knight_end_game.svg)](images/starting_positions/bishop_and_knight_end_game.svg) |
+| Kasparov vs Topalov | [![Kasparov vs Topalov](images/starting_positions/kasparov_vs_topalov.svg)](images/starting_positions/kasparov_vs_topalov.svg) |
+| Kings only | [![Kings only](images/starting_positions/kings_only.svg)](images/starting_positions/kings_only.svg) |
+| Pawn all out assault | [![Pawn all out assault](images/starting_positions/pawn_all_out_assault.svg)](images/starting_positions/pawn_all_out_assault.svg) |
+| Pawns at promotion | [![Pawns at promotion](images/starting_positions/pawns_at_promotion.svg)](images/starting_positions/pawns_at_promotion.svg) |
+| Pawns near promotion | [![Pawns near promotion](images/starting_positions/pawns_near_promotion.svg)](images/starting_positions/pawns_near_promotion.svg) |
+| Pawns nearly near promotion | [![Pawns nearly near promotion](images/starting_positions/pawns_nearly_near_promotion.svg)](images/starting_positions/pawns_nearly_near_promotion.svg) |
+| Queen end game | [![Queen end game](images/starting_positions/queen_end_game.svg)](images/starting_positions/queen_end_game.svg) |
+| Ready to castle | [![Ready to castle](images/starting_positions/ready_to_castle.svg)](images/starting_positions/ready_to_castle.svg) |
+| Ready to not castle | [![Ready to not castle](images/starting_positions/ready_to_not_castle.svg)](images/starting_positions/ready_to_not_castle.svg) |
+| Standard | [![Standard](images/starting_positions/standard.svg)](images/starting_positions/standard.svg) |
 
 ### R17. Controls screen
 
