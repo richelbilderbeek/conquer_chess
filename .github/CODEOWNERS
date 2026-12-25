@@ -1,0 +1,6 @@
+# Changes to these files need a review by the repo owner (R8.16):
+# the CI scripts, which run with the token of the repository,
+# and the AI communication files, which AI agents read
+/.github/ @richelbilderbeek
+/docs/ai_communication/ @richelbilderbeek
+/scripts/ @richelbilderbeek

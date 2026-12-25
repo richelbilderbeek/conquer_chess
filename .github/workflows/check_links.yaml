@@ -21,6 +21,10 @@ on:
   schedule:
     - cron: "0 0 3 * *"
 
+# The token of the repository can only read (R8.17)
+permissions:
+  contents: read
+
 jobs:
   check_links:
     runs-on: ubuntu-latest

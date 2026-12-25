@@ -21,6 +21,10 @@ on:
       - "patches/**"
       - "resources/**"
 
+# The token of the repository can only read (R8.17)
+permissions:
+  contents: read
+
 jobs:
   build_linux_steam:
     runs-on: ubuntu-latest

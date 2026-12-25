@@ -18,6 +18,10 @@ on:
     types:
       - completed
 
+# The token of the repository can only read (R8.17)
+permissions:
+  contents: read
+
 jobs:
   get_runtime_speed_profile:
     # After 'Check build', only when that succeeded

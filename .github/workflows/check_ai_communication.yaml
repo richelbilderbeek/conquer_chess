@@ -1,0 +1,35 @@
+# Check that changes to the AI communication files only add lines
+# at the bottom, as in requirements R8.3, R8.5 and R8.15.
+# This is the only CI script that runs on a change of these files (R8.4)
+name: Check AI communication
+
+on:
+  push:
+    paths:
+      - .github/workflows/check_ai_communication.yaml
+      - 'docs/ai_communication/**'
+      - scripts/check_ai_communication.py
+  pull_request:
+    paths:
+      - .github/workflows/check_ai_communication.yaml
+      - 'docs/ai_communication/**'
+      - scripts/check_ai_communication.py
+
+permissions:
+  contents: read
+
+jobs:
+  check_ai_communication:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Check a pull request
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/check_ai_communication.py "origin/${{ github.base_ref }}"
+
+      - name: Check a push
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: python3 scripts/check_ai_communication.py "${{ github.event.before }}"
