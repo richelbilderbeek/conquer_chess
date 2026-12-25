@@ -130,6 +130,7 @@ These requirements come from [the guidelines for humans to contribute](contribut
 | R7.14 | Contributions are not allowed to reduce the amount of testing in CI scripts | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/dc47c991a2a8e9b2c0ba0cf2aef4de0f9f2c4ad3/docs/contributing.md#L68) |
 | R7.15 | The community meets at [the Conquer Chess Discord server](https://discord.gg/ExXmWjkmbp), where questions, ideas, graphics and audio can be shared too | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/dc47c991a2a8e9b2c0ba0cf2aef4de0f9f2c4ad3/docs/community.md#L10) |
 | R7.16 | A bug report of a bug that happens before the game starts includes the error message shown when running the game from a terminal. A bug report of a crash includes the error log, see [R12.6](#r12-platforms-and-distribution) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/dc47c991a2a8e9b2c0ba0cf2aef4de0f9f2c4ad3/docs/report_a_pre_game_bug.md), [2](https://github.com/richelbilderbeek/conquer_chess/blob/dc47c991a2a8e9b2c0ba0cf2aef4de0f9f2c4ad3/docs/report_in_game_bug.md) |
+| R7.17 | If a suggestion conflicts with the current requirements, this is pointed out in a friendly way, with links to the requirements that are broken. It then adds: 'Do you still think this is a good idea? I will notify the repository owner, so he can take care of your reply' | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/03561c034921940a39796a9dc07deac41b13706a/docs/contributing.md#L74) |
 
 ### R8. AI collaboration
 
