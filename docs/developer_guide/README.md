@@ -37,7 +37,7 @@ Additionally, install Qt Creator and SFML:
 sudo apt install libsfml-dev qtcreator
 ```
 
-Start Qt Creator and open the Qt Creator project `game.pro`.
+Start Qt Creator and open the Qt Creator project [`game.pro`](https://github.com/richelbilderbeek/conquer_chess/blob/main/game.pro).
 
 ## How do you upload the Linux executable?
 
@@ -51,7 +51,9 @@ all required shared objects.
 
 Then, download all these into the `steam_build/linux64` folder.
 
-Then run `./scripts/run_steamcmd_to_upload.sh` to upload these.
+Then run
+[`./scripts/run_steamcmd_to_upload.sh`](https://github.com/richelbilderbeek/conquer_chess/blob/main/scripts/run_steamcmd_to_upload.sh)
+to upload these.
 
 ## How do you upload the Windows executable?
 
@@ -65,7 +67,9 @@ all required DLLs.
 
 Then, download all these into the `windows_binary` folder.
 
-Then run `./scripts/run_steamcmd_to_upload.sh` to upload these.
+Then run
+[`./scripts/run_steamcmd_to_upload.sh`](https://github.com/richelbilderbeek/conquer_chess/blob/main/scripts/run_steamcmd_to_upload.sh)
+to upload these.
 
 ## How did you set the AppVeyor script to SFML 2.6.1?
 
@@ -77,27 +81,29 @@ Then run `./scripts/run_steamcmd_to_upload.sh` to upload these.
 
 ??? question "How does that look like?"
 
-  ![Click on SFML 2.6.1](vcpkg_select_sfml_2_6_1.png)
+  [![Click on SFML 2.6.1](vcpkg_select_sfml_2_6_1.png)](vcpkg_select_sfml_2_6_1.png)
 
 - Click on 'Subtree'
 
 ??? question "How does that look like?"
 
-  ![Click on 'Subtree'](vcpkg_select_sfml_2_6_1_subtree.png)
+  [![Click on 'Subtree'](vcpkg_select_sfml_2_6_1_subtree.png)](vcpkg_select_sfml_2_6_1_subtree.png)
 
 - Extract the full commit number from the GitHub URL,
   in this case `163b97d4625073093ae73585695cc4cfe4480998`
 
 ??? question "How does that look like?"
 
-  ![Extract the full commit number from the GitHub URL](vcpkg_select_sfml_2_6_1_subtree_copy_commit.png)
+  [![Extract the full commit number from the GitHub URL](vcpkg_select_sfml_2_6_1_subtree_copy_commit.png)](vcpkg_select_sfml_2_6_1_subtree_copy_commit.png)
 
-- In the root folder, the file `vcpkg.json` must use that commit number
+- In the root folder, the file
+  [`vcpkg.json`](https://github.com/richelbilderbeek/conquer_chess/blob/main/vcpkg.json)
+  must use that commit number
   as a `builtin-baseline`.
 
 ??? question "How does that look like?"
 
-    Here is an example (and complete) `vcpkg.json`:
+    Here is an example (and complete) [`vcpkg.json`](https://github.com/richelbilderbeek/conquer_chess/blob/main/vcpkg.json):
 
     ```bash
     {
@@ -131,4 +137,5 @@ See [architecture](architecture/README.md)
 
 ## Where is the code documentation?
 
-See [the Doxygen generated documentation](../docs/index.html).
+See [the Documentation page](../documentation.md),
+which links to the Doxygen generated documentation.

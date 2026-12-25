@@ -6,12 +6,14 @@ name: Check links
 on:
   push:
     paths:
+      - scripts/copy_images_to_website.sh
       - .github/workflows/check_links.yaml
       - "**.md"
       - "!docs/ai_communication/**" # R8.4
       - mlc_config.json
   pull_request:
     paths:
+      - scripts/copy_images_to_website.sh
       - "**.md"
       - "!docs/ai_communication/**" # R8.4
       - .github/workflows/check_links.yaml
@@ -53,6 +55,10 @@ jobs:
       # https://github.com/UPPMAX/UPPMAX-documentation/issues/114
       - name: unindent text
         run: ./scripts/unindent_text.sh
+
+      # The website uses images that are stored elsewhere (R4.9)
+      - name: Copy the images used by the website
+        run: ./scripts/copy_images_to_website.sh
 
       - uses: gaurav-nelson/github-action-markdown-link-check@v1
         with:

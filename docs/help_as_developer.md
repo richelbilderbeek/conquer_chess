@@ -10,7 +10,7 @@ You can help by:
 
 For help:
 
-- ![Discord logo](discord_logo_21_x_16.png)
+- [![Discord logo](discord_logo_21_x_16.png)](discord_logo_21_x_16.png)
   [Join the Conquer Chess Discord server](https://discord.gg/ExXmWjkmbp)
 - [Create an issue with the question](https://github.com/richelbilderbeek/conquer_chess/issues)
 

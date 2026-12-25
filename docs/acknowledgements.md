@@ -9,7 +9,7 @@ tags:
 
 ## Contributors
 
-![The Conquer Chess contributors](contributors.png)
+[![The Conquer Chess contributors](contributors.png)](contributors.png)
 
 - Artwork:
     - Johanna Söderström

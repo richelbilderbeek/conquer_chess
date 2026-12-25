@@ -6,7 +6,7 @@ tags:
 
 # Community
 
-- ![Discord logo](discord_logo_21_x_16.png)
+- [![Discord logo](discord_logo_21_x_16.png)](discord_logo_21_x_16.png)
   [Join our Discord server](https://discord.gg/ExXmWjkmbp)
 - [Acknowledgements](acknowledgements.md) of our community members that
   helped out

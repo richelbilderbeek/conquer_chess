@@ -9,7 +9,10 @@
 #include "pieces.h"
 #include "message_type.h"
 
+#include <algorithm>
 #include <cassert>
+#include <chrono>
+#include <random>
 #include <sstream>
 
 #ifdef PHYSICAL_CONTROLLERS_H
@@ -1110,23 +1113,42 @@ void move_cursor_to(
   c.set_cursor_pos(to_coordinat(s), player_side);
 }
 
+/// Do one frame of a random game: one random user input and one tick
+void do_random_frame(game_controller& c, std::default_random_engine& rng_engine)
+{
+  const auto user_input{create_useful_random_user_input(rng_engine)};
+  c.add_user_input(user_input);
+  c.apply_user_inputs_to_game();
+  assert(c.get_user_inputs().get_user_inputs().empty());
+  c.tick(delta_t(0.1));
+}
+
+std::vector<double> measure_frame_durations(const int n_frames, const int seed)
+{
+  game_controller c;
+  std::default_random_engine rng_engine(seed);
+  std::vector<double> durations;
+  durations.reserve(n_frames);
+  for (int i=0; i!=n_frames; ++i)
+  {
+    const auto start{std::chrono::steady_clock::now()};
+    do_random_frame(c, rng_engine);
+    const auto end{std::chrono::steady_clock::now()};
+    durations.push_back(std::chrono::duration<double, std::milli>(end - start).count());
+  }
+  return durations;
+}
+
 game play_random_game(const int n_turns, const int seed)
 {
-  game g{create_game_with_standard_starting_position()};
   game_controller c;
-
   std::default_random_engine rng_engine(seed);
-
   for (int i=0; i!=n_turns; ++i)
   {
-    const auto user_input{create_useful_random_user_input(rng_engine)};
-    c.add_user_input(user_input);
-    c.apply_user_inputs_to_game();
-    assert(c.get_user_inputs().get_user_inputs().empty());
-    c.tick(delta_t(0.1));
-    if (g.get_winner().has_value()) break;
+    do_random_frame(c, rng_engine);
+    if (c.get_game().get_winner().has_value()) break;
   }
-  return g;
+  return c.get_game();
 }
 
 void set_cursor_pos(
@@ -1272,6 +1294,13 @@ void test_game_controller() //!OCLINT tests may be many
   {
     const int n_turns{2};
     play_random_game(n_turns);
+  }
+  // measure_frame_durations
+  {
+    const int n_frames{3};
+    const auto durations{measure_frame_durations(n_frames)};
+    assert(static_cast<int>(durations.size()) == n_frames);
+    assert(*std::min_element(std::begin(durations), std::end(durations)) >= 0.0);
   }
   // 55: move_cursor_to
   {

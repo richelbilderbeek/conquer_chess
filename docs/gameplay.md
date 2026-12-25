@@ -10,7 +10,7 @@ This page describes how to play Conquer Chess.
 
 ## Main menu
 
-![Main menu screen v0.8](screenshots/20250619_1.jpg)
+[![Main menu screen v0.8](screenshots/20250619_1.jpg)](screenshots/20250619_1.jpg)
 
 The main menu is where you start. Here you can go to the game lobby,
 change the settings of the game or view information about the game.
@@ -25,7 +25,7 @@ To go to the lobby:
 
 ## Lobby
 
-![Lobby screen v0.8](screenshots/20250619_2.jpg)
+[![Lobby screen v0.8](screenshots/20250619_2.jpg)](screenshots/20250619_2.jpg)
 
 The lobby is where the match is set up.
 Here the two players pick who plays which side
@@ -44,10 +44,10 @@ Here is a general overview of the races:
 
 Logo                                        |Race    |Description
 --------------------------------------------|--------|--------------------
-![Classic logo](classic_logo_128_x_128.jpg) |Classic |Regular chess pieces
-![Kingdom logo](kingdom_logo_128_x_128.jpg) |Kingdom |Human-like race
-![Rooxx logo](rooxx_logo_128_x_128.jpg)     |Rooxx   |Advanced alien race
-![Spawn logo](spawn_logo_128_x_128.jpg)     |Spawn   |Primitive alien race
+[![Classic logo](classic_logo_128_x_128.jpg)](classic_logo_128_x_128.jpg) |Classic |Regular chess pieces
+[![Kingdom logo](kingdom_logo_128_x_128.jpg)](kingdom_logo_128_x_128.jpg) |Kingdom |Human-like race
+[![Rooxx logo](rooxx_logo_128_x_128.jpg)](rooxx_logo_128_x_128.jpg)     |Rooxx   |Advanced alien race
+[![Spawn logo](spawn_logo_128_x_128.jpg)](spawn_logo_128_x_128.jpg)     |Spawn   |Primitive alien race
 
 The first difference between the races is the ability to withstand
 damage:
@@ -97,7 +97,7 @@ When both players are ready, there is a countdown and the game starts.
 
 ## Game
 
-![Game screen v0.8](screenshots/20250622_3.jpg)
+[![Game screen v0.8](screenshots/20250622_3.jpg)](screenshots/20250622_3.jpg)
 
 The goal of the game is to:
 

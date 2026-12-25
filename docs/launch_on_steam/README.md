@@ -36,20 +36,20 @@ and is not tested on other Linux distributions.
 
 In Steam, go to 'Conquer Chess' in your Steam Library and click on 'Manage'.
 
-![1. Click 'Manage'](1_click_manage.png)
+[![1. Click 'Manage'](1_click_manage.png)](1_click_manage.png)
 
 ## 2. Click on 'Properties'
 
 In the 'Manage' pop-up menu, click on 'Properties'
 
-![2. Click on 'Properties'](2_click_properties.png)
+[![2. Click on 'Properties'](2_click_properties.png)](2_click_properties.png)
 
 ## 3. Activate 'Legacy runtime 1.0'
 
 In the 'Properties dialog', go the 'Compatibility' tab
 and force the use of 'Legacy runtime 1.0':
 
-![3. Force the use of 'Legacy runtime 1.0'](3_select_legacy_runtime.png)
+[![3. Force the use of 'Legacy runtime 1.0'](3_select_legacy_runtime.png)](3_select_legacy_runtime.png)
 
 ## 4. Play Conquer Chess
 

@@ -12,12 +12,14 @@ You can help by:
 
 - sharing your ideas on audio
     - by [creating an issue](https://github.com/richelbilderbeek/conquer_chess/issues)
-    - ![Discord logo](discord_logo_21_x_16.png) by posting these
+    - [![Discord logo](discord_logo_21_x_16.png)](discord_logo_21_x_16.png) by
+      posting these
     in [our Discord server](https://discord.gg/ExXmWjkmbp)
 - improving the current audio files
     - by [creating an issue](https://github.com/richelbilderbeek/conquer_chess/issues)
     and uploading these files
-    - ![Discord logo](discord_logo_21_x_16.png) by uploading these
+    - [![Discord logo](discord_logo_21_x_16.png)](discord_logo_21_x_16.png) by
+      uploading these
     in [our Discord server](https://discord.gg/ExXmWjkmbp)
     - by creating a pull request
 

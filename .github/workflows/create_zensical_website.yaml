@@ -6,11 +6,23 @@ on:
   push:
     branches:
       - main
+    # The website shows the code documentation, so the code triggers it too (R4.5)
     paths:
       - .github/workflows/create_zensical_website.yaml
       - 'docs/**'
       - "!docs/ai_communication/**" # R8.4
       - zensical.toml
+      - Doxyfile
+      - 'src/**'
+      - 'include/**'
+      - 'images/**'
+      - 'resources/textures/**'
+      - scripts/copy_images_to_website.sh
+      - scripts/create_documentation.sh
+      - scripts/create_documentation_page.py
+      - scripts/create_runtime_speed_profile.sh
+      - scripts/create_runtime_speed_profile_page.py
+      - game.pro
 
 permissions:
   contents: read
@@ -23,19 +35,84 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # R4.4 and R5: profile a release build of the game, without graphics
+  profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+
+      - name: Install SFML 3 dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxrandr-dev libxcursor-dev libxi-dev libudev-dev libgl1-mesa-dev libfreetype-dev libflac-dev libvorbis-dev graphviz
+
+      - name: Build and install SFML 3
+        run: |
+          git clone --depth 1 --branch 3.0.2 https://github.com/SFML/SFML.git /tmp/SFML
+          cmake -S /tmp/SFML -B /tmp/SFML/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON
+          cmake --build /tmp/SFML/build -j$(nproc)
+          sudo cmake --install /tmp/SFML/build
+          sudo ldconfig
+
+      - name: Download the libraries
+        run: |
+          cd ..
+          git clone https://github.com/Neargye/magic_enum
+          git clone https://github.com/Disservin/chess-library.git
+          git clone https://github.com/richelbilderbeek/SFGraphing -b patch-1
+          cd -
+
+      # Until richelbilderbeek/SFGraphing has the SFML 3 port
+      - name: Port SFGraphing to SFML 3, if needed
+        run: ./patches/sfgraphing/apply_patch.sh ../SFGraphing
+
+      - name: Build a release version without graphics
+        run: |
+          qmake "DEFINES+=LOGIC_ONLY" game.pro
+          make --silent release -j$(nproc)
+
+      - name: Create the run-time speed profile page
+        run: |
+          pip install gprof2dot
+          ./scripts/create_runtime_speed_profile.sh ./conquer_chess
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtime_speed_profile
+          path: docs/runtime_speed_profile.md
+
   # Building and deploying are separate jobs, as in GitHub's own Pages
   # workflows: deploying in the same job as the upload could fail to
   # find the uploaded site
   build:
+    needs: profile
     runs-on: ubuntu-latest
     steps:
       - uses: actions/configure-pages@v6
       - uses: actions/checkout@v5
+      # R5.5: the newest run-time speed profile
+      - uses: actions/download-artifact@v4
+        with:
+          name: runtime_speed_profile
+          path: docs
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
       - run: pip install zensical
+      - name: Install Doxygen and Graphviz
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y doxygen graphviz
+      # R4.9: images are stored once, then copied to the website
+      - run: ./scripts/copy_images_to_website.sh
+      # R4.5 to R4.8: the code documentation and the 'Documentation' page
+      - run: ./scripts/create_documentation.sh
       - run: zensical build --clean --strict
+      - name: Add the Doxygen documentation to the website
+        run: cp -r build/doxygen/html site/doxygen
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

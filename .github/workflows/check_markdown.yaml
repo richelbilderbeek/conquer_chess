@@ -11,6 +11,7 @@ on:
       - "!docs/ai_communication/**" # R8.4
       - .markdownlintignore
       - .markdownlint.jsonc
+      - scripts/check_website_links.py
   pull_request:
     paths:
       - .github/workflows/check_markdown.yaml
@@ -18,6 +19,7 @@ on:
       - "!docs/ai_communication/**" # R8.4
       - .markdownlintignore
       - .markdownlint.jsonc
+      - scripts/check_website_links.py
   schedule:
     - cron: "0 0 3 * *"
 
@@ -29,6 +31,10 @@ jobs:
     steps:
       - name: Set up Git repository
         uses: actions/checkout@v4
+
+      # R4.10, R4.11 and R4.12: scripts, images and files are links
+      - name: Check the links to scripts, images and files
+        run: python3 scripts/check_website_links.py
 
       # Indented blocks are ignored, as the linter assumes it to be code.
       # In our case, it is not: for us, it is usually an admonition (i.e. a 'question' or 'info' block)

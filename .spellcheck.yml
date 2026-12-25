@@ -18,6 +18,7 @@ matrix:
             - "code"
             - "pre"
             - "blockquote"
+            - "svg"
     sources:
       - "docs/**/*.md"
       - "README.md"

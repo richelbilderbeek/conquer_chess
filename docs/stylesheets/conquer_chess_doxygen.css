@@ -1,0 +1,72 @@
+/*
+ * Gives the Doxygen documentation the theme of the website (R4.7):
+ * the 'Lato' font, black headers, and the colors of the website
+ */
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=JetBrains+Mono&display=swap");
+
+html {
+  --primary-color: #000000;
+  --primary-dark-color: #000000;
+  --primary-light-color: #444444;
+  --page-link-color: #4051b5;
+  --header-background-color: #000000;
+  --font-family-normal: "Lato", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --font-family-monospace: "JetBrains Mono", SFMono-Regular, Consolas, Menlo, monospace;
+}
+
+body, table, div, p, dl, .title, .navpath li.navelem a, #projectname, #projectbrief {
+  font-family: var(--font-family-normal);
+}
+
+code, pre, .fragment, div.line, tt, .memname, .memproto {
+  font-family: var(--font-family-monospace);
+}
+
+#titlearea, #titlearea table {
+  background-color: #000000;
+  border-bottom: none;
+}
+
+#projectname, #projectbrief {
+  color: #ffffff;
+}
+
+a, a:visited, .contents a:visited {
+  color: #4051b5;
+}
+
+.navpath ul, .sm-dox, .sm-dox a, .sm-dox a:focus, .sm-dox a:active,
+.tabs, .tabs2, .tabs3 {
+  background-image: none;
+  background-color: #000000;
+  color: #ffffff;
+  text-shadow: none;
+}
+
+.sm-dox a:hover {
+  background-image: none;
+  background-color: #333333;
+  color: #ffffff;
+}
+
+.sm-dox a span.sub-arrow {
+  border-color: #ffffff transparent transparent transparent;
+}
+
+.navpath li.navelem a {
+  color: #ffffff;
+  text-shadow: none;
+}
+
+h2.groupheader {
+  color: #000000;
+  border-bottom: 1px solid #000000;
+}
+
+.memtitle, .memproto, .memdoc {
+  background-image: none;
+}
+
+.memtitle, .memproto {
+  background-color: #f5f5f5;
+}

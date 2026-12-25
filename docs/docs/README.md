@@ -1,3 +1,0 @@
-# Docs
-
-[Index](index.html)

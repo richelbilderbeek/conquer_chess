@@ -50,7 +50,7 @@ use the keyboard. `user_inputs` only keeps the keys that are setup in the
 
 | Input                    | Class                                         | Output                                  |
 | ------------------------ | --------------------------------------------- | --------------------------------------- |
-| keyboard and mouse input | `user_inputs` ![user_inputs](user_inputs.jpg) | Store valid input, ignore invalid input |
+| keyboard and mouse input | `user_inputs` [![user_inputs](user_inputs.jpg)](user_inputs.jpg) | Store valid input, ignore invalid input |
 
 <!-- markdownlint-enable MD013 -->
 
@@ -62,7 +62,7 @@ It can select a piece to do a chess move.
 
 | Input       | Class                                                     | Output                             |
 | ----------- | --------------------------------------------------------- | ---------------------------------- |
-| Valid input | `game_controller` ![game_controller](game_controller.jpg) | Moves the cursor, does chess moves |
+| Valid input | `game_controller` [![game_controller](game_controller.jpg)](game_controller.jpg) | Moves the cursor, does chess moves |
 
 <!-- markdownlint-enable MD013 -->
 
@@ -75,6 +75,6 @@ does the move.
 
 | Input       | Class                    | Output                                                      |
 | ----------- | ------------------------ | ----------------------------------------------------------- |
-| Chess moves | `game` ![game](game.jpg) | Performs the valid chess moves, ignores invalid chess moves |
+| Chess moves | `game` [![game](game.jpg)](game.jpg) | Performs the valid chess moves, ignores invalid chess moves |
 
 <!-- markdownlint-enable MD013 -->

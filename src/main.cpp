@@ -101,10 +101,28 @@
 #include <csignal>
 #include <cstdio>
 #include <filesystem>
+#include <algorithm>
 #include <iostream>
+#include <numeric>
+#include <vector>
 #include <sstream>
 
 void handle_abort_signal(int /* signal */);
+
+/// Summarize the durations of frames, in milliseconds,
+/// as used by the run-time speed profile (R5.3)
+std::string summarize_frame_durations(std::vector<double> durations)
+{
+  assert(!durations.empty());
+  std::sort(std::begin(durations), std::end(durations));
+  const double sum{std::accumulate(std::begin(durations), std::end(durations), 0.0)};
+  std::stringstream s;
+  s << "Average frame (ms): " << sum / static_cast<double>(durations.size()) << '\n'
+    << "Median frame (ms): " << durations[durations.size() / 2] << '\n'
+    << "Slowest frame (ms): " << durations.back() << '\n'
+  ;
+  return s.str();
+}
 
 /// Get the winner of a game as text, which is 'None' if there is no winner
 std::string to_winner_str(const game& g)
@@ -212,6 +230,11 @@ void test()
   test_volume();
   test_when_to_make_a_move_law();
 
+  // summarize_frame_durations
+  {
+    const std::string s{summarize_frame_durations({1.0, 2.0, 6.0})};
+    assert(s == "Average frame (ms): 3\nMedian frame (ms): 2\nSlowest frame (ms): 6\n");
+  }
   // to_winner_str
   {
     assert(to_winner_str(game()) == "None");
@@ -277,7 +300,7 @@ void get_runtime_speed_profile()
 {
   #ifdef NDEBUG
   // Do the profile here
-  play_standard_random_game();
+  std::cout << summarize_frame_durations(measure_frame_durations(8123, 42));
   #else
   std::cerr << "Do not profile in debug mode\n";
   #endif

@@ -10,6 +10,7 @@
 #include "user_inputs.h"
 
 #include <map>
+#include <vector>
 #include <iosfwd>
 
 /// The class that acts as a controller for \link{game}.
@@ -380,6 +381,10 @@ void move_cursor_to(
   const square& s,
   const side player_side
 );
+
+/// Measure how long each frame of a random game takes, in milliseconds,
+/// used for the run-time speed profile (R5.3)
+std::vector<double> measure_frame_durations(const int n_frames = 2, const int seed = 42);
 
 /// Play a random game, used for profiling
 game play_random_game(const int n_turns = 2, const int seed = 42);

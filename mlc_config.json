@@ -1,3 +1,8 @@
 {
-  "aliveStatusCodes": [0, 200, 403, 429, 503]
+  "aliveStatusCodes": [0, 200, 403, 429, 503],
+  "ignorePatterns": [
+    {
+      "pattern": "^https://richelbilderbeek.github.io/conquer_chess/doxygen/"
+    }
+  ]
 }
