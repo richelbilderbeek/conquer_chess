@@ -479,7 +479,7 @@ void draw_options_laws_button(const screen_rect& sr)
 void draw_options_video_and_audio_button(const screen_rect& sr)
 {
   draw_texture(get_strip_texture(chess_color::black), sr);
-  draw_big_text(sf::String("Video and audio"), sr);
+  draw_big_text(sf::String("Audio and video"), sr);
   const screen_rect key_rect{
     screen_coordinate(
       sr.get_tl().get_x() + 16,

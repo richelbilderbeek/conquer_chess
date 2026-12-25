@@ -87,8 +87,6 @@ void draw_layout_panels(menu_view& v);
 
 void draw_menu_outline(menu_view& v);
 
-/// The 'Options' submenu, with its own multiple buttons
-void draw_options_sub_menu(menu_view& v);
 
 /// The button with 'Options' on it
 void draw_options_panel(menu_view& v);

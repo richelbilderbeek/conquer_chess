@@ -11,7 +11,7 @@
 namespace
 {
 /// The width of the panel with the buttons
-constexpr int panel_width{400};
+constexpr int panel_width{560};
 
 /// The height of the title and of each button
 constexpr int row_height{100};
