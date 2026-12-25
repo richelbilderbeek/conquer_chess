@@ -1,34 +1,60 @@
 #include "fonts.h"
 
+#include <cassert>
+#include <filesystem>
+#include <functional>
 #include <stdexcept>
+#include <utility>
+#include <vector>
+
+void load_font(sf::Font& font, const std::string& filename)
+{
+  if (!font.openFromFile(filename))
+  {
+    throw std::runtime_error(
+      "Cannot find font file '" + filename + "'. "
+      "Tip: check if the executable is at the project root"
+    );
+  }
+}
 
 fonts::fonts()
 {
-  // Load font file
+  const std::vector<std::pair<std::reference_wrapper<sf::Font>, std::string>> v = {
+    std::make_pair(std::ref(m_arial_font), "arial.ttf"),
+    std::make_pair(std::ref(m_code_squared_font), "CodeSquaredRegular-AYRg.ttf"),
+    std::make_pair(std::ref(m_futuristic_font), "16114_FuturistFixed-width.ttf")
+  };
+  for (const auto& p: v)
   {
-    const std::string filename{"resources/fonts/arial.ttf"};
-    if (!m_arial_font.openFromFile(filename))
-    {
-      auto msg{"Cannot find font file '" + filename + "'"};
-      throw std::runtime_error(msg);
-    }
+    load_font(p.first.get(), "resources/fonts/" + p.second);
   }
-  // Load font file
+}
+
+void test_fonts()
+{
+#ifndef NDEBUG
+  // Can load the fonts
   {
-    const std::string filename{"resources/fonts/CodeSquaredRegular-AYRg.ttf"};
-    if (!m_code_squared_font.openFromFile(filename))
-    {
-      auto msg{"Cannot find font file '" + filename + "'"};
-      throw std::runtime_error(msg);
-    }
+    fonts f;
+    assert(f.get_n_fonts() == 3);
+    assert(!f.get_arial_font().getInfo().family.empty());
+    assert(!f.get_code_squared_font().getInfo().family.empty());
+    assert(!f.get_futuristic_font().getInfo().family.empty());
   }
-  // Load font file
+  // Cannot load a font that is absent
   {
-    const std::string filename{"resources/fonts/16114_FuturistFixed-width.ttf"};
-    if (!m_futuristic_font.openFromFile(filename))
+    sf::Font font;
+    bool has_thrown{false};
+    try
     {
-      auto msg{"Cannot find font file '" + filename + "'"};
-      throw std::runtime_error(msg);
+      load_font(font, "absent.ttf");
     }
+    catch (const std::runtime_error&)
+    {
+      has_thrown = true;
+    }
+    assert(has_thrown);
   }
+#endif // NDEBUG
 }

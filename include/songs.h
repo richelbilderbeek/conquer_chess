@@ -3,6 +3,8 @@
 
 #include <SFML/Audio/Music.hpp>
 
+#include <string>
+
 /// All songs.
 ///
 /// All songs loop.
@@ -28,5 +30,12 @@ private:
   sf::Music m_soothing;
   sf::Music m_wonderful_time;
 };
+
+/// Load a song from file and let it loop.
+/// Throws if the file cannot be loaded
+void load_song(sf::Music& music, const std::string& filename);
+
+/// Test this class and its free functions
+void test_songs();
 
 #endif // SONGS_H

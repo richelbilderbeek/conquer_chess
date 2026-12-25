@@ -3,6 +3,8 @@
 
 #include <SFML/Graphics/Font.hpp>
 
+#include <string>
+
 /// The fonts used by this game.
 ///
 /// These are loaded in the constructor.
@@ -27,5 +29,12 @@ private:
   sf::Font m_code_squared_font;
   sf::Font m_futuristic_font;
 };
+
+/// Load a font from file.
+/// Throws if the file cannot be loaded
+void load_font(sf::Font& font, const std::string& filename);
+
+/// Test this class and its free functions
+void test_fonts();
 
 #endif // FONTS_H

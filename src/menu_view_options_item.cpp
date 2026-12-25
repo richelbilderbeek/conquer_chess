@@ -50,10 +50,12 @@ void test_menu_view_options_item()
   // Get next
   {
     assert(get_next(menu_view_options_item::controls) == menu_view_options_item::laws);
+    assert(get_next(menu_view_options_item::sound_and_video) == menu_view_options_item::controls);
   }
   // Get previous
   {
     assert(get_previous(menu_view_options_item::sound_and_video) == menu_view_options_item::laws);
+    assert(get_previous(menu_view_options_item::controls) == menu_view_options_item::sound_and_video);
   }
   #endif
 }

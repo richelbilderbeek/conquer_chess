@@ -18,4 +18,7 @@ private:
   sf::Font m_arial_font;
 };
 
+/// Test this class
+void test_loading_screen_fonts();
+
 #endif // LOADING_SCREEN_FONTS_H

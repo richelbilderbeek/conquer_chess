@@ -17,4 +17,7 @@ private:
   sf::Music m_heroes;
 };
 
+/// Test this class
+void test_loading_screen_songs();
+
 #endif // LOADING_SCREEN_SONGS_H

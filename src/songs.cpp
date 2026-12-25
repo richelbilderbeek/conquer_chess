@@ -1,6 +1,23 @@
 #include "songs.h"
 
-#include <filesystem>
+#include <cassert>
+#include <functional>
+#include <stdexcept>
+#include <utility>
+#include <vector>
+
+void load_song(sf::Music& music, const std::string& filename)
+{
+  if (!music.openFromFile(filename))
+  {
+    throw std::runtime_error(
+      "Cannot find song file '" + filename + "'. "
+      "Tip 1: check if the executable is at the project root. "
+      "Tip 2: do not load resources in static initialization time"
+    );
+  }
+  music.setLooping(true);
+}
 
 songs::songs()
 {
@@ -14,25 +31,32 @@ songs::songs()
   };
   for (const auto& p: v)
   {
-    const auto filename{
-      std::string("resources/songs/")
-      + p.second.c_str()
-    };
-
-    if (!std::filesystem::exists(filename))
-    {
-      auto msg{
-        "Cannot write sound file '" + filename + "'.\n"
-        "Tip 1: check the spelling of the filename\n"
-        "Tip 2: do not load resources in static initialization time"
-      };
-      throw std::runtime_error(msg);
-    }
-    if (!p.first.get().openFromFile(filename))
-    {
-      auto msg{"Cannot find song file '" + filename + "'"};
-      throw std::runtime_error(msg);
-    }
-    p.first.get().setLooping(true);
+    load_song(p.first.get(), "resources/songs/" + p.second);
   }
+}
+
+void test_songs()
+{
+#ifndef NDEBUG
+  // Can load the songs.
+  // Whether these loop cannot be tested, as there may be no audio device
+  {
+    songs s;
+    assert(s.get_n_songs() == 6);
+  }
+  // Cannot load a song that is absent
+  {
+    sf::Music music;
+    bool has_thrown{false};
+    try
+    {
+      load_song(music, "absent.ogg");
+    }
+    catch (const std::runtime_error&)
+    {
+      has_thrown = true;
+    }
+    assert(has_thrown);
+  }
+#endif // NDEBUG
 }

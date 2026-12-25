@@ -54,6 +54,17 @@
 #include "menu_view_item.h"
 #include "menu_view_layout.h"
 #include "navigation_controls_layout.h"
+#include "fonts.h"
+#include "loading_screen_fonts.h"
+#include "loading_screen_songs.h"
+#include "menu_view_options_item.h"
+#include "options_controls_item.h"
+#include "options_controls_view_item.h"
+#include "options_controls_view_layout.h"
+#include "options_laws_item.h"
+#include "options_laws_view_item.h"
+#include "options_laws_view_layout.h"
+#include "options_video_and_audio_item.h"
 #include "options_view_layout.h"
 #include "options_video_and_audio_view_item.h"
 #include "options_video_and_audio_view_layout.h"
@@ -73,6 +84,7 @@
 #include "screen_coordinate.h"
 #include "sfml_helper.h"
 #include "sleep_scheduler.h"
+#include "songs.h"
 #include "test_game.h"
 #include "test_rules.h"
 #include "when_to_make_a_move_law.h"
@@ -89,6 +101,16 @@
 #include <csignal>
 #include <cstdio>
 #include <filesystem>
+#include <iostream>
+#include <sstream>
+
+void handle_abort_signal(int /* signal */);
+
+/// Get the winner of a game as text, which is 'None' if there is no winner
+std::string to_winner_str(const game& g)
+{
+  return g.get_winner().has_value() ? to_str(g.get_winner().value()) : "None";
+}
 
 /// All tests are called from here, only in debug mode
 void test()
@@ -115,6 +137,7 @@ void test()
   test_delta_t();
   test_diagnostics_file();
   test_fen_string();
+  test_fonts();
   test_fps_clock();
   test_game();
   test_game_controller();
@@ -138,6 +161,8 @@ void test()
   test_lobby_options();
   test_lobby_view_item();
   test_lobby_view_layout();
+  test_loading_screen_fonts();
+  test_loading_screen_songs();
   test_log();
   test_menu_view_item();
   test_menu_view_layout();
@@ -145,6 +170,14 @@ void test()
   test_message_type();
   test_mouse_bindings();
   test_navigation_controls_layout();
+  test_menu_view_options_item();
+  test_options_controls_item();
+  test_options_controls_view_item();
+  test_options_controls_view_layout();
+  test_options_laws_item();
+  test_options_laws_view_item();
+  test_options_laws_view_layout();
+  test_options_video_and_audio_item();
   test_options_video_and_audio_view_layout();
   test_options_video_and_audio_view_item();
   //test_options_view_item();
@@ -171,13 +204,27 @@ void test()
   test_sfml_helper();
   test_side();
   test_sleep_scheduler();
-  test_sleep_scheduler();
+  test_songs();
   test_square();
   test_starting_position_type();
   test_user_input();
   test_user_inputs();
   test_volume();
   test_when_to_make_a_move_law();
+
+  // to_winner_str
+  {
+    assert(to_winner_str(game()) == "None");
+    assert(to_winner_str(get_played_scholars_mate().get_game()) == "white");
+  }
+  // handle_abort_signal
+  {
+    std::stringstream out;
+    auto * const old_buf{std::cout.rdbuf(out.rdbuf())};
+    handle_abort_signal(SIGABRT);
+    std::cout.rdbuf(old_buf);
+    assert(out.str().find("ERROR!") != std::string::npos);
+  }
 
 #ifndef LOGIC_ONLY
   test_loading_view();
@@ -215,33 +262,15 @@ void handle_abort_signal(int /* signal */)
 
 void play_standard_random_game()
 {
-  try
-  {
-    const int n_turns{8123};
-    const auto g = play_random_game(n_turns, 42);
-    std::clog
-      << "Final board:\n"
-      << to_board_str(g.get_pieces()) << '\n'
-      << "As FEN:\n"
-      << to_fen_string(g).get() << '\n'
-    ;
-    std::clog << "Winner:\n";
-    if (g.get_winner().has_value())
-    {
-      std::clog << to_str(g.get_winner().value()) << '\n';
-    }
-    else
-    {
-      std::clog << "None" << '\n';
-    }
-  }
-  catch (std::exception& e)
-  {
-    std::cerr
-      << "ERROR! Exception thrown: \n"
-      << e.what() << '\n'
-    ;
-  }
+  const int n_turns{8123};
+  const auto g = play_random_game(n_turns, 42);
+  std::clog
+    << "Final board:\n"
+    << to_board_str(g.get_pieces()) << '\n'
+    << "As FEN:\n"
+    << to_fen_string(g).get() << '\n'
+  ;
+  std::clog << "Winner:\n" << to_winner_str(g) << '\n';
 }
 
 void get_runtime_speed_profile()
@@ -251,8 +280,6 @@ void get_runtime_speed_profile()
   play_standard_random_game();
   #else
   std::cerr << "Do not profile in debug mode\n";
-  assert(!"Do not profile in debug mode");
-  std::exit(42);
   #endif
 }
 

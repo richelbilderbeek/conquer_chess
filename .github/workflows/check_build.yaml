@@ -86,16 +86,23 @@ jobs:
       - name: Run tests
         run: ./conquer_chess --test
 
-      # Excluded are main, the files that load fonts and songs,
-      # and the unfinished options sub-screens (controls and laws)
+      - name: Show help
+        run: ./conquer_chess --help
+
+      - name: Try to profile in debug mode
+        run: ./conquer_chess --profile --no_test
+
+      - name: Redirect asserts to a log file
+        run: ./conquer_chess --assert_to_log --no_test
+
+      - name: play a standard random game
+        run: ./conquer_chess --play_standard_random_game --no_test
+
       - name: Measure code coverage, fail if below 100%
         run: |
           set -o pipefail
           pip install gcovr
-          gcovr --root . --object-directory debug --filter 'src/' --filter 'include/' --exclude-noncode-lines --merge-lines --exclude 'src/(main|songs|fonts|loading_screen_.*|options_(controls|laws)_.*|options_video_and_audio_item|menu_view_options_item)\.cpp' --exclude 'include/options_(controls|laws)_.*' --txt - --fail-under-line 100 | grep -v ' 100%$'
-
-      - name: Show help
-        run: ./conquer_chess --help
+          gcovr --root . --object-directory debug --filter 'src/' --filter 'include/' --exclude-noncode-lines --merge-lines --txt - --fail-under-line 100 | grep -v ' 100%$'
 
       - name: Measure codecov 1
         run: ./scripts/get_code_cov.sh
@@ -105,9 +112,6 @@ jobs:
 
       - name: Measure codecov 3
         run: bash <(curl -s https://codecov.io/bash)
-
-      - name: play a standard random game
-        run: ./conquer_chess --play_standard_random_game
 
       - name: clean for release build
         run: make clean
