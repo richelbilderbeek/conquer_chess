@@ -2,7 +2,30 @@
 
 ## v0.13
 
-...
+[![The Documentation page](20261225_3.jpg)](20261225_3.jpg)
+
+> The new 'Documentation' page shows the class diagram of the code,
+> and links to the documentation created by Doxygen
+
+[![The Doxygen documentation of the piece class](20261225_4.jpg)](20261225_4.jpg)
+
+> The Doxygen documentation has the colors and font of the website
+
+[![The Run-time speed profile page](20261225_5.jpg)](20261225_5.jpg)
+
+> The new 'Run-time speed profile' page shows how long a frame takes,
+> and where the game spends its time
+
+[![A Spawn pawn captured a Rooxx pawn](20261225_2.jpg)](20261225_2.jpg)
+
+> The Spawn pawn has captured the Rooxx pawn on d5
+
+[![A Spawn pawn attacks a Rooxx pawn](20261225_1.jpg)](20261225_1.jpg)
+
+> The races have their own effects: Spawn pieces attack slower
+> and regenerate their health, Rooxx pieces attack faster
+> and regenerate their shield.
+> Here, a Spawn pawn attacks a Rooxx pawn
 
 ## v0.11
 
