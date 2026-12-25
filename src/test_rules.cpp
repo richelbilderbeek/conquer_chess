@@ -1062,7 +1062,7 @@ void test_real_time()
 {
   const chess_color white{chess_color::white};
   const chess_color black{chess_color::black};
-  /// `R10.9` Moving a piece takes one chess move, as in regular chess:
+  /// `R9.9` Moving a piece takes one chess move, as in regular chess:
   /// moving a pawn one square forward takes as long as moving a queen
   /// across the board
   {
@@ -1087,7 +1087,7 @@ void test_real_time()
     assert(get_piece_at(g, "g7").get_actions().empty());
     assert(get_piece_at(g, "h3").get_actions().empty());
   }
-  /// `R10.12` If multiple pieces attack the same piece,
+  /// `R9.12` If multiple pieces attack the same piece,
   /// the attacked piece loses health faster.
   {
     game g(
@@ -1117,7 +1117,7 @@ void test_real_time()
     assert(!is_piece_at(g, square("a1")));
     assert(is_piece_at(g, square("h7")));
   }
-  /// `R10.13` A move, once started, cannot be stopped or undone,
+  /// `R9.13` A move, once started, cannot be stopped or undone,
   /// as in regular chess
   {
     game g;
