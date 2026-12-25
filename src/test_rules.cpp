@@ -117,6 +117,33 @@ void test_rule_1_2_cc()
     g.tick(delta_t(1.0));
     assert(is_about_equal(get_piece_at(g, "e1").get_shield(), get_max_shield(race::rooxx)));
   }
+  /// `F1.2.CC.8` All pieces of a race take an equal amount of time to move
+  /// to a new square, where the speed is defined to be 1.0 chess move
+  /// for the Classic race to do a move
+  for (const race r: get_all_races())
+  {
+    const auto play = [r](const double t)
+    {
+      game g(
+        {
+          piece(white, piece_type::king, square("e1"), r),
+          piece(white, piece_type::rook, square("a1"), r),
+          piece(black, piece_type::king, square("e8"))
+        }
+      );
+      get_piece_at(g, "a1").add_action(
+        piece_action(white, piece_type::rook, piece_action_type::move, square("a1"), square("a3"))
+      );
+      for (double done{0.0}; done < t; done += 0.01)
+      {
+        g.tick(delta_t(0.01));
+      }
+      return is_piece_at(g, square("a3")) && get_piece_at(g, "a3").get_actions().empty();
+    };
+    const double duration{1.0 / get_movement_speed(r)};
+    assert(!play(duration - 0.02));
+    assert(play(duration + 0.02));
+  }
   /// `F1.2.CC.9` All pieces of a race do an equal amount of damage
   /// to a piece-to-be-captured
   for (const race r: get_all_races())
@@ -153,6 +180,23 @@ void test_rule_1_2_cc()
     g.tick(delta_t(0.5));
     const double health{get_piece_at(g, "b2").get_health()};
     assert(is_about_equal(health, is_protected ? 0.375 : 0.25));
+  }
+  /// Rooxx: increase movement speed by 20%
+  for (const bool is_protected: { true, false })
+  {
+    std::vector<piece> pieces{
+      piece(white, piece_type::king, square("e1"), race::rooxx),
+      piece(white, piece_type::rook, square("a1"), race::rooxx),
+      piece(black, piece_type::king, square("e8"))
+    };
+    if (is_protected) pieces.push_back(piece(white, piece_type::queen, square("b1"), race::rooxx));
+    game g(pieces);
+    get_piece_at(g, "a1").add_action(
+      piece_action(white, piece_type::rook, piece_action_type::move, square("a1"), square("a2"))
+    );
+    // Slower than 1.0 chess move per move, unless protected
+    g.tick(delta_t(1.0));
+    assert(get_piece_at(g, "a2").get_actions().empty() == is_protected);
   }
   /// Spawn: increase attack rate by 20%
   for (const bool is_protected: { true, false })
