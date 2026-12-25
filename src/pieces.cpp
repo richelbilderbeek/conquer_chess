@@ -1111,6 +1111,25 @@ bool has_king(
 
 bool is_checkmate(
   const std::vector<piece>& pieces,
+  const chess_color player_in_checkmate,
+  const check_checkmate_method /* method */
+)
+{
+  // Stub, to be implemented
+  return is_checkmate_disservin(pieces, player_in_checkmate);
+}
+
+bool is_checkmate_claude(
+  const std::vector<piece>& /* pieces */,
+  const chess_color /* player_in_checkmate */
+)
+{
+  // Stub, to be implemented (R9.21)
+  return false;
+}
+
+bool is_checkmate_disservin(
+  const std::vector<piece>& pieces,
   const chess_color player_in_checkmate
 )
 {
@@ -1551,6 +1570,18 @@ void test_pieces()
     const auto pieces{get_standard_starting_pieces()};
     assert(!is_checkmate(pieces, chess_color::black));
     assert(!is_checkmate(pieces, chess_color::white));
+  }
+  // is_checkmate uses the algorithm it is given (`R9.18`, `R9.19`, `R9.21`)
+  {
+    // Fool's mate: white is checkmated
+    const std::vector<piece> pieces{
+      create_pieces_from_fen_string(fen_string("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3"))
+    };
+    assert(is_checkmate_disservin(pieces, chess_color::white));
+    assert(is_checkmate(pieces, chess_color::white, check_checkmate_method::disservin));
+    // The claude algorithm is a stub for now, that never finds a checkmate
+    assert(!is_checkmate(pieces, chess_color::white, check_checkmate_method::claude));
+    assert(!is_checkmate_claude(pieces, chess_color::white));
   }
   // is_king_under_attack (`F3.9.1`)
   {
