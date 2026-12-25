@@ -220,7 +220,7 @@ There is one section per screen of the game.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.4.1 | The 'Options' screen has the following buttons: 'Laws', 'Controls', 'Audio and video' and 'Go back' | To do | The sub-menu of 'Options' has 'Controls', 'Laws' and 'Video and audio', and no 'Go back': [1](https://github.com/richelbilderbeek/conquer_chess/blob/536366b0584eec83e47feb9aca73cf3e18498537/include/menu_view_options_item.h#L7) |
+| R10.4.1 | The 'Options' screen has the following buttons: 'Clock', 'Laws', 'Controls', 'Audio and video' and 'Go back' | To do | The sub-menu of 'Options' has 'Controls', 'Laws' and 'Video and audio', and no 'Go back': [1](https://github.com/richelbilderbeek/conquer_chess/blob/536366b0584eec83e47feb9aca73cf3e18498537/include/menu_view_options_item.h#L7) |
 
 #### R10.5. Laws screen
 
@@ -271,6 +271,12 @@ There is one section per screen of the game.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R10.12.1 | This screen has no requirements yet | To do | - |
+
+#### R10.13. Clock screen
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R10.13.1 | In the 'Clock' screen, the player sets up the settings of the chess clock | To do | - |
 
 ### R11. Controls
 
