@@ -837,6 +837,7 @@ void test_rule_3_7()
   ///  on the intended square of arrival.
   ///  This is called the square of ‘promotion'.
   {
+    // `F4.6.1` In Conquer Chess, the pawn must first be moved to the square of arrival, before it can promote
     assert(can_promote(piece(chess_color::white, piece_type::pawn, square("e8"))));
     assert(!can_promote(piece(chess_color::white, piece_type::pawn, square("e7"))));
     assert(can_promote(piece(chess_color::black, piece_type::pawn, square("e1"))));
