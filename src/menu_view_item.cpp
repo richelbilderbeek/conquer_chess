@@ -114,55 +114,46 @@ bool is_in_options_submenu(const menu_view_item i) noexcept
 void test_menu_view_item()
 {
   #ifndef NDEBUG
+  // The main menu has the items 'Start', 'Options', 'About' and 'Quit' (`R12.3`),
+  // where 'Options' takes the player to the 'Options' screen (`R12.5`),
+  // so the main menu has no sub-menu to go to
+  {
+    assert(get_all_menu_view_items().size() == 4);
+    assert(get_right(menu_view_item::options) == menu_view_item::options);
+  }
   // get_up for the options items
   {
     assert(get_up(menu_view_item::options) == menu_view_item::start);
     assert(get_up(menu_view_item::about) == menu_view_item::options);
     assert(get_up(menu_view_item::quit) == menu_view_item::about);
     assert(get_up(menu_view_item::start) == menu_view_item::quit);
-    assert(get_up(menu_view_item::controls) == menu_view_item::laws);
-    assert(get_up(menu_view_item::video_and_audio) == menu_view_item::controls);
-    assert(get_up(menu_view_item::laws) == menu_view_item::video_and_audio);
   }
   // get_down
   {
     assert(get_down(menu_view_item::about) == menu_view_item::quit);
-    assert(get_down(menu_view_item::controls) == menu_view_item::video_and_audio);
-    assert(get_down(menu_view_item::laws) == menu_view_item::controls);
     assert(get_down(menu_view_item::options) == menu_view_item::about);
     assert(get_down(menu_view_item::quit) == menu_view_item::start);
     assert(get_down(menu_view_item::start) == menu_view_item::options);
-    assert(get_down(menu_view_item::video_and_audio) == menu_view_item::laws);
   }
   // get_left
   {
     assert(get_left(menu_view_item::about) == menu_view_item::about);
-    assert(get_left(menu_view_item::controls) == menu_view_item::options); // Only change
-    assert(get_left(menu_view_item::laws) == menu_view_item::options); // Only change
     assert(get_left(menu_view_item::options) == menu_view_item::options);
     assert(get_left(menu_view_item::quit) == menu_view_item::quit);
     assert(get_left(menu_view_item::start) == menu_view_item::start);
-    assert(get_left(menu_view_item::video_and_audio) == menu_view_item::options); // Only change
   }
   // get_right
   {
     assert(get_right(menu_view_item::about) == menu_view_item::about);
-    assert(get_right(menu_view_item::controls) == menu_view_item::controls);
-    assert(get_right(menu_view_item::laws) == menu_view_item::laws);
-    assert(get_right(menu_view_item::options) == menu_view_item::controls); // Only change
     assert(get_right(menu_view_item::quit) == menu_view_item::quit);
     assert(get_right(menu_view_item::start) == menu_view_item::start);
-    assert(get_right(menu_view_item::video_and_audio) == menu_view_item::video_and_audio);
   }
   // get_up
   {
     assert(get_down(menu_view_item::about) == menu_view_item::quit);
-    assert(get_down(menu_view_item::controls) == menu_view_item::video_and_audio);
-    assert(get_down(menu_view_item::laws) == menu_view_item::controls);
     assert(get_down(menu_view_item::options) == menu_view_item::about);
     assert(get_down(menu_view_item::quit) == menu_view_item::start);
     assert(get_down(menu_view_item::start) == menu_view_item::options);
-    assert(get_down(menu_view_item::video_and_audio) == menu_view_item::laws);
   }
   // get_next and get_previous are symmetrical
   {
@@ -174,9 +165,6 @@ void test_menu_view_item()
   }
   // is_in_options_submenu
   {
-    assert(is_in_options_submenu(menu_view_item::laws));
-    assert(is_in_options_submenu(menu_view_item::controls));
-    assert(is_in_options_submenu(menu_view_item::video_and_audio));
     assert(!is_in_options_submenu(menu_view_item::start));
     assert(!is_in_options_submenu(menu_view_item::options));
     assert(!is_in_options_submenu(menu_view_item::about));

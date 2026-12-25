@@ -48,8 +48,17 @@ menu_view_options_item get_previous(const menu_view_options_item& item)
 
 std::string to_human_str(const menu_view_options_item item) noexcept
 {
-  // Stub, to be implemented
-  return std::string(magic_enum::enum_name(item));
+  switch (item)
+  {
+    case menu_view_options_item::clock: return "Clock";
+    case menu_view_options_item::laws: return "Laws";
+    case menu_view_options_item::controls: return "Controls";
+    case menu_view_options_item::audio_and_video: return "Audio and video";
+    default:
+    case menu_view_options_item::go_back:
+      assert(item == menu_view_options_item::go_back);
+      return "Go back";
+  }
 }
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

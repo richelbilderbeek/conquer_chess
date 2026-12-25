@@ -4,26 +4,52 @@
 #include "screen_coordinate.h"
 #include "screen_rect.h"
 
+#include <algorithm>
 #include <cassert>
 #include <vector>
 
+namespace
+{
+/// The width of the panel with the buttons
+constexpr int panel_width{400};
+
+/// The height of the title and of each button
+constexpr int row_height{100};
+
+/// The height of the controls bar at the bottom
+constexpr int controls_bar_height{100};
+} // namespace
+
 options_menu_view_layout::options_menu_view_layout(
   const screen_rect& r,
-  const int /* margin_width */
+  const int margin_width
 ) : m_background{r}
 {
-  // Stub, to be implemented
+  const auto items{get_all_menu_view_options_items()};
+  const int n_rows{static_cast<int>(items.size()) + 1}; // The title and the buttons
+  const int available_height{get_height(r) - controls_bar_height - (3 * margin_width)};
+  // Shrink the rows if the window is small
+  const int height{std::max(1, std::min(row_height, (available_height - ((n_rows + 1) * margin_width)) / n_rows))};
+  const int width{std::max(1, std::min(panel_width, get_width(r) - (4 * margin_width)))};
+  const int x1{r.get_tl().get_x() + ((get_width(r) - width) / 2)};
+  const int x2{x1 + width};
+  int y{r.get_tl().get_y() + (2 * margin_width)};
+  m_title = screen_rect(screen_coordinate(x1, y), screen_coordinate(x2, y + height));
+  for (const auto item: items)
+  {
+    y += height + margin_width;
+    m_buttons[item] = screen_rect(screen_coordinate(x1, y), screen_coordinate(x2, y + height));
+  }
+  m_menu_panel = screen_rect(
+    screen_coordinate(x1 - margin_width, m_title.get_tl().get_y() - margin_width),
+    screen_coordinate(x2 + margin_width, y + height + margin_width)
+  );
 }
 
 const screen_rect& options_menu_view_layout::get_button(const menu_view_options_item item) const noexcept
 {
-  // Stub, to be implemented
-  static const screen_rect empty;
-  if (m_buttons.find(item) == m_buttons.end())
-  {
-    return empty;
-  }
-  return m_buttons.at(item);
+  assert(m_buttons.find(item) != m_buttons.end());
+  return m_buttons.find(item)->second;
 }
 
 std::vector<screen_rect> get_panels(const options_menu_view_layout& layout)
