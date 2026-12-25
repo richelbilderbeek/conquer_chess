@@ -45,7 +45,7 @@ sudo apt install libsfml-dev
 ## Download code
 
 Navigate to your favorite folder for games,
-where you must download **two** code repositories.
+where you must download the code and the libraries it uses.
 
 In your games folder, download the Conquer Chess code:
 
@@ -53,10 +53,11 @@ In your games folder, download the Conquer Chess code:
 git clone https://github.com/richelbilderbeek/conquer_chess.git
 ```
 
-In your games folder, download the `magic_enum` code:
+Then download the libraries it uses, each at a fixed commit:
 
 ```console
-git clone https://github.com/Neargye/magic_enum
+cd conquer_chess
+./scripts/download_dependencies.sh
 ```
 
 ## Build
