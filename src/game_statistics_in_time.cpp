@@ -45,16 +45,13 @@ game_statistics_in_time play_random_game_to_get_statistics_in_time(const int n_t
   std::random_device rd;
   std::default_random_engine rng_engine(rd());
 
-  for (int i=0; i!=n_turns; ++i)
+  // Play until there is a winner, or until all turns are played
+  for (int i=0; i!=n_turns && !get_winner(c).has_value(); ++i)
   {
     c.add_user_input(create_useful_random_user_input(rng_engine));
     c.apply_user_inputs_to_game();
     c.tick(delta_t(0.1));
     s.add(c);
-    if (get_winner(c).has_value())
-    {
-      break;
-    }
   }
   return s;
 }

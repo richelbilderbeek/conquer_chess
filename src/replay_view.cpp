@@ -1,4 +1,5 @@
 #include "replay_view.h"
+#include "sfml_helper.h"
 #include "SFGraphing/PlotDataSet.h"
 #include "board_layout.h"
 #include "chess_color.h"
@@ -63,7 +64,7 @@ bool replay_view::process_event_impl(sf::Event& event)
 void replay_view::process_resize_event_impl(sf::Event& event)
 {
   assert(event.is<sf::Event::Resized>());
-  const screen_coordinate br(event.getIf<sf::Event::Resized>()->size.x, event.getIf<sf::Event::Resized>()->size.y);
+  const screen_coordinate br{to_screen_coordinate(event.getIf<sf::Event::Resized>()->size)};
 
   const screen_rect window_rect(screen_coordinate(0,0), br);
   m_layout = replay_view_layout(window_rect);
@@ -85,7 +86,8 @@ void replay_view::draw_impl()
 void replay_view::set_replay(const replay& r)
 {
   m_replay = r;
-  m_statistics = extract_game_statistics_in_time(m_replay, delta_t(0.02));
+  constexpr double statistics_interval{0.02}; // in chess moves
+  m_statistics = extract_game_statistics_in_time(m_replay, delta_t(statistics_interval));
   m_replay.reset();
 }
 
@@ -147,13 +149,17 @@ void draw_statistics(replay_view& v)
   std::vector<float> rhs_protectedness;
   for (const auto& s: v.get_statistics().get())
   {
-    times.push_back(s.get(game_statistic_type::time, side::lhs));
-    lhs_piece_values.push_back(s.get(game_statistic_type::value, side::lhs));
-    rhs_piece_values.push_back(s.get(game_statistic_type::value, side::rhs));
-    lhs_activity.push_back(s.get(game_statistic_type::activity, side::lhs));
-    rhs_activity.push_back(s.get(game_statistic_type::activity, side::rhs));
-    lhs_protectedness.push_back(s.get(game_statistic_type::protectedness, side::lhs));
-    rhs_protectedness.push_back(s.get(game_statistic_type::protectedness, side::rhs));
+    const auto get = [&s](const game_statistic_type t, const side player)
+    {
+      return static_cast<float>(s.get(t, player));
+    };
+    times.push_back(get(game_statistic_type::time, side::lhs));
+    lhs_piece_values.push_back(get(game_statistic_type::value, side::lhs));
+    rhs_piece_values.push_back(get(game_statistic_type::value, side::rhs));
+    lhs_activity.push_back(get(game_statistic_type::activity, side::lhs));
+    rhs_activity.push_back(get(game_statistic_type::activity, side::rhs));
+    lhs_protectedness.push_back(get(game_statistic_type::protectedness, side::lhs));
+    rhs_protectedness.push_back(get(game_statistic_type::protectedness, side::rhs));
   }
 
   const csrc::PlotDataSet lhs_piece_values_in_time(times, lhs_piece_values, sf::Color(255, 128, 128), "", csrc::PlottingType::LINE);
@@ -163,17 +169,18 @@ void draw_statistics(replay_view& v)
   const csrc::PlotDataSet lhs_protectedness_in_time(times, lhs_protectedness, sf::Color(128, 128, 255), "", csrc::PlottingType::LINE);
   const csrc::PlotDataSet rhs_protectedness_in_time(times, rhs_protectedness, sf::Color(0, 0, 255), "", csrc::PlottingType::LINE);
 
-  const float t = v.get_replayer().get_game_controller().get_game().get_in_game_time().get();
+  const auto t{static_cast<float>(v.get_replayer().get_game_controller().get_game().get_in_game_time().get())};
   const std::vector<float> vertical_bar_xs{ t, t };
   const std::vector<float> vertical_bar_ys{ 0.0, 1.0};
 
   const csrc::PlotDataSet vertical_bar_at_current_time(vertical_bar_xs, vertical_bar_ys, sf::Color(255, 255, 255), "", csrc::PlottingType::LINE);
 
   //Position, dimension, margin, font
+  constexpr float plot_margin{32.0F};
   csrc::SFPlot plot(
-    sf::Vector2f(screen_rect.get_tl().get_x(), screen_rect.get_tl().get_y()),
-    sf::Vector2f(get_width(screen_rect), get_height(screen_rect)),
-    32,
+    to_sfml_vector(screen_rect.get_tl()),
+    sf::Vector2f(static_cast<float>(get_width(screen_rect)), static_cast<float>(get_height(screen_rect))),
+    plot_margin,
     get_arial_font(),
     "Time (chess moves)",
     "Fraction"
@@ -188,12 +195,12 @@ void draw_statistics(replay_view& v)
 
   //x-minimum, x-maximum, y-minimum, y-maximum, x-step-size, y-step-size, Color of axes
   assert(!times.empty());
-  const double xmin{0.0};
-  const double xmax{times.back()};
-  const double ymin{0.0};
-  const double ymax{1.0};
-  const double tick_x{1.0};
-  const double tick_y{0.1};
+  const float xmin{0.0F};
+  const float xmax{times.back()};
+  const float ymin{0.0F};
+  const float ymax{1.0F};
+  const float tick_x{1.0F};
+  const float tick_y{0.1F};
   plot.SetupAxes(xmin, xmax, ymin, ymax, tick_x, tick_y, sf::Color::White);
   plot.GenerateVertices();
   get_render_window().draw(plot);

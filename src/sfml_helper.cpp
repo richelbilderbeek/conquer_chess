@@ -249,6 +249,14 @@ void set_text_position(sf::Text& text, const screen_rect& screen_rect)
 void test_sfml_helper()
 {
 #ifndef NDEBUG
+  // to_screen_coordinate
+  {
+    assert(to_screen_coordinate(sf::Vector2u(3, 4)) == screen_coordinate(3, 4));
+  }
+  // to_sfml_vector
+  {
+    assert(to_sfml_vector(screen_coordinate(3, 4)) == sf::Vector2f(3.0F, 4.0F));
+  }
 
   // f_health_to_color
   {

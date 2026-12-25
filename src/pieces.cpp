@@ -32,6 +32,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <cstddef>
 #include <numeric>
 #include <sstream>
 #include <iterator>
@@ -62,19 +63,19 @@ std::vector<std::string> add_coordinats(
   assert(strs[0].size() == 8);
   // Step 1: add the files, strs -> strs_with_files
   std::vector<std::string> strs_with_files{strs};
-  for (int i = 0; i!=8; ++i)
+  for (int i = 0; i!=board_size; ++i)
   {
-    strs_with_files[i] =
-      std::string(1, 'A' + static_cast<unsigned char>(i))
-      + std::string("|")
-      + strs_with_files[i]
-      + std::string("|")
-      + std::string(1, 'A' + static_cast<unsigned char>(i))
-    ;
+    const std::string file(1, static_cast<char>('A' + i));
+    std::string row{file};
+    row += "|";
+    row += strs_with_files[i];
+    row += "|";
+    row += file;
+    strs_with_files[i] = row;
   }
   // Step 2: add the ranks, strs_with_files -> t
   std::vector<std::string> t;
-  t.reserve(12);
+  t.reserve(board_size + 4); // The board, two rows of numbers and two edges
   t.emplace_back("  12345678  ");
   t.emplace_back(" +--------+ ");
   std::copy(
@@ -93,14 +94,21 @@ std::vector<std::string> add_legend(
 {
   assert(strs.size() >= 8);
   std::vector<std::string> text_with_legend{strs};
-  text_with_legend[0] += " Type  |White|Black";
-  text_with_legend[1] += " ------|-----|-----";
-  text_with_legend[2] += " bishop| B   | b   ";
-  text_with_legend[3] += " king  | K   | k   ";
-  text_with_legend[4] += " knight| N   | n   ";
-  text_with_legend[5] += " pawn  | P   | p   ";
-  text_with_legend[6] += " queen | Q   | q   ";
-  text_with_legend[7] += " rook  | R   | r   ";
+  const std::vector<std::string> legend{
+    " Type  |White|Black",
+    " ------|-----|-----",
+    " bishop| B   | b   ",
+    " king  | K   | k   ",
+    " knight| N   | n   ",
+    " pawn  | P   | p   ",
+    " queen | Q   | q   ",
+    " rook  | R   | r   "
+  };
+  assert(text_with_legend.size() >= legend.size());
+  for (std::size_t i{0}; i != legend.size(); ++i)
+  {
+    text_with_legend[i] += legend[i];
+  }
   return text_with_legend;
 }
 
@@ -164,14 +172,11 @@ bool can_move(
   squares.erase(squares.begin());
   squares.pop_back();
   assert(!squares.empty());
-  for (const auto s: squares)
-  {
-    if (is_piece_at(pieces, s))
-    {
-      return false;
-    }
-  }
-  return true;
+  return std::none_of(
+    std::begin(squares),
+    std::end(squares),
+    [&pieces](const auto& s) { return is_piece_at(pieces, s); }
+  );
 }
 
 action_history collect_action_history(const std::vector<piece>& pieces)
@@ -195,14 +200,14 @@ int count_dead_pieces(
   const std::vector<piece>& pieces
 )
 {
-  return std::count_if(
+  return static_cast<int>(std::count_if(
     std::begin(pieces),
     std::end(pieces),
     [](const auto& piece)
     {
       return is_dead(piece);
     }
-  );
+  ));
 }
 
 int count_piece_actions(
@@ -257,9 +262,9 @@ std::vector<piece> create_pieces_from_fen_string(const fen_string& fen_str)
     }
     else
     {
-      const piece_type type{to_piece_type(std::toupper(c))};
+      const piece_type type{to_piece_type(static_cast<char>(std::toupper(static_cast<unsigned char>(c))))};
       const chess_color color{(std::isupper(c) != 0) ? chess_color::white : chess_color::black };
-      const char file_char = 'a' + (square_index % 8);
+      const char file_char{static_cast<char>('a' + (square_index % board_size))};
       const std::string file_str{file_char};
       const int rank{8 - (square_index / 8)}; // FEN strings start from above
       assert(rank >= 1 && rank <= 8);
@@ -315,7 +320,9 @@ std::vector<piece> get_pieces_kings_only(
 
 int get_max_pieces_value() noexcept
 {
-  return 40;
+  // 8 pawns (1 each), 2 knights and 2 bishops (3 each), 2 rooks (5 each), 1 queen (9)
+  constexpr int max_pieces_value{40};
+  return max_pieces_value;
 }
 
 std::vector<square> get_occupied_squares(const std::vector<piece>& pieces)
@@ -407,7 +414,7 @@ std::vector<square> get_possible_bishop_moves(
   };
   for (const auto& delta_pair: delta_pairs)
   {
-    for (int distance{1}; distance != 8; ++distance)
+    for (int distance{1}; distance != board_size; ++distance)
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
@@ -610,7 +617,7 @@ std::vector<square> get_possible_queen_moves(
   };
   for (const auto& delta_pair: delta_pairs)
   {
-    for (int distance{1}; distance != 8; ++distance)
+    for (int distance{1}; distance != board_size; ++distance)
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
@@ -652,7 +659,7 @@ std::vector<square> get_possible_rook_moves(
   };
   for (const auto& delta_pair: delta_pairs)
   {
-    for (int distance{1}; distance != 8; ++distance)
+    for (int distance{1}; distance != board_size; ++distance)
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
@@ -1244,14 +1251,11 @@ bool is_piece_looking_at_square(
   squares.erase(squares.begin());
   squares.pop_back();
   assert(!squares.empty());
-  for (const auto s: squares)
-  {
-    if (is_piece_at(pieces, s))
-    {
-      return false;
-    }
-  }
-  return true;
+  return std::none_of(
+    std::begin(squares),
+    std::end(squares),
+    [&pieces](const auto& s) { return is_piece_at(pieces, s); }
+  );
 }
 
 bool is_square_attacked(
@@ -1260,24 +1264,17 @@ bool is_square_attacked(
   const chess_color attacker_color
 )
 {
-  for (const auto& p: pieces)
-  {
-    if (p.get_color() != attacker_color)
+  return std::any_of(
+    std::begin(pieces),
+    std::end(pieces),
+    [&pieces, &s, attacker_color](const auto& p)
     {
-      continue;
+      // An attacker on the square itself does not attack it
+      return p.get_color() == attacker_color
+        && p.get_current_square() != s
+        && is_piece_looking_at_square(pieces, p.get_current_square(), s);
     }
-
-    if (p.get_current_square() == s)
-    {
-      // Sure, the attacker can be here
-      continue;
-    }
-    if (is_piece_looking_at_square(pieces, p.get_current_square(), s))
-    {
-      return true;
-    }
-  }
-  return false;
+  );
 }
 
 bool is_square_protected(
@@ -1286,31 +1283,32 @@ bool is_square_protected(
   const chess_color c
 )
 {
-  for (const auto& p: pieces)
-  {
-    if (p.get_color() != c)
+  return std::any_of(
+    std::begin(pieces),
+    std::end(pieces),
+    [&pieces, &s, c](const auto& p)
     {
-      continue;
+      // The piece on the square itself, of which we want to know
+      // if it is protected, does not protect itself
+      return p.get_color() == c
+        && p.get_current_square() != s
+        && is_piece_looking_at_square(pieces, p.get_current_square(), s);
     }
-
-    if (p.get_current_square() == s)
-    {
-      // The piece we want to find out of if it is protected
-      assert(p.get_color() == c);
-      continue;
-    }
-    if (is_piece_looking_at_square(pieces, p.get_current_square(), s))
-    {
-      return true;
-    }
-  }
-  return false;
+  );
 }
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_pieces()
 {
 #ifndef NDEBUG
+  // would_leave_king_under_attack: not without a king
+  {
+    const std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::rook, square("a1")),
+      piece(chess_color::black, piece_type::king, square("e8"))
+    };
+    assert(!would_leave_king_under_attack(pieces, square("a1"), square("a2")));
+  }
   // can_move
   {
     // Standard board
@@ -1777,7 +1775,7 @@ void test_pieces()
   {
     const auto pieces{get_standard_starting_pieces()};
     const auto str{to_board_str(pieces)};
-    assert(str.size() >= (8 * 8));
+    assert(str.size() >= static_cast<std::size_t>(board_size * board_size));
   }
   // 35: to_board_strs shows coordinats
   {
@@ -1866,7 +1864,7 @@ std::vector<std::string> to_board_strs(
   const board_to_text_options& options
 ) noexcept
 {
-  std::vector<std::string> board(8, std::string("........"));
+  std::vector<std::string> board(board_size, std::string(board_size, '.'));
   for (const auto& p: pieces)
   {
     const int x{p.get_current_square().get_x()};
@@ -1894,7 +1892,8 @@ std::string to_fen_str(
 )
 {
   std::string s;
-  s.reserve(100);
+  constexpr int expected_length{100};
+  s.reserve(expected_length);
 
   // FEN starts from rank 8 and moves backwards
   const auto ranks = get_all_ranks_in_reversed_order();

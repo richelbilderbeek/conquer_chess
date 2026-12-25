@@ -21,8 +21,9 @@ commands = [
         'directory': root,
         'file': os.path.join(root, f),
         'arguments': [
-            'g++', '-std=c++17', '-Iinclude', '-I../magic_enum/include',
-            '-I../SFGraphing/include', '-I../chess-library/include',
+            # The libraries are system headers, so that their warnings are ignored
+            'g++', '-std=c++17', '-Iinclude', '-isystem', '../magic_enum/include',
+            '-isystem', '../SFGraphing/include', '-isystem', '../chess-library/include',
             '-DUSE_SFGRAPHING', '-c', f
         ]
     }

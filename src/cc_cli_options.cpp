@@ -186,6 +186,11 @@ void test_cli_options()
     const cc_cli_options options;
     assert(options.get_do_test());
   }
+  // --show_debug_info
+  {
+    const cc_cli_options options( { "conquer_chess", "--show_debug_info" } );
+    assert(options.get_do_show_debug_info());
+  }
   // constructor with invalid arguments
   {
     bool has_thrown{false};

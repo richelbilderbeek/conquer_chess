@@ -147,10 +147,10 @@ bool game_controller::apply_user_input_to_game(game& g, const user_input& input,
       return apply_nth_action_to_game(g, actions, 1, s);
     case user_input_type::press_action_3:
       return apply_nth_action_to_game(g, actions, 2, s);
+    default:
     case user_input_type::press_action_4:
       return apply_nth_action_to_game(g, actions, 3, s);
   }
-  return true;
 }
 
 bool game_controller::apply_nth_action_to_game(
@@ -784,10 +784,6 @@ user_inputs convert_move_to_user_inputs(
   const auto to_square{m.get_to()};
   assert(from_square.has_value());
   assert(to_square.has_value());
-  if (!from_square.has_value() || !to_square.has_value())
-  {
-    return {};
-  }
   const square from{from_square.value()};
 
   user_inputs inputs;
@@ -964,17 +960,13 @@ std::vector<piece> get_selected_pieces(
   const side player_side
 )
 {
-  const auto maybe_selected_piece_id{c.get_selected_piece_id(player_side)};
-  if (!maybe_selected_piece_id.has_value())
+  // No selected piece, or a selected piece that is gone
+  const auto id{c.get_selected_piece_id(player_side)};
+  if (!id.has_value() || !has_piece_with_id(c.get_game(), id.value()))
   {
     return {};
   }
-  const piece_id& selected_piece_id{maybe_selected_piece_id.value()};
-  if (!has_piece_with_id(c.get_game(), selected_piece_id))
-  {
-    return {};
-  }
-  return { get_piece_with_id(c.get_game(), selected_piece_id) };
+  return { get_piece_with_id(c.get_game(), id.value()) };
 }
 
 
@@ -1200,13 +1192,10 @@ game play_random_game(const int n_turns, const unsigned int seed)
 {
   game_controller c;
   std::default_random_engine rng_engine(seed);
-  for (int i=0; i!=n_turns; ++i)
+  // Play until there is a winner, or until all turns are played
+  for (int i=0; i!=n_turns && !c.get_game().get_winner().has_value(); ++i)
   {
     do_random_frame(c, rng_engine);
-    if (c.get_game().get_winner().has_value())
-    {
-      break;
-    }
   }
   return c.get_game();
 }
@@ -1240,6 +1229,24 @@ void test_game_controller() //!OCLINT tests may be many
 {
 
   #ifndef NDEBUG // no tests in release
+  // convert_move_to_user_inputs: the end of a game has no user inputs
+  {
+    const game_controller c;
+    const chess_move m{pgn_move_string("1-0")};
+    assert(is_empty(convert_move_to_user_inputs(c, m, physical_controller_type::keyboard)));
+  }
+  // get_user_inputs_to_move_cursor_to: a mouse user moves the mouse once
+  {
+    const game_controller c;
+    const auto inputs{get_user_inputs_to_move_cursor_to(c, square("h8"), side::lhs, physical_controller_type::mouse)};
+    assert(inputs.get_user_inputs().size() == 1);
+  }
+  // get_user_inputs_to_move_cursor_from_to: a mouse user moves the mouse once
+  {
+    const game_controller c;
+    const auto inputs{get_user_inputs_to_move_cursor_from_to(c, square("a1"), square("h8"), side::lhs, physical_controller_type::mouse)};
+    assert(inputs.get_user_inputs().size() == 1);
+  }
   // get_cursor_square and to_board_str
   {
     game_controller c;

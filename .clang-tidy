@@ -15,6 +15,8 @@
 # - readability-identifier-length: a style choice; Conquer Chess uses
 #   short names where these are clear, such as 'x' and 'y' for coordinates
 #   and 'g' for a game
+# - clang-analyzer-optin.core.EnumCastOutOfRange: reports a false positive
+#   in chess-library, a library that Conquer Chess uses and cannot change
 #
 # These are allowed in the test functions only, where these are marked
 # with NOLINTBEGIN and NOLINTEND, as tests are only run in debug mode:
@@ -29,7 +31,8 @@
 #   all the functions of a unit, so it can be long
 #
 # bugprone-easily-swappable-parameters does not see types that convert
-# into each other as the same, such as 'int' and 'unsigned int'
+# into each other as the same, such as 'int' and 'unsigned int',
+# and ignores parameters called 'from' and 'to', such as for a move
 #
 # readability-function-cognitive-complexity ignores macros, such as 'assert',
 # as an 'assert' does not make a function harder to understand
@@ -51,9 +54,11 @@ Checks: >
   -openmp-*,
   -zircon-*,
   -modernize-use-trailing-return-type,
-  -readability-identifier-length
+  -readability-identifier-length,
+  -clang-analyzer-optin.core.EnumCastOutOfRange
 WarningsAsErrors: '*'
 CheckOptions:
+  bugprone-easily-swappable-parameters.IgnoredParameterNames: '"";iterator;Iterator;begin;Begin;end;End;from;to'
   bugprone-easily-swappable-parameters.ModelImplicitConversions: false
   readability-function-cognitive-complexity.IgnoreMacros: true
 HeaderFilterRegex: '.*/conquer_chess/include/.*'

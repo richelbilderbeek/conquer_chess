@@ -204,6 +204,17 @@ void start_move_unit(
 void test_user_inputs()
 {
 #ifndef NDEBUG
+  // start_en_passant_attack, start_attack and start_move_unit:
+  // nothing happens without a selected piece
+  {
+    game g;
+    const game_controller c;
+    const game_coordinate e4{to_coordinat(square("e4"))};
+    start_en_passant_attack(g, c, e4, chess_color::white);
+    start_attack(g, c, e4, chess_color::white);
+    start_move_unit(g, c, e4, chess_color::white);
+    assert(count_piece_actions(g) == 0);
+  }
   // start_attack and start_en_passant_attack on an invalid target
   {
     game_controller c;
