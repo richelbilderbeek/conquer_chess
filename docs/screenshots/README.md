@@ -1,5 +1,16 @@
 # Screenshots
 
+## v0.14
+
+[![The Requirements page](20261225_7.jpg)](20261225_7.jpg)
+
+> The 'Requirements' page first shows the Conquer Chess requirements,
+> then the FIDE requirements, and links to the sections it mentions
+
+[![The lobby](20261225_6.jpg)](20261225_6.jpg)
+
+> The lobby shows the keys the right player uses: O, L and I
+
 ## v0.13
 
 [![The Documentation page](20261225_3.jpg)](20261225_3.jpg)
