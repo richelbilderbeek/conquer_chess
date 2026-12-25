@@ -64,6 +64,9 @@ public:
   /// Is the touch-move rule active, as in rule `F4.2.2`?
   bool get_touch_move() const noexcept { return m_touch_move; }
 
+  /// Has the player selected a piece, without giving it an action yet?
+  bool must_act_with_selected_piece(const side s) const { return m_must_act_with_selected_piece.at(s); }
+
   /// Turn the touch-move rule on or off, as in rule `F4.2.2`:
   /// for new players, this can be turned off
   void set_touch_move(const bool touch_move) noexcept { m_touch_move = touch_move; }
@@ -102,6 +105,9 @@ private:
 
   /// Is the touch-move rule active, as in rule `F4.2.2`?
   bool m_touch_move{true};
+
+  /// Per player, has a piece been selected, without giving it an action yet?
+  std::map<side, bool> m_must_act_with_selected_piece;
 
   /// Apply an action type to a game
   void apply_action_type_to_game(game& g, const piece_action_type t, const side s);
@@ -197,7 +203,7 @@ bool can_promote(
 bool can_select(
   const game_controller& c,
   const side player_side
-) noexcept;
+);
 
 bool can_unselect(
   const game_controller& c,
@@ -387,6 +393,14 @@ bool is_square_attacked(
   const game_controller& c,
   const square& s,
   const chess_color attacker_color
+);
+
+/// Determine if the touch-move rule binds the player to the selected piece,
+/// as in rules `F4.2.2`, `F4.3` and `F4.5`: the player has selected a piece,
+/// without giving it an action yet, and this piece can move or capture
+bool is_touch_move_binding(
+  const game_controller& c,
+  const side player_side
 );
 
 /// Put the cursor (i.e. the selector, not the mouse pointer)
