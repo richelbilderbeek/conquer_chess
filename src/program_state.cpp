@@ -31,6 +31,8 @@ void test_program_state()
   {
     assert(to_str(program_state::about) == "about");
     assert(to_str(program_state::game) == "game");
+    // There is an 'Options' screen (`R10.2.5`)
+    assert(to_str(program_state::options) == "options");
   }
   // operator<<
   {

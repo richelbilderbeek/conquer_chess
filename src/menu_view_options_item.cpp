@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cassert>
 #include <iterator>
+#include <string>
 #include <vector>
 
 #include "magic_enum/magic_enum.hpp" // https://github.com/Neargye/magic_enum
@@ -45,19 +46,37 @@ menu_view_options_item get_previous(const menu_view_options_item& item)
   return *(--there);
 }
 
+std::string to_human_str(const menu_view_options_item item) noexcept
+{
+  // Stub, to be implemented
+  return std::string(magic_enum::enum_name(item));
+}
+
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_menu_view_options_item()
 {
   #ifndef NDEBUG
-  // Get next
+  // The 'Options' screen has the buttons 'Clock', 'Laws', 'Controls', 'Audio and video' and 'Go back' (`R10.4.1`)
   {
-    assert(get_next(menu_view_options_item::controls) == menu_view_options_item::laws);
-    assert(get_next(menu_view_options_item::sound_and_video) == menu_view_options_item::controls);
+    assert(get_all_menu_view_options_items().size() == 5);
+    assert(get_next(menu_view_options_item::clock) == menu_view_options_item::laws);
+    assert(get_next(menu_view_options_item::laws) == menu_view_options_item::controls);
+    assert(get_next(menu_view_options_item::controls) == menu_view_options_item::audio_and_video);
+    assert(get_next(menu_view_options_item::audio_and_video) == menu_view_options_item::go_back);
+    assert(get_next(menu_view_options_item::go_back) == menu_view_options_item::clock);
   }
   // Get previous
   {
-    assert(get_previous(menu_view_options_item::sound_and_video) == menu_view_options_item::laws);
-    assert(get_previous(menu_view_options_item::controls) == menu_view_options_item::sound_and_video);
+    assert(get_previous(menu_view_options_item::clock) == menu_view_options_item::go_back);
+    assert(get_previous(menu_view_options_item::laws) == menu_view_options_item::clock);
+  }
+  // to_human_str gives the text on the buttons (`R10.4.1`)
+  {
+    assert(to_human_str(menu_view_options_item::clock) == "Clock");
+    assert(to_human_str(menu_view_options_item::laws) == "Laws");
+    assert(to_human_str(menu_view_options_item::controls) == "Controls");
+    assert(to_human_str(menu_view_options_item::audio_and_video) == "Audio and video");
+    assert(to_human_str(menu_view_options_item::go_back) == "Go back");
   }
   #endif
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
