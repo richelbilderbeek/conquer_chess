@@ -57,6 +57,8 @@ game_controller::game_controller(game g, lobby_options lo)
   m_cursor_pos[side::rhs] = game_coordinate(rhs_start_x, start_y);
   m_selected_piece_id[side::lhs] = {};
   m_selected_piece_id[side::rhs] = {};
+  m_must_act_with_selected_piece[side::lhs] = false;
+  m_must_act_with_selected_piece[side::rhs] = false;
 }
 
 void game_controller::add_user_input(const user_input& a)
@@ -194,6 +196,8 @@ void game_controller::apply_action_type_to_game(game& g, const piece_action_type
     case piece_action_type::unselect: apply_action_type_unselect_to_game(g, s); break;
 
   }
+  // Touch-move (F4.3.1): a newly selected piece must be given an action first
+  m_must_act_with_selected_piece[s] = t == piece_action_type::select;
 }
 
 void game_controller::apply_action_type_attack_to_game(game& g, const side s)
@@ -731,9 +735,10 @@ bool can_promote(
 bool can_select(
   const game_controller& c,
   const side player_side
-) noexcept
+)
 {
-  return can_player_select_piece_at_cursor_pos(c, player_side);
+  return !is_touch_move_binding(c, player_side)
+    && can_player_select_piece_at_cursor_pos(c, player_side);
 }
 
 bool can_unselect(
@@ -741,7 +746,24 @@ bool can_unselect(
   const side player_side
 )
 {
-  return is_cursor_on_selected_piece(c, player_side);
+  return !is_touch_move_binding(c, player_side)
+    && is_cursor_on_selected_piece(c, player_side);
+}
+
+bool is_touch_move_binding(
+  const game_controller& c,
+  const side player_side
+)
+{
+  // F4.2.2: for new players, this can be turned off
+  if (!c.get_touch_move() || !c.must_act_with_selected_piece(player_side))
+  {
+    return false;
+  }
+  const auto selected_pieces{get_selected_pieces(c, player_side)};
+  // F4.5: a piece that cannot move or capture does not bind the player
+  return !selected_pieces.empty()
+    && !collect_all_piece_actions(c.get_game(), selected_pieces[0]).empty();
 }
 
 void game_controller::check_selected_pieces_exist()
@@ -1701,6 +1723,7 @@ void test_game_controller() //!OCLINT tests may be many
   // 53: Piece selected, cursor at valid other selection target, lhs
   {
     game_controller c;
+    c.set_touch_move(false); // To test transferring the selection
     //game_controller c{create_game_controller_with_two_keyboards(create_game_with_starting_position(starting_position_type::standard))};
     do_select(c, "d2", side::lhs);
     move_cursor_to(c, "e2", side::lhs);
@@ -1711,6 +1734,7 @@ void test_game_controller() //!OCLINT tests may be many
   // Piece selected, cursor at valid other selection target, rhs
   {
     game_controller c;
+    c.set_touch_move(false); // To test without touch-move
     c.tick(delta_t(1.0)); // Black can move after 1 chess move
     do_select(c, "d7", side::rhs);
     move_cursor_to(c, "e7", side::rhs);
@@ -1793,6 +1817,7 @@ void test_game_controller() //!OCLINT tests may be many
       game(get_pieces_ready_to_castle()),
       lobby_options()
     };
+    c.set_touch_move(false); // To test without touch-move
     do_select(c, "e1", side::lhs);
     move_cursor_to(c, "a1", side::lhs);
     const auto actions{get_piece_actions(c, side::lhs)};
@@ -1806,6 +1831,7 @@ void test_game_controller() //!OCLINT tests may be many
     game_controller c{
       game(get_pieces_ready_to_castle())
     };
+    c.set_touch_move(false); // To test without touch-move
     c.tick(delta_t(1.0)); // Black can move after 1 chess move
     do_select(c, "e8", side::rhs);
     move_cursor_to(c, "a8", side::rhs);
