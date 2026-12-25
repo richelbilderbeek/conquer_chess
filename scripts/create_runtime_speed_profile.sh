@@ -3,6 +3,9 @@
 # Creates the run-time speed profile and the 'Run-time speed profile' page,
 # docs/runtime_speed_profile.md, as in requirements R4.4 and R5
 #
+# To keep the history of the run-time speed, put the history
+# of the website at build/profile/runtime_speed_profiles.csv first
+#
 # This needs a release build without graphics, made with:
 #
 #   qmake "DEFINES+=LOGIC_ONLY" game.pro
@@ -18,3 +21,4 @@ mkdir -p build/profile
 "${exe}" --profile --no_test | tee build/profile/frames.txt
 gprof "${exe}" gmon.out > build/profile/gprof.log
 python3 scripts/create_runtime_speed_profile_page.py
+python3 docs/scripts/create_runtime_speed_profile_plot.py

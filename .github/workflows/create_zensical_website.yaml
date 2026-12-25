@@ -70,15 +70,28 @@ jobs:
           qmake "DEFINES+=LOGIC_ONLY" game.pro
           make --silent release -j$(nproc)
 
+      # R5.4: keep the history of the run-time speed, which is stored
+      # on the website. If it cannot be downloaded, the history starts anew
+      - name: Download the run-time speed history of the website
+        run: |
+          mkdir -p build/profile
+          curl --fail --silent --show-error --location \
+            https://richelbilderbeek.github.io/conquer_chess/runtime_speed_profiles.csv \
+            --output build/profile/runtime_speed_profiles.csv \
+            || rm -f build/profile/runtime_speed_profiles.csv
+
       - name: Create the run-time speed profile page
         run: |
-          pip install gprof2dot
+          pip install gprof2dot matplotlib
           ./scripts/create_runtime_speed_profile.sh ./conquer_chess
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: runtime_speed_profile
-          path: docs/runtime_speed_profile.md
+          path: |
+            docs/runtime_speed_profile.md
+            docs/runtime_speed_profiles.csv
+            docs/runtime_speed_profiles.png
 
   # Building and deploying are separate jobs, as in GitHub's own Pages
   # workflows: deploying in the same job as the upload could fail to
