@@ -1121,7 +1121,10 @@ bool is_checkmate(
     return is_checkmate_claude(pieces, player_in_checkmate);
   }
   assert(method == check_checkmate_method::disservin);
-  return is_checkmate_disservin(pieces, player_in_checkmate);
+  const bool result{is_checkmate_disservin(pieces, player_in_checkmate)};
+  // In debug mode, test in-game that the claude algorithm gives the same answer (R9.21)
+  assert(result == is_checkmate_claude(pieces, player_in_checkmate));
+  return result;
 }
 
 namespace

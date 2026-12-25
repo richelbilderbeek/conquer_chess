@@ -171,7 +171,7 @@ These requirements come from the 'FAQ' and 'Gameplay' pages.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R9.1 | Conquer Chess is a real-time strategy game that is a mix between chess and classic real-time strategy games | Done | [1](screenshots/20250622_3.jpg) |
+| R9.1 | Conquer Chess is a real-time strategy game that is a mix between chess and classic real-time strategy games. However, it may still use a chess clock | Done | [1](screenshots/20250622_3.jpg) |
 | R9.2 | The full name of the game is 'Conquer Chess: Battle for Liberty', a mix of 'Command and Conquer', 'Dune 2: Battle for Arrakis' and 'Starcraft 2: Wings of Liberty' | Done | [1](screenshots/20250619_1.jpg) |
 | R9.3 | Conquer Chess follows the rules of chess, in such a way that regular games of chess can be played with it. The rules are in [the FIDE requirements](#fide-requirements) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a6dd9631b561dba2c3cc98c8d762e72a4535b9e3/src/replay.cpp#L148) |
 | R9.4 | There are four races, as in rule [`F1.2.CC.3`](#f1-the-nature-and-objectives-of-the-game-of-chess): Classic (regular chess pieces), Kingdom (a human-like race), Rooxx (an advanced alien race) and Spawn (a primitive alien race). How the races differ is in rules [`F1.2.CC.4`](#f1-the-nature-and-objectives-of-the-game-of-chess) to [`F1.2.CC.10`](#f1-the-nature-and-objectives-of-the-game-of-chess) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a6dd9631b561dba2c3cc98c8d762e72a4535b9e3/src/race.cpp#L179) |
