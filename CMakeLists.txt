@@ -14,7 +14,7 @@ include(FetchContent)
 FetchContent_Declare(
   magic_enum
   GIT_REPOSITORY https://github.com/Neargye/magic_enum.git
-  GIT_TAG        v0.9.5 # adjust version if needed
+  GIT_TAG        e55b9b54d5cf61f8e117cafb17846d7d742dd3b4 # v0.9.5, a fixed commit (R2.9)
 )
 FetchContent_MakeAvailable(magic_enum)
 
@@ -22,7 +22,7 @@ FetchContent_MakeAvailable(magic_enum)
 FetchContent_Declare(
   chess-library
   GIT_REPOSITORY https://github.com/richelbilderbeek/chess-library.git
-  GIT_TAG        master
+  GIT_TAG        922e85e7bb04eed13a305648eb45b07067f5b4a5 # master on 2026-12-25, a fixed commit (R2.9)
 )
 FetchContent_MakeAvailable(chess-library)
 
@@ -31,7 +31,7 @@ set(ENABLE_SAMPLE OFF CACHE BOOL "Do not build the SFGraphing sample" FORCE)
 FetchContent_Declare(
   SFGraphing
   GIT_REPOSITORY https://github.com/richelbilderbeek/SFGraphing.git
-  GIT_TAG patch-1
+  GIT_TAG        607141e3b88ab4ca8d3beea07a29e6960f1574e3 # patch-1, a fixed commit (R2.9)
   # Until richelbilderbeek/SFGraphing has the SFML 3 port
   PATCH_COMMAND ${CMAKE_COMMAND}
     -DPATCH_FILE=${CMAKE_CURRENT_SOURCE_DIR}/patches/sfgraphing/0001-Port-to-SFML-3.patch

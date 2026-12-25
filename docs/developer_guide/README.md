@@ -26,10 +26,12 @@ then do:
 
 ```bash
 git clone https://github.com/richelbilderbeek/conquer_chess
-git clone https://github.com/Neargye/magic_enum --branch v0.9.7
-git clone https://github.com/Disservin/chess-library.git
-git clone https://github.com/richelbilderbeek/SFGraphing -b patch-1
+cd conquer_chess
+./scripts/download_dependencies.sh
 ```
+
+The script downloads the libraries next to the `conquer_chess` folder,
+each at a fixed commit.
 
 Additionally, install Qt Creator and SFML:
 

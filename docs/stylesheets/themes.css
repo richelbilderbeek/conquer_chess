@@ -1,48 +1,317 @@
 /*
  * The four themes of the website, one for each race (R4.13):
  *
- * - Classic: black and white, as regular chess pieces
- * - Kingdom: a human-like race: royal blue with gold
- * - Rooxx: an advanced alien race: cold steel and cyan, as technology
- * - Spawn: a primitive alien race: dark purple with toxic green, as organisms
+ * - Classic: a chess theme: black and white squares, as a chessboard,
+ *   with chess pieces in the headings (R4.13.1)
+ * - Kingdom: a royal theme, with royal blue and metal: brushed steel,
+ *   silver and a crown (R4.13.2)
+ * - Rooxx: an advanced theme, with fluorescing blue and yellow:
+ *   glowing neon lines on a dark grid, as technology (R4.13.3)
+ * - Spawn: a primal, insect, horror theme, with purple and black:
+ *   a honeycomb of cells, creeping shadows and a dripping font (R4.13.4)
  *
- * The palettes are set in zensical.toml; this file adds the details
+ * The palettes are set in zensical.toml; this file adds the details.
+ * Each theme is selected by the color scheme and primary color of its palette
  */
 
-/* Kingdom: royal blue header with a gold title and gold links */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Creepster&family=Orbitron:wght@500;700&family=Playfair+Display:wght@700&display=swap");
+
+/* ------------------------------------------------------------------ */
+/* Classic: a chess theme                                              */
+/* ------------------------------------------------------------------ */
+
+[data-md-color-scheme="default"][data-md-color-primary="black"] {
+  --md-primary-fg-color: #111111;
+  --md-primary-fg-color--dark: #000000;
+  --md-accent-fg-color: #555555;
+  --md-typeset-a-color: #222222;
+  --md-default-bg-color: #fbfbf8;
+}
+
+/* The header is a row of chessboard squares under the title */
+[data-md-color-scheme="default"][data-md-color-primary="black"] .md-header {
+  border-bottom: 8px solid transparent;
+  border-image: repeating-linear-gradient(90deg, #000 0 16px, #fff 16px 32px) 8;
+}
+
+/* The page lies on a faint chessboard */
+[data-md-color-scheme="default"][data-md-color-primary="black"] body {
+  background-color: #fbfbf8;
+  background-image: repeating-conic-gradient(#f0f0ea 0 25%, transparent 0 50%);
+  background-size: 64px 64px;
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="black"] .md-main__inner .md-content {
+  background-color: rgba(251, 251, 248, 0.94);
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset h1,
+[data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset h2 {
+  font-family: "Playfair Display", serif;
+  color: #000;
+}
+
+/* A chess piece before the headings: the king for the title, a rook for the sections */
+[data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset h1::before {
+  content: "\265A\00a0";
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset h2::before {
+  content: "\265C\00a0";
+}
+
+/* Links are underlined as the lines of a board */
+[data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* Tables are a chessboard: alternating dark and light rows */
+[data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset table:not([class]) th {
+  background-color: #111;
+  color: #fff;
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="black"] .md-typeset table:not([class]) tr:nth-child(even) td {
+  background-color: #ecece6;
+}
+
+/* ------------------------------------------------------------------ */
+/* Kingdom: a royal theme, with blue and metal                         */
+/* ------------------------------------------------------------------ */
+
 [data-md-color-scheme="default"][data-md-color-primary="indigo"] {
-  --md-primary-fg-color: #1a237e;
-  --md-primary-fg-color--dark: #0d1450;
-  --md-accent-fg-color: #c79100;
-  --md-typeset-a-color: #1a237e;
-  --md-default-bg-color: #fdfaf2;
+  --md-primary-fg-color: #0d2a6e;
+  --md-primary-fg-color--dark: #071a47;
+  --md-accent-fg-color: #8a96a8;
+  --md-typeset-a-color: #1740a0;
+  --md-default-bg-color: #eef1f6;
+}
+
+/* The header is royal blue, edged with brushed steel */
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-header,
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-tabs {
+  background: linear-gradient(180deg, #16388f 0%, #0d2a6e 60%, #071a47 100%);
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-tabs {
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(90deg, #6d7684, #e8ecf1, #9aa3b1, #f5f7fa, #6d7684) 4;
 }
 
 [data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-header__title,
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-tabs__link {
+  font-family: "Cinzel", serif;
+  color: #e6ebf2;
+  text-shadow: 0 1px 0 #000;
+}
+
 [data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-tabs__link--active {
-  color: #ffd54f;
+  color: #ffffff;
 }
 
-/* Rooxx: dark steel background, cyan links, as technology */
+/* The page is a plate of brushed metal */
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] body {
+  background-color: #eef1f6;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0 1px, transparent 1px 3px);
+}
+
+/* Headings are engraved in blue, with a silver rule below, and a crown for the title */
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-typeset h1,
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-typeset h2,
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-typeset h3 {
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  color: #0d2a6e;
+  text-shadow: 0 1px 0 #ffffff;
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-typeset h1::before {
+  content: "\265B\00a0";
+  color: #8a96a8;
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-typeset h2 {
+  padding-bottom: 0.2em;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, #8a96a8, #f5f7fa, #8a96a8, transparent) 3;
+}
+
+/* Tables and code blocks are framed in metal */
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-typeset table:not([class]) {
+  border: 2px solid #8a96a8;
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-typeset table:not([class]) th {
+  background: linear-gradient(180deg, #16388f, #0d2a6e);
+  color: #e6ebf2;
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-typeset pre > code {
+  border-left: 4px solid #8a96a8;
+}
+
+/* ------------------------------------------------------------------ */
+/* Rooxx: an advanced theme, with fluorescing blue and yellow          */
+/* ------------------------------------------------------------------ */
+
 [data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] {
-  --md-primary-fg-color: #263238;
-  --md-primary-fg-color--dark: #10181c;
-  --md-accent-fg-color: #00e5ff;
-  --md-typeset-a-color: #4dd0e1;
-  --md-default-bg-color: #12191d;
-  --md-default-fg-color: rgba(226, 228, 233, 0.87);
-  --md-default-fg-color--light: rgba(226, 228, 233, 0.6);
-  --md-typeset-color: rgba(226, 228, 233, 0.87);
+  --md-primary-fg-color: #050b18;
+  --md-primary-fg-color--dark: #02060f;
+  --md-accent-fg-color: #ffe600;
+  --md-typeset-a-color: #00c8ff;
+  --md-default-bg-color: #060c1a;
+  --md-default-fg-color: rgba(220, 238, 255, 0.9);
+  --md-default-fg-color--light: rgba(220, 238, 255, 0.62);
+  --md-typeset-color: rgba(220, 238, 255, 0.9);
+  --md-code-bg-color: #0a1428;
 }
 
-/* Spawn: dark purple background, toxic green links, as organisms */
+/* The page is a dark grid of glowing blue lines */
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] body {
+  background-color: #060c1a;
+  background-image:
+    linear-gradient(rgba(0, 200, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 200, 255, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* The header glows: a fluorescent blue line with a yellow core */
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-header {
+  box-shadow: 0 2px 0 #00c8ff, 0 0 18px rgba(0, 200, 255, 0.75);
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-tabs {
+  border-bottom: 1px solid #ffe600;
+  box-shadow: 0 0 12px rgba(255, 230, 0, 0.55);
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-header__title,
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-tabs__link {
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 0.06em;
+  color: #9fe8ff;
+  text-shadow: 0 0 6px #00c8ff;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-tabs__link--active {
+  color: #ffe600;
+  text-shadow: 0 0 8px #ffe600;
+}
+
+/* Headings fluoresce: blue titles, yellow sections */
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-typeset h1 {
+  font-family: "Orbitron", sans-serif;
+  color: #7fdcff;
+  text-shadow: 0 0 4px #00c8ff, 0 0 14px #00c8ff, 0 0 28px rgba(0, 200, 255, 0.6);
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-typeset h2,
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-typeset h3 {
+  font-family: "Orbitron", sans-serif;
+  color: #fff27a;
+  text-shadow: 0 0 4px #ffe600, 0 0 12px rgba(255, 230, 0, 0.7);
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-typeset a {
+  text-shadow: 0 0 6px rgba(0, 200, 255, 0.7);
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-typeset a:hover {
+  color: #ffe600;
+  text-shadow: 0 0 8px #ffe600;
+}
+
+/* Tables and code blocks are glowing panels */
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-typeset table:not([class]),
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-typeset pre > code {
+  border: 1px solid #00c8ff;
+  box-shadow: 0 0 10px rgba(0, 200, 255, 0.45), inset 0 0 10px rgba(0, 200, 255, 0.15);
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] .md-typeset table:not([class]) th {
+  background-color: rgba(0, 200, 255, 0.15);
+  color: #ffe600;
+}
+
+/* ------------------------------------------------------------------ */
+/* Spawn: a primal, insect, horror theme, with purple and black        */
+/* ------------------------------------------------------------------ */
+
 [data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] {
-  --md-primary-fg-color: #4a148c;
-  --md-primary-fg-color--dark: #2a0a52;
-  --md-accent-fg-color: #c6ff00;
-  --md-typeset-a-color: #aeea00;
-  --md-default-bg-color: #1a1024;
-  --md-default-fg-color: rgba(226, 228, 233, 0.87);
-  --md-default-fg-color--light: rgba(226, 228, 233, 0.6);
-  --md-typeset-color: rgba(226, 228, 233, 0.87);
+  --md-primary-fg-color: #0b0410;
+  --md-primary-fg-color--dark: #000000;
+  --md-accent-fg-color: #b14dff;
+  --md-typeset-a-color: #c77dff;
+  --md-default-bg-color: #07030a;
+  --md-default-fg-color: rgba(232, 220, 240, 0.88);
+  --md-default-fg-color--light: rgba(232, 220, 240, 0.6);
+  --md-typeset-color: rgba(232, 220, 240, 0.88);
+  --md-code-bg-color: #140a1c;
+}
+
+/* The page is a black honeycomb of insect cells, with purple shadows creeping in */
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] body {
+  background-color: #07030a;
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(110, 20, 160, 0.35), transparent 45%),
+    radial-gradient(ellipse at 90% 100%, rgba(110, 20, 160, 0.3), transparent 50%),
+    radial-gradient(circle at 0 0, transparent 13px, rgba(120, 40, 170, 0.18) 14px, transparent 15px),
+    radial-gradient(circle at 15px 26px, transparent 13px, rgba(120, 40, 170, 0.18) 14px, transparent 15px);
+  background-size: 100% 100%, 100% 100%, 30px 52px, 30px 52px;
+  background-attachment: fixed;
+}
+
+/* The header is black, with a purple glow seeping out from under it */
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-header {
+  box-shadow: 0 4px 22px rgba(140, 30, 200, 0.7);
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-header__title {
+  font-family: "Creepster", cursive;
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  color: #c77dff;
+  text-shadow: 0 0 8px #7a1fb8;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-tabs__link--active {
+  color: #c77dff;
+}
+
+/* Headings drip, in a horror font, with an insect before the title */
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-typeset h1,
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-typeset h2 {
+  font-family: "Creepster", cursive;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: #b14dff;
+  text-shadow: 0 2px 0 #000, 0 0 12px rgba(140, 30, 200, 0.8);
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-typeset h1::before {
+  content: "\1F577\00a0";
+  filter: grayscale(1) brightness(0.8) drop-shadow(0 0 4px #b14dff);
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-typeset h3 {
+  color: #c77dff;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-typeset a:hover {
+  color: #e0b3ff;
+  text-shadow: 0 0 6px #b14dff;
+}
+
+/* Tables and code blocks are dark cocoons, with a purple membrane */
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-typeset table:not([class]),
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-typeset pre > code {
+  border: 1px solid #5c1a8a;
+  border-radius: 12px 4px 14px 6px;
+  box-shadow: inset 0 0 14px rgba(110, 20, 160, 0.45);
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] .md-typeset table:not([class]) th {
+  background-color: #1d0a2b;
+  color: #c77dff;
 }
