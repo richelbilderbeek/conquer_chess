@@ -198,11 +198,15 @@ These requirements come from the 'Gameplay' page.
 
 ### R11. Loading screen
 
+[![The 'Loading' screen](screenshots/screens/loading.jpg)](screenshots/screens/loading.jpg)
+
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R11.1 | This screen has no requirements yet | To do | - |
 
 ### R12. Main menu screen
+
+[![The 'Main menu' screen](screenshots/screens/main_menu.jpg)](screenshots/screens/main_menu.jpg)
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
@@ -215,17 +219,23 @@ These requirements come from the 'Gameplay' page.
 
 ### R13. About screen
 
+[![The 'About' screen](screenshots/screens/about.jpg)](screenshots/screens/about.jpg)
+
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R13.1 | This screen has no requirements yet | To do | - |
 
 ### R14. Options screen
 
+[![The 'Options' screen](screenshots/screens/options.jpg)](screenshots/screens/options.jpg)
+
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R14.1 | The 'Options' screen has the following buttons: 'Clock', 'Laws', 'Controls', 'Audio and video' and 'Go back' | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/378b423c78f953b13871fcc0833047663500f402/src/menu_view_options_item.cpp#L68), [2](https://github.com/richelbilderbeek/conquer_chess/blob/378b423c78f953b13871fcc0833047663500f402/src/options_menu_view_layout.cpp#L72), [3](https://github.com/richelbilderbeek/conquer_chess/blob/378b423c78f953b13871fcc0833047663500f402/src/options_menu_view.cpp) |
 
 ### R15. Clock screen
+
+This screen does not exist yet.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
@@ -235,6 +245,8 @@ These requirements come from the 'Gameplay' page.
 | R15.4 | In the 'Clock' screen, there is an option called 'Increment per move'. Possible times are 'None', '1 second', '3 seconds' and '10 seconds' | To do | - |
 
 ### R16. Laws screen
+
+[![The 'Laws' screen](screenshots/screens/laws.jpg)](screenshots/screens/laws.jpg)
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
@@ -262,6 +274,8 @@ These are the starting positions:
 
 ### R17. Controls screen
 
+[![The 'Controls' screen](screenshots/screens/controls.jpg)](screenshots/screens/controls.jpg)
+
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R17.1 | The 'Controls' screen shows for which player it is determining the controls, such as 'Player 1' | To do | The 'Controls' screen does not show this yet |
@@ -272,6 +286,8 @@ These are the starting positions:
 
 ### R18. Audio and video screen
 
+[![The 'Audio and video' screen](screenshots/screens/audio_and_video.jpg)](screenshots/screens/audio_and_video.jpg)
+
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R18.1 | In the 'Audio and video' screen, a user can set the music volume and the sound effects volume | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/378b423c78f953b13871fcc0833047663500f402/include/options_video_and_audio_view_item.h#L15), [2](https://github.com/richelbilderbeek/conquer_chess/blob/378b423c78f953b13871fcc0833047663500f402/include/options_video_and_audio_view_item.h#L17), [3](https://github.com/richelbilderbeek/conquer_chess/blob/378b423c78f953b13871fcc0833047663500f402/src/game_options.cpp#L163) |
@@ -280,12 +296,16 @@ These are the starting positions:
 
 ### R19. Lobby screen
 
+[![The 'Lobby' screen](screenshots/screens/lobby.jpg)](screenshots/screens/lobby.jpg)
+
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R19.1 | In the lobby, the two players pick which side and which race they play with | Done | [1](screenshots/20250619_2.jpg), [2](https://github.com/richelbilderbeek/conquer_chess/blob/378b423c78f953b13871fcc0833047663500f402/src/lobby_options.cpp#L108) |
 | R19.2 | When both players are ready, there is a countdown, after which the game starts | To do | - |
 
 ### R20. Game screen
+
+[![The 'Game' screen](screenshots/screens/game.jpg)](screenshots/screens/game.jpg)
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
@@ -294,6 +314,8 @@ These are the starting positions:
 | R20.3 | If the time on the clock is not infinite, a chess clock is displayed at the top-center of the screen | To do | - |
 
 ### R21. Replay screen
+
+[![The 'Replay' screen](screenshots/screens/replay.jpg)](screenshots/screens/replay.jpg)
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|

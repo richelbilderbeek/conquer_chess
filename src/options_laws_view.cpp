@@ -410,7 +410,7 @@ void draw_touch_move(options_laws_view& v)
   // R16.3: the option 'Selecting a piece means touching a piece'
   const screen_rect& label{layout.get_touch_move_label()};
   draw_texture(get_strip_texture(chess_color::black), label);
-  draw_normal_text("Selecting a piece means touching a piece", label);
+  draw_normal_texts({sf::String("        Selecting a piece"), sf::String("        means touching a piece")}, label);
   constexpr int key_margin{16};
   constexpr int key_size{64};
   draw_input_prompt_symbol_on_background(
