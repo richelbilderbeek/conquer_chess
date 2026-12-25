@@ -15,7 +15,7 @@ std::string get_default_diagnostics_filename()  noexcept;
 class diagnostics_file
 {
 public:
-  diagnostics_file(const std::string filename = get_default_diagnostics_filename());
+  diagnostics_file(const std::string& filename = get_default_diagnostics_filename());
 
   /// Add the command-line options to the file
   void add_cli_options(const cc_cli_options& options);

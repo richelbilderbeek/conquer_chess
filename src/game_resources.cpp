@@ -36,27 +36,6 @@
 #include <cassert>
 #include <optional>
 
-std::optional<artwork_textures> game_resources::m_artwork_textures;
-std::optional<board_game_textures> game_resources::m_board_game_textures;
-std::optional<fonts> game_resources::m_fonts;
-std::optional<input_prompt_textures> game_resources::m_input_prompt_textures;
-std::optional<lobby_menu_textures> game_resources::m_lobby_menu_textures = {};
-std::optional<options_controls_textures> game_resources::m_options_controls_textures = {};
-std::optional<options_laws_textures> game_resources::m_options_laws_textures = {};
-std::optional<options_video_and_audio_textures> game_resources::m_options_video_and_audio_textures = {};
-std::optional<loading_screen_fonts> game_resources::m_loading_screen_fonts = {};
-loading_screen_songs * game_resources::m_loading_screen_songs{nullptr};
-std::optional<loading_screen_textures> game_resources::m_loading_screen_textures = {};
-std::optional<map_textures> game_resources::m_map_textures = {};
-std::optional<misc_textures> game_resources::m_misc_textures = {};
-std::optional<physical_controller_textures> game_resources::m_physical_controller_type_textures = {};
-std::optional<piece_action_textures> game_resources::m_piece_action_textures = {};
-std::optional<piece_textures> game_resources::m_piece_textures = {};
-std::optional<piece_portrait_textures> game_resources::m_piece_portrait_textures = {};
-songs * game_resources::m_songs{nullptr};
-sound_effects * game_resources::m_sound_effects{nullptr};
-std::optional<textures> game_resources::m_textures = {};
-std::optional<themba_textures> game_resources::m_themba_textures = {};
 
 game_resources::game_resources()
 = default;
@@ -73,7 +52,7 @@ sf::Font& get_arial_font() noexcept
   return game_resources::get().get_fonts().get_arial_font();
 }
 
-artwork_textures& game_resources::get_artwork_textures() noexcept
+artwork_textures& game_resources::get_artwork_textures()
 {
   if (!m_artwork_textures)
   {
@@ -83,7 +62,7 @@ artwork_textures& game_resources::get_artwork_textures() noexcept
   return m_artwork_textures.value();
 }
 
-board_game_textures& game_resources::get_board_game_textures() noexcept
+board_game_textures& game_resources::get_board_game_textures()
 {
   if (!m_board_game_textures)
   {
@@ -98,7 +77,7 @@ sf::Font& get_code_squared_font() noexcept
   return game_resources::get().get_fonts().get_code_squared_font();
 }
 
-fonts& game_resources::get_fonts() noexcept
+fonts& game_resources::get_fonts()
 {
   if (!m_fonts)
   {
@@ -139,7 +118,7 @@ sf::Texture& get_game_video_and_audio_icon(
   return game_resources::get().get_options_video_and_audio_textures().get_texture(item);
 }
 
-input_prompt_textures& game_resources::get_input_prompt_textures() noexcept
+input_prompt_textures& game_resources::get_input_prompt_textures()
 {
   if (!m_input_prompt_textures)
   {
@@ -149,7 +128,7 @@ input_prompt_textures& game_resources::get_input_prompt_textures() noexcept
   return m_input_prompt_textures.value();
 }
 
-lobby_menu_textures& game_resources::get_lobby_menu_textures() noexcept
+lobby_menu_textures& game_resources::get_lobby_menu_textures()
 {
   if (!m_lobby_menu_textures)
   {
@@ -160,7 +139,7 @@ lobby_menu_textures& game_resources::get_lobby_menu_textures() noexcept
 }
 
 /*
-options_menu_textures& game_resources::get_options_menu_textures() noexcept
+options_menu_textures& game_resources::get_options_menu_textures()
 {
   if (!m_options_menu_textures) m_options_menu_textures = options_menu_textures();
   assert(m_options_menu_textures);
@@ -168,7 +147,7 @@ options_menu_textures& game_resources::get_options_menu_textures() noexcept
 }
 */
 
-options_controls_textures& game_resources::get_options_controls_textures() noexcept
+options_controls_textures& game_resources::get_options_controls_textures()
 {
   if (!m_options_controls_textures)
   {
@@ -178,7 +157,7 @@ options_controls_textures& game_resources::get_options_controls_textures() noexc
   return m_options_controls_textures.value();
 }
 
-options_laws_textures& game_resources::get_options_laws_textures() noexcept
+options_laws_textures& game_resources::get_options_laws_textures()
 {
   if (!m_options_laws_textures)
   {
@@ -188,7 +167,7 @@ options_laws_textures& game_resources::get_options_laws_textures() noexcept
   return m_options_laws_textures.value();
 }
 
-options_video_and_audio_textures& game_resources::get_options_video_and_audio_textures() noexcept
+options_video_and_audio_textures& game_resources::get_options_video_and_audio_textures()
 {
   if (!m_options_video_and_audio_textures)
   {
@@ -203,7 +182,7 @@ int game_resources::get_n_fonts() noexcept
   return get_fonts().get_n_fonts();
 }
 
-loading_screen_fonts& game_resources::get_loading_screen_fonts() noexcept
+loading_screen_fonts& game_resources::get_loading_screen_fonts()
 {
   if (!m_loading_screen_fonts)
   {
@@ -213,17 +192,18 @@ loading_screen_fonts& game_resources::get_loading_screen_fonts() noexcept
   return m_loading_screen_fonts.value();
 }
 
-loading_screen_songs& game_resources::get_loading_screen_songs() noexcept
+loading_screen_songs& game_resources::get_loading_screen_songs()
 {
-  if (!m_loading_screen_songs)
+  if (m_loading_screen_songs == nullptr)
   {
-    m_loading_screen_songs = new loading_screen_songs();
+    // Never deleted on purpose, as destroying audio when the program ends can crash it
+    m_loading_screen_songs = new loading_screen_songs(); // NOLINT(cppcoreguidelines-owning-memory)
   }
-  assert(m_loading_screen_songs);
+  assert(m_loading_screen_songs != nullptr);
   return *m_loading_screen_songs;
 }
 
-loading_screen_textures& game_resources::get_loading_screen_textures() noexcept
+loading_screen_textures& game_resources::get_loading_screen_textures()
 {
   if (!m_loading_screen_textures)
   {
@@ -239,7 +219,7 @@ sf::Texture& get_map_texture(
 {
   return game_resources::get().get_map_textures().get_map(r);
 }
-map_textures& game_resources::get_map_textures() noexcept
+map_textures& game_resources::get_map_textures()
 {
   if (!m_map_textures)
   {
@@ -249,7 +229,7 @@ map_textures& game_resources::get_map_textures() noexcept
   return m_map_textures.value();
 }
 
-misc_textures& game_resources::get_misc_textures() noexcept
+misc_textures& game_resources::get_misc_textures()
 {
   if (!m_misc_textures)
   {
@@ -385,7 +365,7 @@ sf::Texture& get_piece_portrait_texture(
 }
 
 // Lazy loading
-physical_controller_textures& game_resources::get_physical_controller_textures() noexcept
+physical_controller_textures& game_resources::get_physical_controller_textures()
 {
   if (!m_physical_controller_type_textures)
   {
@@ -396,7 +376,7 @@ physical_controller_textures& game_resources::get_physical_controller_textures()
 
 }
 
-piece_action_textures& game_resources::get_piece_action_textures() noexcept
+piece_action_textures& game_resources::get_piece_action_textures()
 {
   if (!m_piece_action_textures)
   {
@@ -406,7 +386,7 @@ piece_action_textures& game_resources::get_piece_action_textures() noexcept
   return m_piece_action_textures.value();
 }
 
-piece_portrait_textures& game_resources::get_piece_portrait_textures() noexcept
+piece_portrait_textures& game_resources::get_piece_portrait_textures()
 {
   if (!m_piece_portrait_textures)
   {
@@ -416,7 +396,7 @@ piece_portrait_textures& game_resources::get_piece_portrait_textures() noexcept
   return m_piece_portrait_textures.value();
 }
 
-piece_textures& game_resources::get_piece_textures() noexcept
+piece_textures& game_resources::get_piece_textures()
 {
   if (!m_piece_textures)
   {
@@ -426,27 +406,29 @@ piece_textures& game_resources::get_piece_textures() noexcept
   return m_piece_textures.value();
 }
 
-songs& game_resources::get_songs() noexcept
+songs& game_resources::get_songs()
 {
-  if (!m_songs)
+  if (m_songs == nullptr)
   {
-    m_songs = new songs();
+    // Never deleted on purpose, as destroying audio when the program ends can crash it
+    m_songs = new songs(); // NOLINT(cppcoreguidelines-owning-memory)
   }
-  assert(m_songs);
+  assert(m_songs != nullptr);
   return *m_songs;
 }
 
-sound_effects& game_resources::get_sound_effects() noexcept
+sound_effects& game_resources::get_sound_effects()
 {
-  if (!m_sound_effects)
+  if (m_sound_effects == nullptr)
   {
-    m_sound_effects = new sound_effects();
+    // Never deleted on purpose, as destroying audio when the program ends can crash it
+    m_sound_effects = new sound_effects(); // NOLINT(cppcoreguidelines-owning-memory)
   }
-  assert(m_sound_effects);
+  assert(m_sound_effects != nullptr);
   return *m_sound_effects;
 }
 
-textures& game_resources::get_textures() noexcept
+textures& game_resources::get_textures()
 {
   if (!m_textures)
   {
@@ -456,7 +438,7 @@ textures& game_resources::get_textures() noexcept
   return m_textures.value();
 }
 
-themba_textures& game_resources::get_themba_textures() noexcept
+themba_textures& game_resources::get_themba_textures()
 {
   if (!m_themba_textures)
   {

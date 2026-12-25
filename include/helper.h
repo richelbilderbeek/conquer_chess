@@ -123,6 +123,6 @@ std::string to_comma_seperated_str(const std::vector<std::string>& v);
 
 
 /// Convert a string to a wide string
-std::wstring to_wstring(const std::string s);
+std::wstring to_wstring(const std::string& s);
 
 #endif // HELPER_H

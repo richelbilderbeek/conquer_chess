@@ -248,7 +248,7 @@ std::string to_comma_seperated_str(const std::vector<std::string>& v)
   return to_comma_seperated_str_impl(v);
 }
 
-std::wstring to_wstring(const std::string s)
+std::wstring to_wstring(const std::string& s)
 {
   std::wstring ws(std::begin(s), std::end(s));
   return ws;

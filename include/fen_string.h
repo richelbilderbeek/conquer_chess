@@ -19,7 +19,7 @@
 class fen_string
 {
 public:
-  fen_string(const std::string& fen_str);
+  fen_string(std::string  fen_str);
 
   const auto& get() const noexcept { return m_fen_str; }
 

@@ -17,7 +17,7 @@ class controls_bar
 {
 public:
 
-  controls_bar(const physical_controllers& pc = physical_controllers());
+  controls_bar(physical_controllers  pc = physical_controllers());
 
   void draw();
 

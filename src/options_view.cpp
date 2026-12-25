@@ -102,7 +102,7 @@ bool options_view::process_event_impl(sf::Event& event)
   }
   else if (event.is<sf::Event::KeyPressed>())
   {
-    sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
+    const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
     {
       set_next_state(program_state::main_menu);
@@ -259,7 +259,7 @@ void options_view::process_resize_event_impl(sf::Event& event)
   assert(event.is<sf::Event::Resized>());
   const screen_rect w(
     screen_coordinate(0, 0),
-    screen_coordinate(event.getIf<sf::Event::Resized>()->size.x, event.getIf<sf::Event::Resized>()->size.y)
+    to_screen_coordinate(event.getIf<sf::Event::Resized>()->size)
   );
   m_layout = options_view_layout(
     w,

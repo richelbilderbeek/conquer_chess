@@ -47,7 +47,7 @@ void test_read_only()
   {
     const read_only<int> x(314); // Can only determine value at construction
     assert(x.get_value() == 314); // Can only get, not set
-    const read_only<int> x_again = x; // Can copy
+    const read_only<int>& x_again = x; // Can copy
     assert(x.get_value() == x_again.get_value());
     assert(x == x_again); // Can compare for equality
     const read_only<int> x_other(271);

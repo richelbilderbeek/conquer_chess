@@ -52,13 +52,13 @@ public:
       return r;
   }
 
-  artwork_textures& get_artwork_textures() noexcept;
+  artwork_textures& get_artwork_textures();
 
-  board_game_textures& get_board_game_textures() noexcept;
+  board_game_textures& get_board_game_textures();
 
-  fonts& get_fonts() noexcept;
+  fonts& get_fonts();
 
-  input_prompt_textures& get_input_prompt_textures() noexcept;
+  input_prompt_textures& get_input_prompt_textures();
 
   int get_n_fonts() noexcept;
   int get_n_artwork_textures() noexcept;
@@ -83,64 +83,64 @@ public:
   int get_n_themba_textures() noexcept;
   int get_n_textures() noexcept;
 
-  loading_screen_fonts& get_loading_screen_fonts() noexcept;
+  loading_screen_fonts& get_loading_screen_fonts();
 
-  loading_screen_songs& get_loading_screen_songs() noexcept;
+  loading_screen_songs& get_loading_screen_songs();
 
-  loading_screen_textures& get_loading_screen_textures() noexcept;
+  loading_screen_textures& get_loading_screen_textures();
 
-  lobby_menu_textures& get_lobby_menu_textures() noexcept;
+  lobby_menu_textures& get_lobby_menu_textures();
 
-  map_textures& get_map_textures() noexcept;
+  map_textures& get_map_textures();
 
-  misc_textures& get_misc_textures() noexcept;
+  misc_textures& get_misc_textures();
 
-  options_controls_textures& get_options_controls_textures() noexcept;
-  options_laws_textures& get_options_laws_textures() noexcept;
-  options_video_and_audio_textures& get_options_video_and_audio_textures() noexcept;
+  options_controls_textures& get_options_controls_textures();
+  options_laws_textures& get_options_laws_textures();
+  options_video_and_audio_textures& get_options_video_and_audio_textures();
 
-  physical_controller_textures& get_physical_controller_textures() noexcept;
+  physical_controller_textures& get_physical_controller_textures();
 
-  piece_action_textures& get_piece_action_textures() noexcept;
+  piece_action_textures& get_piece_action_textures();
 
-  piece_portrait_textures& get_piece_portrait_textures() noexcept;
+  piece_portrait_textures& get_piece_portrait_textures();
 
-  piece_textures& get_piece_textures() noexcept;
+  piece_textures& get_piece_textures();
 
-  songs& get_songs() noexcept;
+  songs& get_songs();
 
-  sound_effects& get_sound_effects() noexcept;
+  sound_effects& get_sound_effects();
 
-  textures& get_textures() noexcept;
+  textures& get_textures();
 
-  themba_textures& get_themba_textures() noexcept;
+  themba_textures& get_themba_textures();
 
 private:
 
   /// This is a Singleton, as there must be only one instance of this.
   game_resources();
 
-  static std::optional<artwork_textures> m_artwork_textures;
-  static std::optional<board_game_textures> m_board_game_textures;
-  static std::optional<fonts> m_fonts;
-  static std::optional<loading_screen_fonts> m_loading_screen_fonts;
-  static std::optional<input_prompt_textures> m_input_prompt_textures;
-  static loading_screen_songs * m_loading_screen_songs;
-  static std::optional<loading_screen_textures> m_loading_screen_textures;
-  static std::optional<lobby_menu_textures> m_lobby_menu_textures;
-  static std::optional<map_textures> m_map_textures;
-  static std::optional<misc_textures> m_misc_textures;
-  static std::optional<options_controls_textures> m_options_controls_textures;
-  static std::optional<options_laws_textures> m_options_laws_textures;
-  static std::optional<options_video_and_audio_textures> m_options_video_and_audio_textures;
-  static std::optional<physical_controller_textures> m_physical_controller_type_textures;
-  static std::optional<piece_action_textures> m_piece_action_textures;
-  static std::optional<piece_portrait_textures> m_piece_portrait_textures;
-  static std::optional<piece_textures> m_piece_textures;
-  static songs * m_songs;
-  static sound_effects * m_sound_effects;
-  static std::optional<textures> m_textures;
-  static std::optional<themba_textures> m_themba_textures;
+  std::optional<artwork_textures> m_artwork_textures;
+  std::optional<board_game_textures> m_board_game_textures;
+  std::optional<fonts> m_fonts;
+  std::optional<loading_screen_fonts> m_loading_screen_fonts;
+  std::optional<input_prompt_textures> m_input_prompt_textures;
+  loading_screen_songs * m_loading_screen_songs{nullptr};
+  std::optional<loading_screen_textures> m_loading_screen_textures;
+  std::optional<lobby_menu_textures> m_lobby_menu_textures;
+  std::optional<map_textures> m_map_textures;
+  std::optional<misc_textures> m_misc_textures;
+  std::optional<options_controls_textures> m_options_controls_textures;
+  std::optional<options_laws_textures> m_options_laws_textures;
+  std::optional<options_video_and_audio_textures> m_options_video_and_audio_textures;
+  std::optional<physical_controller_textures> m_physical_controller_type_textures;
+  std::optional<piece_action_textures> m_piece_action_textures;
+  std::optional<piece_portrait_textures> m_piece_portrait_textures;
+  std::optional<piece_textures> m_piece_textures;
+  songs * m_songs{nullptr};
+  sound_effects * m_sound_effects{nullptr};
+  std::optional<textures> m_textures;
+  std::optional<themba_textures> m_themba_textures;
 };
 
 

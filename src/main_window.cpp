@@ -39,11 +39,12 @@
 #include "screen_rect.h"
 
 #include <cassert>
-#include <optional>
 #include <cmath>
+#include <optional>
+#include <utility>
 
-main_window::main_window(const cc_cli_options& options)
-  : m_cli_options{options}
+main_window::main_window(cc_cli_options  options)
+  : m_cli_options{std::move(options)}
 {
   game_resources::get().get_loading_screen_songs().get_heroes().setVolume(
     10

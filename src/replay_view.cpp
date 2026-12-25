@@ -44,13 +44,13 @@ bool replay_view::process_event_impl(sf::Event& event)
   }
   if (event.is<sf::Event::KeyPressed>())
   {
-    sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
+    const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
     {
       set_next_state(program_state::main_menu);
       return false;
     }
-    else if (key_pressed == sf::Keyboard::Key::F2)
+    if (key_pressed == sf::Keyboard::Key::F2)
     {
       std::ofstream file("replay.pgn");
       file << to_pgn(m_replay.get_game()) << '\n';

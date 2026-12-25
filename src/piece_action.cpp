@@ -392,14 +392,13 @@ std::vector<piece_action> to_atomic(const piece_action& a)
       break; // Done!
     }
     
-          atomic_actions.push_back(
-        piece_action(
+          atomic_actions.emplace_back(
           a.get_color(),
           a.get_piece_type(),
           piece_action_type::move,
           from,
           to
-        )
+        
       );
    
   }

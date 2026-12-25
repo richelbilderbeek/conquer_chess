@@ -15,7 +15,7 @@
 class pgn_move_string
 {
 public:
-  pgn_move_string(const std::string& pgn_str = "");
+  pgn_move_string(std::string  pgn_str = "");
 
   const auto& get() const noexcept { return m_pgn_str; }
 

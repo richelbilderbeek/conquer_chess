@@ -11,6 +11,7 @@
 #include <SFML/Graphics/Font.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Graphics/Text.hpp>
+#include <SFML/System/Vector2.hpp>
 #include <SFML/Window/Keyboard.hpp>
 #include <SFML/Window/Mouse.hpp>
 #include <algorithm>
@@ -129,6 +130,16 @@ bool is_shift_pressed() noexcept
   ;
 }
 #endif // LOGIC_ONLY
+
+screen_coordinate to_screen_coordinate(const sf::Vector2u& size) noexcept
+{
+  return screen_coordinate(static_cast<int>(size.x), static_cast<int>(size.y));
+}
+
+sf::Vector2f to_sfml_vector(const screen_coordinate& c) noexcept
+{
+  return {static_cast<float>(c.get_x()), static_cast<float>(c.get_y())};
+}
 
 std::string key_str_to_resource_name(std::string key_str)
 {

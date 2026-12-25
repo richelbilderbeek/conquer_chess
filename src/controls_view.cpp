@@ -54,7 +54,7 @@ void controls_view::change_selected()
 
 void draw_panel(
   const screen_rect& panel_position,
-  const std::string panel_text,
+  const std::string& panel_text,
   const chess_color color,
   const bool is_active
 )
@@ -137,13 +137,13 @@ bool controls_view::process_event_impl(sf::Event& event)
   }
   if (event.is<sf::Event::KeyPressed>())
   {
-    sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
+    const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
     {
       set_next_state(program_state::main_menu);
       return false;
     }
-    else if (key_pressed == sf::Keyboard::Key::Up)
+    if (key_pressed == sf::Keyboard::Key::Up)
     {
       m_selected = get_previous(m_selected);
       game_resources::get().get_sound_effects().play_hide();
@@ -178,17 +178,28 @@ bool controls_view::process_event_impl(sf::Event& event)
     const auto mouse_screen_pos{
       screen_coordinate(event.getIf<sf::Event::MouseMoved>()->position.x, event.getIf<sf::Event::MouseMoved>()->position.y)
     };
-    if (is_in(mouse_screen_pos, m_layout.get_action_1_value())) m_selected = controls_view_item::action_1;
-    if (is_in(mouse_screen_pos, m_layout.get_action_2_value())) m_selected = controls_view_item::action_2;
-    if (is_in(mouse_screen_pos, m_layout.get_action_3_value())) m_selected = controls_view_item::action_3;
-    if (is_in(mouse_screen_pos, m_layout.get_action_4_value())) m_selected = controls_view_item::action_4;
-    if (is_in(mouse_screen_pos, m_layout.get_controller_type_value())) m_selected = controls_view_item::type;
-    if (is_in(mouse_screen_pos, m_layout.get_do_value())) m_selected = controls_view_item::do_action;
-    if (is_in(mouse_screen_pos, m_layout.get_down_value())) m_selected = controls_view_item::down;
-    if (is_in(mouse_screen_pos, m_layout.get_left_value())) m_selected = controls_view_item::left;
-    if (is_in(mouse_screen_pos, m_layout.get_next_value())) m_selected = controls_view_item::next_action;
-    if (is_in(mouse_screen_pos, m_layout.get_right_value())) m_selected = controls_view_item::right;
-    if (is_in(mouse_screen_pos, m_layout.get_up_value())) m_selected = controls_view_item::up;
+    if (is_in(mouse_screen_pos, m_layout.get_action_1_value())) { m_selected = controls_view_item::action_1;
+}
+    if (is_in(mouse_screen_pos, m_layout.get_action_2_value())) { m_selected = controls_view_item::action_2;
+}
+    if (is_in(mouse_screen_pos, m_layout.get_action_3_value())) { m_selected = controls_view_item::action_3;
+}
+    if (is_in(mouse_screen_pos, m_layout.get_action_4_value())) { m_selected = controls_view_item::action_4;
+}
+    if (is_in(mouse_screen_pos, m_layout.get_controller_type_value())) { m_selected = controls_view_item::type;
+}
+    if (is_in(mouse_screen_pos, m_layout.get_do_value())) { m_selected = controls_view_item::do_action;
+}
+    if (is_in(mouse_screen_pos, m_layout.get_down_value())) { m_selected = controls_view_item::down;
+}
+    if (is_in(mouse_screen_pos, m_layout.get_left_value())) { m_selected = controls_view_item::left;
+}
+    if (is_in(mouse_screen_pos, m_layout.get_next_value())) { m_selected = controls_view_item::next_action;
+}
+    if (is_in(mouse_screen_pos, m_layout.get_right_value())) { m_selected = controls_view_item::right;
+}
+    if (is_in(mouse_screen_pos, m_layout.get_up_value())) { m_selected = controls_view_item::up;
+}
   }
   else if (event.is<sf::Event::MouseButtonPressed>())
   {
@@ -202,7 +213,7 @@ void controls_view::process_resize_event_impl(sf::Event& event)
   assert(event.is<sf::Event::Resized>());
   const screen_rect w(
     screen_coordinate(0, 0),
-    screen_coordinate(event.getIf<sf::Event::Resized>()->size.x, event.getIf<sf::Event::Resized>()->size.y)
+    to_screen_coordinate(event.getIf<sf::Event::Resized>()->size)
   );
   m_layout = controls_view_layout(
     w,

@@ -258,7 +258,7 @@ std::vector<piece> create_pieces_from_fen_string(const fen_string& fen_str)
     else
     {
       const piece_type type{to_piece_type(std::toupper(c))};
-      const chess_color color{std::isupper(c) ? chess_color::white : chess_color::black };
+      const chess_color color{(std::isupper(c) != 0) ? chess_color::white : chess_color::black };
       const char file_char = 'a' + (square_index % 8);
       const std::string file_str{file_char};
       const int rank{8 - (square_index / 8)}; // FEN strings start from above
@@ -1887,8 +1887,8 @@ std::vector<std::string> to_board_strs(
 std::string to_fen_str(
   const std::vector<piece>& pieces,
   const chess_color active_color,
-  const std::string castling_availability,
-  const std::string en_passant_target_square,
+  const std::string& castling_availability,
+  const std::string& en_passant_target_square,
   const int halfmove_clock,
   const int fullmove_number
 )

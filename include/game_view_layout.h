@@ -149,7 +149,7 @@ std::string to_wkt(const game_view_layout& layout);
 
 /// Convert a \link{game_view_layout} to a Well Known Text file
 /// @seealso Use \link{to_wkt} to get the WKT as text
-void to_wkt_file(const game_view_layout& layout, const std::string filename);
+void to_wkt_file(const game_view_layout& layout, const std::string& filename);
 
 std::ostream& operator<<(std::ostream& os, const game_view_layout& layout) noexcept;
 

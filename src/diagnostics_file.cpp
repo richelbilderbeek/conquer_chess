@@ -14,7 +14,7 @@
 
 
 diagnostics_file::diagnostics_file(
-  const std::string filename
+  const std::string& filename
 ) : m_filename{filename}
 {
 
