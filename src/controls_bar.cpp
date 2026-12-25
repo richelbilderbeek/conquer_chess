@@ -154,18 +154,25 @@ void controls_bar::draw()
       // Symbol
       show_physical_controller_type_symbol(c.get_type());
 
+      std::array<sf::Keyboard::Key, 3> keys{
+        c.get_key_bindings().get_key_for_move_up(),
+        c.get_key_bindings().get_key_for_move_down(),
+        c.get_key_bindings().get_key_for_action(action_number(1))
+      };
+      if (m_player_keys.count(player_side)) keys = m_player_keys.at(player_side);
+
       // Up
-      show_key(c.get_key_bindings().get_key_for_move_up());
+      show_key(keys[0]);
       show_text("Up", label_up_width);
       show_spacer();
 
       // Down
-      show_key(c.get_key_bindings().get_key_for_move_down());
+      show_key(keys[1]);
       show_text("Down", label_down_width);
       show_spacer();
 
       // Select
-      show_key(c.get_key_bindings().get_key_for_action(action_number(1)));
+      show_key(keys[2]);
       show_text("Select", label_select_width);
       show_spacer();
     }
@@ -185,6 +192,16 @@ void controls_bar::draw()
   show_key(sf::Keyboard::Key::F4);
   show_text(m_escape_button_text, label_quit_width);
   show_spacer();
+}
+
+void controls_bar::set_player_keys(
+  const side player_side,
+  const sf::Keyboard::Key up,
+  const sf::Keyboard::Key down,
+  const sf::Keyboard::Key select
+)
+{
+  m_player_keys[player_side] = { up, down, select };
 }
 
 screen_rect create_controls_bar_area(const screen_coordinate& window_size) noexcept

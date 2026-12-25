@@ -26,6 +26,13 @@ lobby_view::lobby_view()
 {
   m_controls_bar.set_draw_up_down(false);
   m_controls_bar.set_draw_select(false);
+  // The keys used in process_event_impl
+  m_controls_bar.set_player_keys(
+    side::lhs, sf::Keyboard::Key::W, sf::Keyboard::Key::S, sf::Keyboard::Key::Q
+  );
+  m_controls_bar.set_player_keys(
+    side::rhs, sf::Keyboard::Key::O, sf::Keyboard::Key::L, sf::Keyboard::Key::I
+  );
 }
 
 void lobby_view::tick_impl(const delta_t)

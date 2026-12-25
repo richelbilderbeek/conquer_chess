@@ -7,6 +7,9 @@
 #include "physical_controllers.h"
 #include "screen_rect.h"
 
+#include <array>
+#include <map>
+
 /// The bar at the bottom of the screen,
 /// that shows the user the things that can be done,
 /// e.g. 'D' to go to the next item
@@ -36,6 +39,15 @@ public:
   /// Set the text for the escape button, e.g. 'Quit'
   void set_escape_button_text(const std::string& s) { m_escape_button_text = s; }
 
+  /// Show other keys for 'Up', 'Down' and 'Select' of a player,
+  /// for a screen that does not use the key bindings of the player
+  void set_player_keys(
+    const side player_side,
+    const sf::Keyboard::Key up,
+    const sf::Keyboard::Key down,
+    const sf::Keyboard::Key select
+  );
+
 private:
 
   screen_rect m_background;
@@ -50,6 +62,10 @@ private:
   std::string m_escape_button_text{"Quit"};
 
   physical_controllers m_pc;
+
+  /// The keys for 'Up', 'Down' and 'Select' per player,
+  /// if these differ from the key bindings of the player
+  std::map<side, std::array<sf::Keyboard::Key, 3>> m_player_keys;
 };
 
 /// At the bottom of each window, there is a bar for the controls.

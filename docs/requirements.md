@@ -863,6 +863,7 @@ These requirements come from the 'Build and run', 'Launch on Steam', 'Report a b
 | R13.4 | Conquer Chess is provided as a stand-alone Linux executable, so that players need not install any libraries | Done | [1](https://github.com/richelbilderbeek/conquer_chess/issues/120) |
 | R13.5 | When the game cannot start, running it from a terminal shows an error message | To do | - |
 | R13.6 | When the game crashes, it writes an error log, `conquer_chess_error.txt`, in the folder of the game | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/ea45ec81614fbac2efcbbbf7be4df2f46ac13189/src/diagnostics_file.cpp#L84) |
+| R13.7 | Each release increases the minor version number, and has a patch number of zero, e.g. the release after v0.13.2 is v0.14 | To do | - |
 
 ## 14. Future features
 
