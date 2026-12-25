@@ -71,6 +71,11 @@ you will be mentioned in [the acknowledgements](acknowledgements.md).
   In case of conflict, the repo owner,
   [`richelbilderbeek`](https://github.com/richelbilderbeek),
   is notified and he gets to decide
+- If a suggestion conflicts with the current requirements,
+  this is pointed out in a friendly way,
+  with links to the requirements that are broken. It then adds:
+  'Do you still think this is a good idea?
+  I will notify the repository owner, so he can take care of your reply'
 - In case of disagreement, the repo owner,
   [`richelbilderbeek`](https://github.com/richelbilderbeek),
   is asked for a deciding vote
