@@ -1,5 +1,23 @@
 # Screenshots
 
+## v0.15
+
+[![A Spawn pawn arrives before a Rooxx pawn](20261225_8.jpg)](20261225_8.jpg)
+
+> The races move at different speeds: both pawns started
+> moving at the same time, the Spawn pawn has already arrived on e4,
+> while the slower Rooxx pawn is still on its way to e5
+
+[![The Pieces section of the Gameplay page](20261225_9.jpg)](20261225_9.jpg)
+
+> The 'Gameplay' page shows the pieces of each race,
+> here in the Rooxx theme of the website
+
+[![The flame graph on the Run-time speed profile page](20261225_10.jpg)](20261225_10.jpg)
+
+> The 'Run-time speed profile' page has a flame graph,
+> here in the Spawn theme of the website
+
 ## v0.14
 
 [![The Requirements page](20261225_7.jpg)](20261225_7.jpg)
