@@ -42,7 +42,7 @@ void test_volume()
     const auto next_volume{get_next(v)};
     assert(next_volume.get_percentage() == volume_in_percent + 1);
   }
-  // get_next loops
+  // get_next loops: a volume is between (and including) 0 and 100% (`R18.2`, `R18.3`)
   {
     const volume v(100);
     const auto next_volume{get_next(v)};

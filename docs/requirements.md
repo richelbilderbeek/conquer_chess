@@ -250,7 +250,9 @@ These requirements come from the 'Gameplay' page.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R18.1 | This screen has no requirements yet | To do | - |
+| R18.1 | In the 'Audio and video' screen, a user can set the music volume and the sound effects volume | To do | - |
+| R18.2 | The music volume can be set between (and including) 0 and 100% | To do | - |
+| R18.3 | The sound effects volume can be set between (and including) 0 and 100% | To do | - |
 
 ### R19. Left player controls screen
 

@@ -145,7 +145,7 @@ void test_game_options()
     increase_game_speed(g);
     assert(s == g.get_game_speed());
   }
-  // decrease_music_volume and increase_music_volume
+  // decrease_music_volume and increase_music_volume (`R18.1`)
   {
     game_options g;
     const auto s{volume(50)};
@@ -155,7 +155,7 @@ void test_game_options()
     increase_music_volume(g);
     assert(s == g.get_music_volume());
   }
-  // decrease_sound_effects_volume and increase_sound_effects_volume
+  // decrease_sound_effects_volume and increase_sound_effects_volume (`R18.1`)
   {
     game_options g;
     const auto s{volume(50)};
