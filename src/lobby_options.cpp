@@ -26,8 +26,10 @@ chess_color lobby_options::get_color(const side player_side) const noexcept
 
 race lobby_options::get_race(const chess_color player_color) const noexcept
 {
-  if (get_color(side::lhs) == player_color) { return get_race(side::lhs);
-}
+  if (get_color(side::lhs) == player_color)
+  {
+    return get_race(side::lhs);
+  }
   assert(get_color(side::rhs) == player_color);
   return get_race(side::rhs);
 }
@@ -39,8 +41,10 @@ race lobby_options::get_race(const side player_side) const noexcept
 
 side lobby_options::get_side(const chess_color player_color) const noexcept
 {
-  if (get_color(side::lhs) == player_color) { return side::lhs;
-}
+  if (get_color(side::lhs) == player_color)
+  {
+    return side::lhs;
+  }
   assert(get_color(side::rhs) == player_color);
   return side::rhs;
 }
@@ -56,6 +60,7 @@ void lobby_options::set_race(const race r, const side player_side) noexcept
   m_race[player_side] = r;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_lobby_options()
 {
   #ifndef NDEBUG
@@ -164,6 +169,7 @@ void test_lobby_options()
     assert(!s.str().empty());
   }
   #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::ostream& operator<<(std::ostream& os, const lobby_options& options) noexcept

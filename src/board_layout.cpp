@@ -85,6 +85,7 @@ const square_layout& board_layout::get_square(const int x, const int y) const
 }
 
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_board_layout()
 {
 #ifndef NDEBUG
@@ -136,4 +137,5 @@ void test_board_layout()
   }
 
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

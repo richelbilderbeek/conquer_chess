@@ -41,6 +41,7 @@ std::vector<user_input_type> get_all_user_input_types() noexcept
   return v;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_control_action_type()
 {
 #ifndef NDEBUG
@@ -73,6 +74,7 @@ void test_control_action_type()
     assert(!v.empty());
   }
 #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::ostream& operator<<(std::ostream& os, const user_input_type t) noexcept

@@ -41,8 +41,10 @@ bool resource_loader::is_done() const noexcept
 
 void resource_loader::process_next()
 {
-  if (is_done()) { return;
-}
+  if (is_done())
+  {
+    return;
+  }
   game_resources& resources{game_resources::get()};
 
   // The loading takes place when the number of resources in that
@@ -171,6 +173,7 @@ void resource_loader::process_next()
   assert(m_index <= get_n_items());
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_resource_loader()
 {
   resource_loader r;
@@ -185,6 +188,7 @@ void test_resource_loader()
   assert(get_progress(r) == 1.0);
   assert(r.get_index() == r.get_n_items());
   assert(r.is_done());
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 

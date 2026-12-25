@@ -12,6 +12,15 @@
 
 #include <string>
 
+/// A grey that is half transparent, used as a background
+inline constexpr sf::Color semi_transparent_grey{128, 128, 128, 128};
+
+/// A white that is half transparent, used as a background
+inline constexpr sf::Color semi_transparent_white{255, 255, 255, 128};
+
+/// A dark grey, used as a background
+inline constexpr sf::Color dark_grey{32, 32, 32};
+
 /// Convert a fraction of health (i.e. a value e [0.0, 1.0] to a color
 sf::Color f_health_to_color(const double f);
 

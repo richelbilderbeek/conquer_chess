@@ -19,6 +19,7 @@ std::vector<message_type> get_all_message_types() noexcept
   return v;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_message_type()
 {
 #ifndef NDEBUG
@@ -41,6 +42,7 @@ void test_message_type()
     assert(!s.str().empty());
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::string to_str(const message_type t) noexcept
@@ -56,8 +58,10 @@ std::string to_str(const std::vector<message_type>& message_types) noexcept
     s << message_type << '\n';
   }
   std::string t{s.str()};
-  if (t.empty()) { return t;
-}
+  if (t.empty())
+  {
+    return t;
+  }
   t.pop_back();
   return t;
 }

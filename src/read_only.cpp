@@ -39,6 +39,7 @@ bool operator>=(const read_only<T>& lhs, const read_only<T>& rhs) noexcept
     return lhs.get_value() >= rhs.get_value();
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_read_only()
 {
 #ifndef NDEBUG // no tests in release
@@ -83,6 +84,7 @@ void test_read_only()
     assert(has_thrown);
   }
 #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 

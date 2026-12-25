@@ -113,6 +113,7 @@ void game_options::reset()
   m_sound_effects_volume = get_default_sound_effects_volume();
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_game_options()
 {
 #ifndef NDEBUG
@@ -267,6 +268,7 @@ void test_game_options()
     assert(!s.str().empty());
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 bool operator==(const game_options& lhs, const game_options& rhs) noexcept

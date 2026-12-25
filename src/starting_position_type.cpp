@@ -48,6 +48,7 @@ starting_position_type get_previous(const starting_position_type starting_positi
   return *(--there);
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_starting_position_type()
 {
 #ifndef NDEBUG
@@ -101,6 +102,7 @@ void test_starting_position_type()
     assert(!s.str().empty());
   }
 #endif // DEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::string to_human_str(const starting_position_type t) noexcept
@@ -109,8 +111,10 @@ std::string to_human_str(const starting_position_type t) noexcept
   assert(!s.empty());
   s[0] = std::toupper(s[0]);
   std::replace(s.begin(), s.end(), '_', ' ');
-  if (t == starting_position_type::kasparov_vs_topalov) { s[12] = std::toupper(s[12]);
-}
+  if (t == starting_position_type::kasparov_vs_topalov)
+  {
+    s[12] = std::toupper(s[12]);
+  }
   return s;
 }
 

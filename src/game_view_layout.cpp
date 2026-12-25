@@ -301,6 +301,7 @@ const screen_rect& game_view_layout::get_unit_info(const side player) const noex
   return m_unit_info.at(player);
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_game_view_layout()
 {
   #ifndef NDEBUG
@@ -337,8 +338,10 @@ void test_game_view_layout()
     for (const auto r: collect_screen_rects(layout))
     {
       const auto background{layout.get_background()};
-      if (r == background) { continue;
-}
+      if (r == background)
+      {
+        continue;
+      }
       assert(is_in(r, background));
     }
   }
@@ -493,6 +496,7 @@ void test_game_view_layout()
     assert(std::filesystem::exists(filename));
   }
   #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::string to_wkt(const game_view_layout& layout)

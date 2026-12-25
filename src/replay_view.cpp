@@ -130,8 +130,10 @@ void draw_board(replay_view& v)
 void draw_statistics(replay_view& v)
 {
   // An empty replay
-  if (v.get_statistics().get().empty()) { return;
-}
+  if (v.get_statistics().get().empty())
+  {
+    return;
+  }
 
   const auto screen_rect{v.get_layout().get_statistics()};
 

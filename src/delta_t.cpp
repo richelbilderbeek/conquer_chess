@@ -11,6 +11,7 @@ delta_t::delta_t(const double dt)
   assert(dt <= 1.0);
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_delta_t()
 {
 #ifndef NDEBUG
@@ -101,6 +102,7 @@ void test_delta_t()
     assert(!s.str().empty());
   }
 #endif // DEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 bool operator==(const delta_t& lhs, const delta_t& rhs) noexcept

@@ -198,6 +198,7 @@ void replay::reset() noexcept
   m_index = 0;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_replay()
 {
 #ifndef NDEBUG
@@ -549,6 +550,7 @@ void test_replay()
     assert(a == b);
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 bool operator==(const replay& lhs, const replay& rhs) noexcept

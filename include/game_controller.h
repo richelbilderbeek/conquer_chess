@@ -9,6 +9,7 @@
 #include "side.h"
 #include "user_inputs.h"
 
+#include <cstddef>
 #include <map>
 #include <vector>
 #include <iosfwd>
@@ -32,8 +33,8 @@ class game_controller
 {
 public:
   explicit game_controller(
-    const game& g = game(),
-    const lobby_options& lo = lobby_options()
+    game g = game(),
+    lobby_options lo = lobby_options()
   );
 
   /// Add a user input. These will be processed in 'game::tick'
@@ -95,6 +96,19 @@ private:
   /// Apply an action type to a game
   void apply_action_type_to_game(game& g, const piece_action_type t, const side s);
 
+  /// Apply one user input to the game.
+  /// Returns true if the user input was applied
+  bool apply_user_input_to_game(game& g, const user_input& input, const side s);
+
+  /// Apply the action at index 'i' to the game, if there is one.
+  /// Returns true if there was an action at that index
+  bool apply_nth_action_to_game(
+    game& g,
+    const std::vector<piece_action_type>& actions,
+    const std::size_t i,
+    const side s
+  );
+
   /// Apply a specific action type to a game
   void apply_action_type_attack_to_game(game& g, const side s);
   void apply_action_type_attack_en_passant_to_game(game& g, const side s);
@@ -127,30 +141,30 @@ void add_user_inputs(game_controller& c, const user_inputs& input);
 bool can_attack(
   const game_controller& c,
   const side player_side
-) noexcept;
+);
 
 /// Can the player do an en-passant attack?
 bool can_attack_en_passant(
   const game_controller& c,
   const side player_side
-) noexcept;
+);
 
 /// Can the player castle kingside?
 bool can_castle_kingside(
   const game_controller& c,
   const side player_side
-) noexcept;
+);
 
 /// Can the player castle queenside?
 bool can_castle_queenside(
   const game_controller& c,
   const side player_side
-) noexcept;
+);
 
 bool can_move(
   const game_controller& c,
   const side player_side
-) noexcept;
+);
 
 /// Can the player select a piece at the current cursor position?
 bool can_player_select_piece_at_cursor_pos(
@@ -167,7 +181,7 @@ bool can_player_select_piece_at_cursor_pos(
 bool can_promote(
   const game_controller& c,
   const side player_side
-) noexcept;
+);
 
 
 bool can_select(
@@ -178,7 +192,7 @@ bool can_select(
 bool can_unselect(
   const game_controller& c,
   const side player_side
-) noexcept;
+);
 
 /// Get all the sound effects to be processed
 std::vector<message> collect_messages(const game_controller& g) noexcept;
@@ -249,7 +263,7 @@ const in_game_time& get_in_game_time(
 std::vector<piece_action_type> get_piece_actions(
   const game_controller& c,
   const side player_side
-) noexcept;
+);
 
 piece& get_piece_at(game_controller& c, const std::string& square_str);
 piece& get_piece_at(game_controller& c, const square& s);
@@ -327,7 +341,7 @@ bool has_winner(const game_controller& c) noexcept;
 bool is_cursor_on_selected_piece(
   const game_controller& c,
   const side player_side
-) noexcept;
+);
 
 /// Determine if the game is a draw
 bool is_draw(const game_controller& c);
@@ -384,10 +398,10 @@ void move_cursor_to(
 
 /// Measure how long each frame of a random game takes, in milliseconds,
 /// used for the run-time speed profile (R5.3)
-std::vector<double> measure_frame_durations(const int n_frames = 2, const int seed = 42);
+std::vector<double> measure_frame_durations(const int n_frames = 2, const unsigned int seed = 42);
 
 /// Play a random game, used for profiling
-game play_random_game(const int n_turns = 2, const int seed = 42);
+game play_random_game(const int n_turns = 2, const unsigned int seed = 42);
 
 /// Set the cursor's position to the target position
 void set_cursor_pos(

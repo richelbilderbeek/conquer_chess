@@ -16,6 +16,24 @@
 #   short names where these are clear, such as 'x' and 'y' for coordinates
 #   and 'g' for a game
 #
+# These are allowed in the test functions only, where these are marked
+# with NOLINTBEGIN and NOLINTEND, as tests are only run in debug mode:
+#
+# - readability-magic-numbers and cppcoreguidelines-avoid-magic-numbers:
+#   tests use literal values on purpose, such as 'assert(f(2) == 4)'
+# - bugprone-unchecked-optional-access: tests assert that a value is present
+#   before using it, yet these asserts are removed in release mode
+# - cert-msc32-c and cert-msc51-cpp: tests use a fixed random seed on purpose,
+#   so that these give the same result every time
+# - readability-function-size (and its aliases): a test function tests
+#   all the functions of a unit, so it can be long
+#
+# bugprone-easily-swappable-parameters does not see types that convert
+# into each other as the same, such as 'int' and 'unsigned int'
+#
+# readability-function-cognitive-complexity ignores macros, such as 'assert',
+# as an 'assert' does not make a function harder to understand
+#
 # Use scripts/run_clang_tidy.sh to run clang-tidy
 Checks: >
   *,
@@ -35,4 +53,7 @@ Checks: >
   -modernize-use-trailing-return-type,
   -readability-identifier-length
 WarningsAsErrors: '*'
+CheckOptions:
+  bugprone-easily-swappable-parameters.ModelImplicitConversions: false
+  readability-function-cognitive-complexity.IgnoreMacros: true
 HeaderFilterRegex: '.*/conquer_chess/include/.*'

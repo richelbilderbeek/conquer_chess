@@ -92,8 +92,10 @@ std::string lobby_menu_textures::get_ready_filename(
   const bool is_ready
 ) const noexcept
 {
-  if (is_ready) { return "ready_yes.jpg";
-}
+  if (is_ready)
+  {
+    return "ready_yes.jpg";
+  }
   return "ready_no.jpg";
 }
 

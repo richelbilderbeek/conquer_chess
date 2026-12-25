@@ -355,7 +355,7 @@ void draw_bottom_row(options_laws_view& v, const side player_side)
     screen_coordinate(x1, y1),
     screen_coordinate(x2, y2)
   };
-  draw_input_prompt_symbol_on_background(k, r, sf::Color(128, 128, 128, 128));
+  draw_input_prompt_symbol_on_background(k, r, semi_transparent_grey);
 }
 
 void draw_when_to_make_a_move(options_laws_view& v)
@@ -405,7 +405,7 @@ void draw_layout_panels(options_laws_view& v)
   {
     sf::RectangleShape rectangle;
     set_rect(rectangle, screen_rect);
-    rectangle.setFillColor(sf::Color(255, 255, 255, 128));
+    rectangle.setFillColor(semi_transparent_white);
     get_render_window().draw(rectangle);
   }
 }

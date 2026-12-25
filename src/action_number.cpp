@@ -37,6 +37,7 @@ action_number get_previous(const action_number& n) noexcept
   return action_number(new_number);
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_action_number()
 {
 #ifndef NDEBUG
@@ -98,6 +99,7 @@ void test_action_number()
     assert(!s.str().empty());
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 bool operator==(const action_number& lhs, const action_number& rhs) noexcept

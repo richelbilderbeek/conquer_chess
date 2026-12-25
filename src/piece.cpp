@@ -168,8 +168,10 @@ bool can_attack_on_empty_board(
   const square& to
 )
 {
-  if (from == to) { return false;
-}
+  if (from == to)
+  {
+    return false;
+  }
   switch (type)
   {
     case piece_type::king:
@@ -215,8 +217,10 @@ bool can_move_on_empty_board(
 )
 {
   // A piece can always move home
-  if (from == to) { return true;
-}
+  if (from == to)
+  {
+    return true;
+  }
 
   switch (type)
   {
@@ -224,10 +228,14 @@ bool can_move_on_empty_board(
       return are_adjacent(from, to);
     case piece_type::pawn:
     {
-      if (!are_on_same_file(from, to)) { return false;
-}
-      if (!is_forward(color, from, to)) { return false;
-}
+      if (!are_on_same_file(from, to))
+      {
+        return false;
+      }
+      if (!is_forward(color, from, to))
+      {
+        return false;
+      }
 
       const int n_squares{std::abs(from.get_x() - to.get_x())};
       assert(n_squares > 0);
@@ -265,10 +273,14 @@ bool can_promote(
   const square& s
 ) noexcept
 {
-  if (type != piece_type::pawn) { return false;
-}
-  if (color == chess_color::white) { return s.get_x() == 7;
-}
+  if (type != piece_type::pawn)
+  {
+    return false;
+  }
+  if (color == chess_color::white)
+  {
+    return s.get_x() == 7;
+  }
   assert(color == chess_color::black);
   return s.get_x() == 0;
 }
@@ -302,8 +314,10 @@ int count_piece_actions(const piece& p)
 std::string describe_actions(const piece& p)
 {
   const auto& actions = p.get_actions();
-  if (actions.empty()) { return "idle";
-}
+  if (actions.empty())
+  {
+    return "idle";
+  }
   std::stringstream s;
   std::transform(
     std::begin(actions),
@@ -445,8 +459,10 @@ void piece::receive_damage(const double damage)
   assert(damage >= 0.0);
   m_shield -= damage;
 
-  if (m_shield >= 0.0) { return;
-}
+  if (m_shield >= 0.0)
+  {
+    return;
+  }
 
   const double physical_damage{-m_shield};
   m_shield = 0.0;
@@ -455,8 +471,10 @@ void piece::receive_damage(const double damage)
 
 void piece::regenerate(const delta_t& dt, const game& g)
 {
-  if (is_dead(*this)) { return;
-}
+  if (is_dead(*this))
+  {
+    return;
+  }
   double health_rate{::get_health_regeneration_rate(get_race())};
   const double protected_health_rate{::get_protected_health_regeneration_rate(get_race())};
   if (protected_health_rate > 0.0
@@ -478,6 +496,7 @@ void piece::set_current_action_progress(const delta_t& t) noexcept
   m_current_action_progress = t;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_piece()
 {
 #ifndef NDEBUG
@@ -1122,6 +1141,7 @@ void test_piece()
     assert(!s.str().empty());
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 void piece::tick(
@@ -1285,8 +1305,10 @@ bool has_castling_rook(const piece& king, const piece_action& castling, const ga
   const square rook_to{get_rook_target_square(king.get_color(), castling.get_action_type())};
   for (const auto& s: { rook_from, rook_to })
   {
-    if (!is_piece_at(g, s)) { continue;
-}
+    if (!is_piece_at(g, s))
+    {
+      continue;
+    }
     const piece& other{get_piece_at(g, s)};
     if (other.get_color() == king.get_color() && other.get_type() == piece_type::rook)
     {
@@ -1305,16 +1327,20 @@ bool has_castling_rook(const piece& king, const piece_action& castling, const ga
 bool is_castling_blocked(const piece& p, const piece_action& castling, const game& g)
 {
   // Only in the first half, as then the pieces are still at their initial squares
-  if (p.get_current_square() != castling.get_from()) { return false;
-}
+  if (p.get_current_square() != castling.get_from())
+  {
+    return false;
+  }
   const chess_color color{p.get_color()};
   const square king_to{get_king_target_square(color, castling.get_action_type())};
   const square rook_to{get_rook_target_square(color, castling.get_action_type())};
   // The castling king or rook may already be at its target square
   const auto is_occupied_by_other = [&g, color](const square& s, const piece_type castling_piece)
   {
-    if (!is_piece_at(g, s)) { return false;
-}
+    if (!is_piece_at(g, s))
+    {
+      return false;
+    }
     const piece& other{get_piece_at(g, s)};
     return other.get_color() != color || other.get_type() != castling_piece;
   };

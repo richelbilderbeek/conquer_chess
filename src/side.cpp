@@ -34,12 +34,15 @@ std::vector<side> get_all_sides() noexcept
 
 side get_other_side(const side s) noexcept
 {
-  if (s == side::lhs) { return side::rhs;
-}
+  if (s == side::lhs)
+  {
+    return side::rhs;
+  }
   assert(s == side::rhs);
   return side::lhs;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_side()
 {
 #ifndef NDEBUG
@@ -73,12 +76,15 @@ void test_side()
     assert(!s.str().empty());
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::string to_str(const side& s) noexcept
 {
-  if (s == side::lhs) { return "lhs";
-}
+  if (s == side::lhs)
+  {
+    return "lhs";
+  }
   assert(s == side::rhs);
   return "rhs";
 }

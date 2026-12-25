@@ -47,6 +47,7 @@ when_to_make_a_move_law get_previous(const when_to_make_a_move_law speed) noexce
   return *(--there);
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_when_to_make_a_move_law()
 {
 #ifndef NDEBUG
@@ -82,6 +83,7 @@ void test_when_to_make_a_move_law()
     assert(to_human_str(when_to_make_a_move_law::white_first) == "White first");
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::string to_human_str(const when_to_make_a_move_law law) noexcept

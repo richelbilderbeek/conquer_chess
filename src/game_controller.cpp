@@ -35,7 +35,9 @@
 #include <ostream>
 #include <random>
 #include <ratio>
+#include <cstddef>
 #include <sstream>
+#include <utility>
 #include <vector>
 
 #ifdef PHYSICAL_CONTROLLERS_H
@@ -43,12 +45,16 @@
 #error Instead, it is the other way around...
 #endif
 
-game_controller::game_controller(const game& g, const lobby_options& lo)
-  : m_game{g},
-    m_lobby_options{lo}
+game_controller::game_controller(game g, lobby_options lo)
+  : m_game{std::move(g)},
+    m_lobby_options{std::move(lo)}
 {
-  m_cursor_pos[side::lhs] = game_coordinate(0.5, 4.5);
-  m_cursor_pos[side::rhs] = game_coordinate(7.5, 4.5);
+  // The cursors start at the kings, in the middle of the first and last file
+  constexpr double lhs_start_x{0.5};
+  constexpr double rhs_start_x{7.5};
+  constexpr double start_y{4.5};
+  m_cursor_pos[side::lhs] = game_coordinate(lhs_start_x, start_y);
+  m_cursor_pos[side::rhs] = game_coordinate(rhs_start_x, start_y);
   m_selected_piece_id[side::lhs] = {};
   m_selected_piece_id[side::rhs] = {};
 }
@@ -88,102 +94,78 @@ void game_controller::apply_user_inputs_to_game()
   {
     for (const auto& user_input: user_inputs.at(s))
     {
-      // Need to update every input
-      const auto actions = get_piece_actions(*this, s);
-      switch(user_input.get_user_input_type())
+      if (apply_user_input_to_game(g, user_input, s))
       {
-        case user_input_type::press_down:
-        {
-          const auto pos{get_cursor_pos(user_input.get_player())};
-          set_cursor_pos(get_below(pos), user_input.get_player());
-        }
-        break;
-        case user_input_type::press_left:
-        {
-          const auto pos{get_cursor_pos(user_input.get_player())};
-          set_cursor_pos(get_left(pos), user_input.get_player());
-        }
-        break;
-        case user_input_type::press_right:
-        {
-          const auto pos{get_cursor_pos(user_input.get_player())};
-          set_cursor_pos(get_right(pos), user_input.get_player());
-        }
-        break;
-        case user_input_type::press_up:
-        {
-          const auto pos{get_cursor_pos(user_input.get_player())};
-          set_cursor_pos(get_above(pos), user_input.get_player());
-        }
-        break;
-        case user_input_type::mouse_move:
-        {
-          if (is_coordinat_on_board(user_input.get_coordinat().value()))
-          {
-            assert(user_input.get_coordinat());
-            set_cursor_pos(user_input.get_coordinat().value(), user_input.get_player());
-            assert(get_cursor_pos(user_input.get_player()) == user_input.get_coordinat().value());
-            assert(square(get_cursor_pos(user_input.get_player())) == square(user_input.get_coordinat().value()));
-          }
-        }
-        break;
-        case user_input_type::rmb_down:
-        {
-          if (actions.size() < 2) { continue;
-}
-          apply_action_type_to_game(g, actions[1], s);
-        }
-        break;
-        case user_input_type::lmb_down:
-        {
-          if (actions.empty()) { continue;
-}
-          apply_action_type_to_game(g, actions[0], s);
-        }
-        break;
-        case user_input_type::press_action_1:
-        {
-          if (actions.empty())
-          {
-            continue;
-          }
-          if (actions[0] == piece_action_type::attack_en_passant)
-          {
-            const auto selected_piece{get_selected_pieces(*this, s)[0]};
-            const auto selected_piece_type{selected_piece.get_type()};
-            assert(selected_piece_type == piece_type::pawn && "#156");
-          }
-
-          apply_action_type_to_game(g, actions[0], s);
-        }
-        break;
-        case user_input_type::press_action_2:
-        {
-          if (actions.size() < 2) { continue;
-}
-          apply_action_type_to_game(g, actions[1], s);
-        }
-        break;
-        case user_input_type::press_action_3:
-        {
-          if (actions.size() < 3) { continue;
-}
-          apply_action_type_to_game(g, actions[2], s);
-        }
-        break;
-        case user_input_type::press_action_4:
-        {
-          if (actions.size() < 4) { continue;
-}
-          apply_action_type_to_game(g, actions[3], s);
-        }
-        break;
+        g.tick(delta_t(0.0));
       }
-      g.tick(delta_t(0.0));
     }
   }
   m_user_inputs = std::vector<user_input>();
   check_selected_pieces_exist();
+}
+
+bool game_controller::apply_user_input_to_game(game& g, const user_input& input, const side s)
+{
+  // Need to update every input
+  const auto actions{get_piece_actions(*this, s)};
+  const side player{input.get_player()};
+  switch(input.get_user_input_type())
+  {
+    case user_input_type::press_down:
+      set_cursor_pos(get_below(get_cursor_pos(player)), player);
+      return true;
+    case user_input_type::press_left:
+      set_cursor_pos(get_left(get_cursor_pos(player)), player);
+      return true;
+    case user_input_type::press_right:
+      set_cursor_pos(get_right(get_cursor_pos(player)), player);
+      return true;
+    case user_input_type::press_up:
+      set_cursor_pos(get_above(get_cursor_pos(player)), player);
+      return true;
+    case user_input_type::mouse_move:
+    {
+      const auto coordinat{input.get_coordinat()};
+      assert(coordinat.has_value());
+      if (coordinat.has_value() && is_coordinat_on_board(coordinat.value()))
+      {
+        set_cursor_pos(coordinat.value(), player);
+        assert(get_cursor_pos(player) == coordinat.value());
+      }
+      return true;
+    }
+    case user_input_type::press_action_1:
+      if (!actions.empty() && actions[0] == piece_action_type::attack_en_passant)
+      {
+        assert(get_selected_pieces(*this, s)[0].get_type() == piece_type::pawn && "#156");
+      }
+      return apply_nth_action_to_game(g, actions, 0, s);
+    case user_input_type::lmb_down:
+      return apply_nth_action_to_game(g, actions, 0, s);
+    case user_input_type::rmb_down:
+    case user_input_type::press_action_2:
+      return apply_nth_action_to_game(g, actions, 1, s);
+    case user_input_type::press_action_3:
+      return apply_nth_action_to_game(g, actions, 2, s);
+    case user_input_type::press_action_4:
+      return apply_nth_action_to_game(g, actions, 3, s);
+  }
+  return true;
+}
+
+bool game_controller::apply_nth_action_to_game(
+  game& g,
+  const std::vector<piece_action_type>& actions,
+  const std::size_t i,
+  const side s
+)
+{
+  if (i >= actions.size())
+  {
+    return false;
+  }
+  apply_action_type_to_game(g, actions[i], s);
+  return true;
 }
 
 void game_controller::apply_action_type_to_game(game& g, const piece_action_type t, const side s)
@@ -444,7 +426,6 @@ void game_controller::apply_action_type_promote_to_game(
       break;
   }
 
-  assert(is_promotion);
   p.add_action(
     piece_action(
       player_color,
@@ -473,10 +454,10 @@ void game_controller::apply_action_type_select_to_game(
   assert(is_cursor_on_friendly_piece);
 
   // Unselect the old piece
-  if (m_selected_piece_id[player_side].has_value())
+  if (const auto& old_id{m_selected_piece_id[player_side]}; old_id.has_value())
   {
-    assert(has_piece_with_id(g, m_selected_piece_id[player_side].value()) && "#137");
-    auto& previously_selected_piece{get_piece_with_id(g, m_selected_piece_id[player_side].value())};
+    assert(has_piece_with_id(g, old_id.value()) && "#137");
+    auto& previously_selected_piece{get_piece_with_id(g, old_id.value())};
     assert(previously_selected_piece.get_color() == player_color);
     previously_selected_piece.add_action(
       piece_action(
@@ -501,10 +482,8 @@ void game_controller::apply_action_type_select_to_game(
     )
   );
 
-  assert(
-       !this->get_selected_piece_id(player_side).has_value()
-    ||  this->get_selected_piece_id(player_side).value() != newly_selected_piece.get_id()
-  );
+  [[maybe_unused]] const auto old_selected_id{this->get_selected_piece_id(player_side)};
+  assert(!old_selected_id.has_value() || old_selected_id.value() != newly_selected_piece.get_id());
 
   this->set_selected_piece_id(player_side, newly_selected_piece.get_id());
 }
@@ -534,18 +513,21 @@ void game_controller::apply_action_type_unselect_to_game(game& g, const side pla
       cursor
     )
   );
-  assert(this->get_selected_piece_id(player_side).value() == p.get_id());
+  [[maybe_unused]] const auto selected_id{this->get_selected_piece_id(player_side)};
+  assert(selected_id.has_value() && selected_id.value() == p.get_id());
   this->set_selected_piece_id(player_side, {} );
 }
 
 bool can_attack(
   const game_controller& c,
   const side player_side
-) noexcept
+)
 {
   const auto selected_pieces{get_selected_pieces(c, player_side)};
-  if (selected_pieces.empty()) { return false;
-}
+  if (selected_pieces.empty())
+  {
+    return false;
+  }
   assert(selected_pieces.size() == 1);
   const auto& selected_piece{selected_pieces[0]};
 
@@ -578,11 +560,13 @@ bool can_attack(
 bool can_attack_en_passant(
   const game_controller& c,
   const side player_side
-) noexcept
+)
 {
   const auto selected_pieces{get_selected_pieces(c, player_side)};
-  if (selected_pieces.empty()) { return false;
-}
+  if (selected_pieces.empty())
+  {
+    return false;
+  }
   assert(selected_pieces.size() == 1);
   const auto& selected_piece{selected_pieces[0]};
 
@@ -616,11 +600,13 @@ bool can_attack_en_passant(
 bool can_castle_kingside(
   const game_controller& c,
   const side player_side
-) noexcept
+)
 {
   const auto selected_pieces{get_selected_pieces(c, player_side)};
-  if (selected_pieces.empty()) { return false;
-}
+  if (selected_pieces.empty())
+  {
+    return false;
+  }
   assert(selected_pieces.size() == 1);
   const auto& selected_piece{selected_pieces[0]};
 
@@ -637,11 +623,13 @@ bool can_castle_kingside(
 bool can_castle_queenside(
   const game_controller& c,
   const side player_side
-) noexcept
+)
 {
   const auto selected_pieces{get_selected_pieces(c, player_side)};
-  if (selected_pieces.empty()) { return false;
-}
+  if (selected_pieces.empty())
+  {
+    return false;
+  }
   assert(selected_pieces.size() == 1);
   const auto& selected_piece{selected_pieces[0]};
 
@@ -658,11 +646,13 @@ bool can_castle_queenside(
 bool can_move(
   const game_controller& c,
   const side player_side
-) noexcept
+)
 {
   const auto selected_pieces{get_selected_pieces(c, player_side)};
-  if (selected_pieces.empty()) { return false;
-}
+  if (selected_pieces.empty())
+  {
+    return false;
+  }
   assert(selected_pieces.size() == 1);
   const auto& selected_piece{selected_pieces[0]};
   if (selected_piece.get_current_action_progress() != delta_t(0.0))
@@ -702,8 +692,10 @@ bool can_player_select_piece_at_cursor_pos(
   };
 
   // Cannot select a selected piece
-  if (is_piece_already_selected) { return false;
-}
+  if (is_piece_already_selected)
+  {
+    return false;
+  }
 
   const bool does_player_own_that_piece{piece.get_color() == cursor_color};
   return does_player_own_that_piece;
@@ -722,11 +714,13 @@ bool can_player_select_piece_at_cursor_pos(
 bool can_promote(
   const game_controller& c,
   const side player_side
-) noexcept
+)
 {
   const auto selected_pieces{get_selected_pieces(c, player_side)};
-  if (selected_pieces.empty()) { return false;
-}
+  if (selected_pieces.empty())
+  {
+    return false;
+  }
   assert(selected_pieces.size() == 1);
   const auto& selected_piece{selected_pieces[0]};
 
@@ -745,7 +739,7 @@ bool can_select(
 bool can_unselect(
   const game_controller& c,
   const side player_side
-) noexcept
+)
 {
   return is_cursor_on_selected_piece(c, player_side);
 }
@@ -754,9 +748,8 @@ void game_controller::check_selected_pieces_exist()
 {
   for (const side s: get_all_sides())
   {
-    if (!m_selected_piece_id[s].has_value()) { continue;
-}
-    assert(has_piece_with_id(m_game, m_selected_piece_id[s].value()) && "#137");
+    [[maybe_unused]] const auto& id{m_selected_piece_id[s]};
+    assert(!id.has_value() || (has_piece_with_id(m_game, id.value()) && "#137"));
   }
 }
 
@@ -765,9 +758,9 @@ std::vector<piece_id> collect_selected_piece_ids(const game_controller& c)
   std::vector<piece_id> v;
   for (const side s: get_all_sides())
   {
-    if (c.get_selected_piece_id(s).has_value())
+    if (const auto id{c.get_selected_piece_id(s)}; id.has_value())
     {
-      v.push_back(c.get_selected_piece_id(s).value());
+      v.push_back(id.value());
     }
   }
   return v;
@@ -780,13 +773,22 @@ user_inputs convert_move_to_user_inputs(
 )
 {
   // The moves '0-1', or '1-0' have no user inputs
-  if (!m.get_winner().empty()) { return user_inputs();
-}
+  if (!m.get_winner().empty())
+  {
+    return {};
+  }
 
   const auto player_side{c.get_lobby_options().get_side(m.get_color())};
 
-  assert(m.get_from().has_value());
-  const square from{m.get_from().value()};
+  const auto from_square{m.get_from()};
+  const auto to_square{m.get_to()};
+  assert(from_square.has_value());
+  assert(to_square.has_value());
+  if (!from_square.has_value() || !to_square.has_value())
+  {
+    return {};
+  }
+  const square from{from_square.value()};
 
   user_inputs inputs;
   // Move the cursor to piece's square
@@ -801,12 +803,11 @@ user_inputs convert_move_to_user_inputs(
   }
   // Move the cursor to target's square
   {
-    assert(m.get_to().has_value());
     const auto v{
       get_user_inputs_to_move_cursor_from_to(
         c,
         from,
-        m.get_to().value(),
+        to_square.value(),
         player_side,
         t
       )
@@ -823,7 +824,7 @@ user_inputs convert_move_to_user_inputs(
 
 int count_selected_units(const game_controller& c, const chess_color player_color)
 {
-  return c.get_selected_piece_id(c.get_lobby_options().get_side(player_color)).has_value();
+  return c.get_selected_piece_id(c.get_lobby_options().get_side(player_color)).has_value() ? 1 : 0;
 }
 
 int count_user_inputs(const game_controller& c) noexcept
@@ -872,7 +873,7 @@ const in_game_time& get_in_game_time(
 std::vector<piece_action_type> get_piece_actions(
   const game_controller& c,
   const side player_side
-) noexcept
+)
 {
   std::vector<piece_action_type> actions;
 
@@ -940,8 +941,10 @@ std::vector<square> get_possible_moves(
 )
 {
   const auto maybe_selected_piece_id{c.get_selected_piece_id(player_side)};
-  if (!maybe_selected_piece_id.has_value()) { return {};
-}
+  if (!maybe_selected_piece_id.has_value())
+  {
+    return {};
+  }
   const piece_id& selected_piece_id{maybe_selected_piece_id.value()};
   assert(has_piece_with_id(c.get_game(), selected_piece_id));
   const auto& focal_piece{get_piece_with_id(c.get_game(), selected_piece_id)};
@@ -962,11 +965,15 @@ std::vector<piece> get_selected_pieces(
 )
 {
   const auto maybe_selected_piece_id{c.get_selected_piece_id(player_side)};
-  if (!maybe_selected_piece_id.has_value()) { return {};
-}
+  if (!maybe_selected_piece_id.has_value())
+  {
+    return {};
+  }
   const piece_id& selected_piece_id{maybe_selected_piece_id.value()};
-  if (!has_piece_with_id(c.get_game(), selected_piece_id)) { return {};
-}
+  if (!has_piece_with_id(c.get_game(), selected_piece_id))
+  {
+    return {};
+  }
   return { get_piece_with_id(c.get_game(), selected_piece_id) };
 }
 
@@ -981,8 +988,45 @@ const user_inputs& get_user_inputs(const game_controller& c) noexcept
  return c.get_user_inputs();
 }
 
+namespace {
+
+/// The user inputs for a keyboard user to move the cursor from one square to another
+user_inputs get_keyboard_inputs_to_move_cursor_from_to(
+  const square& from,
+  const square& to,
+  const side player_side
+)
+{
+  constexpr int board_size{8};
+  const int n_right{(to.get_x() - from.get_x() + board_size) % board_size};
+  const int n_down{(to.get_y() - from.get_y() + board_size) % board_size};
+  std::vector<user_input> inputs;
+  for (int i{0}; i!=n_right; ++i)
+  {
+    inputs.push_back(create_press_right_action(player_side));
+  }
+  for (int i{0}; i!=n_down; ++i)
+  {
+    inputs.push_back(create_press_down_action(player_side));
+  }
+  return inputs;
+}
+
+/// The user inputs for a mouse user to move the cursor to a square:
+/// a mouse user 'just' moves its mouse at the correct position,
+/// regardless of the current cursors' position
+user_inputs get_mouse_inputs_to_move_cursor_to(
+  const square& to,
+  const side player_side
+)
+{
+  return user_inputs({ create_mouse_move_action(to_coordinat(to), player_side) });
+}
+
+} // namespace
+
 user_inputs get_user_inputs_to_move_cursor_from_to(
-  const game_controller& c,
+  [[maybe_unused]] const game_controller& c,
   const square& from,
   const square& to,
   const side player_side,
@@ -991,25 +1035,10 @@ user_inputs get_user_inputs_to_move_cursor_from_to(
 {
   if (t == physical_controller_type::mouse)
   {
-    // A mouse user 'just' moves its mouse at the correct position,
-    // regardless of the current cursors' position
-    return get_user_inputs_to_move_cursor_to(c, to, player_side, t);
+    return get_mouse_inputs_to_move_cursor_to(to, player_side);
   }
-  
-      assert(t == physical_controller_type::keyboard);
-    const int n_right{(to.get_x() - from.get_x() + 8) % 8};
-    const int n_down{(to.get_y() - from.get_y() + 8) % 8};
-    std::vector<user_input> inputs;
-    for (int i{0}; i!=n_right; ++i)
-    {
-      inputs.push_back(create_press_right_action(player_side));
-    }
-    for (int i{0}; i!=n_down; ++i)
-    {
-      inputs.push_back(create_press_down_action(player_side));
-    }
-    return inputs;
- 
+  assert(t == physical_controller_type::keyboard);
+  return get_keyboard_inputs_to_move_cursor_from_to(from, to, player_side);
 }
 
 user_inputs get_user_inputs_to_move_cursor_to(
@@ -1021,29 +1050,12 @@ user_inputs get_user_inputs_to_move_cursor_to(
 {
   if (t == physical_controller_type::mouse)
   {
-    // A mouse user 'just' moves its mouse at the correct position,
-    // regardless of the current cursors' position
-    return user_inputs(
-      {
-        create_mouse_move_action(
-          to_coordinat(to),
-          player_side
-        )
-      }
-    );
+    return get_mouse_inputs_to_move_cursor_to(to, player_side);
   }
-  
-      assert(t == physical_controller_type::keyboard);
-    // A keyboard user must move the cursor from its existing position
-    const square from{get_cursor_pos(c, player_side)};
-    return get_user_inputs_to_move_cursor_from_to(
-      c,
-      from,
-      to,
-      player_side,
-      t
-    );
- 
+  assert(t == physical_controller_type::keyboard);
+  // A keyboard user must move the cursor from its existing position
+  const square from{get_cursor_pos(c, player_side)};
+  return get_keyboard_inputs_to_move_cursor_from_to(from, to, player_side);
 }
 
 const std::optional<chess_color>& get_winner(const game_controller& c) noexcept
@@ -1075,10 +1087,12 @@ bool has_winner(const game_controller& c) noexcept
 bool is_cursor_on_selected_piece(
   const game_controller& c,
   const side player_side
-) noexcept
+)
 {
-  if (!has_selected_pieces(c, player_side)) { return false;
-}
+  if (!has_selected_pieces(c, player_side))
+  {
+    return false;
+  }
   const auto& cursor_coordinate{c.get_cursor_pos(player_side)};
   const square cursor_square(cursor_coordinate);
   const auto selected_pieces{get_selected_pieces(c, player_side)};
@@ -1120,8 +1134,10 @@ bool is_selected(const piece& p, const game_controller& c)
   const chess_color player_color{p.get_color()};
   const auto player_side{c.get_lobby_options().get_side(player_color)};
   const auto maybe_selected_piece_id{c.get_selected_piece_id(player_side)};
-  if (!maybe_selected_piece_id.has_value()) { return false;
-}
+  if (!maybe_selected_piece_id.has_value())
+  {
+    return false;
+  }
   const auto piece_id{p.get_id()};
   return maybe_selected_piece_id.value() == piece_id;
 }
@@ -1160,10 +1176,11 @@ void do_random_frame(game_controller& c, std::default_random_engine& rng_engine)
   c.add_user_input(user_input);
   c.apply_user_inputs_to_game();
   assert(c.get_user_inputs().get_user_inputs().empty());
-  c.tick(delta_t(0.1));
+  constexpr double frame_duration{0.1};
+  c.tick(delta_t(frame_duration));
 }
 
-std::vector<double> measure_frame_durations(const int n_frames, const int seed)
+std::vector<double> measure_frame_durations(const int n_frames, const unsigned int seed)
 {
   game_controller c;
   std::default_random_engine rng_engine(seed);
@@ -1179,15 +1196,17 @@ std::vector<double> measure_frame_durations(const int n_frames, const int seed)
   return durations;
 }
 
-game play_random_game(const int n_turns, const int seed)
+game play_random_game(const int n_turns, const unsigned int seed)
 {
   game_controller c;
   std::default_random_engine rng_engine(seed);
   for (int i=0; i!=n_turns; ++i)
   {
     do_random_frame(c, rng_engine);
-    if (c.get_game().get_winner().has_value()) { break;
-}
+    if (c.get_game().get_winner().has_value())
+    {
+      break;
+    }
   }
   return c.get_game();
 }
@@ -1216,6 +1235,7 @@ void game_controller::set_selected_piece_id(
   m_selected_piece_id[s] = selected_piece_id;
 }
 
+// Tests use literal values, assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_game_controller() //!OCLINT tests may be many
 {
 
@@ -2755,6 +2775,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(white_king_messages[2] == message_type::cannot);
   }
   #endif // NDEBUG // no tests in release
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 void game_controller::tick(const delta_t& dt)
@@ -2778,12 +2799,10 @@ void game_controller::update_selectedness_due_to_captures()
 {
   for (const side s: get_all_sides())
   {
-    if (!m_selected_piece_id[s].has_value()) { continue;
-}
     // A piece that died
-    if (!has_piece_with_id(m_game, m_selected_piece_id[s].value()))
+    if (auto& id{m_selected_piece_id[s]}; id.has_value() && !has_piece_with_id(m_game, id.value()))
     {
-      m_selected_piece_id[s] = {};
+      id = {};
     }
   }
   check_selected_pieces_exist();

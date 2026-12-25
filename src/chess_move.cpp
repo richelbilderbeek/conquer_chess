@@ -45,16 +45,26 @@ std::string normalize_move_str(std::string s)
 
 piece_type to_piece_type(const chess::PieceType pt) noexcept
 {
-  if (pt == chess::PieceType::BISHOP) { return piece_type::bishop;
-}
-  if (pt == chess::PieceType::KING) { return piece_type::king;
-}
-  if (pt == chess::PieceType::KNIGHT) { return piece_type::knight;
-}
-  if (pt == chess::PieceType::PAWN) { return piece_type::pawn;
-}
-  if (pt == chess::PieceType::QUEEN) { return piece_type::queen;
-}
+  if (pt == chess::PieceType::BISHOP)
+  {
+    return piece_type::bishop;
+  }
+  if (pt == chess::PieceType::KING)
+  {
+    return piece_type::king;
+  }
+  if (pt == chess::PieceType::KNIGHT)
+  {
+    return piece_type::knight;
+  }
+  if (pt == chess::PieceType::PAWN)
+  {
+    return piece_type::pawn;
+  }
+  if (pt == chess::PieceType::QUEEN)
+  {
+    return piece_type::queen;
+  }
   assert(pt == chess::PieceType::ROOK);
   return piece_type::rook;
 }
@@ -71,8 +81,10 @@ std::optional<chess::Move> find_legal_move(const fen_string& fen_str, const std:
   {
     const chess::Board board(fen_str.get());
     const chess::Move move{chess::uci::parseSan(board, san)};
-    if (move == chess::Move::NO_MOVE) { return {};
-}
+    if (move == chess::Move::NO_MOVE)
+    {
+      return {};
+    }
     return move;
   }
   catch (const std::exception&)
@@ -361,6 +373,7 @@ bool is_win(const chess_move& move) noexcept
   return move.get_winner().size() == 1;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_chess_move()
 {
 #ifndef NDEBUG
@@ -589,6 +602,7 @@ void test_chess_move()
     assert(!s.str().empty());
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 bool operator==(const chess_move& lhs, const chess_move& rhs) noexcept

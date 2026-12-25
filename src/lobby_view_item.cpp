@@ -45,6 +45,7 @@ lobby_view_item get_previous(const lobby_view_item& item)
   return *(--there);
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_lobby_view_item()
 {
   #ifndef NDEBUG
@@ -62,4 +63,5 @@ void test_lobby_view_item()
     }
   }
   #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

@@ -24,6 +24,7 @@
 
 #ifndef NDEBUG // no tests in release
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_1_2()
 {
   /// F1.2 The player with the light-coloured pieces (White) makes the first move,
@@ -51,6 +52,7 @@ void test_rule_1_2()
     // Can move now
     assert(!get_piece_actions(c, side::rhs).empty());
   }
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 /// Are two doubles about equal?
@@ -59,6 +61,7 @@ bool is_about_equal(const double a, const double b)
   return std::abs(a - b) < 0.0001;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_1_2_cc()
 {
   const chess_color white{chess_color::white};
@@ -160,8 +163,10 @@ void test_rule_1_2_cc()
       piece(black, piece_type::king, square("e8")),
       piece(black, piece_type::rook, square("a8"))
     };
-    if (is_protected) { pieces.emplace_back(white, piece_type::rook, square("b1"), race::spawn);
-}
+    if (is_protected)
+    {
+      pieces.emplace_back(white, piece_type::rook, square("b1"), race::spawn);
+    }
     game g(pieces);
     get_piece_at(g, "a1").add_action(
       piece_action(white, piece_type::rook, piece_action_type::attack, square("a1"), square("a8"))
@@ -171,8 +176,10 @@ void test_rule_1_2_cc()
     const double expected{0.25 * 0.9 * (is_protected ? 1.2 : 1.0)};
     assert(is_about_equal(damage, expected));
   }
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_1_4_1()
 {
   /// F1.4.1
@@ -276,8 +283,10 @@ void test_rule_1_4_1()
     assert(has_winner(c));
     assert(get_winner(c).value() == chess_color::white);
   }
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_1_5()
 {
   /// F1.5. If the position is such that neither player can possibly checkmate
@@ -298,8 +307,10 @@ void test_rule_1_5()
     assert(!has_winner(c));
     assert(!is_draw(c));
   }
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_2_1()
 {
   /// `F2.1` The chessboard is composed of an 8 x 8 grid of 64 equal squares
@@ -312,8 +323,10 @@ void test_rule_2_1()
   assert(get_all_ranks().size() == 8);
   assert(to_color(square("d1")) == chess_color::white);
   assert(to_color(square("e1")) == chess_color::black);
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_2_2()
 {
   /// `F2.2` At the beginning of the game White has 16 light-coloured pieces
@@ -330,8 +343,10 @@ void test_rule_2_2()
   }
   assert(colors[chess_color::white] == 16);
   assert(colors[chess_color::black] == 16);
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_2_3()
 {
   /// `F2.3`. The initial position of the pieces on the chessboard is as follows:
@@ -414,8 +429,10 @@ void test_rule_2_3()
   assert(get_piece_at(pieces, square("f8")).get_color() == chess_color::black);
   assert(get_piece_at(pieces, square("g8")).get_color() == chess_color::black);
   assert(get_piece_at(pieces, square("h8")).get_color() == chess_color::black);
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_3_1()
 {
   /// `F3.1` It is not permitted to move a piece to a square occupied
@@ -546,8 +563,10 @@ void test_rule_3_1()
   }
 
   //
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_3_2()
 {
   /// - `F3.2` The bishop may move to any square along a diagonal on which it stands.
@@ -561,8 +580,10 @@ void test_rule_3_2()
   assert(can_move_on_empty_board(chess_color::white, piece_type::bishop, square("e4"), square("f5")));
   assert(!can_move_on_empty_board(chess_color::white, piece_type::bishop, square("e4"), square("f6")));
 
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_3_3()
 {
   /// - `F3.3` The rook may move to any square along the file or the rank on which it stands.
@@ -576,8 +597,10 @@ void test_rule_3_3()
   assert(!can_move_on_empty_board(chess_color::white, piece_type::rook, square("e4"), square("f5")));
   assert(!can_move_on_empty_board(chess_color::white, piece_type::rook, square("e4"), square("f6")));
 
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_3_4()
 {
   /// `F3.4` The queen may move to any square along the file, the rank or a diagonal on which it stands.
@@ -610,8 +633,10 @@ void test_rule_3_4()
 
   assert(!can_move_on_empty_board(chess_color::white, piece_type::queen, square("e4"), square("f6")));
 
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_3_5()
 {
   /// `F3.5` When making these moves, the bishop, rook or queen may not move over
@@ -638,8 +663,10 @@ void test_rule_3_5()
   // Queen: not over the pawn on d2, but diagonally along e2 is fine
   assert(!can_do_move(g, get_piece_at(g, "d1"), square("d3"), white));
   assert(can_do_move(g, get_piece_at(g, "d1"), square("e2"), white));
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_3_6()
 {
   /// `F3.6` The knight may move to one of the squares nearest to that
@@ -653,9 +680,11 @@ void test_rule_3_6()
   assert(!can_move_on_empty_board(chess_color::white, piece_type::knight, square("e4"), square("f4")));
   assert(!can_move_on_empty_board(chess_color::white, piece_type::knight, square("e4"), square("f5")));
   assert(can_move_on_empty_board(chess_color::white, piece_type::knight, square("e4"), square("f6")));
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_3_7()
 {
   /// `F3.7` The pawn:
@@ -824,6 +853,7 @@ void test_rule_3_7()
     // It can move as a queen at once
     assert(can_do_move(c.get_game(), new_queen, square("a2"), chess_color::white));
   }
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 
@@ -837,6 +867,7 @@ void do_move_and_wait(game& g, const std::string& from, const std::string& to)
   tick_until_idle(g);
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_3_8()
 {
   const chess_color white{chess_color::white};
@@ -904,8 +935,10 @@ void test_rule_3_8()
     assert(!can_do_castle_kingside(g, get_piece_at(g, "e1"), white));
     assert(can_do_castle_queenside(g, get_piece_at(g, "e1"), white));
   }
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_3_9()
 {
   /// `F3.9` The king in check:
@@ -955,8 +988,10 @@ void test_rule_3_9()
     // Moving out of check is fine
     assert(!would_leave_king_under_attack(pieces, square("e1"), square("d1")));
   }
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_3_1_3()
 {
   /// `F3.1.3` A piece is considered to attack a square even if this piece
@@ -972,8 +1007,10 @@ void test_rule_3_1_3()
   assert(would_leave_king_under_attack(pieces, square("e2"), square("d3")));
   // Yet it attacks d3
   assert(is_square_attacked(pieces, square("d3"), chess_color::white));
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_3_8_cc()
 {
   const chess_color white{chess_color::white};
@@ -1037,8 +1074,10 @@ void test_rule_3_8_cc()
     assert(get_piece_at(g, "h1").get_type() == piece_type::rook);
     assert(!is_piece_at(g, square("g1")));
   }
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_3_10()
 {
   /// `F3.10.1` A move is legal when all the relevant requirements of
@@ -1056,8 +1095,10 @@ void test_rule_3_10()
   assert(can_do_move(g, knight, square("f3"), white));
   assert(!can_do_move(g, knight, square("e2"), white)); // Occupied by own piece
   assert(!can_do_move(g, knight, square("g3"), white));
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_real_time()
 {
   const chess_color white{chess_color::white};
@@ -1135,10 +1176,12 @@ void test_real_time()
     assert(is_piece_at(g, square("e4")));
     assert(!is_piece_at(g, square("e2")));
   }
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 #endif // NDEBUG
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rules()
 {
 #ifndef NDEBUG // no tests in release
@@ -1163,5 +1206,6 @@ void test_rules()
   test_rule_3_1_3();
   test_real_time();
 #endif // NDEBUG // no tests in release
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 

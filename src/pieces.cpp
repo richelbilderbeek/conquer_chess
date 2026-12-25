@@ -155,8 +155,10 @@ bool can_move(
   // Inclusive
   auto squares{get_intermediate_squares(selected_piece_square, destination_square)};
   assert(squares.size() >= 2); // includes start and end
-  if (squares.size() == 2) { return true;
-}
+  if (squares.size() == 2)
+  {
+    return true;
+  }
 
   // Only keep the middle
   squares.erase(squares.begin());
@@ -164,8 +166,10 @@ bool can_move(
   assert(!squares.empty());
   for (const auto s: squares)
   {
-    if (is_piece_at(pieces, s)) { return false;
-}
+    if (is_piece_at(pieces, s))
+    {
+      return false;
+    }
   }
   return true;
 }
@@ -407,8 +411,10 @@ std::vector<square> get_possible_bishop_moves(
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
-      if (!is_valid_square_xy(new_x, new_y)) { break;
-}
+      if (!is_valid_square_xy(new_x, new_y))
+      {
+        break;
+      }
       const square there(new_x, new_y);
       if (is_piece_at(pieces, there)
         && get_piece_at(pieces, there).get_color() == focal_piece.get_color()
@@ -486,8 +492,10 @@ std::vector<square> get_possible_knight_moves(
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
-      if (!is_valid_square_xy(new_x, new_y)) { break;
-}
+      if (!is_valid_square_xy(new_x, new_y))
+      {
+        break;
+      }
       const square there(new_x, new_y);
       if (is_piece_at(pieces, there)
         && get_piece_at(pieces, there).get_color() == focal_piece.get_color()
@@ -567,8 +575,10 @@ std::vector<square> get_possible_pawn_moves(
   for (const auto s: move_squares)
   {
     // Move until a piece
-    if (is_piece_at(pieces, s)) { break;
-}
+    if (is_piece_at(pieces, s))
+    {
+      break;
+    }
     valid_move_squares.push_back(s) ;
   }
 
@@ -604,8 +614,10 @@ std::vector<square> get_possible_queen_moves(
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
-      if (!is_valid_square_xy(new_x, new_y)) { break;
-}
+      if (!is_valid_square_xy(new_x, new_y))
+      {
+        break;
+      }
       const square there(new_x, new_y);
       if (is_piece_at(pieces, there)
         && get_piece_at(pieces, there).get_color() == focal_piece.get_color()
@@ -644,8 +656,10 @@ std::vector<square> get_possible_rook_moves(
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
-      if (!is_valid_square_xy(new_x, new_y)) { break;
-}
+      if (!is_valid_square_xy(new_x, new_y))
+      {
+        break;
+      }
       const square there(new_x, new_y);
       if (is_piece_at(pieces, there)
         && get_piece_at(pieces, there).get_color() == focal_piece.get_color()
@@ -1058,10 +1072,14 @@ int get_total_pieces_value(
   int sum{0};
   for (const auto& p: pieces)
   {
-    if (p.get_color() != c) { continue;
-}
-    if (p.get_type() == piece_type::king) { continue;
-}
+    if (p.get_color() != c)
+    {
+      continue;
+    }
+    if (p.get_type() == piece_type::king)
+    {
+      continue;
+    }
     sum += get_piece_value(p.get_type());
   }
   return sum;
@@ -1119,8 +1137,10 @@ bool would_leave_king_under_attack(
 {
   assert(is_piece_at(pieces, from));
   const chess_color player_color{get_piece_at(pieces, from).get_color()};
-  if (!has_king(pieces, player_color)) { return false;
-}
+  if (!has_king(pieces, player_color))
+  {
+    return false;
+  }
 
   // The square of the piece that would be captured, if any
   const square capture_square{captured_square.value_or(to)};
@@ -1215,8 +1235,10 @@ bool is_piece_looking_at_square(
   assert(squares.size() >= 2); // includes start and end
 
   // They are adjacent
-  if (squares.size() == 2) { return true;
-}
+  if (squares.size() == 2)
+  {
+    return true;
+  }
 
   // Only keep the middle
   squares.erase(squares.begin());
@@ -1224,8 +1246,10 @@ bool is_piece_looking_at_square(
   assert(!squares.empty());
   for (const auto s: squares)
   {
-    if (is_piece_at(pieces, s)) { return false;
-}
+    if (is_piece_at(pieces, s))
+    {
+      return false;
+    }
   }
   return true;
 }
@@ -1238,8 +1262,10 @@ bool is_square_attacked(
 {
   for (const auto& p: pieces)
   {
-    if (p.get_color() != attacker_color) { continue;
-}
+    if (p.get_color() != attacker_color)
+    {
+      continue;
+    }
 
     if (p.get_current_square() == s)
     {
@@ -1262,8 +1288,10 @@ bool is_square_protected(
 {
   for (const auto& p: pieces)
   {
-    if (p.get_color() != c) { continue;
-}
+    if (p.get_color() != c)
+    {
+      continue;
+    }
 
     if (p.get_current_square() == s)
     {
@@ -1279,6 +1307,7 @@ bool is_square_protected(
   return false;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_pieces()
 {
 #ifndef NDEBUG
@@ -1813,6 +1842,7 @@ void test_pieces()
     assert(s.empty());
   }
 #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::string to_board_str(
@@ -1822,8 +1852,10 @@ std::string to_board_str(
 {
   const auto strs{to_board_strs(pieces, options)};
   std::string s;
-  for (const auto& str: strs) { s += str + '\n';
-}
+  for (const auto& str: strs)
+  {
+    s += str + '\n';
+  }
   assert(!s.empty());
   s.pop_back();
   return s;

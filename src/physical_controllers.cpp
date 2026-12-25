@@ -94,6 +94,7 @@ void physical_controllers::set(const side player_side, const physical_controller
   m_physical_controllers[player_side] = controller;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_physical_controllers()
 {
 #ifndef NDEBUG
@@ -157,4 +158,5 @@ void test_physical_controllers()
     assert(pc.get_controller(side::lhs).get_type() == physical_controller_type::mouse);
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

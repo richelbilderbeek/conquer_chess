@@ -1,4 +1,5 @@
 #include "main_window.h"
+#include "sfml_helper.h"
 #include "cc_cli_options.h"
 #include "delta_t.h"
 #include "game_speed.h"
@@ -108,8 +109,10 @@ void main_window::exec()
   {
     // Process user input and play game until instructed to exit
     const bool must_quit{process_events()};
-    if (must_quit) { return;
-}
+    if (must_quit)
+    {
+      return;
+    }
 
     // Go to the next state
     tick();
@@ -125,8 +128,10 @@ bool main_window::process_events()
   while (std::optional<sf::Event> event = get_render_window().pollEvent())
   {
     const bool stop_program{process_event(*event)};
-    if (stop_program) { return true;
-}
+    if (stop_program)
+    {
+      return true;
+    }
   }
   return false; // Do not close the window :-)
 }
@@ -313,7 +318,7 @@ void main_window::show_debug_info()
   const int fps{
     static_cast<int>(std::round(m_sleep_scheduler.get_fps()))
   };
-  draw_rectangle(debug_rect, sf::Color(128, 128, 128, 128));
+  draw_rectangle(debug_rect, semi_transparent_grey);
   draw_text(
     std::to_string(fps) + std::string(" FPS, ")
     + to_str(m_program_state) + ", "
@@ -325,6 +330,7 @@ void main_window::show_debug_info()
   );
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_main_window()
 {
   #ifndef NDEBUG
@@ -335,6 +341,7 @@ void test_main_window()
   }
 
   #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 void main_window::tick()

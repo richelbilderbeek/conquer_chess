@@ -157,6 +157,7 @@ user_input get_user_input_to_select(
  
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_user_input()
 {
 #ifndef NDEBUG
@@ -190,8 +191,10 @@ void test_user_input()
     while (true)
     {
       const auto i{create_random_user_input(rng_engine)};
-      if (i.get_user_input_type() == user_input_type::mouse_move) { break;
-}
+      if (i.get_user_input_type() == user_input_type::mouse_move)
+      {
+        break;
+      }
     }
   }
   // create_useful_random_user_input
@@ -215,8 +218,10 @@ void test_user_input()
         && tally[user_input_type::press_down]
         && tally[user_input_type::press_left]
         && tally[user_input_type::press_action_1]
-      ) { break;
-}
+      )
+      {
+        break;
+      }
     }
     assert(i < 1000);
   }
@@ -244,6 +249,7 @@ void test_user_input()
     assert(!s.str().empty());
   }
 #endif // DEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 bool operator==(const user_input& lhs, const user_input& rhs) noexcept

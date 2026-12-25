@@ -34,6 +34,7 @@ int get_piece_value(const piece_type type)
   }
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_piece_type()
 {
 #ifndef NDEBUG
@@ -78,6 +79,7 @@ void test_piece_type()
     assert(!s.str().empty());
   }
 #endif // DEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 piece_type to_piece_type(const char c)

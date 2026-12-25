@@ -28,12 +28,15 @@ chess_color get_next(const chess_color c) noexcept
 
 chess_color get_other_color(const chess_color c) noexcept
 {
-  if (c == chess_color::white) { return chess_color::black;
-}
+  if (c == chess_color::white)
+  {
+    return chess_color::black;
+  }
   assert(c == chess_color::black);
   return chess_color::white;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_chess_color()
 {
 #ifndef NDEBUG
@@ -78,6 +81,7 @@ void test_chess_color()
     assert(!s.str().empty());
   }
 #endif // DEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::string to_human_str(const chess_color c) noexcept

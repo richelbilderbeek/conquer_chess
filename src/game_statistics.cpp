@@ -100,11 +100,15 @@ double get_f_active(
   int n_active{0};
   for (const auto& p: pieces)
   {
-    if (p.get_color() != c) { continue;
-}
+    if (p.get_color() != c)
+    {
+      continue;
+    }
     ++n_total;
-    if (!p.get_actions().empty()) { ++n_active;
-}
+    if (!p.get_actions().empty())
+    {
+      ++n_active;
+    }
   }
   assert(n_total > 0);
   return static_cast<double>(n_active) / static_cast<double>(n_total);
@@ -120,11 +124,15 @@ double get_f_protected(
   int n_protected{0};
   for (const auto& p: pieces)
   {
-    if (p.get_color() != c) { continue;
-}
+    if (p.get_color() != c)
+    {
+      continue;
+    }
     ++n_total;
-    if (is_square_protected(pieces, p.get_current_square(), c)) { ++n_protected;
-}
+    if (is_square_protected(pieces, p.get_current_square(), c))
+    {
+      ++n_protected;
+    }
   }
   assert(n_total > 0);
   return static_cast<double>(n_protected) / static_cast<double>(n_total);
@@ -142,6 +150,7 @@ double get_f_value(
 }
 
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_game_statistics()
 {
 #ifndef NDEBUG
@@ -187,4 +196,5 @@ void test_game_statistics()
     assert(get_f_value(pieces, chess_color::white) == 1.0);
   }
 #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

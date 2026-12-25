@@ -315,8 +315,10 @@ void draw_king_portrait(lobby_view& v, const side player_side)
     int index{
       (1 + static_cast<int>(player_color) + (1 + static_cast<int>(player_race)))
     };
-    if (index > 5) { index-=5;
-}
+    if (index > 5)
+    {
+      index-=5;
+    }
     draw_texture(
       game_resources::get().get_themba_textures().get_texture(index),
       v.get_layout().get_king_portrait(player_side)
@@ -340,7 +342,7 @@ void draw_layout_panels(lobby_view& v)
   {
     sf::RectangleShape rectangle;
     set_rect(rectangle, screen_rect);
-    rectangle.setFillColor(sf::Color(32, 32, 32));
+    rectangle.setFillColor(dark_grey);
     get_render_window().draw(rectangle);
   }
 }

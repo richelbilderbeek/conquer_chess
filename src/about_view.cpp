@@ -147,7 +147,7 @@ void draw_layout_panels(about_view& v)
   {
     sf::RectangleShape rectangle;
     set_rect(rectangle, screen_rect);
-    rectangle.setFillColor(sf::Color(32, 32, 32));
+    rectangle.setFillColor(dark_grey);
     get_render_window().draw(rectangle);
   }
 }

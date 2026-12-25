@@ -52,6 +52,7 @@ std::vector<std::string> split_pgn_str(const pgn_game_string& pgn_str)
   return move_strings;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_pgn_game_string()
 {
   #ifndef NDEBUG
@@ -93,6 +94,7 @@ void test_pgn_game_string()
 
   }
   #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 bool operator==(const pgn_game_string& lhs, const pgn_game_string& rhs) noexcept

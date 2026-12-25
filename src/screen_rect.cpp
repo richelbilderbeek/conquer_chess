@@ -269,6 +269,7 @@ bool is_in(const screen_rect& inner_rect, const screen_rect& outer_rect) noexcep
   ;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_screen_rect()
 {
 #ifndef NDEBUG
@@ -602,6 +603,7 @@ void test_screen_rect()
     assert(!s.str().empty());
   }
 #endif // DEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::string to_wkt(const screen_rect& r) noexcept

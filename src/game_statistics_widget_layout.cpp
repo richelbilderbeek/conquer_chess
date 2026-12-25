@@ -99,6 +99,7 @@ int get_width(const game_statistics_widget_layout& layout) noexcept
   return get_width(layout.get_background());
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_game_info_layout()
 {
 #ifndef NDEBUG
@@ -137,4 +138,5 @@ void test_game_info_layout()
   }
 #endif
 
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

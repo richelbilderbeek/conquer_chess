@@ -53,8 +53,10 @@ screen_rect square_layout::get_health_bar_value(const double f, const race r) co
   assert(f >= 0.0);
   assert(f <= 1.0);
   auto health_bar{create_rect_inside(get_health_bar_outline())};
-  if (r == race::rooxx) { health_bar = get_upper_half(health_bar);
-}
+  if (r == race::rooxx)
+  {
+    health_bar = get_upper_half(health_bar);
+  }
   return create_partial_rect_from_lhs(health_bar, f);
 }
 
@@ -67,6 +69,7 @@ screen_rect square_layout::get_shield_bar_value(const double f) const
   return create_partial_rect_from_lhs(shield_bar, f);
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_piece_layout()
 {
 #ifndef NDEBUG
@@ -112,4 +115,5 @@ void test_piece_layout()
   }
 #endif
 
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

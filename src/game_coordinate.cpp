@@ -120,6 +120,7 @@ bool is_forward(
   ;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_game_coordinate()
 {
   #ifndef NDEBUG
@@ -286,6 +287,7 @@ void test_game_coordinate()
     assert(expected == created);
   }
   #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::string to_notation(const game_coordinate& g)
@@ -305,10 +307,14 @@ std::string to_str(const game_coordinate& c) noexcept
 {
   std::string x{std::to_string(c.get_x() + 0.05)};
   std::string y{std::to_string(c.get_y() + 0.05)};
-  if (x.size() > 3) { x.resize(3);
-}
-  if (y.size() > 3) { y.resize(3);
-}
+  if (x.size() > 3)
+  {
+    x.resize(3);
+  }
+  if (y.size() > 3)
+  {
+    y.resize(3);
+  }
   return
       "("
     + x

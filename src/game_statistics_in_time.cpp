@@ -51,12 +51,15 @@ game_statistics_in_time play_random_game_to_get_statistics_in_time(const int n_t
     c.apply_user_inputs_to_game();
     c.tick(delta_t(0.1));
     s.add(c);
-    if (get_winner(c).has_value()) { break;
-}
+    if (get_winner(c).has_value())
+    {
+      break;
+    }
   }
   return s;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_game_statistics_in_time()
 {
   #ifndef NDEBUG
@@ -80,5 +83,6 @@ void test_game_statistics_in_time()
   }
   #endif
 
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 

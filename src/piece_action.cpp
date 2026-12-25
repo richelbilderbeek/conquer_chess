@@ -80,8 +80,10 @@ bool is_double_move(const piece_action& a) noexcept
 
 bool is_atomic(const piece_action& a) noexcept
 {
-  if (a.get_from() == a.get_to()) { return true;
-}
+  if (a.get_from() == a.get_to())
+  {
+    return true;
+  }
   const int dx{std::abs(a.get_to().get_x() - a.get_from().get_x())};
   const int dy{std::abs(a.get_to().get_y() - a.get_from().get_y())};
   if (dx == 0 && dy == 1) { return true; // Vertical
@@ -97,6 +99,7 @@ bool is_atomic(const piece_action& a) noexcept
   return false;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_piece_action()
 {
 #ifndef NDEBUG
@@ -344,6 +347,7 @@ void test_piece_action()
     }
   }
 #endif // DEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::vector<piece_action> to_atomic(const piece_action& a)
@@ -352,8 +356,10 @@ std::vector<piece_action> to_atomic(const piece_action& a)
     || a.get_action_type() == piece_action_type::attack
   );
   std::vector<piece_action> atomic_actions;
-  if (a.get_from() == a.get_to()) { return atomic_actions;
-}
+  if (a.get_from() == a.get_to())
+  {
+    return atomic_actions;
+  }
 
   const std::vector<square> squares{
     get_intermediate_squares(
@@ -459,8 +465,10 @@ std::string to_str(const std::vector<piece_action>& actions) noexcept
     s << action << '\n';
   }
   std::string t{s.str()};
-  if (t.empty()) { return t;
-}
+  if (t.empty())
+  {
+    return t;
+  }
   t.pop_back();
   return t;
 }

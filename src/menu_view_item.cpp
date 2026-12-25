@@ -110,6 +110,7 @@ bool is_in_options_submenu(const menu_view_item i) noexcept
   ;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_menu_view_item()
 {
   #ifndef NDEBUG
@@ -182,4 +183,5 @@ void test_menu_view_item()
     assert(!is_in_options_submenu(menu_view_item::quit));
   }
   #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

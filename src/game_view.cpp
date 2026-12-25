@@ -340,7 +340,7 @@ void draw_controls(
   // Blur the entire background here
   draw_rectangle(
     layout.get_background(),
-    sf::Color(128, 128, 128, 128)
+    semi_transparent_grey
   );
 
 
@@ -377,8 +377,10 @@ void draw_controls(
     // Black can do nothing for one chess move
     if (view.get_game_controller().get_lobby_options().get_color(player_side) == chess_color::black
       && view.get_game().get_in_game_time() < in_game_time(1.0)
-    ) { continue;
-}
+    )
+    {
+      continue;
+    }
 
     const int i{n.get_number() - 1};
     assert(i >= 0);
@@ -532,8 +534,10 @@ void draw_possible_moves(game_view& view)
   const auto actions{collect_all_piece_actions(g)};
   for (const auto& action: actions)
   {
-    if (!is_selected(get_piece_at(g, action.get_from()), c)) { continue;
-}
+    if (!is_selected(get_piece_at(g, action.get_from()), c))
+    {
+      continue;
+    }
     sf::RectangleShape rectangle;
     set_rect(
       rectangle,
@@ -569,13 +573,17 @@ void draw_cursor(
   const int x{
     static_cast<int>(std::trunc(get_cursor_pos(c, player).get_x()))
   };
-  if (x < 0 || x >= 8) { return;
-}
+  if (x < 0 || x >= 8)
+  {
+    return;
+  }
   const int y{
     static_cast<int>(std::trunc(get_cursor_pos(c, player).get_y()))
   };
-  if (y < 0 || y >= 8) { return;
-}
+  if (y < 0 || y >= 8)
+  {
+    return;
+  }
 
   assert(x >= 0 && x < 8 && y >= 0 && y < 8);
   sf::RectangleShape s;
@@ -636,8 +644,10 @@ void draw_unit_info(game_view& view, const side player_side)
   const auto player_color{view.get_game_controller().get_lobby_options().get_color(player_side)};
 
   const auto selected_pieces{get_selected_pieces(c, player_color)};
-  if (selected_pieces.empty()) { return;
-}
+  if (selected_pieces.empty())
+  {
+    return;
+  }
   assert(selected_pieces.size() == 1);
   const auto& piece{selected_pieces[0]};
 
@@ -663,7 +673,7 @@ void draw_unit_info(game_view& view, const side player_side)
       screen_coordinate(r.get_br())
     )
   };
-  draw_rectangle(text_rect, sf::Color(128, 128, 128, 128));
+  draw_rectangle(text_rect, semi_transparent_grey);
   draw_text(s.str(), text_rect, 20);
 }
 
@@ -708,10 +718,12 @@ void game_view::stop_impl()
   set_is_active(false);
 }
 
+// Tests use literal values, assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_game_view() //!OCLINT tests may be many
 {
   #ifndef NDEBUG // no tests in release
   #endif //NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 bool would_be_valid(

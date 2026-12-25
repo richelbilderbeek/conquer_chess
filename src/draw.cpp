@@ -25,10 +25,42 @@
 #include "render_window.h"
 #include "sfml_helper.h"
 
+#include <SFML/Graphics/Rect.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Graphics/Texture.hpp>
 
 #include <cassert>
 #include <sstream>
+
+
+namespace {
+
+/// The font size of big texts
+constexpr int big_font_size{48};
+
+/// The font size of normal texts
+constexpr int normal_font_size{32};
+
+/// The font size of the white text drawn on top of a normal black text,
+/// so that the text has a black edge
+constexpr int normal_fancy_font_size{30};
+
+/// The font size of huge texts
+constexpr int huge_font_size{512};
+
+/// The font size of the white text drawn on top of a huge black text
+constexpr int huge_fancy_font_size{500};
+
+/// The middle half of a texture, from a quarter to three quarters of its height,
+/// used to zoom in
+sf::IntRect get_middle_half(const sf::Texture& t)
+{
+  const int width{static_cast<int>(t.getSize().x)};
+  const int height{static_cast<int>(t.getSize().y)};
+  return {sf::Vector2i(0, height / 4), sf::Vector2i(width, height / 2)};
+}
+
+} // namespace
 
 void draw_about_button(const screen_rect& sr)
 {
@@ -47,7 +79,7 @@ void draw_about_button(const screen_rect& sr)
   draw_input_prompt_symbol_on_background(
     sf::Keyboard::Key::A,
     key_rect,
-    sf::Color(128, 128, 128, 128)
+    semi_transparent_grey
   );
   const screen_rect discord_rect{
     screen_coordinate(
@@ -66,7 +98,7 @@ void draw_about_button(const screen_rect& sr)
 
 void draw_big_text(const sf::String& s, const screen_rect& sr)
 {
-  draw_text(s, sr, 48);
+  draw_text(s, sr, big_font_size);
 }
 
 void draw_chessboard_strip_texture(const chess_color c, const screen_rect& sr)
@@ -88,12 +120,7 @@ void draw_controls_label(const screen_rect& sr)
     )
   );
   // Zoom in
-  rectangle.setTextureRect(
-    sf::IntRect(
-      sf::Vector2i(0, rectangle.getTexture()->getSize().y / 4),
-      sf::Vector2i(rectangle.getTexture()->getSize().x, rectangle.getTexture()->getSize().y / 2)
-    )
-  );
+  rectangle.setTextureRect(get_middle_half(*rectangle.getTexture()));
   get_render_window().draw(rectangle);
 
   draw_normal_fancy_text("Controls", sr);
@@ -124,12 +151,7 @@ void draw_fancy_physical_controller_type(const physical_controller_type& t, cons
     &game_resources::get().get_physical_controller_textures().get_fancy(t)
   );
   // Zoom in
-  rectangle.setTextureRect(
-   sf::IntRect(
-     sf::Vector2i(0, rectangle.getTexture()->getSize().y / 4),
-     sf::Vector2i(rectangle.getTexture()->getSize().x, rectangle.getTexture()->getSize().y / 2)
-   )
-  );
+  rectangle.setTextureRect(get_middle_half(*rectangle.getTexture()));
   get_render_window().draw(rectangle);
 }
 
@@ -155,12 +177,7 @@ void draw_game_speed_icon(const screen_rect& sr)
       )
     );
   // Zoom in
-  rectangle.setTextureRect(
-    sf::IntRect(
-      sf::Vector2i(0, rectangle.getTexture()->getSize().y / 4),
-      sf::Vector2i(rectangle.getTexture()->getSize().x, rectangle.getTexture()->getSize().y / 2)
-      )
-    );
+  rectangle.setTextureRect(get_middle_half(*rectangle.getTexture()));
   get_render_window().draw(rectangle);
 
   draw_normal_fancy_text("Game speed", sr);
@@ -175,11 +192,11 @@ void draw_game_speed_icon(const screen_rect& sr)
   };
   if (is_shift_pressed())
   {
-    draw_input_prompt_inverted_symbol_on_background(k, r, sf::Color(128, 128, 128, 128));
+    draw_input_prompt_inverted_symbol_on_background(k, r, semi_transparent_grey);
   }
   else
   {
-    draw_input_prompt_symbol_on_background(k, r, sf::Color(128, 128, 128, 128));
+    draw_input_prompt_symbol_on_background(k, r, semi_transparent_grey);
   }
 }
 
@@ -193,12 +210,7 @@ void draw_when_to_make_a_move_icon(const screen_rect& sr)
       )
     );
   // Zoom in
-  rectangle.setTextureRect(
-    sf::IntRect(
-      sf::Vector2i(0, rectangle.getTexture()->getSize().y / 4),
-      sf::Vector2i(rectangle.getTexture()->getSize().x, rectangle.getTexture()->getSize().y / 2)
-      )
-    );
+  rectangle.setTextureRect(get_middle_half(*rectangle.getTexture()));
   get_render_window().draw(rectangle);
 
   draw_normal_fancy_text("When to make a move", sr);
@@ -213,11 +225,11 @@ void draw_when_to_make_a_move_icon(const screen_rect& sr)
   };
   if (is_shift_pressed())
   {
-    draw_input_prompt_inverted_symbol_on_background(k, r, sf::Color(128, 128, 128, 128));
+    draw_input_prompt_inverted_symbol_on_background(k, r, semi_transparent_grey);
   }
   else
   {
-    draw_input_prompt_symbol_on_background(k, r, sf::Color(128, 128, 128, 128));
+    draw_input_prompt_symbol_on_background(k, r, semi_transparent_grey);
   }
 }
 
@@ -242,8 +254,8 @@ void draw_when_to_make_a_move_value(
 
 void draw_huge_fancy_text(const sf::String& s, const screen_rect& sr)
 {
-  draw_text(s, sr, 512, sf::Color::Black);
-  draw_text(s, sr, 500, sf::Color::White);
+  draw_text(s, sr, huge_font_size, sf::Color::Black);
+  draw_text(s, sr, huge_fancy_font_size, sf::Color::White);
 }
 
 void draw_input_prompt_inverted_symbol(
@@ -309,12 +321,7 @@ void draw_music_volume_label(const screen_rect& sr)
     );
   set_rect(rectangle, sr);
   // Zoom in
-  rectangle.setTextureRect(
-    sf::IntRect(
-      sf::Vector2i(0, rectangle.getTexture()->getSize().y / 4),
-      sf::Vector2i(rectangle.getTexture()->getSize().x, rectangle.getTexture()->getSize().y / 2)
-      )
-    );
+  rectangle.setTextureRect(get_middle_half(*rectangle.getTexture()));
   get_render_window().draw(rectangle);
 
   draw_normal_fancy_text("Music volume", sr);
@@ -329,11 +336,11 @@ void draw_music_volume_label(const screen_rect& sr)
   };
   if (is_shift_pressed())
   {
-    draw_input_prompt_inverted_symbol_on_background(k, r, sf::Color(128, 128, 128, 128));
+    draw_input_prompt_inverted_symbol_on_background(k, r, semi_transparent_grey);
   }
   else
   {
-    draw_input_prompt_symbol_on_background(k, r, sf::Color(128, 128, 128, 128));
+    draw_input_prompt_symbol_on_background(k, r, semi_transparent_grey);
   }
 }
 
@@ -392,18 +399,18 @@ void draw_navigation_controls(
 
 void draw_normal_text(const sf::String& s, const screen_rect& sr)
 {
-  draw_text(s, sr, 32);
+  draw_text(s, sr, normal_font_size);
 }
 
 void draw_normal_fancy_text(const sf::String& s, const screen_rect& sr)
 {
-  draw_text(s, sr, 32, sf::Color::Black);
-  draw_text(s, sr, 30, sf::Color::White);
+  draw_text(s, sr, normal_font_size, sf::Color::Black);
+  draw_text(s, sr, normal_fancy_font_size, sf::Color::White);
 }
 
 void draw_normal_texts(const std::vector<sf::String>& s, const screen_rect& r)
 {
-  draw_texts(s, r, 32);
+  draw_texts(s, r, normal_font_size);
 }
 
 void draw_options_button(const screen_rect& sr)
@@ -423,7 +430,7 @@ void draw_options_button(const screen_rect& sr)
   draw_input_prompt_symbol_on_background(
     sf::Keyboard::Key::O,
     key_rect,
-    sf::Color(128, 128, 128, 128)
+    semi_transparent_grey
   );
 }
 
@@ -444,7 +451,7 @@ void draw_options_controls_button(const screen_rect& sr)
   draw_input_prompt_symbol_on_background(
     sf::Keyboard::Key::C,
     key_rect,
-    sf::Color(128, 128, 128, 128)
+    semi_transparent_grey
   );
 }
 
@@ -465,7 +472,7 @@ void draw_options_laws_button(const screen_rect& sr)
   draw_input_prompt_symbol_on_background(
     sf::Keyboard::Key::L,
     key_rect,
-    sf::Color(128, 128, 128, 128)
+    semi_transparent_grey
   );
 }
 
@@ -486,7 +493,7 @@ void draw_options_video_and_audio_button(const screen_rect& sr)
   draw_input_prompt_symbol_on_background(
     sf::Keyboard::Key::V,
     key_rect,
-    sf::Color(128, 128, 128, 128)
+    semi_transparent_grey
   );
 }
 
@@ -500,7 +507,7 @@ void draw_outline(
   set_rect(rectangle, sr);
   rectangle.setFillColor(sf::Color::Transparent);
   rectangle.setOutlineColor(outline_color);
-  rectangle.setOutlineThickness(outline_thickness);
+  rectangle.setOutlineThickness(static_cast<float>(outline_thickness));
   get_render_window().draw(rectangle);
 }
 
@@ -536,12 +543,12 @@ void draw_quit_button(const screen_rect& sr)
   draw_input_prompt_symbol_on_background(
     sf::Keyboard::Key::Q,
     key_rect_1,
-    sf::Color(128, 128, 128, 128)
+    semi_transparent_grey
   );
   draw_input_prompt_symbol_on_background(
     sf::Keyboard::Key::Escape,
     key_rect_2,
-    sf::Color(128, 128, 128, 128)
+    semi_transparent_grey
   );
 
 }
@@ -563,12 +570,7 @@ void draw_sound_effects_volume_label(const screen_rect& sr)
     )
   );
   // Zoom in
-  rectangle.setTextureRect(
-    sf::IntRect(
-      sf::Vector2i(0, rectangle.getTexture()->getSize().y / 4),
-      sf::Vector2i(rectangle.getTexture()->getSize().x, rectangle.getTexture()->getSize().y / 2)
-    )
-  );
+  rectangle.setTextureRect(get_middle_half(*rectangle.getTexture()));
   set_rect(rectangle, sr);
   get_render_window().draw(rectangle);
 
@@ -584,11 +586,11 @@ void draw_sound_effects_volume_label(const screen_rect& sr)
   };
   if (is_shift_pressed())
   {
-    draw_input_prompt_inverted_symbol_on_background(k, r, sf::Color(128, 128, 128, 128));
+    draw_input_prompt_inverted_symbol_on_background(k, r, semi_transparent_grey);
   }
   else
   {
-    draw_input_prompt_symbol_on_background(k, r, sf::Color(128, 128, 128, 128));
+    draw_input_prompt_symbol_on_background(k, r, semi_transparent_grey);
   }
 }
 
@@ -621,7 +623,7 @@ void draw_start_button(const screen_rect& sr)
   draw_input_prompt_symbol_on_background(
     sf::Keyboard::Key::S,
     key_rect,
-    sf::Color(128, 128, 128, 128)
+    semi_transparent_grey
   );
 }
 
@@ -635,12 +637,7 @@ void draw_starting_position_label(const screen_rect& sr)
   );
   set_rect(rectangle, sr);
   // Zoom in
-  rectangle.setTextureRect(
-    sf::IntRect(
-      sf::Vector2i(0, rectangle.getTexture()->getSize().y / 4),
-      sf::Vector2i(rectangle.getTexture()->getSize().x, rectangle.getTexture()->getSize().y / 2)
-    )
-  );
+  rectangle.setTextureRect(get_middle_half(*rectangle.getTexture()));
   get_render_window().draw(rectangle);
 
   draw_normal_fancy_text("Starting position", sr);
@@ -655,11 +652,11 @@ void draw_starting_position_label(const screen_rect& sr)
   };
   if (is_shift_pressed())
   {
-    draw_input_prompt_inverted_symbol_on_background(k, r, sf::Color(128, 128, 128, 128));
+    draw_input_prompt_inverted_symbol_on_background(k, r, semi_transparent_grey);
   }
   else
   {
-    draw_input_prompt_symbol_on_background(k, r, sf::Color(128, 128, 128, 128));
+    draw_input_prompt_symbol_on_background(k, r, semi_transparent_grey);
   }
 }
 
@@ -699,7 +696,7 @@ void draw_texts(
   const sf::Color fill_color
   )
 {
-  const int n_lines = s.size();
+  const int n_lines{static_cast<int>(s.size())};
   const double row_height{
     static_cast<double>(get_height(r))
     / static_cast<double>(s.size())
@@ -709,8 +706,8 @@ void draw_texts(
   {
     const int x1{r.get_tl().get_x()};
     const int x2{r.get_br().get_x()};
-    const int y1 = r.get_tl().get_y() + (row_height * i);
-    const int y2 = r.get_tl().get_y() + (row_height * (i + 1));
+    const int y1{r.get_tl().get_y() + static_cast<int>(row_height * i)};
+    const int y2{r.get_tl().get_y() + static_cast<int>(row_height * (i + 1))};
     const screen_rect row_rect(
       screen_coordinate(x1, y1),
       screen_coordinate(x2, y2)

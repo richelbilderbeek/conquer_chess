@@ -11,6 +11,7 @@
 #endif
 
 /// Test scenarios expressed in chess notation
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_game_scenarios()
 {
 #ifndef NDEBUG // no tests in release
@@ -39,4 +40,5 @@ void test_game_scenarios()
     assert(g.get_winner().value() == chess_color::white);
   }
 #endif // NDEBUG // no tests in release
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

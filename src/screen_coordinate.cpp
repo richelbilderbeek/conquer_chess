@@ -31,6 +31,7 @@ double calc_distance(const screen_coordinate& a, const screen_coordinate& b) noe
   return calc_distance(delta.get_x(), delta.get_y());
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_screen_coordinate()
 {
   #ifndef NDEBUG
@@ -119,6 +120,7 @@ void test_screen_coordinate()
     assert(a != e);
   }
   #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::string to_str(const screen_coordinate& c) noexcept

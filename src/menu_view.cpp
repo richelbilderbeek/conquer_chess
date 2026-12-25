@@ -131,7 +131,7 @@ void draw_layout_panels(menu_view& v)
   {
     sf::RectangleShape rectangle;
     set_rect(rectangle, screen_rect);
-    rectangle.setFillColor(sf::Color(32, 32, 32));
+    rectangle.setFillColor(dark_grey);
     get_render_window().draw(rectangle);
   }
 
@@ -270,8 +270,10 @@ bool menu_view::process_event_impl(sf::Event& event)
     } else if (is_in(mouse_screen_pos, m_layout.get_options_laws())) { set_selected(menu_view_item::laws);
     } else if (is_in(mouse_screen_pos, m_layout.get_options_video_and_audio())) { set_selected(menu_view_item::video_and_audio);
     } else if (is_in(mouse_screen_pos, m_layout.get_about())) { set_selected(menu_view_item::about);
-    } else if (is_in(mouse_screen_pos, m_layout.get_quit())) { set_selected(menu_view_item::quit);
-}
+    } else if (is_in(mouse_screen_pos, m_layout.get_quit()))
+    {
+      set_selected(menu_view_item::quit);
+    }
   }
   else if (event.is<sf::Event::MouseButtonPressed>())
   {

@@ -64,8 +64,10 @@ void draw_panel(
   rectangle.setTexture(
     &get_strip_texture(color)
   );
-  if (!is_active) { rectangle.setFillColor(sf::Color(128, 128, 128, 128));
-}
+  if (!is_active)
+  {
+    rectangle.setFillColor(semi_transparent_grey);
+  }
   get_render_window().draw(rectangle);
 
   draw_normal_text(panel_text, panel_position);
@@ -326,7 +328,7 @@ void draw_layout_panels(controls_view& v)
   {
     sf::RectangleShape rectangle;
     set_rect(rectangle, screen_rect);
-    rectangle.setFillColor(sf::Color(32, 32, 32));
+    rectangle.setFillColor(dark_grey);
     get_render_window().draw(rectangle);
   }
 }

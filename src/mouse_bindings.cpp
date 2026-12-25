@@ -21,6 +21,7 @@ const sf::Mouse::Button& mouse_bindings::get_button_for_action(const action_numb
   return m_buttons.at(n);
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_mouse_bindings()
 {
 #ifndef NDEBUG
@@ -49,6 +50,7 @@ void test_mouse_bindings()
     assert(!s.str().empty());
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 bool operator==(const mouse_bindings& lhs, const mouse_bindings& rhs) noexcept

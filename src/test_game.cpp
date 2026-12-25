@@ -23,6 +23,7 @@
 #error 'game' must know nothing about 'game_controller'
 #endif
 
+// Tests use literal values, assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_game() //!OCLINT tests may be many
 {
 #ifndef NDEBUG // no tests in release
@@ -30,9 +31,11 @@ void test_game() //!OCLINT tests may be many
   test_game_functions();
   test_game_scenarios();
 #endif // no tests in release
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 /// Test the game class
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_game_class()
 {
 #ifndef NDEBUG // no tests in release
@@ -274,9 +277,11 @@ void test_game_class()
     }
   }
 #endif // NDEBUG // no tests in release
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 /// Test individual functions
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_game_functions()
 {
 #ifndef NDEBUG // no tests in release
@@ -771,5 +776,6 @@ void test_game_functions()
     assert(!s.str().empty());
   }
 #endif // NDEBUG // no tests in release
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 

@@ -141,6 +141,7 @@ std::vector<screen_rect> get_panels(const options_view_layout& layout)
   };
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_options_view_layout()
 {
   #ifndef NDEBUG
@@ -168,6 +169,7 @@ void test_options_view_layout()
     }
   }
   #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 #endif // OPTIONS_VIEW_IS_STILL_NEEDED

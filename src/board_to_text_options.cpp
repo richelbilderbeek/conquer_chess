@@ -12,6 +12,7 @@ board_to_text_options::board_to_text_options(
 
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_board_to_text_options()
 {
 #ifndef NDEBUG
@@ -21,4 +22,5 @@ void test_board_to_text_options()
     assert(!h.get_show_legend());
   }
 #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

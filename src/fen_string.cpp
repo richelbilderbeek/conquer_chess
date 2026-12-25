@@ -42,8 +42,10 @@ fen_string create_fen_string_with_starting_position(
 
 chess_color get_color(const fen_string& s)
 {
-  if (std::regex_search(s.get(), std::regex(" w "))) { return chess_color::white;
-}
+  if (std::regex_search(s.get(), std::regex(" w ")))
+  {
+    return chess_color::white;
+  }
   assert(std::regex_search(s.get(), std::regex(" b ")));
   return chess_color::black;
 }
@@ -96,6 +98,7 @@ fen_string get_fen_string_wikipedia_3() noexcept
   return fen_string("rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2");
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_fen_string()
 {
 #ifndef NDEBUG
@@ -129,6 +132,7 @@ void test_fen_string()
     assert(!get_fen_string_wikipedia_3().get().empty());
   }
 #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 bool operator==(const fen_string& lhs, const fen_string& rhs) noexcept

@@ -91,8 +91,10 @@ void start_en_passant_attack(
 {
   const auto actions{collect_all_piece_actions(g)};
 
-  if (count_selected_units(c, player_color) == 0) { return;
-}
+  if (count_selected_units(c, player_color) == 0)
+  {
+    return;
+  }
 
   for (auto& p: g.get_pieces())
   {
@@ -129,8 +131,10 @@ void start_attack(
 {
   const auto actions{collect_all_piece_actions(g)};
 
-  if (count_selected_units(c, player_color) == 0) { return;
-}
+  if (count_selected_units(c, player_color) == 0)
+  {
+    return;
+  }
 
   for (auto& p: g.get_pieces())
   {
@@ -165,8 +169,10 @@ void start_move_unit(
   const chess_color player_color
 )
 {
-  if (count_selected_units(c, player_color) == 0) { return;
-}
+  if (count_selected_units(c, player_color) == 0)
+  {
+    return;
+  }
 
   for (auto& p: g.get_pieces())
   {
@@ -194,6 +200,7 @@ void start_move_unit(
   }
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_user_inputs()
 {
 #ifndef NDEBUG
@@ -313,6 +320,7 @@ void test_user_inputs()
     assert(a != b);
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 bool operator==(const user_inputs& lhs, const user_inputs& rhs) noexcept
@@ -328,8 +336,10 @@ bool operator!=(const user_inputs& lhs, const user_inputs& rhs) noexcept
 std::ostream& operator<<(std::ostream& os, const user_inputs& actions) noexcept
 {
   const int n = actions.get_user_inputs().size();
-  if (n == 0) { return os;
-}
+  if (n == 0)
+  {
+    return os;
+  }
   std::stringstream s;
   for (int i{0}; i!=n; ++i)
   {

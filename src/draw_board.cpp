@@ -187,8 +187,10 @@ void draw_unit_paths(
 {
   for (const auto& piece: pieces)
   {
-    if (is_idle(piece)) { continue;
-}
+    if (is_idle(piece))
+    {
+      continue;
+    }
 
     const auto square_piece{
       layout.get_square(

@@ -1,4 +1,5 @@
 #include "game_statistics_widget.h"
+#include "sfml_helper.h"
 #include "game_statistic_type.h"
 #include "in_game_time.h"
 #include "screen_rect.h"
@@ -22,7 +23,7 @@ void draw_game_statistics_widget(
 )
 {
   // Background
-  draw_rectangle(layout.get_background(), sf::Color(128, 128, 128, 128));
+  draw_rectangle(layout.get_background(), semi_transparent_grey);
 
   // Draw all symbols
   for (const auto s: get_all_game_statistic_types())
@@ -39,7 +40,7 @@ void draw_game_statistics_widget(
     const auto& r{layout.get_relative(game_statistic_type::time)};
     draw_rectangle(
       r,
-      sf::Color(128, 128, 128, 128)
+      semi_transparent_grey
     );
     const std::string s{to_human_str(get_in_game_time(c))};
     const auto text_rect{create_centered_rect(get_center(r), 80, 48)};
@@ -52,8 +53,10 @@ void draw_game_statistics_widget(
   for (const game_statistic_type statistic: get_all_game_statistic_types())
   {
     // Time is displayed differently
-    if (statistic == game_statistic_type::time) { continue;
-}
+    if (statistic == game_statistic_type::time)
+    {
+      continue;
+    }
 
     // Relative, the two bars against each other
     {
@@ -97,8 +100,10 @@ void draw_game_statistics_widget(
       if (statistic == game_statistic_type::value)
       {
         // Piece value can go beyond 1.0 if a pawn promotes to a queen
-        if (f >= 1.0) { f = 1.0;
-}
+        if (f >= 1.0)
+        {
+          f = 1.0;
+        }
       }
       assert(f <= 1.0);
       const auto& r_border{layout.get_absolute(statistic, s)};

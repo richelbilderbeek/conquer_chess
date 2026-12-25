@@ -99,6 +99,7 @@ std::string get_options_menu_image_filename(const std::string& item_name)
   return item_name + ".jpg";
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_helper()
 {
 #ifndef NDEBUG
@@ -218,6 +219,7 @@ void test_helper()
     assert(to_comma_seperated_str(v4) == "A,B,C");
   }
 #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 template<class T>
@@ -229,8 +231,10 @@ std::string to_comma_seperated_str_impl(const std::vector<T>& v)
     s << t << ',';
   }
   std::string t{s.str()};
-  if (!t.empty()) { t.pop_back();
-}
+  if (!t.empty())
+  {
+    t.pop_back();
+  }
   return t;
 }
 

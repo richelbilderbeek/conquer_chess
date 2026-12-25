@@ -275,6 +275,7 @@ user_inputs physical_controller::process_mouse_moved(
 }
 
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_controller()
 {
 #ifndef NDEBUG
@@ -515,12 +516,15 @@ void test_controller()
     assert(!s.str().empty());
   }
 #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 bool operator==(const physical_controller& lhs, const physical_controller& rhs) noexcept
 {
-  if (lhs.get_type() != rhs.get_type()) { return false;
-}
+  if (lhs.get_type() != rhs.get_type())
+  {
+    return false;
+  }
 
   if (lhs.get_type() == physical_controller_type::keyboard)
   {

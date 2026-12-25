@@ -69,6 +69,7 @@ std::string get_default_diagnostics_filename()  noexcept
   return "conquer_chess_error.txt";
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_diagnostics_file()
 {
 #ifndef NDEBUG
@@ -85,4 +86,5 @@ void test_diagnostics_file()
   }
   std::remove(filename.c_str());
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

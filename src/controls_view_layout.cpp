@@ -179,6 +179,7 @@ const screen_rect& controls_view_layout::get_selectable_rect(const controls_view
   }
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_controls_view_layout()
 {
   #ifndef NDEBUG
@@ -204,4 +205,5 @@ void test_controls_view_layout()
     assert(get_width(layout.get_selectable_rect(controls_view_item::next_action)) > 0);
   }
   #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

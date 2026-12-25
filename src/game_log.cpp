@@ -44,17 +44,22 @@ std::string game_log::get_last_messages(const chess_color color) const
   std::stringstream s;
   for (const auto& m: m_timed_messages)
   {
-    if (m.second.get_color() != color) { continue;
-}
+    if (m.second.get_color() != color)
+    {
+      continue;
+    }
     s << m.second << '\n';
   }
   std::string t{s.str()};
-  if (t.empty()) { return t;
-}
+  if (t.empty())
+  {
+    return t;
+  }
   t.pop_back(); // Remove newline
   return t;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_log()
 {
 #ifndef NDEBUG
@@ -88,6 +93,7 @@ void test_log()
     assert(get_last_log_messages(l, chess_color::white).empty());
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 void game_log::tick()

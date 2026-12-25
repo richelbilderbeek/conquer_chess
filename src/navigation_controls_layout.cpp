@@ -27,6 +27,7 @@ navigation_controls_layout::navigation_controls_layout(const screen_rect& r)
   m_mouse = create_centered_rect(get_center(m_background), 64, 64);
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_navigation_controls_layout()
 {
 #ifndef NDEBUG
@@ -64,6 +65,7 @@ void test_navigation_controls_layout()
     assert(layout_1 != layout_2);
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 bool operator==(const navigation_controls_layout& lhs, const navigation_controls_layout& rhs) noexcept

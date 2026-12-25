@@ -156,8 +156,10 @@ void controls_bar::draw()
     {
       const auto& c{m_pc.get_controller(player_side)};
 
-      if (player_side == side::rhs) { x = get_width(m_background) / 2;
-}
+      if (player_side == side::rhs)
+      {
+        x = get_width(m_background) / 2;
+      }
 
       // Symbol
       show_physical_controller_type_symbol(c.get_type());
@@ -167,8 +169,10 @@ void controls_bar::draw()
         c.get_key_bindings().get_key_for_move_down(),
         c.get_key_bindings().get_key_for_action(action_number(1))
       };
-      if (m_player_keys.count(player_side)) { keys = m_player_keys.at(player_side);
-}
+      if (m_player_keys.count(player_side))
+      {
+        keys = m_player_keys.at(player_side);
+      }
 
       // Up
       show_key(keys[0]);

@@ -140,6 +140,7 @@ const screen_rect& get_cursor_rect(
   }
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_lobby_view_layout()
 {
   #ifndef NDEBUG
@@ -184,4 +185,5 @@ void test_lobby_view_layout()
     assert(layout.get_ready(side::lhs) != layout.get_ready(side::rhs));
   }
   #endif
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

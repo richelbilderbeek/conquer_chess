@@ -58,8 +58,10 @@ bool are_adjacent_for_knight(const square& a, const square& b) noexcept
 bool are_all_unique(std::vector<square> squares)
 {
   assert(!squares.empty());
-  if (squares.size() == 1) { return true;
-}
+  if (squares.size() == 1)
+  {
+    return true;
+  }
   std::sort(std::begin(squares), std::end(squares));
   return std::unique(std::begin(squares), std::end(squares))
     == std::end(squares)
@@ -70,8 +72,10 @@ bool are_at_knights_jump_distance(const square& a, const square& b) noexcept
 {
   const int dx{std::abs(a.get_x() - b.get_x())};
   const int dy{std::abs(a.get_y() - b.get_y())};
-  if (dx > 2 || dy > 2) { return false;
-}
+  if (dx > 2 || dy > 2)
+  {
+    return false;
+  }
   return dx == dy * 2 || dy == dx * 2;
 }
 
@@ -84,10 +88,14 @@ bool are_en_passant_capture_squares(
   const int en_passant_rank_of_attacker {
     player_color == chess_color::black ? 4 : 5
   };
-  if (en_passant_rank_of_attacker != get_rank(attacker_square)) { return false;
-}
-  if (!is_forward(player_color, attacker_square, target_square)) { return false;
-}
+  if (en_passant_rank_of_attacker != get_rank(attacker_square))
+  {
+    return false;
+  }
+  if (!is_forward(player_color, attacker_square, target_square))
+  {
+    return false;
+  }
   return are_on_adjacent_diagonal(attacker_square, target_square);
 
 }
@@ -351,8 +359,10 @@ square get_behind(
 
 square get_initial_king_square(const chess_color player_color) noexcept
 {
-  if (player_color == chess_color::white) { return square("e1");
-}
+  if (player_color == chess_color::white)
+  {
+    return square("e1");
+  }
   assert(player_color == chess_color::black);
   return square("e8");
 }
@@ -566,6 +576,7 @@ bool is_invalid_square_xy(const int x, const int y) noexcept
   ;
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_square()
 {
 #ifndef NDEBUG
@@ -843,12 +854,15 @@ void test_square()
   }
 
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 chess_color to_color(const square& s) noexcept
 {
-  if ((s.get_x() + s.get_y()) % 2 == 0) { return chess_color::black;
-}
+  if ((s.get_x() + s.get_y()) % 2 == 0)
+  {
+    return chess_color::black;
+  }
   return chess_color::white;
 }
 
@@ -917,8 +931,10 @@ std::string to_str(const square& s) noexcept
 
 std::string to_str(const std::vector<square>& squares) noexcept
 {
-  if (squares.empty()) { return "";
-}
+  if (squares.empty())
+  {
+    return "";
+  }
   std::stringstream s;
   std::transform(
     std::begin(squares),
@@ -946,10 +962,14 @@ bool operator!=(const square& lhs, const square& rhs) noexcept
 
 bool operator<(const square& lhs, const square& rhs) noexcept
 {
-  if (lhs.get_x() < rhs.get_x()) { return true;
-}
-  if (lhs.get_x() > rhs.get_x()) { return false;
-}
+  if (lhs.get_x() < rhs.get_x())
+  {
+    return true;
+  }
+  if (lhs.get_x() > rhs.get_x())
+  {
+    return false;
+  }
   return lhs.get_y() < rhs.get_y();
 }
 

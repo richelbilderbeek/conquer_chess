@@ -157,8 +157,10 @@ std::vector<piece_action> collect_actions_in_timespan(
   for (const auto& p: history.get())
   {
     const in_game_time& t{p.first};
-    if (t >= from && t <= to) { actions.push_back(p.second);
-}
+    if (t >= from && t <= to)
+    {
+      actions.push_back(p.second);
+    }
   }
   return actions;
 }
@@ -197,8 +199,10 @@ bool has_just_double_moved(
   };
   for (const piece_action a: actions)
   {
-    if (is_double_move(a)) { return true;
-}
+    if (is_double_move(a))
+    {
+      return true;
+    }
   }
   return false;
 }
@@ -249,6 +253,7 @@ action_history merge_action_histories(const std::vector<action_history> historie
   return action_history(timed_actions);
 }
 
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_action_history()
 {
 #ifndef NDEBUG
@@ -357,6 +362,7 @@ void test_action_history()
     assert(!s.str().empty());
   }
 #endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
 std::string to_str(const action_history& history) noexcept
@@ -367,8 +373,10 @@ std::string to_str(const action_history& history) noexcept
     s << to_human_str(timed_action.first) << ": " << timed_action.second << '\n';
   }
   std::string t{s.str()};
-  if (!t.empty()) { t.pop_back();
-}
+  if (!t.empty())
+  {
+    t.pop_back();
+  }
   return t;
 }
 
