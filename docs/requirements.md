@@ -16,7 +16,7 @@ Requirements that are no longer needed are removed.
 These requirements come from three places:
 
 - the requirements copied from
-  [the requirements of Punl: a 2D Journey](https://richelbilderbeek.github.io/super_ardean_brothers/requirements/),
+  the requirements of Punl: a 2D Journey (whose website is gone),
   leaving out those that are specific to that game
 - the rules of the game, in section '9. Rules of the game',
   which were the 'Rulebook' page and keep their FIDE numbers,
