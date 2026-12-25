@@ -102,7 +102,18 @@ std::string get_options_menu_image_filename(const std::string& item_name)
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 std::filesystem::path find_game_folder(const std::filesystem::path& start)
 {
-  return start;
+  for (auto folder{std::filesystem::absolute(start)}; ; folder = folder.parent_path())
+  {
+    if (std::filesystem::is_directory(folder / "resources"))
+    {
+      return folder;
+    }
+    if (folder == folder.parent_path())
+    {
+      // Reached the root of the file system
+      return start;
+    }
+  }
 }
 
 void test_helper()
@@ -114,6 +125,9 @@ void test_helper()
     assert(find_game_folder(game_folder) == game_folder);
     assert(find_game_folder(game_folder / "src") == game_folder);
     assert(find_game_folder(game_folder / "docs" / "images") == game_folder);
+    // A folder outside of the game
+    const auto outside{std::filesystem::temp_directory_path()};
+    assert(find_game_folder(outside) == outside);
   }
   // get_options_menu_image_filename
   {
