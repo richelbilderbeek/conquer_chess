@@ -37,3 +37,31 @@ do
     cp "${from}" "${to}"
   fi
 done
+
+# The in-game sprites of all pieces, for the 'Pieces' section
+# of the 'Gameplay' page (R4.14), made smaller
+mkdir -p docs/images/pieces
+for race in classic kingdom rooxx spawn
+do
+  for color in white black
+  do
+    for type in king queen rook bishop knight pawn
+    do
+      # The same file as the game uses, see piece_textures::get_filename
+      if [ "${race}" = "classic" ]
+      then
+        name="${race}_${color}_${type}_with_contour.png"
+      else
+        name="${race}_${color}_${type}.jpg"
+      fi
+      from="resources/textures/pieces/${name}"
+      to="docs/images/pieces/${name}"
+      if command -v convert > /dev/null
+      then
+        convert "${from}" -resize 64x64 "${to}"
+      else
+        cp "${from}" "${to}"
+      fi
+    done
+  done
+done

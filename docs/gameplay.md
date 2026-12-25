@@ -109,9 +109,11 @@ This time is shown directly below the board.
 
 The pieces move exactly the same as in regular chess.
 
-Moving a piece takes one chess move (as per regular chess):
+In general, moving a piece takes one chess move (as per regular chess):
 it takes just as long to move a pawn one square forward,
 as to move a queen across the board.
+However, the races differ in their movement speed,
+see [the requirements](requirements.md#fide-requirements).
 
 If two pieces attempt to move to the same square (due to realtime speed),
 the earlier piece will arrive at that square,
@@ -136,3 +138,53 @@ when in check, going through check, when the king has moved
 or when the partnering rook has moved.
 
 Detailed rules can be found in [the requirements](requirements.md#fide-requirements).
+
+## Pieces
+
+Each race has its own pieces.
+The pieces of all races move as in regular chess.
+Click on a sprite to see its file in the repository.
+
+### Classic
+
+Sprite|Description
+------|-----------
+[![Classic white king](images/pieces/classic_white_king_with_contour.png)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/classic_white_king_with_contour.png) [![Classic black king](images/pieces/classic_black_king_with_contour.png)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/classic_black_king_with_contour.png)|Classic king. Special powers: :construction: not implemented yet
+[![Classic white queen](images/pieces/classic_white_queen_with_contour.png)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/classic_white_queen_with_contour.png) [![Classic black queen](images/pieces/classic_black_queen_with_contour.png)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/classic_black_queen_with_contour.png)|Classic queen. Special powers: :construction: not implemented yet
+[![Classic white rook](images/pieces/classic_white_rook_with_contour.png)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/classic_white_rook_with_contour.png) [![Classic black rook](images/pieces/classic_black_rook_with_contour.png)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/classic_black_rook_with_contour.png)|Classic rook. Special powers: :construction: not implemented yet
+[![Classic white bishop](images/pieces/classic_white_bishop_with_contour.png)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/classic_white_bishop_with_contour.png) [![Classic black bishop](images/pieces/classic_black_bishop_with_contour.png)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/classic_black_bishop_with_contour.png)|Classic bishop. Special powers: :construction: not implemented yet
+[![Classic white knight](images/pieces/classic_white_knight_with_contour.png)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/classic_white_knight_with_contour.png) [![Classic black knight](images/pieces/classic_black_knight_with_contour.png)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/classic_black_knight_with_contour.png)|Classic knight. Special powers: :construction: not implemented yet
+[![Classic white pawn](images/pieces/classic_white_pawn_with_contour.png)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/classic_white_pawn_with_contour.png) [![Classic black pawn](images/pieces/classic_black_pawn_with_contour.png)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/classic_black_pawn_with_contour.png)|Classic pawn. Special powers: :construction: not implemented yet
+
+### Kingdom
+
+Sprite|Description
+------|-----------
+[![Kingdom white king](images/pieces/kingdom_white_king.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/kingdom_white_king.jpg) [![Kingdom black king](images/pieces/kingdom_black_king.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/kingdom_black_king.jpg)|Kingdom king. Special powers: :construction: not implemented yet
+[![Kingdom white queen](images/pieces/kingdom_white_queen.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/kingdom_white_queen.jpg) [![Kingdom black queen](images/pieces/kingdom_black_queen.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/kingdom_black_queen.jpg)|Kingdom queen. Special powers: :construction: not implemented yet
+[![Kingdom white rook](images/pieces/kingdom_white_rook.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/kingdom_white_rook.jpg) [![Kingdom black rook](images/pieces/kingdom_black_rook.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/kingdom_black_rook.jpg)|Kingdom rook. Special powers: :construction: not implemented yet
+[![Kingdom white bishop](images/pieces/kingdom_white_bishop.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/kingdom_white_bishop.jpg) [![Kingdom black bishop](images/pieces/kingdom_black_bishop.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/kingdom_black_bishop.jpg)|Kingdom bishop. Special powers: :construction: not implemented yet
+[![Kingdom white knight](images/pieces/kingdom_white_knight.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/kingdom_white_knight.jpg) [![Kingdom black knight](images/pieces/kingdom_black_knight.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/kingdom_black_knight.jpg)|Kingdom knight. Special powers: :construction: not implemented yet
+[![Kingdom white pawn](images/pieces/kingdom_white_pawn.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/kingdom_white_pawn.jpg) [![Kingdom black pawn](images/pieces/kingdom_black_pawn.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/kingdom_black_pawn.jpg)|Kingdom pawn. Special powers: :construction: not implemented yet
+
+### Rooxx
+
+Sprite|Description
+------|-----------
+[![Rooxx white king](images/pieces/rooxx_white_king.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/rooxx_white_king.jpg) [![Rooxx black king](images/pieces/rooxx_black_king.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/rooxx_black_king.jpg)|Rooxx king. Special powers: :construction: not implemented yet
+[![Rooxx white queen](images/pieces/rooxx_white_queen.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/rooxx_white_queen.jpg) [![Rooxx black queen](images/pieces/rooxx_black_queen.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/rooxx_black_queen.jpg)|Rooxx queen. Special powers: :construction: not implemented yet
+[![Rooxx white rook](images/pieces/rooxx_white_rook.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/rooxx_white_rook.jpg) [![Rooxx black rook](images/pieces/rooxx_black_rook.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/rooxx_black_rook.jpg)|Rooxx rook. Special powers: :construction: not implemented yet
+[![Rooxx white bishop](images/pieces/rooxx_white_bishop.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/rooxx_white_bishop.jpg) [![Rooxx black bishop](images/pieces/rooxx_black_bishop.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/rooxx_black_bishop.jpg)|Rooxx bishop. Special powers: :construction: not implemented yet
+[![Rooxx white knight](images/pieces/rooxx_white_knight.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/rooxx_white_knight.jpg) [![Rooxx black knight](images/pieces/rooxx_black_knight.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/rooxx_black_knight.jpg)|Rooxx knight. Special powers: :construction: not implemented yet
+[![Rooxx white pawn](images/pieces/rooxx_white_pawn.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/rooxx_white_pawn.jpg) [![Rooxx black pawn](images/pieces/rooxx_black_pawn.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/rooxx_black_pawn.jpg)|Rooxx pawn. Special powers: :construction: not implemented yet
+
+### Spawn
+
+Sprite|Description
+------|-----------
+[![Spawn white king](images/pieces/spawn_white_king.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/spawn_white_king.jpg) [![Spawn black king](images/pieces/spawn_black_king.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/spawn_black_king.jpg)|Spawn king. Special powers: :construction: not implemented yet
+[![Spawn white queen](images/pieces/spawn_white_queen.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/spawn_white_queen.jpg) [![Spawn black queen](images/pieces/spawn_black_queen.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/spawn_black_queen.jpg)|Spawn queen. Special powers: :construction: not implemented yet
+[![Spawn white rook](images/pieces/spawn_white_rook.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/spawn_white_rook.jpg) [![Spawn black rook](images/pieces/spawn_black_rook.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/spawn_black_rook.jpg)|Spawn rook. Special powers: :construction: not implemented yet
+[![Spawn white bishop](images/pieces/spawn_white_bishop.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/spawn_white_bishop.jpg) [![Spawn black bishop](images/pieces/spawn_black_bishop.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/spawn_black_bishop.jpg)|Spawn bishop. Special powers: :construction: not implemented yet
+[![Spawn white knight](images/pieces/spawn_white_knight.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/spawn_white_knight.jpg) [![Spawn black knight](images/pieces/spawn_black_knight.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/spawn_black_knight.jpg)|Spawn knight. Special powers: :construction: not implemented yet
+[![Spawn white pawn](images/pieces/spawn_white_pawn.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/spawn_white_pawn.jpg) [![Spawn black pawn](images/pieces/spawn_black_pawn.jpg)](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/pieces/spawn_black_pawn.jpg)|Spawn pawn. Special powers: :construction: not implemented yet
