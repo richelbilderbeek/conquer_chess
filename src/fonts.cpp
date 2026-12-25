@@ -1,6 +1,9 @@
 #include "fonts.h"
 
+#include <SFML/System/Err.hpp>
+
 #include <cassert>
+#include <sstream>
 #include <filesystem>
 #include <functional>
 #include <stdexcept>
@@ -46,6 +49,9 @@ void test_fonts()
   {
     sf::Font font;
     bool has_thrown{false};
+    // SFML writes an error: hide it, as the game runs without warnings (R2.6)
+    std::stringstream sfml_error;
+    auto * const old_buf{sf::err().rdbuf(sfml_error.rdbuf())};
     try
     {
       load_font(font, "absent.ttf");
@@ -54,7 +60,9 @@ void test_fonts()
     {
       has_thrown = true;
     }
+    sf::err().rdbuf(old_buf);
     assert(has_thrown);
+    assert(!sfml_error.str().empty());
   }
 #endif // NDEBUG
 }

@@ -1,6 +1,9 @@
 #include "songs.h"
 
+#include <SFML/System/Err.hpp>
+
 #include <cassert>
+#include <sstream>
 #include <functional>
 #include <stdexcept>
 #include <utility>
@@ -48,6 +51,9 @@ void test_songs()
   {
     sf::Music music;
     bool has_thrown{false};
+    // SFML writes an error: hide it, as the game runs without warnings (R2.6)
+    std::stringstream sfml_error;
+    auto * const old_buf{sf::err().rdbuf(sfml_error.rdbuf())};
     try
     {
       load_song(music, "absent.ogg");
@@ -56,7 +62,9 @@ void test_songs()
     {
       has_thrown = true;
     }
+    sf::err().rdbuf(old_buf);
     assert(has_thrown);
+    assert(!sfml_error.str().empty());
   }
 #endif // NDEBUG
 }
