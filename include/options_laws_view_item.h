@@ -11,7 +11,7 @@
 enum class options_laws_view_item
 {
   left_controls,
-  music_volume,
+  touch_move,
   right_controls,
   sound_effects_volume,
   starting_position,

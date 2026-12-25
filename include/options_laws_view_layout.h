@@ -67,8 +67,8 @@ public:
   const screen_rect& get_when_to_make_a_move_label() const noexcept { return m_when_to_make_a_move_label; }
   const screen_rect& get_when_to_make_a_move_value() const noexcept { return m_when_to_make_a_move_value; }
 
-  const screen_rect& get_music_volume_label() const noexcept { return m_music_volume_label; }
-  const screen_rect& get_music_volume_value() const noexcept { return m_music_volume_value; }
+  const screen_rect& get_touch_move_label() const noexcept { return m_touch_move_label; }
+  const screen_rect& get_touch_move_value() const noexcept { return m_touch_move_value; }
 
   const screen_rect& get_sound_effects_volume_label() const noexcept { return m_sound_effects_volume_label; }
   const screen_rect& get_sound_effects_volume_value() const noexcept { return m_sound_effects_volume_value; }
@@ -92,8 +92,8 @@ private:
   screen_rect m_when_to_make_a_move_label;
   screen_rect m_when_to_make_a_move_value;
   screen_rect m_left_controls_value;
-  screen_rect m_music_volume_label;
-  screen_rect m_music_volume_value;
+  screen_rect m_touch_move_label;
+  screen_rect m_touch_move_value;
   screen_rect m_right_controls_value;
   screen_rect m_sound_effects_volume_label;
   screen_rect m_sound_effects_volume_value;

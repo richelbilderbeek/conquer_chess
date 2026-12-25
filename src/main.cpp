@@ -262,7 +262,7 @@ void test()
     assert(to_winner_str(game()) == "None");
     assert(to_winner_str(get_played_scholars_mate().get_game()) == "white");
   }
-  // handle_abort_signal, used to write an error log when the game crashes (`R25.6`)
+  // handle_abort_signal, used to write an error log when the game crashes (`R23.6`)
   {
     const std::stringstream out;
     auto * const old_buf{std::cout.rdbuf(out.rdbuf())};

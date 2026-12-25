@@ -51,11 +51,11 @@ options_laws_view_layout::options_laws_view_layout(
     screen_coordinate(x5, y2)
   );
 
-  m_music_volume_label = screen_rect(
+  m_touch_move_label = screen_rect(
     screen_coordinate(x1, y2),
     screen_coordinate(x3, y3)
   );
-  m_music_volume_value = screen_rect(
+  m_touch_move_value = screen_rect(
     screen_coordinate(x3, y2),
     screen_coordinate(x5, y3)
   );
@@ -113,7 +113,7 @@ const screen_rect& options_laws_view_layout::get_selectable_rect(const options_l
   switch (item)
   {
     case options_laws_view_item::when_to_make_a_move: return m_when_to_make_a_move_value;
-    case options_laws_view_item::music_volume: return m_music_volume_value;
+    case options_laws_view_item::touch_move: return m_touch_move_value;
     case options_laws_view_item::sound_effects_volume: return m_sound_effects_volume_value;
     case options_laws_view_item::starting_position: return m_starting_pos_value;
     case options_laws_view_item::left_controls: return m_left_controls_value;
@@ -130,8 +130,8 @@ std::vector<screen_rect> get_panels(const options_laws_view_layout& layout)
   {
     layout.get_when_to_make_a_move_label(),
     layout.get_when_to_make_a_move_value(),
-    layout.get_music_volume_label(),
-    layout.get_music_volume_value(),
+    layout.get_touch_move_label(),
+    layout.get_touch_move_value(),
     layout.get_sound_effects_volume_label(),
     layout.get_sound_effects_volume_value(),
     layout.get_starting_pos_label(),
@@ -156,7 +156,7 @@ void test_options_laws_view_layout()
   {
     const options_laws_view_layout layout;
     assert(layout.get_selectable_rect(options_laws_view_item::when_to_make_a_move) == layout.get_when_to_make_a_move_value());
-    assert(layout.get_selectable_rect(options_laws_view_item::music_volume) == layout.get_music_volume_value());
+    assert(layout.get_selectable_rect(options_laws_view_item::touch_move) == layout.get_touch_move_value());
     assert(layout.get_selectable_rect(options_laws_view_item::sound_effects_volume) == layout.get_sound_effects_volume_value());
     assert(layout.get_selectable_rect(options_laws_view_item::starting_position) == layout.get_starting_pos_value());
     assert(layout.get_selectable_rect(options_laws_view_item::left_controls) == layout.get_controller_type_value(side::lhs));

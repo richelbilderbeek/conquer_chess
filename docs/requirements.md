@@ -24,7 +24,7 @@ These requirements come from three places:
   leaving out those that are specific to that game
 - the requirements found on the other pages of this website,
   such as the FAQ, the gameplay page and the roadmap,
-  in sections [R9](#r9-game) to [R26](#r26-future-features)
+  in sections [R9](#r9-game) to [R24](#r24-future-features)
 - the rules of the game, in [the FIDE requirements](#fide-requirements),
   which were the 'Rulebook' page and keep their FIDE numbers,
   prefixed with `F` (see [R1.2](#r1-requirements))
@@ -137,7 +137,7 @@ These requirements come from [the guidelines for humans to contribute](contribut
 | R7.13 | All CI scripts must pass for any contribution to be accepted | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/docs/contributing.md#L67) |
 | R7.14 | Contributions are not allowed to reduce the amount of testing in CI scripts | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/docs/contributing.md#L68) |
 | R7.15 | The community meets at [the Conquer Chess Discord server](https://discord.gg/ExXmWjkmbp), where questions, ideas, graphics and audio can be shared too | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/docs/community.md#L10) |
-| R7.16 | A bug report of a bug that happens before the game starts includes the error message shown when running the game from a terminal. A bug report of a crash includes the error log, see [R25.6](#r25-platforms-and-distribution) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/docs/report_a_pre_game_bug.md), [2](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/docs/report_in_game_bug.md) |
+| R7.16 | A bug report of a bug that happens before the game starts includes the error message shown when running the game from a terminal. A bug report of a crash includes the error log, see [R23.6](#r23-platforms-and-distribution) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/docs/report_a_pre_game_bug.md), [2](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/docs/report_in_game_bug.md) |
 | R7.17 | If a suggestion conflicts with the current requirements, this is pointed out in a friendly way, with links to the requirements that are broken. It then adds: 'Do you still think this is a good idea? I will notify the repository owner, so he can take care of your reply' | To do | - |
 
 ### R8. AI collaboration
@@ -194,7 +194,7 @@ These requirements come from the 'Gameplay' page.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.1 | Each screen of the game has its own section in these requirements: R11 to R23 | Done | See the sections below |
+| R10.1 | Each screen of the game has its own section in these requirements: R11 to R21 | Done | See the sections below |
 
 ### R11. Loading screen
 
@@ -268,6 +268,7 @@ These are the starting positions:
 | R17.2 | The 'Controls' screen allows to pick to use a keyboard or a mouse | To do | The 'Controls' screen does not have this yet, where the 'Left player controls' and 'Right player controls' screens do: [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/include/controls_view_item.h#L9) |
 | R17.3 | The 'Controls' screen allows a user that wants to use the keyboard to set all 8 buttons needed: the 4 arrow directions and the 4 action buttons | To do | The 'Controls' screen does not have this yet, where the 'Left player controls' and 'Right player controls' screens do: [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/include/controls_view_item.h#L10) |
 | R17.4 | The 'Controls' screen allows a user that wants to use the mouse to set all 2 buttons needed: 'do' and 'next' | To do | The 'Controls' screen does not have this yet, where the 'Left player controls' and 'Right player controls' screens do: [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/include/controls_view_item.h#L11) |
+| R17.5 | The 'Controls' screen allows both players to set their controls at the same time | To do | - |
 
 ### R18. Audio and video screen
 
@@ -277,79 +278,67 @@ These are the starting positions:
 | R18.2 | The music volume can be set between (and including) 0 and 100% | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/volume.cpp#L11), [2](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/volume.cpp#L45) |
 | R18.3 | The sound effects volume can be set between (and including) 0 and 100% | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/volume.cpp#L11), [2](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/volume.cpp#L45) |
 
-### R19. Left player controls screen
+### R19. Lobby screen
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R19.1 | This screen has no requirements yet | To do | - |
+| R19.1 | In the lobby, the two players pick which side and which race they play with | Done | [1](screenshots/20250619_2.jpg), [2](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/lobby_options.cpp#L108) |
+| R19.2 | When both players are ready, there is a countdown, after which the game starts | To do | - |
 
-### R20. Right player controls screen
-
-| ID | Requirement | Status | Proof |
-|----|-------------|--------|-------|
-| R20.1 | This screen has no requirements yet | To do | - |
-
-### R21. Lobby screen
+### R20. Game screen
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R21.1 | In the lobby, the two players pick which side and which race they play with | Done | [1](screenshots/20250619_2.jpg), [2](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/lobby_options.cpp#L108) |
-| R21.2 | When both players are ready, there is a countdown, after which the game starts | To do | - |
+| R20.1 | White can start at once, where Black has to wait one chess move | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/test_rules.cpp#L28) |
+| R20.2 | What happens in the game is described by the requirements of the game, see R9 | Done | See [R9](#r9-game) |
+| R20.3 | If the time on the clock is not infinite, a chess clock is displayed at the top-center of the screen | To do | - |
 
-### R22. Game screen
-
-| ID | Requirement | Status | Proof |
-|----|-------------|--------|-------|
-| R22.1 | White can start at once, where Black has to wait one chess move | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/test_rules.cpp#L28) |
-| R22.2 | What happens in the game is described by the requirements of the game, see R9 | Done | See [R9](#r9-game) |
-| R22.3 | If the time on the clock is not infinite, a chess clock is displayed at the top-center of the screen | To do | - |
-
-### R23. Replay screen
+### R21. Replay screen
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R23.1 | This screen has no requirements yet | To do | - |
+| R21.1 | This screen has no requirements yet | To do | - |
 
-### R24. Controls
+### R22. Controls
 
 These requirements come from the 'FAQ' page.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R24.1 | Each player controls the game with a keyboard or a mouse. At most one player uses a mouse | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/physical_controllers.cpp#L108) |
-| R24.2 | A keyboard player has 4 action keys | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/key_bindings.cpp#L119) |
-| R24.3 | A mouse player has 2 action buttons | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/mouse_bindings.cpp#L32) |
-| R24.4 | The game shows what each action key and action button does, depending on what can be done at that moment | Done | [1](screenshots/20250703_1.jpg) |
-| R24.5 | When there are more actions than action keys or buttons, the actions that do not fit cannot be chosen. For example, a keyboard player with a selected pawn that is ready to promote cannot promote to a knight, and a mouse player with a selected king that can castle both ways cannot castle queenside | Done | [1](screenshots/20250703_1.jpg), [2](screenshots/20250703_2.jpg) |
+| R22.1 | Each player controls the game with a keyboard or a mouse. At most one player uses a mouse | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/physical_controllers.cpp#L108) |
+| R22.2 | A keyboard player has 4 action keys | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/key_bindings.cpp#L119) |
+| R22.3 | A mouse player has 2 action buttons | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/mouse_bindings.cpp#L32) |
+| R22.4 | The game shows what each action key and action button does, depending on what can be done at that moment | Done | [1](screenshots/20250703_1.jpg) |
+| R22.5 | When there are more actions than action keys or buttons, the actions that do not fit cannot be chosen. For example, a keyboard player with a selected pawn that is ready to promote cannot promote to a knight, and a mouse player with a selected king that can castle both ways cannot castle queenside | Done | [1](screenshots/20250703_1.jpg), [2](screenshots/20250703_2.jpg) |
 
-### R25. Platforms and distribution
+### R23. Platforms and distribution
 
 These requirements come from the 'Build and run', 'Launch on Steam', 'Report a bug' and 'Roadmap' pages.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R25.1 | Conquer Chess can be played on Linux and Windows | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/.github/workflows/build_linux_steam.yml), [2](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/.appveyor.yml) |
-| R25.2 | Conquer Chess builds under Ubuntu, which the `check_build` CI script tests | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/.github/workflows/check_build.yaml) |
-| R25.3 | Conquer Chess is available on Steam, and launches from Steam without any extra steps | To do | - |
-| R25.4 | Conquer Chess is provided as a stand-alone Linux executable, so that players need not install any libraries | Done | [1](https://github.com/richelbilderbeek/conquer_chess/issues/120) |
-| R25.5 | When the game cannot start, running it from a terminal shows an error message | To do | - |
-| R25.6 | When the game crashes, it writes an error log, `conquer_chess_error.txt`, in the folder of the game | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/diagnostics_file.cpp#L86) |
-| R25.7 | Each release increases the minor version number, and has a patch number of zero, e.g. the release after v0.13.2 is v0.14 | Done | [1](https://github.com/richelbilderbeek/conquer_chess/releases/tag/v0.14), [2](https://github.com/richelbilderbeek/conquer_chess/releases/tag/v0.15) |
+| R23.1 | Conquer Chess can be played on Linux and Windows | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/.github/workflows/build_linux_steam.yml), [2](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/.appveyor.yml) |
+| R23.2 | Conquer Chess builds under Ubuntu, which the `check_build` CI script tests | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/.github/workflows/check_build.yaml) |
+| R23.3 | Conquer Chess is available on Steam, and launches from Steam without any extra steps | To do | - |
+| R23.4 | Conquer Chess is provided as a stand-alone Linux executable, so that players need not install any libraries | Done | [1](https://github.com/richelbilderbeek/conquer_chess/issues/120) |
+| R23.5 | When the game cannot start, running it from a terminal shows an error message | To do | - |
+| R23.6 | When the game crashes, it writes an error log, `conquer_chess_error.txt`, in the folder of the game | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/9344394a1a5498f21a77f7e3c3b3576fbe0f931c/src/diagnostics_file.cpp#L86) |
+| R23.7 | Each release increases the minor version number, and has a patch number of zero, e.g. the release after v0.13.2 is v0.14 | Done | [1](https://github.com/richelbilderbeek/conquer_chess/releases/tag/v0.14), [2](https://github.com/richelbilderbeek/conquer_chess/releases/tag/v0.15) |
 
-### R26. Future features
+### R24. Future features
 
 These requirements come from the 'Roadmap' page, and from the 'Help as a graphical artist' and 'Help as an audio artist' pages.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R26.1 | Conquer Chess supports all Laws of Chess that can apply to a real-time computer game | To do | - |
-| R26.2 | Conquer Chess has a first set of extensions to the Laws of Chess that can be balance tested | To do | - |
-| R26.3 | Conquer Chess allows Chess960 | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/128) |
-| R26.4 | Conquer Chess allows a match played on multiple boards | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/122) |
-| R26.5 | Conquer Chess has a computer opponent | To do | - |
-| R26.6 | Conquer Chess allows online 1 versus 1 games, with an online Elo rating system | To do | - |
-| R26.7 | Conquer Chess has Steam achievements | To do | - |
-| R26.8 | The textures, songs and sound effects, which are placeholders now, are replaced by final versions | To do | - |
+| R24.1 | Conquer Chess supports all Laws of Chess that can apply to a real-time computer game | To do | - |
+| R24.2 | Conquer Chess has a first set of extensions to the Laws of Chess that can be balance tested | To do | - |
+| R24.3 | Conquer Chess allows Chess960 | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/128) |
+| R24.4 | Conquer Chess allows a match played on multiple boards | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/122) |
+| R24.5 | Conquer Chess has a computer opponent | To do | - |
+| R24.6 | Conquer Chess allows online 1 versus 1 games, with an online Elo rating system | To do | - |
+| R24.7 | Conquer Chess has Steam achievements | To do | - |
+| R24.8 | The textures, songs and sound effects, which are placeholders now, are replaced by final versions | To do | - |
 
 ## FIDE requirements
 
@@ -496,7 +485,7 @@ The sections below are the basic rules of play.
 | F4.7.1 | A capture, when the captured piece has been removed from the chessboard and the player, having placed his/her own piece on its new square, has released this capturing piece from his/her hand.<br><br>In Conquer Chess, this rule does not apply, as there is no ambiguity | Done | Does not apply, as the rule itself says |
 | F4.7.2 | Castling, when the player's hand has released the rook on the square previously crossed by the king. When the player has released the king from his/her hand, the move is not yet made, but the player no longer has the right to make any move other than castling on that side, if this is legal. If castling on this side is illegal, the player must make another legal move with his/her king (which may include castling with the other rook). If the king has no legal move, the player is free to make any legal move.<br><br>In Conquer Chess, this rule does not apply, as there is no ambiguity | Done | Does not apply, as the rule itself says |
 | F4.7.3 | Promotion, when the player's hand has released the new piece on the square of promotion and the pawn has been removed from the board.<br><br>In Conquer Chess, this rule does not apply, as there is no such ambiguity. | Done | Does not apply, as the rule itself says |
-| F4.8 | A player forfeits his/her right to claim against his/her opponent's violation of [Articles 4.1](#f4-the-act-of-moving-the-pieces) - 4.7 once the player touches a piece with the intention of moving or capturing it. | Conflict | Conflicts with [R9.1](#r9-game), a real-time computer game: there is no hand moving the pieces |
+| F4.8 | A player forfeits his/her right to claim against his/her opponent's violation of [Articles 4.1](#f4-the-act-of-moving-the-pieces) - 4.7 once the player touches a piece with the intention of moving or capturing it.<br><br>In Conquer Chess, this is not possible and hence this rule does not apply | Conflict | Conflicts with [R9.1](#r9-game), a real-time computer game: there is no hand moving the pieces |
 | F4.9 | If a player is unable to move the pieces, an assistant, who shall be acceptable to the arbiter, may be provided by the player to perform this operation.<br><br>In Conquer Chess, it is assumed a player can physically play the game him/herself. | Done | Does not apply, as the rule itself says |
 
 ### F5. The Completion of the Game

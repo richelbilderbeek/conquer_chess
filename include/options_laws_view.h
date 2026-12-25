@@ -117,7 +117,7 @@ void draw_bottom_row(options_laws_view& v, const side player_side);
 void draw_when_to_make_a_move(options_laws_view& v);
 
 /// Show the music volume label and value
-void draw_music_volume(options_laws_view& v);
+void draw_touch_move(options_laws_view& v);
 
 /// Show all the layout panels
 void draw_layout_panels(options_laws_view& v);
