@@ -1,15 +1,16 @@
 /*
- * Gives the Doxygen documentation the theme of the website (R4.7):
- * the 'Lato' font, black headers, and the colors of the website
+ * Gives the Doxygen documentation the Kingdom theme of the website
+ * (R4.7, R4.13): the 'Lato' font, a royal blue header with a gold title,
+ * and the colors of the Kingdom theme
  */
 @import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=JetBrains+Mono&display=swap");
 
 html {
-  --primary-color: #000000;
-  --primary-dark-color: #000000;
-  --primary-light-color: #444444;
-  --page-link-color: #4051b5;
-  --header-background-color: #000000;
+  --primary-color: #1a237e;
+  --primary-dark-color: #0d1450;
+  --primary-light-color: #3949ab;
+  --page-link-color: #1a237e;
+  --header-background-color: #1a237e;
   --font-family-normal: "Lato", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
   --font-family-monospace: "JetBrains Mono", SFMono-Regular, Consolas, Menlo, monospace;
 }
@@ -22,31 +23,35 @@ code, pre, .fragment, div.line, tt, .memname, .memproto {
   font-family: var(--font-family-monospace);
 }
 
+body {
+  background-color: #fdfaf2;
+}
+
 #titlearea, #titlearea table {
-  background-color: #000000;
+  background-color: #1a237e;
   border-bottom: none;
 }
 
 #projectname, #projectbrief {
-  color: #ffffff;
+  color: #ffd54f;
 }
 
 a, a:visited, .contents a:visited {
-  color: #4051b5;
+  color: #1a237e;
 }
 
 .navpath ul, .sm-dox, .sm-dox a, .sm-dox a:focus, .sm-dox a:active,
 .tabs, .tabs2, .tabs3 {
   background-image: none;
-  background-color: #000000;
+  background-color: #1a237e;
   color: #ffffff;
   text-shadow: none;
 }
 
 .sm-dox a:hover {
   background-image: none;
-  background-color: #333333;
-  color: #ffffff;
+  background-color: #0d1450;
+  color: #ffd54f;
 }
 
 .sm-dox a span.sub-arrow {
@@ -59,8 +64,8 @@ a, a:visited, .contents a:visited {
 }
 
 h2.groupheader {
-  color: #000000;
-  border-bottom: 1px solid #000000;
+  color: #1a237e;
+  border-bottom: 1px solid #c79100;
 }
 
 .memtitle, .memproto, .memdoc {

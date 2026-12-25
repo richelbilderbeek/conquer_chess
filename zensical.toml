@@ -4,6 +4,7 @@ site_name = "Conquer Chess"
 site_url = "https://richelbilderbeek.github.io/conquer_chess/"
 repo_url = "https://github.com/richelbilderbeek/conquer_chess"
 edit_uri = "blob/main/docs/"
+extra_css = ["stylesheets/themes.css"]
 extra_javascript = ["javascripts/mathjax.js", "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js", "javascripts/goatcounter.js"]
 
 nav = [
@@ -53,8 +54,35 @@ features = [
 text = "Lato"
 code = "JetBrains Mono"
 
-[project.theme.palette]
+# Four themes, one for each race (R4.13), between which a visitor can switch.
+# Each theme's toggle shows the race of the next theme
+[[project.theme.palette]]
+scheme = "default"
 primary = "black"
+accent = "indigo"
+toggle.icon = "material/chess-king"
+toggle.name = "Switch to the Kingdom theme"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "indigo"
+accent = "amber"
+toggle.icon = "material/alien"
+toggle.name = "Switch to the Rooxx theme"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "blue-grey"
+accent = "cyan"
+toggle.icon = "material/bug"
+toggle.name = "Switch to the Spawn theme"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "deep-purple"
+accent = "lime"
+toggle.icon = "material/chess-pawn"
+toggle.name = "Switch to the Classic theme"
 
 [project.markdown_extensions.toc]
 toc_depth = 3

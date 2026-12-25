@@ -1,0 +1,48 @@
+/*
+ * The four themes of the website, one for each race (R4.13):
+ *
+ * - Classic: black and white, as regular chess pieces
+ * - Kingdom: a human-like race: royal blue with gold
+ * - Rooxx: an advanced alien race: cold steel and cyan, as technology
+ * - Spawn: a primitive alien race: dark purple with toxic green, as organisms
+ *
+ * The palettes are set in zensical.toml; this file adds the details
+ */
+
+/* Kingdom: royal blue header with a gold title and gold links */
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] {
+  --md-primary-fg-color: #1a237e;
+  --md-primary-fg-color--dark: #0d1450;
+  --md-accent-fg-color: #c79100;
+  --md-typeset-a-color: #1a237e;
+  --md-default-bg-color: #fdfaf2;
+}
+
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-header__title,
+[data-md-color-scheme="default"][data-md-color-primary="indigo"] .md-tabs__link--active {
+  color: #ffd54f;
+}
+
+/* Rooxx: dark steel background, cyan links, as technology */
+[data-md-color-scheme="slate"][data-md-color-primary="blue-grey"] {
+  --md-primary-fg-color: #263238;
+  --md-primary-fg-color--dark: #10181c;
+  --md-accent-fg-color: #00e5ff;
+  --md-typeset-a-color: #4dd0e1;
+  --md-default-bg-color: #12191d;
+  --md-default-fg-color: rgba(226, 228, 233, 0.87);
+  --md-default-fg-color--light: rgba(226, 228, 233, 0.6);
+  --md-typeset-color: rgba(226, 228, 233, 0.87);
+}
+
+/* Spawn: dark purple background, toxic green links, as organisms */
+[data-md-color-scheme="slate"][data-md-color-primary="deep-purple"] {
+  --md-primary-fg-color: #4a148c;
+  --md-primary-fg-color--dark: #2a0a52;
+  --md-accent-fg-color: #c6ff00;
+  --md-typeset-a-color: #aeea00;
+  --md-default-bg-color: #1a1024;
+  --md-default-fg-color: rgba(226, 228, 233, 0.87);
+  --md-default-fg-color--light: rgba(226, 228, 233, 0.6);
+  --md-typeset-color: rgba(226, 228, 233, 0.87);
+}
