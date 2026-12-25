@@ -104,7 +104,8 @@ private:
   user_inputs m_user_inputs;
 
   /// Is the touch-move rule active, as in rule `F4.2.2`?
-  bool m_touch_move{true};
+  /// By default, it is not, to accommodate beginners (R16.3)
+  bool m_touch_move{false};
 
   /// Per player, has a piece been selected, without giving it an action yet?
   std::map<side, bool> m_must_act_with_selected_piece;

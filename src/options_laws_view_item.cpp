@@ -90,6 +90,10 @@ options_laws_view_item get_right_of(const options_laws_view_item item)
 void test_options_laws_view_item()
 {
 #ifndef NDEBUG
+  // The 'Laws' screen has the option 'Selecting a piece means touching a piece' (`R16.3`)
+  {
+    assert(get_below(options_laws_view_item::when_to_make_a_move) == options_laws_view_item::touch_move);
+  }
   // get_all_options_laws_view_items
   {
     const auto v{get_all_options_laws_view_items()};

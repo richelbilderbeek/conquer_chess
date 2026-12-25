@@ -1723,7 +1723,6 @@ void test_game_controller() //!OCLINT tests may be many
   // 53: Piece selected, cursor at valid other selection target, lhs (`R24.4`)
   {
     game_controller c;
-    c.set_touch_move(false); // To test transferring the selection
     //game_controller c{create_game_controller_with_two_keyboards(create_game_with_starting_position(starting_position_type::standard))};
     do_select(c, "d2", side::lhs);
     move_cursor_to(c, "e2", side::lhs);
@@ -1734,7 +1733,6 @@ void test_game_controller() //!OCLINT tests may be many
   // Piece selected, cursor at valid other selection target, rhs (`R24.4`)
   {
     game_controller c;
-    c.set_touch_move(false); // To test without touch-move
     c.tick(delta_t(1.0)); // Black can move after 1 chess move
     do_select(c, "d7", side::rhs);
     move_cursor_to(c, "e7", side::rhs);
@@ -1817,7 +1815,6 @@ void test_game_controller() //!OCLINT tests may be many
       game(get_pieces_ready_to_castle()),
       lobby_options()
     };
-    c.set_touch_move(false); // To test without touch-move
     do_select(c, "e1", side::lhs);
     move_cursor_to(c, "a1", side::lhs);
     const auto actions{get_piece_actions(c, side::lhs)};
@@ -1831,7 +1828,6 @@ void test_game_controller() //!OCLINT tests may be many
     game_controller c{
       game(get_pieces_ready_to_castle())
     };
-    c.set_touch_move(false); // To test without touch-move
     c.tick(delta_t(1.0)); // Black can move after 1 chess move
     do_select(c, "e8", side::rhs);
     move_cursor_to(c, "a8", side::rhs);
