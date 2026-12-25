@@ -191,7 +191,8 @@ These requirements come from the 'FAQ' and 'Gameplay' pages.
 | R9.18 | There are two algorithms to determine if the game is checkmate: `disservin` and `claude`, set by the internal option `check_checkmate_method` | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a6dd9631b561dba2c3cc98c8d762e72a4535b9e3/include/check_checkmate_method.h#L9), [2](https://github.com/richelbilderbeek/conquer_chess/blob/a6dd9631b561dba2c3cc98c8d762e72a4535b9e3/src/check_checkmate_method.cpp#L29) |
 | R9.19 | The `disservin` algorithm uses [the chess library by Disservin](https://github.com/Disservin/chess-library) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a6dd9631b561dba2c3cc98c8d762e72a4535b9e3/src/pieces.cpp#L1135), [2](https://github.com/richelbilderbeek/conquer_chess/blob/a6dd9631b561dba2c3cc98c8d762e72a4535b9e3/src/pieces.cpp#L1578) |
 | R9.20 | The `disservin` algorithm is used by default, for now | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a6dd9631b561dba2c3cc98c8d762e72a4535b9e3/src/check_checkmate_method.cpp#L35) |
-| R9.21 | The `claude` algorithm uses a hand-coded algorithm in this repository (it is only a stub for now) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a6dd9631b561dba2c3cc98c8d762e72a4535b9e3/src/pieces.cpp#L1126), [2](https://github.com/richelbilderbeek/conquer_chess/blob/a6dd9631b561dba2c3cc98c8d762e72a4535b9e3/src/pieces.cpp#L1578) |
+| R9.21 | The `claude` algorithm uses a hand-coded algorithm in this repository | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a6dd9631b561dba2c3cc98c8d762e72a4535b9e3/src/pieces.cpp#L1126), [2](https://github.com/richelbilderbeek/conquer_chess/blob/a6dd9631b561dba2c3cc98c8d762e72a4535b9e3/src/pieces.cpp#L1578) |
+| R9.22 | In debug mode, the game checks in-game that the `claude` algorithm gives the same answers as the `disservin` algorithm | To do | - |
 
 ### R10. Screens
 
