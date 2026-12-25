@@ -38,7 +38,7 @@ do
   fi
 done
 
-# The in-game sprites of all pieces, for the 'Pieces' section
+# The in-game sprites and portraits of all pieces, for the 'Pieces' section
 # of the 'Gameplay' page (R4.14), made smaller
 mkdir -p docs/images/pieces
 for race in classic kingdom rooxx spawn
@@ -56,6 +56,16 @@ do
       fi
       from="resources/textures/pieces/${name}"
       to="docs/images/pieces/${name}"
+      if command -v convert > /dev/null
+      then
+        convert "${from}" -resize 64x64 "${to}"
+      else
+        cp "${from}" "${to}"
+      fi
+      # The portrait of the piece, see piece_portrait_textures::get_filename
+      portrait="${race}_${color}_${type}_portrait.jpg"
+      from="resources/textures/portraits/${portrait}"
+      to="docs/images/pieces/${portrait}"
       if command -v convert > /dev/null
       then
         convert "${from}" -resize 64x64 "${to}"
