@@ -11,13 +11,12 @@ class artwork_textures
 public:
   artwork_textures();
 
-  int get_n_textures() const noexcept
-  {
-    return 0;
-    // return sizeof(*this)
-    //   / sizeof(m_all_races.at(1))
-    // ;
-  }
+  /// R11.3: the number of images in this group,
+  /// which are the images that the 'Loading' screen has not loaded yet
+  int get_n_textures() const noexcept { return n_images - 1; }
+
+  /// The number of images with all races
+  static constexpr int n_images{4};
 
   /// Get texture of a artwork with all races
   ///

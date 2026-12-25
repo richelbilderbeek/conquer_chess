@@ -27,7 +27,8 @@ public:
 
   int get_n_textures() const noexcept
   {
-    return sizeof(*this) / sizeof(m_symbols.at(physical_controller_type::mouse));
+    // R11.3: the number of images in this group
+    return static_cast<int>(m_fancy_textures.size() + m_symbols.size());
   }
 
 private:
