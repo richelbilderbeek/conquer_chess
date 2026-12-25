@@ -9,8 +9,9 @@
 
 [![The Laws screen](20261225_12.jpg)](20261225_12.jpg)
 
-> In the 'Laws' screen, the player chooses if selecting a piece means touching a piece
-> (touch-move), which is 'No' by default, to accommodate beginners
+> In the 'Laws' screen, the player chooses if selecting a piece
+> means touching a piece (touch-move),
+> which is 'No' by default, to accommodate beginners
 
 [![A screen section of the Requirements page](20261225_13.jpg)](20261225_13.jpg)
 
