@@ -80,7 +80,7 @@ from (the now expired link)
 ### What is the game speed?
 
 In a game of Conquer Chess, time unit is measured in chess moves
-([requirements](requirements.md#9-rules-of-the-game) article `[1.1.CC.0]`).
+([requirements](requirements.md#9-rules-of-the-game) article `F1.1.CC.0`).
 For example, one can say that 'it takes 8 seconds per chess move'.
 
 ## Controls

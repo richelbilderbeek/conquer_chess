@@ -1327,7 +1327,7 @@ void test_game_controller() //!OCLINT tests may be many
   // selectedness is transferred, for black
   {
     game_controller c;
-    // Black has to wait one chess move before it can do anything (1.2)
+    // Black has to wait one chess move before it can do anything (F1.2)
     c.tick(delta_t(1.0));
     assert(get_in_game_time(c) >= in_game_time(1.0));
     move_cursor_to(c, "e8", side::rhs);
@@ -2640,7 +2640,7 @@ void test_game_controller() //!OCLINT tests may be many
       create_game_with_starting_position(starting_position_type::ready_to_castle)
     );
 
-    // Black has to wait one chess move before it can do anything (1.2)
+    // Black has to wait one chess move before it can do anything (F1.2)
     c.tick(delta_t(1.0));
     assert(get_in_game_time(c) >= in_game_time(1.0));
 

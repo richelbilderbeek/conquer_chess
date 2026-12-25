@@ -1169,7 +1169,7 @@ void piece::tick(
 }
 
 /// The damage a piece does per chess move,
-/// as in rules `[1.2.CC.9]` and `[1.2.CC.10]`
+/// as in rules `F1.2.CC.9` and `F1.2.CC.10`
 double get_attack_speed(const piece& p, const game& g)
 {
   const double speed{::get_attack_speed(p.get_race())};
@@ -1275,9 +1275,9 @@ bool has_castling_rook(const piece& king, const piece_action& castling, const ga
 /// Is a castling, that is still in its first half, blocked?
 ///
 /// This is the case when the target square of the king or the rook
-/// has become occupied, as in rules `[3.8.CC.3.1]` and `[3.8.CC.3.2]`,
+/// has become occupied, as in rules `F3.8.CC.3.1` and `F3.8.CC.3.2`,
 /// or when the target square of the king has become attacked,
-/// as in rule `[3.8.CC.3.3]`
+/// as in rule `F3.8.CC.3.3`
 bool is_castling_blocked(const piece& p, const piece_action& castling, const game& g)
 {
   // Only in the first half, as then the pieces are still at their initial squares

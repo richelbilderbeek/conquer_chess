@@ -383,7 +383,7 @@ bool is_empty_between(
 
 /// Determine if piece p is the first piece
 /// to attack the target square.
-/// This is used for rule 3.1.CC.1, where the first attacker
+/// This is used for rule F3.1.CC.1, where the first attacker
 /// gets to capture the target
 bool is_first_attacker(const piece& p, const square& target, const game& g);
 

@@ -206,7 +206,7 @@ bool can_do_en_passant(
   if (target.get_color() == player_color) return false;
 
   // Only a pawn that has just advanced two squares can be captured
-  // en passant (3.7.3.1), and only in the chess move after that (3.7.3.2)
+  // en passant (F3.7.3.1), and only in the chess move after that (F3.7.3.2)
   if (target.get_type() != piece_type::pawn) return false;
   return is_enpassantable(target, g.get_in_game_time());
 }

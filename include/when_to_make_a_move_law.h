@@ -5,7 +5,7 @@
 #include <vector>
 
 /// @file The law when to make a move
-/// Extension to rule 1.2
+/// Extension to rule F1.2
 enum class when_to_make_a_move_law {
   classic,
   rts,

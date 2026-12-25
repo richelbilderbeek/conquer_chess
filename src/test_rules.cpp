@@ -10,7 +10,7 @@
 
 void test_rule_1_2()
 {
-  /// [1.2] The player with the light-coloured pieces (White) makes the first move,
+  /// F1.2 The player with the light-coloured pieces (White) makes the first move,
   /// then the players move alternately,
   /// with the player with the dark-coloured pieces (Black) making the next move.
   ///
@@ -47,7 +47,7 @@ void test_rule_1_2_cc()
 {
   const chess_color white{chess_color::white};
   const chess_color black{chess_color::black};
-  /// `[1.2.CC.2]` It is allowed that different colors play with a same race.
+  /// `F1.2.CC.2` It is allowed that different colors play with a same race.
   /// When this is the case, the match is called a 'mirror match'.
   for (const race r: get_all_races())
   {
@@ -59,7 +59,7 @@ void test_rule_1_2_cc()
     assert(get_piece_at(g, "e1").get_race() == r);
     assert(get_piece_at(g, "e8").get_race() == r);
   }
-  /// `[1.2.CC.6]` A piece of the Spawn race can regenerate its health.
+  /// `F1.2.CC.6` A piece of the Spawn race can regenerate its health.
   for (const race r: get_all_races())
   {
     game g(
@@ -82,7 +82,7 @@ void test_rule_1_2_cc()
       assert(is_about_equal(health_after, health_before));
     }
   }
-  /// `[1.2.CC.7]` A piece of the Rooxx race can regenerate its shield.
+  /// `F1.2.CC.7` A piece of the Rooxx race can regenerate its shield.
   {
     game g(
       {
@@ -98,7 +98,7 @@ void test_rule_1_2_cc()
     g.tick(delta_t(1.0));
     assert(is_about_equal(get_piece_at(g, "e1").get_shield(), get_max_shield(race::rooxx)));
   }
-  /// `[1.2.CC.9]` All pieces of a race do an equal amount of damage
+  /// `F1.2.CC.9` All pieces of a race do an equal amount of damage
   /// to a piece-to-be-captured
   for (const race r: get_all_races())
   {
@@ -117,7 +117,7 @@ void test_rule_1_2_cc()
     const double damage{1.0 - get_piece_at(g, "a8").get_health()};
     assert(is_about_equal(damage, 0.25 * get_attack_speed(r)));
   }
-  /// `[1.2.CC.10]` A piece that is protected by another piece of its color
+  /// `F1.2.CC.10` A piece that is protected by another piece of its color
   /// may receive a benefit, depending on the race of that piece.
   /// Kingdom: heal at a rate of 0.25 health per time unit
   for (const bool is_protected: { true, false })
@@ -157,7 +157,7 @@ void test_rule_1_2_cc()
 
 void test_rule_1_4_1()
 {
-  /// [1.4.1]
+  /// F1.4.1
   /// The player who achieves this goal is said to have ‘checkmated’
   /// the opponent’s king and to have won the game.
   /// Leaving one’s own king under attack,
@@ -165,7 +165,7 @@ void test_rule_1_4_1()
   /// 'capturing' the opponent’s king is not allowed.
   ///
 
-  // [1.4.1a]
+  // F1.4.1a
   // The player who achieves this goal is said to have ‘checkmated’
   //   the opponent’s king and to have won the game.
   {
@@ -197,7 +197,7 @@ void test_rule_1_4_1()
     assert(has_winner(c));
     assert(get_winner(c).value() == chess_color::white);
   }
-  // [1.4.1b]
+  // F1.4.1b
   // Leaving one’s own king under attack is not allowed.
   {
     game_controller c{
@@ -211,7 +211,7 @@ void test_rule_1_4_1()
 
     assert(get_piece_actions(c, side::lhs).empty()); // Cannot
   }
-  // [1.4.1c]
+  // F1.4.1c
   // Exposing one’s own king to attack is not allowed
   {
     game_controller c{
@@ -225,7 +225,7 @@ void test_rule_1_4_1()
 
     assert(get_piece_actions(c, side::lhs).empty()); // Cannot
   }
-  // [1.4.1d]
+  // F1.4.1d
   //
   // ’capturing’ the opponent’s king is not allowed in regular chess.
   //
@@ -262,7 +262,7 @@ void test_rule_1_4_1()
 
 void test_rule_1_5()
 {
-  /// [1.5]. If the position is such that neither player can possibly checkmate
+  /// F1.5. If the position is such that neither player can possibly checkmate
   /// the opponent’s king, the game is drawn (see Article 5.2.2).
 
   // Position without checkmate possible
@@ -284,7 +284,7 @@ void test_rule_1_5()
 
 void test_rule_2_1()
 {
-  /// `[2.1]` The chessboard is composed of an 8 x 8 grid of 64 equal squares
+  /// `F2.1` The chessboard is composed of an 8 x 8 grid of 64 equal squares
   /// alternately light (the ‘white’ squares) and dark (the ‘black’ squares).
   ///
   /// The chessboard is placed between the players in such a way
@@ -298,7 +298,7 @@ void test_rule_2_1()
 
 void test_rule_2_2()
 {
-  /// `[2.2]` At the beginning of the game White has 16 light-coloured pieces
+  /// `F2.2` At the beginning of the game White has 16 light-coloured pieces
   /// (the ‘white’ pieces); Black has 16 dark-coloured pieces (the ‘black’ pieces).
 
   const auto pieces = get_standard_starting_pieces();
@@ -316,7 +316,7 @@ void test_rule_2_2()
 
 void test_rule_2_3()
 {
-  /// `[2.3]`. The initial position of the pieces on the chessboard is as follows:
+  /// `F2.3`. The initial position of the pieces on the chessboard is as follows:
   ///
   /// ```text
   /// rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
@@ -400,7 +400,7 @@ void test_rule_2_3()
 
 void test_rule_3_1()
 {
-  /// `[3.1]` It is not permitted to move a piece to a square occupied
+  /// `F3.1` It is not permitted to move a piece to a square occupied
   /// by a piece of the same colour.
   {
     game_controller c;
@@ -409,7 +409,7 @@ void test_rule_3_1()
     assert(get_piece_actions(c, side::lhs).size() == 1);
     assert(get_piece_actions(c, side::lhs)[0] == piece_action_type::select);
   }
-  /// `[3.1.1]` If a piece moves to a square occupied by an opponent's piece
+  /// `F3.1.1` If a piece moves to a square occupied by an opponent's piece
   /// the latter is captured and removed from the chessboard
   /// as part of the same move.
   {
@@ -486,7 +486,7 @@ void test_rule_3_1()
     assert(is_piece_at(c.get_game(), square("a4")));
     assert(!is_piece_at(c.get_game(), square("c4")));
   }
-  /// `[3.1.2]` A piece is said to attack an opponent's piece
+  /// `F3.1.2` A piece is said to attack an opponent's piece
   /// if the piece could make a capture on that square according
   /// to Articles 3.2 to 3.8.
   {
@@ -506,7 +506,7 @@ void test_rule_3_1()
 
     assert(is_square_attacked(c, square("f7"), chess_color::white));
   }
-  /// `[3.1.3]` A piece is considered to attack a square even if this piece
+  /// `F3.1.3` A piece is considered to attack a square even if this piece
   /// is constrained from moving to that square because it would then leave
   /// or place the king of its own colour under attack.
   {
@@ -532,7 +532,7 @@ void test_rule_3_1()
 
 void test_rule_3_2()
 {
-  /// - `[3.2]` The bishop may move to any square along a diagonal on which it stands.
+  /// - `F3.2` The bishop may move to any square along a diagonal on which it stands.
   assert(can_move_on_empty_board(chess_color::white, piece_type::bishop, square("e4"), square("d3")));
   assert(!can_move_on_empty_board(chess_color::white, piece_type::bishop, square("e4"), square("d4")));
   assert(can_move_on_empty_board(chess_color::white, piece_type::bishop, square("e4"), square("d5")));
@@ -547,7 +547,7 @@ void test_rule_3_2()
 
 void test_rule_3_3()
 {
-  /// - `[3.3]` The rook may move to any square along the file or the rank on which it stands.
+  /// - `F3.3` The rook may move to any square along the file or the rank on which it stands.
   assert(!can_move_on_empty_board(chess_color::white, piece_type::rook, square("e4"), square("d3")));
   assert(can_move_on_empty_board(chess_color::white, piece_type::rook, square("e4"), square("d4")));
   assert(!can_move_on_empty_board(chess_color::white, piece_type::rook, square("e4"), square("d5")));
@@ -562,7 +562,7 @@ void test_rule_3_3()
 
 void test_rule_3_4()
 {
-  /// `[3.4]` The queen may move to any square along the file, the rank or a diagonal on which it stands.
+  /// `F3.4` The queen may move to any square along the file, the rank or a diagonal on which it stands.
   assert(can_move_on_empty_board(chess_color::white, piece_type::queen, square("e4"), square("d3")));
   assert(can_move_on_empty_board(chess_color::white, piece_type::queen, square("e4"), square("d4")));
   assert(can_move_on_empty_board(chess_color::white, piece_type::queen, square("e4"), square("d5")));
@@ -596,7 +596,7 @@ void test_rule_3_4()
 
 void test_rule_3_5()
 {
-  /// `[3.5]` When making these moves, the bishop, rook or queen may not move over
+  /// `F3.5` When making these moves, the bishop, rook or queen may not move over
   /// any intervening pieces.
   const chess_color white{chess_color::white};
   game g(
@@ -624,7 +624,7 @@ void test_rule_3_5()
 
 void test_rule_3_6()
 {
-  /// `[3.6]` The knight may move to one of the squares nearest to that
+  /// `F3.6` The knight may move to one of the squares nearest to that
   /// on which it stands but not on the same rank, file or diagonal.
   assert(!can_move_on_empty_board(chess_color::white, piece_type::knight, square("e4"), square("d3")));
   assert(!can_move_on_empty_board(chess_color::white, piece_type::knight, square("e4"), square("d4")));
@@ -640,13 +640,13 @@ void test_rule_3_6()
 
 void test_rule_3_7()
 {
-  /// `[3.7]` The pawn:
-  /// - `[3.7.1]` The pawn may move forward to the square immediately in front of it
+  /// `F3.7` The pawn:
+  /// - `F3.7.1` The pawn may move forward to the square immediately in front of it
   /// on the same file, provided that this square is unoccupied, or
   {
     assert(can_move_on_empty_board(chess_color::white, piece_type::pawn, square("e4"), square("e5")));
   }
-  /// `[3.7.2]` on its first move the pawn may move as in 3.7.1 or
+  /// `F3.7.2` on its first move the pawn may move as in 3.7.1 or
   ///  alternatively it may advance two squares along the same file,
   ///  provided that both squares are unoccupied, or
   {
@@ -668,7 +668,7 @@ void test_rule_3_7()
     assert(!can_do_move(g, get_piece_at(g, "g2"), square("g4"), white));
     assert(!can_do_move(g, get_piece_at(g, "h3"), square("h5"), white));
   }
-  /// `[3.7.3]` the pawn may move to a square occupied by an opponent's piece
+  /// `F3.7.3` the pawn may move to a square occupied by an opponent's piece
   ///  diagonally in front of it on an adjacent file, capturing that piece.
   {
     const chess_color white{chess_color::white};
@@ -686,7 +686,7 @@ void test_rule_3_7()
     assert(!can_do_move(g, get_piece_at(g, "e4"), square("f5"), white)); // Not diagonally without capturing
   }
 
-  /// `[3.7.3.1]` A pawn occupying a square on the same rank as and
+  /// `F3.7.3.1` A pawn occupying a square on the same rank as and
   ///  on an adjacent file to an opponent's pawn which has just advanced
   ///  two squares in one move from its original square may capture
   ///  this opponent's pawn as though the latter had been moved only one square.
@@ -711,7 +711,7 @@ void test_rule_3_7()
     assert(!can_do_en_passant(g, get_piece_at(g, "e5"), square("f6"), chess_color::white));
   }
 
-  /// `[3.7.3.2]` This capture is only legal on the move following
+  /// `F3.7.3.2` This capture is only legal on the move following
   ///  this advance and is called an ‘en passant' capture.
   ///
   /// In Conquer Chess, 'the move following' is the chess move
@@ -739,7 +739,7 @@ void test_rule_3_7()
     assert(!can_do_en_passant(g, get_piece_at(g, "e5"), square("d6"), chess_color::white));
   }
 
-  /// `[3.7.3.3]` When a player, having the move, plays a pawn to
+  /// `F3.7.3.3` When a player, having the move, plays a pawn to
   ///  the rank furthest from its starting position,
   ///  he/she must exchange that pawn as part of the same move
   ///  for a new queen, rook, bishop or knight of the same colour
@@ -763,7 +763,7 @@ void test_rule_3_7()
     assert(actions[3] == piece_action_type::promote_to_knight);
   }
 
-  /// `[3.7.3.4]` The player's choice is not restricted to pieces
+  /// `F3.7.3.4` The player's choice is not restricted to pieces
   ///  that have been captured previously.
   {
     game_controller c{
@@ -783,7 +783,7 @@ void test_rule_3_7()
     assert(actions[0] == piece_action_type::promote_to_queen);
   }
 
-  /// `[3.7.3.5]` This exchange of a pawn for another piece is
+  /// `F3.7.3.5` This exchange of a pawn for another piece is
   ///  called promotion, and the effect of the new piece is immediate.
   {
     game_controller c{
@@ -822,8 +822,8 @@ void do_move_and_wait(game& g, const std::string& from, const std::string& to)
 void test_rule_3_8()
 {
   const chess_color white{chess_color::white};
-  /// `[3.8]` There are two different ways of moving the king:
-  /// `[3.8.1]` by moving to an adjoining square
+  /// `F3.8` There are two different ways of moving the king:
+  /// `F3.8.1` by moving to an adjoining square
   {
     for (const std::string to: { "d3", "d4", "d5", "e3", "e5", "f3", "f4", "f5" })
     {
@@ -832,14 +832,14 @@ void test_rule_3_8()
     assert(!can_move_on_empty_board(white, piece_type::king, square("e4"), square("e6")));
     assert(!can_move_on_empty_board(white, piece_type::king, square("e4"), square("c4")));
   }
-  /// `[3.8.2]` by 'castling'.
+  /// `F3.8.2` by 'castling'.
   {
     const game g(get_pieces_ready_to_castle());
     assert(can_do_castle_kingside(g, get_piece_at(g, "e1"), white));
     assert(can_do_castle_queenside(g, get_piece_at(g, "e1"), white));
   }
-  /// `[3.8.2.1]` The right to castle has been lost:
-  /// `[3.8.2.1.1]` If the king has already moved, or
+  /// `F3.8.2.1` The right to castle has been lost:
+  /// `F3.8.2.1.1` If the king has already moved, or
   {
     game g(get_pieces_ready_to_castle());
     do_move_and_wait(g, "e1", "f1");
@@ -847,7 +847,7 @@ void test_rule_3_8()
     assert(!can_do_castle_kingside(g, get_piece_at(g, "e1"), white));
     assert(!can_do_castle_queenside(g, get_piece_at(g, "e1"), white));
   }
-  /// `[3.8.2.1.2]` With a rook that has already moved.
+  /// `F3.8.2.1.2` With a rook that has already moved.
   {
     game g(get_pieces_ready_to_castle());
     do_move_and_wait(g, "h1", "h2");
@@ -855,8 +855,8 @@ void test_rule_3_8()
     assert(!can_do_castle_kingside(g, get_piece_at(g, "e1"), white));
     assert(can_do_castle_queenside(g, get_piece_at(g, "e1"), white));
   }
-  /// `[3.8.2.2]` Castling is prevented temporarily:
-  /// `[3.8.2.2.3]` If the square on which the king stands,
+  /// `F3.8.2.2` Castling is prevented temporarily:
+  /// `F3.8.2.2.3` If the square on which the king stands,
   /// or the square which it must cross, or the square which it is to occupy,
   /// is attacked by one or more of the opponent's pieces, or
   for (const std::string attacked_file: { "e", "f", "g" })
@@ -871,7 +871,7 @@ void test_rule_3_8()
     );
     assert(!can_do_castle_kingside(g, get_piece_at(g, "e1"), white));
   }
-  /// `[3.8.2.2.4]` If there is any piece between the king and the rook with
+  /// `F3.8.2.2.4` If there is any piece between the king and the rook with
   /// which castling is to be effected.
   {
     const game g(
@@ -890,8 +890,8 @@ void test_rule_3_8()
 
 void test_rule_3_9()
 {
-  /// `[3.9]` The king in check:
-  /// `[3.9.1]` The king is said to be 'in check'
+  /// `F3.9` The king in check:
+  /// `F3.9.1` The king is said to be 'in check'
   /// if it is attacked by one or more of the opponent's pieces,
   /// even if such pieces are constrained from moving to the square
   /// occupied by the king because they would then leave or expose
@@ -910,7 +910,7 @@ void test_rule_3_9()
     };
     assert(!is_king_under_attack(not_in_check, chess_color::white));
   }
-  /// `[3.9.2]` No piece can be moved that will either expose
+  /// `F3.9.2` No piece can be moved that will either expose
   /// the king of the same colour to check or leave that king in check.
   {
     const std::vector<piece> pieces{
@@ -941,7 +941,7 @@ void test_rule_3_9()
 
 void test_rule_3_1_3()
 {
-  /// `[3.1.3]` A piece is considered to attack a square even if this piece
+  /// `F3.1.3` A piece is considered to attack a square even if this piece
   /// is constrained from moving to that square because it would then leave
   /// or place the king of its own colour under attack.
   const std::vector<piece> pieces{
@@ -960,7 +960,7 @@ void test_rule_3_8_cc()
 {
   const chess_color white{chess_color::white};
   const chess_color black{chess_color::black};
-  /// `[3.8.CC.3.2]` Castling fails when the rook's destination square
+  /// `F3.8.CC.3.2` Castling fails when the rook's destination square
   /// becomes occupied by another piece
   {
     game g(
@@ -989,7 +989,7 @@ void test_rule_3_8_cc()
     assert(get_piece_at(g, "h1").get_type() == piece_type::rook);
     assert(!is_piece_at(g, square("g1")));
   }
-  /// `[3.8.CC.3.3]` Castling fails when the king's destination square
+  /// `F3.8.CC.3.3` Castling fails when the king's destination square
   /// becomes attacked
   {
     game g(
@@ -1023,10 +1023,10 @@ void test_rule_3_8_cc()
 
 void test_rule_3_10()
 {
-  /// `[3.10.1]` A move is legal when all the relevant requirements of
-  /// Articles `[3.1 - 3.9]` have been fulfilled.
-  /// `[3.10.2]` A move is illegal when it fails to meet the relevant
-  /// requirements of Articles `[3.1 - 3.9]`.
+  /// `F3.10.1` A move is legal when all the relevant requirements of
+  /// Articles `F3.1 - F3.9` have been fulfilled.
+  /// `F3.10.2` A move is illegal when it fails to meet the relevant
+  /// requirements of Articles `F3.1 - F3.9`.
   const game g;
   const chess_color white{chess_color::white};
   const piece pawn{get_piece_at(g, "e2")};

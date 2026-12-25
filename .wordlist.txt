@@ -208,3 +208,10 @@ recognises
 richel
 scoresheet
 scoresheets
+FA
+FB
+FC
+FD
+FI
+FII
+FIII
