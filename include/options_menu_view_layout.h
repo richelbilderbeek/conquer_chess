@@ -8,7 +8,7 @@
 #include <map>
 #include <vector>
 
-/// The layout of the 'Options' screen, as in requirement R10.4.1
+/// The layout of the 'Options' screen, as in requirement R14.1
 ///
 /// ```text
 /// +-------------------------------+

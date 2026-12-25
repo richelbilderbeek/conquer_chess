@@ -79,7 +79,7 @@ void test_diagnostics_file()
   f.add_header();
   f.add_screen_size(320, 200);
   f.add_footer();
-  // The diagnostics are written to a file (`R12.6`)
+  // The diagnostics are written to a file (`R25.6`)
   {
     std::ifstream in(filename);
     const std::string text{std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};

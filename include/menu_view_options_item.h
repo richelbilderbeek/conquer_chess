@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-/// The items of the 'Options' screen, as in requirement R10.4.1
+/// The items of the 'Options' screen, as in requirement R14.1
 enum class menu_view_options_item
 {
   clock,

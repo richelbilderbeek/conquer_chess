@@ -56,7 +56,7 @@ std::string to_human_str(const menu_view_options_item item) noexcept
 void test_menu_view_options_item()
 {
   #ifndef NDEBUG
-  // The 'Options' screen has the buttons 'Clock', 'Laws', 'Controls', 'Audio and video' and 'Go back' (`R10.4.1`)
+  // The 'Options' screen has the buttons 'Clock', 'Laws', 'Controls', 'Audio and video' and 'Go back' (`R14.1`)
   {
     assert(get_all_menu_view_options_items().size() == 5);
     assert(get_next(menu_view_options_item::clock) == menu_view_options_item::laws);
@@ -70,7 +70,7 @@ void test_menu_view_options_item()
     assert(get_previous(menu_view_options_item::clock) == menu_view_options_item::go_back);
     assert(get_previous(menu_view_options_item::laws) == menu_view_options_item::clock);
   }
-  // to_human_str gives the text on the buttons (`R10.4.1`)
+  // to_human_str gives the text on the buttons (`R14.1`)
   {
     assert(to_human_str(menu_view_options_item::clock) == "Clock");
     assert(to_human_str(menu_view_options_item::laws) == "Laws");

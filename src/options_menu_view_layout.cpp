@@ -43,7 +43,7 @@ void test_options_menu_view_layout()
   const screen_rect window(screen_coordinate(0, 0), screen_coordinate(1600, 900));
   const options_menu_view_layout layout(window);
   // The 'Options' screen shows its buttons from top to bottom,
-  // in the order 'Clock', 'Laws', 'Controls', 'Audio and video' and 'Go back' (`R10.4.1`)
+  // in the order 'Clock', 'Laws', 'Controls', 'Audio and video' and 'Go back' (`R14.1`)
   {
     const auto items{get_all_menu_view_options_items()};
     for (std::size_t i = 0; i != items.size(); ++i)
