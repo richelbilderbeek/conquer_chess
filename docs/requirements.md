@@ -241,7 +241,10 @@ These requirements come from the 'Gameplay' page.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R17.1 | This screen has no requirements yet | To do | - |
+| R17.1 | The 'Controls' screen shows for which player it is determining the controls, such as 'Player 1' | To do | - |
+| R17.2 | The 'Controls' screen allows to pick to use a keyboard or a mouse | To do | - |
+| R17.3 | The 'Controls' screen allows a user that wants to use the keyboard to set all 8 buttons needed: the 4 arrow directions and the 4 action buttons | To do | - |
+| R17.4 | The 'Controls' screen allows a user that wants to use the mouse to set all 2 buttons needed: 'do' and 'next' | To do | - |
 
 ### R18. Audio and video screen
 
