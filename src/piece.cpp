@@ -1217,6 +1217,19 @@ void piece::tick(
 
 /// The damage a piece does per chess move,
 /// as in rules `F1.2.CC.9` and `F1.2.CC.10`
+/// The speed at which a piece moves, in moves per chess move,
+/// as in rules `F1.2.CC.8` and `F1.2.CC.10`
+double get_movement_speed(const piece& p, const game& g)
+{
+  const double speed{::get_movement_speed(p.get_race())};
+  const double factor{::get_protected_movement_speed_factor(p.get_race())};
+  if (factor != 1.0 && is_square_protected(g.get_pieces(), p.get_current_square(), p.get_color()))
+  {
+    return speed * factor;
+  }
+  return speed;
+}
+
 double get_attack_speed(const piece& p, const game& g)
 {
   const double speed{::get_attack_speed(p.get_race())};
@@ -1523,14 +1536,16 @@ void tick_move(
   const auto first_action{p.get_actions()[0]};
   assert(first_action.get_action_type() == piece_action_type::move);
 
-  // Increase the progress of the action
+  // Increase the progress of the action, at the speed of the piece (F1.2.CC.8)
+  const delta_t scaled_dt{dt.get() * get_movement_speed(p, g)};
   const double new_progress{
-    p.get_current_action_progress().get() + dt.get()
+    p.get_current_action_progress().get() + scaled_dt.get()
   };
   assert(new_progress >= 0.0);
 
   // Are we done with the action?
-  if (new_progress >= 1.0)
+  // A piece that has not reached its target yet, first occupies it below
+  if (new_progress >= 1.0 && p.get_current_square() == first_action.get_to())
   {
 
     // The whole goal of the operation
@@ -1544,7 +1559,7 @@ void tick_move(
     return;
   }
 
-  p.set_current_action_progress(p.get_current_action_progress() + dt);
+  p.set_current_action_progress(p.get_current_action_progress() + scaled_dt);
   const double f{std::min(1.0, new_progress)}; // The fraction of the action done
   assert(f >= 0.0);
   assert(f <= 1.0);

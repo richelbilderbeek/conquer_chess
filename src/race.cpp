@@ -87,6 +87,11 @@ double get_protected_attack_speed_factor(const race r) noexcept
   return r == race::spawn ? 1.2 : 1.0;
 }
 
+double get_protected_movement_speed_factor(const race r) noexcept
+{
+  return r == race::rooxx ? 1.2 : 1.0;
+}
+
 double get_protected_health_regeneration_rate(const race r) noexcept
 {
   return r == race::kingdom ? 0.25 : 0.0;
@@ -156,6 +161,13 @@ void test_race()
     assert(get_protected_health_regeneration_rate(race::rooxx) == 0.0);
     assert(get_protected_health_regeneration_rate(race::kingdom) == 0.25);
     assert(get_protected_health_regeneration_rate(race::spawn) == 0.0);
+  }
+  // get_protected_movement_speed_factor, rule `F1.2.CC.10`
+  {
+    assert(get_protected_movement_speed_factor(race::classic) == 1.0);
+    assert(get_protected_movement_speed_factor(race::rooxx) == 1.2);
+    assert(get_protected_movement_speed_factor(race::kingdom) == 1.0);
+    assert(get_protected_movement_speed_factor(race::spawn) == 1.0);
   }
   // get_protected_attack_speed_factor, rule `F1.2.CC.10`
   {

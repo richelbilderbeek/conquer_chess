@@ -42,6 +42,10 @@ race get_next(const race r) noexcept;
 /// increases, as in rule `F1.2.CC.10`
 double get_protected_attack_speed_factor(const race r) noexcept;
 
+/// Get the factor by which the movement speed of a piece that is protected
+/// increases, as in rule `F1.2.CC.10`
+double get_protected_movement_speed_factor(const race r) noexcept;
+
 /// Get the health regeneration rate of a piece that is protected,
 /// in health units per chess move, as in rule `F1.2.CC.10`
 double get_protected_health_regeneration_rate(const race r) noexcept;
