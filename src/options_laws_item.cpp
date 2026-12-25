@@ -23,15 +23,16 @@ options_laws_item get_above(const options_laws_item item) noexcept
 
   switch (item)
   {
-    case options_laws_item::game_speed: return options_laws_item::right_controls;
+    case options_laws_item::game_speed: return options_laws_item::when_to_make_a_move;
     case options_laws_item::music_volume: return options_laws_item::game_speed;
     case options_laws_item::sound_effects_volume: return options_laws_item::music_volume;
     case options_laws_item::starting_position: return options_laws_item::sound_effects_volume;
     case options_laws_item::left_controls: return options_laws_item::starting_position;
+    case options_laws_item::right_controls: return options_laws_item::left_controls;
     default:
-    case options_laws_item::right_controls:
-      assert(item == options_laws_item::right_controls);
-      return options_laws_item::left_controls;
+    case options_laws_item::when_to_make_a_move:
+      assert(item == options_laws_item::when_to_make_a_move);
+      return options_laws_item::right_controls;
   }
 }
 
@@ -44,9 +45,10 @@ options_laws_item get_below(const options_laws_item item) noexcept
     case options_laws_item::sound_effects_volume: return options_laws_item::starting_position;
     case options_laws_item::starting_position: return options_laws_item::left_controls;
     case options_laws_item::left_controls: return options_laws_item::right_controls;
+    case options_laws_item::right_controls: return options_laws_item::when_to_make_a_move;
     default:
-    case options_laws_item::right_controls:
-      assert(item == options_laws_item::right_controls);
+    case options_laws_item::when_to_make_a_move:
+      assert(item == options_laws_item::when_to_make_a_move);
       return options_laws_item::game_speed;
   }
 }
@@ -56,15 +58,16 @@ options_laws_item get_left_of(const options_laws_item item)
 {
   switch (item)
   {
-    case options_laws_item::game_speed: return options_laws_item::right_controls;
+    case options_laws_item::game_speed: return options_laws_item::when_to_make_a_move;
     case options_laws_item::music_volume: return options_laws_item::game_speed;
     case options_laws_item::sound_effects_volume: return options_laws_item::music_volume;
     case options_laws_item::starting_position: return options_laws_item::sound_effects_volume;
     case options_laws_item::left_controls: return options_laws_item::starting_position;
+    case options_laws_item::right_controls: return options_laws_item::left_controls;
     default:
-    case options_laws_item::right_controls:
-      assert(item == options_laws_item::right_controls);
-      return options_laws_item::game_speed;
+    case options_laws_item::when_to_make_a_move:
+      assert(item == options_laws_item::when_to_make_a_move);
+      return options_laws_item::right_controls;
   }
 }
 
@@ -78,9 +81,10 @@ options_laws_item get_right_of(const options_laws_item item)
     case options_laws_item::sound_effects_volume: return options_laws_item::starting_position;
     case options_laws_item::starting_position: return options_laws_item::left_controls;
     case options_laws_item::left_controls: return options_laws_item::right_controls;
+    case options_laws_item::right_controls: return options_laws_item::when_to_make_a_move;
     default:
-    case options_laws_item::right_controls:
-      assert(item == options_laws_item::right_controls);
+    case options_laws_item::when_to_make_a_move:
+      assert(item == options_laws_item::when_to_make_a_move);
       return options_laws_item::game_speed;
   }
 }
@@ -95,10 +99,10 @@ void test_options_laws_item()
   }
   // Game speed
   {
-    assert(get_above(options_laws_item::game_speed) == options_laws_item::right_controls);
+    assert(get_above(options_laws_item::game_speed) == options_laws_item::when_to_make_a_move);
     assert(get_right_of(options_laws_item::game_speed) == options_laws_item::music_volume);
     assert(get_below(options_laws_item::game_speed) == options_laws_item::music_volume);
-    assert(get_left_of(options_laws_item::game_speed) == options_laws_item::right_controls);
+    assert(get_left_of(options_laws_item::game_speed) == options_laws_item::when_to_make_a_move);
   }
   // Music volume
   {
@@ -124,9 +128,16 @@ void test_options_laws_item()
   // Right controls
   {
     assert(get_above(options_laws_item::right_controls) == options_laws_item::left_controls);
-    assert(get_right_of(options_laws_item::right_controls) == options_laws_item::game_speed);
-    assert(get_below(options_laws_item::right_controls) == options_laws_item::game_speed);
-    assert(get_left_of(options_laws_item::right_controls) == options_laws_item::game_speed);
+    assert(get_right_of(options_laws_item::right_controls) == options_laws_item::when_to_make_a_move);
+    assert(get_below(options_laws_item::right_controls) == options_laws_item::when_to_make_a_move);
+    assert(get_left_of(options_laws_item::right_controls) == options_laws_item::left_controls);
+  }
+  // When to make a move
+  {
+    assert(get_above(options_laws_item::when_to_make_a_move) == options_laws_item::right_controls);
+    assert(get_right_of(options_laws_item::when_to_make_a_move) == options_laws_item::game_speed);
+    assert(get_below(options_laws_item::when_to_make_a_move) == options_laws_item::game_speed);
+    assert(get_left_of(options_laws_item::when_to_make_a_move) == options_laws_item::right_controls);
   }
   // get_above
   {
