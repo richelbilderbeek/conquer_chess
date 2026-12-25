@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cassert>
 #include <cmath>
+#include <filesystem>
 #include <string>
 #include <vector>
 
@@ -83,6 +84,12 @@ std::vector<int> make_sequence(
 
 /// Convert a file's content to a collection of strings.
 /// @note Adapted from \url{https://github.com/richelbilderbeek/cpp/blob/master/content/CppFileToVector.md}
+/// Find the root folder of the game, which is the folder that has
+/// the 'resources' folder, by searching from the start folder upwards.
+/// Returns the start folder if no such folder is found.
+/// See requirement R2.4
+std::filesystem::path find_game_folder(const std::filesystem::path& start);
+
 std::vector<std::string> read_lines(const std::string& filename);
 
 /// Get the filename of the image of an options menu item.

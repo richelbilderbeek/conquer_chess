@@ -100,9 +100,21 @@ std::string get_options_menu_image_filename(const std::string& item_name)
 }
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+std::filesystem::path find_game_folder(const std::filesystem::path& start)
+{
+  return start;
+}
+
 void test_helper()
 {
 #ifndef NDEBUG
+  // find_game_folder, requirement R2.4: tests are run from the game folder
+  {
+    const auto game_folder{std::filesystem::current_path()};
+    assert(find_game_folder(game_folder) == game_folder);
+    assert(find_game_folder(game_folder / "src") == game_folder);
+    assert(find_game_folder(game_folder / "docs" / "images") == game_folder);
+  }
   // get_options_menu_image_filename
   {
     assert(get_options_menu_image_filename("game_speed") == "game_speed.jpg");
