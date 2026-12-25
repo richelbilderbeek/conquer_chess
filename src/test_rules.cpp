@@ -853,6 +853,20 @@ void test_rule_3_7()
     assert(actions[2] == piece_action_type::promote_to_bishop);
     assert(actions[3] == piece_action_type::promote_to_knight);
   }
+  /// `F3.7.3.3` In Conquer Chess, when a player plays a pawn to the rank
+  /// furthest from its starting position, the pawn moves to the square of promotion.
+  /// At the moment the pawn arrives, the pawn can instantaneously be exchanged
+  /// for a queen, rook, bishop or knight of the same colour on that square
+  {
+    game_controller c{game(get_pieces_pawns_at_promotion())};
+    do_select(c, "a8", side::lhs);
+    move_cursor_to(c, "e4", side::lhs); // An empty square
+    add_user_input(c, create_press_action_1(side::lhs)); // Promote to queen
+    c.apply_user_inputs_to_game();
+    // Instantaneously: no time passes
+    c.tick(delta_t(0.0));
+    assert(get_piece_at(c.get_game(), "a8").get_type() == piece_type::queen);
+  }
 
   /// `F3.7.3.4` The player's choice is not restricted to pieces
   ///  that have been captured previously.
