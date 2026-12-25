@@ -31,11 +31,11 @@ jobs:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
 
       - name: Install Qt
-        uses: jurplel/install-qt-action@v4
+        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
 
       - name: Install SFML 3 dependencies
         run: |
@@ -44,7 +44,7 @@ jobs:
 
       - name: Build and install SFML 3
         run: |
-          git clone --depth 1 --branch 3.0.2 https://github.com/SFML/SFML.git /tmp/SFML
+          ./scripts/download_dependencies.sh sfml /tmp/SFML
           cmake -S /tmp/SFML -B /tmp/SFML/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON
           cmake --build /tmp/SFML/build -j$(nproc)
           sudo cmake --install /tmp/SFML/build
@@ -53,31 +53,9 @@ jobs:
       - name: Install Codecov
         run: sudo pip install codecov
 
-      - name: Download magic_enum
-        run: |
-          cd ..
-          git clone https://github.com/Neargye/magic_enum
-          cd -
-
-      - name: Install magic_enum
-        run: |
-          cd ../magic_enum
-          cmake .
-          make
-          cd -
-
-      - name: Download Disservin's chess library
-        run: |
-          cd ..
-          git clone https://github.com/Disservin/chess-library.git
-          cd -
-
-      # From https://github.com/jerr-it/SFGraphing
-      - name: Download Jerrit Gläsker's SFGraphing library
-        run: |
-          cd ..
-          git clone https://github.com/richelbilderbeek/SFGraphing -b patch-1
-          cd -
+      # The libraries are downloaded at fixed commits (R2.9)
+      - name: Download the libraries
+        run: ./scripts/download_dependencies.sh
 
       # Until richelbilderbeek/SFGraphing has the SFML 3 port
       - name: Port SFGraphing to SFML 3, if needed
