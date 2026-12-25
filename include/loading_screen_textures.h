@@ -23,9 +23,8 @@ public:
 
   int get_n_textures() const noexcept
   {
-    return sizeof(*this)
-      / sizeof(m_all_races.at(1))
-    ;
+    // R11.3: the number of images in this group
+    return static_cast<int>(m_all_races.size());
   }
 
   /// Get texture of a artwork with all races
@@ -35,6 +34,9 @@ public:
 private:
 
   std::map<int, sf::Texture> m_all_races;
+
+  /// Load the i-th image with all races
+  void load(int i);
 };
 
 #endif // LOGIC_ONLY

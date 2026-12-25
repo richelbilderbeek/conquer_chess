@@ -19,9 +19,8 @@ public:
 
   int get_n_textures() const
   {
-    return sizeof(*this)
-      / sizeof(m_textures.at(1))
-    ;
+    // R11.3: the number of images in this group
+    return static_cast<int>(m_textures.size());
   }
 
   /// Get an icon that accompanies a game option,

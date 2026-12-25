@@ -9,20 +9,12 @@
 
 artwork_textures::artwork_textures()
 {
-  /*
-  for (int i=1 ; i!=5; ++i)
+  // R11.4: the 'Loading' screen has loaded the first image already,
+  // here the other images are loaded, as a group in the 'Loading' screen
+  for (int i=2 ; i!=n_images + 1; ++i)
   {
-    const std::string filename_str{get_filename(i)};
-    const auto filename{filename_str.c_str()};
-    QFile f(":/resources/textures/artwork/" + filename);
-    
-    if (!m_all_races[i].loadFromFile(filename))
-    {
-      auto msg{"Cannot find image file '" + filename + "'"};
-      throw std::runtime_error(msg);
-    }
+    game_resources::get().get_loading_screen_textures().get_all_races(i);
   }
-  */
 }
 
 

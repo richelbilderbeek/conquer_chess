@@ -11,15 +11,10 @@
 
 loading_screen_textures::loading_screen_textures()
 {
-  for (int i=1 ; i!=5; ++i)
-  {
-    const std::string filename{get_filename(i)};
-    if (!m_all_races[i].loadFromFile(filename))
-    {
-      auto msg{"Cannot find image file '" + filename + "'"};
-      throw std::runtime_error(msg);
-    }
-  }
+  // R11.4: only load the image that the 'Loading' screen shows,
+  // so that the 'Loading' screen is shown fast.
+  // The other images are loaded when needed
+  load(1);
   /*
   const std::vector<std::pair<std::reference_wrapper<sf::Texture>, std::string>> v = {
     std::make_pair(std::ref(m_all_races_1), "all_races_1.jpg"),
@@ -45,7 +40,21 @@ sf::Texture& loading_screen_textures::get_all_races(
   const int i
 )
 {
+  if (m_all_races.find(i) == m_all_races.end())
+  {
+    load(i);
+  }
   return m_all_races.at(i);
+}
+
+void loading_screen_textures::load(const int i)
+{
+  const std::string filename{get_filename(i)};
+  if (!m_all_races[i].loadFromFile(filename))
+  {
+    auto msg{"Cannot find image file '" + filename + "'"};
+    throw std::runtime_error(msg);
+  }
 }
 
 std::string loading_screen_textures::get_filename(

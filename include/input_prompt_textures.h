@@ -36,7 +36,8 @@ public:
 
   int get_n_textures() const noexcept
   {
-    return sizeof(*this) / sizeof(*m_textures.begin());
+    // R11.3: the number of images in this group
+    return static_cast<int>(m_textures.size());
   }
 
 private:

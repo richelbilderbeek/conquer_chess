@@ -39,7 +39,8 @@ public:
 
   int get_n_textures() const noexcept
   {
-    return sizeof(*this) / sizeof(m_heads.at(race::classic));
+    // R11.3: the number of images in this group
+    return static_cast<int>(m_heads.size() + m_color.size() + m_ready.size());
   }
 
 private:
