@@ -301,6 +301,7 @@ These are the starting positions:
 |----|-------------|--------|-------|
 | R22.1 | White can start at once, where Black has to wait one chess move | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/4dc6094c54600561e854dffc0a8e96e94ccc6bbc/src/test_rules.cpp#L28) |
 | R22.2 | What happens in the game is described by the requirements of the game, see R9 | Done | See [R9](#r9-game) |
+| R22.3 | If the time on the clock is not infinite, a chess clock is displayed at the top-center of the screen | To do | - |
 
 ### R23. Replay screen
 
