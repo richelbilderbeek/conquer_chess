@@ -1178,12 +1178,14 @@ void press_at(game_controller& c, const std::string& square_str)
 void test_rule_4_3()
 {
 #ifndef NDEBUG
-  /// `F4.2.2` In Conquer Chess, selecting a piece is considered
-  /// physical contact with a piece.
-  /// `F4.3.1` In Conquer Chess, a player that has selected one of his/her pieces
+  /// `F4.2.2` In Conquer Chess, if the option 'Selecting a piece means touching a piece'
+  /// is 'Yes' (`R16.3`), selecting a piece is considered physical contact with a piece.
+  /// `F4.3.1` In Conquer Chess, when selecting a piece means touching a piece,
+  /// a player that has selected one of his/her pieces
   /// must give it an action before he/she can select another piece
   {
     game_controller c;
+    c.set_touch_move(true);
     assert(c.get_touch_move());
     press_at(c, "e2");
     assert(is_selected(get_piece_at(c.get_game(), "e2"), c));
@@ -1199,19 +1201,19 @@ void test_rule_4_3()
     press_at(c, "d2");
     assert(is_selected(get_piece_at(c.get_game(), "d2"), c));
   }
-  /// `F4.2.2` For new players, this can be turned off
+  /// `F4.2.2` By default, this option is 'No', to accommodate beginners (`R16.3`)
   {
     game_controller c;
-    c.set_touch_move(false);
     assert(!c.get_touch_move());
     press_at(c, "e2");
     press_at(c, "d2");
     assert(is_selected(get_piece_at(c.get_game(), "d2"), c));
   }
-  /// `F4.5` In Conquer Chess, a player that has selected a piece that
-  /// cannot move or capture, may select another piece
+  /// `F4.5` In Conquer Chess, when selecting a piece means touching a piece,
+  /// a player that has selected a piece that cannot move or capture, may select another piece
   {
     game_controller c;
+    c.set_touch_move(true);
     press_at(c, "d1"); // The queen cannot move at the start
     press_at(c, "d2");
     assert(is_selected(get_piece_at(c.get_game(), "d2"), c));

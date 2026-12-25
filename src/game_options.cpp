@@ -114,9 +114,24 @@ void game_options::reset()
 }
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+void toggle_touch_move(game_options& g) noexcept
+{
+  g.set_touch_move(!g.get_touch_move());
+}
+
 void test_game_options()
 {
 #ifndef NDEBUG
+  // The option 'Selecting a piece means touching a piece' is 'No' by default,
+  // and can be changed in the 'Laws' screen (`R16.3`)
+  {
+    game_options g;
+    assert(!g.get_touch_move());
+    toggle_touch_move(g);
+    assert(g.get_touch_move());
+    toggle_touch_move(g);
+    assert(!g.get_touch_move());
+  }
   // increase_when_to_make_a_move and decrease_when_to_make_a_move
   {
     game_options g;
