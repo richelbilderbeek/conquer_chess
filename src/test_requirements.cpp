@@ -7,6 +7,7 @@
 #include "replay_view_layout.h"
 #include "controls_view_layout.h"
 #include "end_of_game.h"
+#include "replay_file.h"
 #include "controls_view_item.h"
 #include "physical_controller.h"
 #include "physical_controller_type.h"
@@ -46,6 +47,11 @@
 #include <SFML/Window/Keyboard.hpp>
 #include <SFML/Window/Mouse.hpp>
 #include <utility>
+#include <algorithm>
+#include <filesystem>
+#include <iterator>
+#include <string>
+#include <vector>
 
 #include <algorithm>
 #include <cassert>
@@ -556,6 +562,31 @@ void test_requirements()
     set_button(c, controls_view_item::next_action, sf::Mouse::Button::Extra1);
     assert(c.get_mouse_bindings().get_button_for_action(action_number(1)) == sf::Mouse::Button::Middle);
     assert(c.get_mouse_bindings().get_button_for_action(action_number(2)) == sf::Mouse::Button::Extra1);
+  }
+  /// Tests R27.10: A replay is saved as a text file in the `replays` folder,
+  /// with one action per line, including its in-game time,
+  /// so that a replay plays back exactly as played
+  {
+    const auto h{get_played_scholars_mate().get_action_history()};
+    const std::string text{to_replay_file_str(h)};
+    assert(std::count(std::begin(text), std::end(text), '\n') == static_cast<int>(h.get().size()));
+    assert(create_action_history_from_replay_file_str(text) == h);
+    assert(get_replays_folder() == "replays");
+  }
+  /// Tests R27.5: The 'End of game' screen must allow a player to save the replay
+  /// Tests R28.1: The 'Replay overview' screen allows a player to see all his/her replays
+  /// Tests R28.2: The 'Replay overview' screen allows the player to select a replay
+  /// and display it at the 'Replay' screen
+  {
+    const std::string folder{"test_replays_folder"};
+    std::filesystem::remove_all(folder);
+    assert(get_replay_filenames(folder).empty());
+    const auto h{get_played_scholars_mate().get_action_history()};
+    const std::string filename{save_replay(h, folder)};
+    assert(std::filesystem::exists(filename));
+    assert(get_replay_filenames(folder) == std::vector<std::string>{filename});
+    assert(load_replay(filename).get_action_history() == h);
+    std::filesystem::remove_all(folder);
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

@@ -1,0 +1,34 @@
+#ifndef REPLAY_FILE_H
+#define REPLAY_FILE_H
+
+#include "action_history.h"
+#include "replay.h"
+
+#include <string>
+#include <vector>
+
+/// The folder in which the replays are saved (R27.10)
+std::string get_replays_folder() noexcept;
+
+/// Convert an action history to the text of a replay file:
+/// one action per line, including its in-game time (R27.10)
+std::string to_replay_file_str(const action_history& h);
+
+/// Read an action history from the text of a replay file (R27.10)
+action_history create_action_history_from_replay_file_str(const std::string& s);
+
+/// Save the replay in the folder, returns the filename (R27.5)
+std::string save_replay(const action_history& h, const std::string& folder = get_replays_folder());
+
+/// Get the filenames of all replays in the folder,
+/// sorted alphabetically (R28.1).
+/// Returns an empty vector if the folder does not exist
+std::vector<std::string> get_replay_filenames(const std::string& folder = get_replays_folder());
+
+/// Load a replay from a file (R28.2)
+replay load_replay(const std::string& filename);
+
+/// Test the functions in this file
+void test_replay_file();
+
+#endif // REPLAY_FILE_H
