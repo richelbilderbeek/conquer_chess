@@ -33,6 +33,7 @@
 #include "controls_view_layout.h"
 #include "delta_t.h"
 #include "diagnostics_file.h"
+#include "error_screen.h"
 #include "fen_string.h"
 #include "fonts.h"
 #include "fps_clock.h"
@@ -177,6 +178,7 @@ void test()
   test_cli_options();
   test_delta_t();
   test_diagnostics_file();
+  test_error_screen();
   test_fen_string();
   test_fonts();
   test_fps_clock();
