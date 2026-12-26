@@ -31,6 +31,13 @@
 #include <cassert>
 #include <cmath>
 
+namespace {
+
+/// The width and height of a symbol of a control, in pixels
+constexpr int symbol_size{64};
+
+} // namespace
+
 controls_view::controls_view(const side& player_side)
   : m_player_side(player_side),
     m_selected{controls_view_item::type}
@@ -143,24 +150,14 @@ bool controls_view::process_event_impl(sf::Event& event)
       set_next_state(program_state::main_menu);
       return false;
     }
-    if (key_pressed == sf::Keyboard::Key::Up)
+    if (key_pressed == sf::Keyboard::Key::Up || key_pressed == sf::Keyboard::Key::Left)
     {
       m_selected = get_previous(m_selected);
       game_resources::get().get_sound_effects().play_hide();
     }
-    else if (key_pressed == sf::Keyboard::Key::Right)
+    else if (key_pressed == sf::Keyboard::Key::Down || key_pressed == sf::Keyboard::Key::Right)
     {
       m_selected = get_next(m_selected);
-      game_resources::get().get_sound_effects().play_hide();
-    }
-    else if (key_pressed == sf::Keyboard::Key::Down)
-    {
-      m_selected = get_next(m_selected);
-      game_resources::get().get_sound_effects().play_hide();
-    }
-    else if (key_pressed == sf::Keyboard::Key::Left)
-    {
-      m_selected = get_previous(m_selected);
       game_resources::get().get_sound_effects().play_hide();
     }
     else if (key_pressed == sf::Keyboard::Key::Space)
@@ -178,28 +175,26 @@ bool controls_view::process_event_impl(sf::Event& event)
     const auto mouse_screen_pos{
       screen_coordinate(event.getIf<sf::Event::MouseMoved>()->position.x, event.getIf<sf::Event::MouseMoved>()->position.y)
     };
-    if (is_in(mouse_screen_pos, m_layout.get_action_1_value())) { m_selected = controls_view_item::action_1;
-}
-    if (is_in(mouse_screen_pos, m_layout.get_action_2_value())) { m_selected = controls_view_item::action_2;
-}
-    if (is_in(mouse_screen_pos, m_layout.get_action_3_value())) { m_selected = controls_view_item::action_3;
-}
-    if (is_in(mouse_screen_pos, m_layout.get_action_4_value())) { m_selected = controls_view_item::action_4;
-}
-    if (is_in(mouse_screen_pos, m_layout.get_controller_type_value())) { m_selected = controls_view_item::type;
-}
-    if (is_in(mouse_screen_pos, m_layout.get_do_value())) { m_selected = controls_view_item::do_action;
-}
-    if (is_in(mouse_screen_pos, m_layout.get_down_value())) { m_selected = controls_view_item::down;
-}
-    if (is_in(mouse_screen_pos, m_layout.get_left_value())) { m_selected = controls_view_item::left;
-}
-    if (is_in(mouse_screen_pos, m_layout.get_next_value())) { m_selected = controls_view_item::next_action;
-}
-    if (is_in(mouse_screen_pos, m_layout.get_right_value())) { m_selected = controls_view_item::right;
-}
-    if (is_in(mouse_screen_pos, m_layout.get_up_value())) { m_selected = controls_view_item::up;
-}
+    const std::vector<std::pair<screen_rect, controls_view_item>> areas{
+      {m_layout.get_action_1_value(), controls_view_item::action_1},
+      {m_layout.get_action_2_value(), controls_view_item::action_2},
+      {m_layout.get_action_3_value(), controls_view_item::action_3},
+      {m_layout.get_action_4_value(), controls_view_item::action_4},
+      {m_layout.get_controller_type_value(), controls_view_item::type},
+      {m_layout.get_do_value(), controls_view_item::do_action},
+      {m_layout.get_down_value(), controls_view_item::down},
+      {m_layout.get_left_value(), controls_view_item::left},
+      {m_layout.get_next_value(), controls_view_item::next_action},
+      {m_layout.get_right_value(), controls_view_item::right},
+      {m_layout.get_up_value(), controls_view_item::up}
+    };
+    for (const auto& [area, item]: areas)
+    {
+      if (is_in(mouse_screen_pos, area))
+      {
+        m_selected = item;
+      }
+    }
   }
   else if (event.is<sf::Event::MouseButtonPressed>())
   {
@@ -226,7 +221,8 @@ void controls_view::set_text_style(sf::Text& text)
 {
   text.setFont(get_arial_font());
   text.setStyle(sf::Text::Bold);
-  text.setCharacterSize(32);
+  constexpr int character_size{32};
+  text.setCharacterSize(character_size);
   text.setFillColor(sf::Color::Black);
 }
 void controls_view::draw_impl()
@@ -290,7 +286,7 @@ void draw_keyboard_panel(controls_view& v)
   {
     draw_input_prompt_symbol(
       p.second,
-      create_centered_rect(get_center(p.first), 64, 64)
+      create_centered_rect(get_center(p.first), symbol_size, symbol_size)
     );
 
     color = get_other_color(color);
@@ -325,7 +321,7 @@ void draw_mouse_panel(controls_view& v)
   {
     draw_input_prompt_symbol(
       p.second,
-      create_centered_rect(get_center(p.first), 64, 64)
+      create_centered_rect(get_center(p.first), symbol_size, symbol_size)
     );
 
     //draw_panel(p.first, p.second, color, is_active);
@@ -368,7 +364,7 @@ void draw_type_panel(controls_view& v)
   };
   draw_texture(
     game_resources::get().get_physical_controller_textures().get_symbol(type),
-    create_centered_rect(get_center(v.get_layout().get_controller_type_value()), 64, 64)
+    create_centered_rect(get_center(v.get_layout().get_controller_type_value()), symbol_size, symbol_size)
   );
 }
 

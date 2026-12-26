@@ -21,6 +21,7 @@
 #include "starting_position_type.h"
 
 #include <algorithm>
+#include <array>
 #include <cassert>
 #include <cmath>
 #include <iostream>
@@ -30,6 +31,13 @@
 #include <string>
 #include <utility>
 #include <vector>
+
+namespace {
+
+/// The longest time a single tick of the game can take, in chess moves
+constexpr double max_tick_in_seconds{0.25};
+
+} // namespace
 
 #ifdef GAME_CONTROLLER_H
 #error 'game' must know nothing about 'game_controller'
@@ -395,19 +403,13 @@ void game::check_if_there_is_a_winner()
     return;
   }
   // Do the non-chess things first
-  if (!has_king(m_pieces, chess_color::white))
+  const bool white_has_king{has_king(m_pieces, chess_color::white)};
+  const bool black_has_king{has_king(m_pieces, chess_color::black)};
+  if (!white_has_king || (black_has_king && is_checkmate(m_pieces, chess_color::white)))
   {
     m_winner = chess_color::black;
   }
-  else if (!has_king(m_pieces, chess_color::black))
-  {
-    m_winner = chess_color::white;
-  }
-  else if (is_checkmate(m_pieces, chess_color::white))
-  {
-    m_winner = chess_color::black;
-  }
-  else if (is_checkmate(m_pieces, chess_color::black))
+  else if (!black_has_king || is_checkmate(m_pieces, chess_color::black))
   {
     m_winner = chess_color::white;
   }
@@ -707,6 +709,25 @@ std::vector<piece_action> collect_all_pawn_actions(
   );
 }
 
+namespace {
+
+/// The direction a pawn moves in: +1 for white, -1 for black
+int get_pawn_direction(const chess_color color) noexcept
+{
+  return color == chess_color::white ? 1 : -1;
+}
+
+/// The files a pawn can attack to, relative to its own file
+constexpr std::array<int, 2> pawn_attack_file_offsets{-1, 1};
+
+/// Is there a piece of the given color at the square?
+bool is_piece_of_color_at(const game& g, const square& s, const chess_color color)
+{
+  return is_piece_at(g, s) && get_piece_at(g, s).get_color() == color;
+}
+
+} // namespace
+
 std::vector<piece_action> collect_all_pawn_attack_actions(
   const game& g,
   const piece& p
@@ -715,59 +736,21 @@ std::vector<piece_action> collect_all_pawn_attack_actions(
   std::vector<piece_action> actions;
   const auto type{p.get_type()};
   assert(type == piece_type::pawn);
-  const auto& s{p.get_current_square()};
-  const auto x{s.get_x()};
-  const auto y{s.get_y()};
-  const auto color{p.get_color()};
   const auto& from{p.get_current_square()};
-  if (color == chess_color::black)
+  const auto color{p.get_color()};
+  const auto enemy_color{get_other_color(color)};
+  const int x{from.get_x() + get_pawn_direction(color)};
+  for (const int dy: pawn_attack_file_offsets)
   {
-    // Attack
-    if (x != 0)
+    const int y{from.get_y() + dy};
+    if (!is_valid_square_xy(x, y))
     {
-      const auto enemy_color{get_other_color(color)};
-      if (y > 0)
-      {
-        const square enemy_square{square(x - 1, y - 1)};
-        if (is_piece_at(g, enemy_square) && get_piece_at(g, enemy_square).get_color() == enemy_color)
-        {
-          actions.emplace_back(color, type, piece_action_type::attack, from, enemy_square);
-        }
-      }
-      if (y < 7)
-      {
-        const square enemy_square{square(x - 1, y + 1)};
-        if (is_piece_at(g, enemy_square) && get_piece_at(g, enemy_square).get_color() == enemy_color)
-        {
-          actions.emplace_back(color, type, piece_action_type::attack, from, enemy_square);
-        }
-      }
+      continue;
     }
-  }
-  else
-  {
-    assert(color == chess_color::white);
-    assert(get_rank(s) != 1);
-    // Attack
-    if (x != 7)
+    const square enemy_square(x, y);
+    if (is_piece_of_color_at(g, enemy_square, enemy_color))
     {
-      const auto enemy_color{get_other_color(color)};
-      if (y > 0)
-      {
-        const square enemy_square{square(x + 1, y - 1)};
-        if (is_piece_at(g, enemy_square) && get_piece_at(g, enemy_square).get_color() == enemy_color)
-        {
-          actions.emplace_back(color, type, piece_action_type::attack, from, enemy_square);
-        }
-      }
-      if (y < 7)
-      {
-        const square enemy_square{square(x + 1, y + 1)};
-        if (is_piece_at(g, enemy_square) && get_piece_at(g, enemy_square).get_color() == enemy_color)
-        {
-          actions.emplace_back(color, type, piece_action_type::attack, from, enemy_square);
-        }
-      }
+      actions.emplace_back(color, type, piece_action_type::attack, from, enemy_square);
     }
   }
   return actions;
@@ -781,84 +764,35 @@ std::vector<piece_action> collect_all_pawn_en_passant_actions(
   std::vector<piece_action> actions;
   const auto type{p.get_type()};
   assert(type == piece_type::pawn);
-  const auto& s{p.get_current_square()};
-  const auto x{s.get_x()};
-  const auto y{s.get_y()};
-  const auto color{p.get_color()};
   const auto& from{p.get_current_square()};
+  const auto color{p.get_color()};
   const auto enemy_color{get_other_color(color)};
-  if (color == chess_color::black)
+  // The rank index from which a pawn can capture en passant
+  const int en_passant_x{color == chess_color::white ? 4 : 3};
+  if (from.get_x() != en_passant_x)
   {
-    if (x != 3)
-    {
-      return {};
-    }
-    if (y > 0)
-    {
-      const square to_square{square(x - 1, y - 1)};
-      const square enemy_square{square(x, y - 1)};
-      if (is_empty(g, to_square)
-        && is_piece_at(g, enemy_square)
-        && get_piece_at(g, enemy_square).get_color() == enemy_color
-        && has_just_double_moved(get_piece_at(g, enemy_square), g.get_in_game_time())
-      )
-      {
-        actions.emplace_back(color, type, piece_action_type::attack_en_passant, from, to_square);
-      }
-    }
-    if (y < 7)
-    {
-      const square to_square{square(x - 1, y + 1)};
-      const square enemy_square{square(x, y + 1)};
-      if (is_empty(g, to_square)
-        && is_piece_at(g, enemy_square)
-        && get_piece_at(g, enemy_square).get_color() == enemy_color
-        && has_just_double_moved(get_piece_at(g, enemy_square), g.get_in_game_time())
-      )
-      {
-        actions.emplace_back(color, type, piece_action_type::attack_en_passant, from, to_square);
-      }
-    }
+    return {};
   }
-  else
+  const int x{from.get_x() + get_pawn_direction(color)};
+  for (const int dy: pawn_attack_file_offsets)
   {
-    assert(color == chess_color::white);
-    if (x != 4)
+    const int y{from.get_y() + dy};
+    if (!is_valid_square_xy(x, y))
     {
-      return {};
+      continue;
     }
-    if (y > 0)
+    const square to_square(x, y);
+    const square enemy_square(from.get_x(), y);
+    if (is_empty(g, to_square)
+      && is_piece_of_color_at(g, enemy_square, enemy_color)
+      && has_just_double_moved(get_piece_at(g, enemy_square), g.get_in_game_time())
+    )
     {
-      const square to_square{square(x + 1, y - 1)};
-      const square enemy_square{square(x, y - 1)};
-      if (is_empty(g, to_square)
-        && is_piece_at(g, enemy_square)
-        && get_piece_at(g, enemy_square).get_color() == enemy_color
-        && has_just_double_moved(get_piece_at(g, enemy_square), g.get_in_game_time())
-      )
-      {
-        // This code is indeed active, as found out by Virtual Bastard 2025-09-01
-        actions.emplace_back(color, type, piece_action_type::attack_en_passant, from, to_square);
-      }
-    }
-    if (y < 7)
-    {
-      const square to_square{square(x + 1, y + 1)};
-      const square enemy_square{square(x, y + 1)};
-      if (is_empty(g, to_square)
-        && is_piece_at(g, enemy_square)
-        && get_piece_at(g, enemy_square).get_color() == enemy_color
-        && has_just_double_moved(get_piece_at(g, enemy_square), g.get_in_game_time())
-      )
-      {
-        // This code can be triggered, e.g. by the Virtual Bastard on 2025-09-01
-        actions.emplace_back(color, type, piece_action_type::attack_en_passant, from, to_square);
-      }
+      actions.emplace_back(color, type, piece_action_type::attack_en_passant, from, to_square);
     }
   }
   return actions;
 }
-
 
 std::vector<piece_action> collect_all_pawn_move_actions(
   const game& g,
@@ -868,102 +802,34 @@ std::vector<piece_action> collect_all_pawn_move_actions(
   std::vector<piece_action> actions;
   const auto type{p.get_type()};
   assert(type == piece_type::pawn);
-  const auto& s{p.get_current_square()};
-  const auto x{s.get_x()};
-  const auto y{s.get_y()};
-  const auto color{p.get_color()};
   const auto& from{p.get_current_square()};
-  if (color == chess_color::black)
+  const auto x{from.get_x()};
+  const auto y{from.get_y()};
+  const auto color{p.get_color()};
+  const int dx{get_pawn_direction(color)};
+  // The rank indices at which a pawn starts and promotes
+  const int start_x{color == chess_color::white ? 1 : board_size - 2};
+  const int promotion_x{color == chess_color::white ? board_size - 1 : 0};
+  if (x == promotion_x)
   {
-    // Move
-    if (x == 6)
+    actions.emplace_back(color, piece_type::queen, piece_action_type::promote_to_queen, from, from);
+    actions.emplace_back(color, piece_type::rook, piece_action_type::promote_to_rook, from, from);
+    actions.emplace_back(color, piece_type::bishop, piece_action_type::promote_to_bishop, from, from);
+    actions.emplace_back(color, piece_type::knight, piece_action_type::promote_to_knight, from, from);
+    return actions;
+  }
+  const square one_forward(x + dx, y);
+  if (x == start_x)
+  {
+    const square two_forward(x + (2 * dx), y);
+    if (is_empty(g, one_forward) && is_empty(g, two_forward))
     {
-      // Two forward
-      if (is_empty(g, square(4, y)) && is_empty(g, square(5, y)))
-      {
-        actions.emplace_back(
-            color, type, piece_action_type::move, from, square(4, y)
-          
-        );
-      }
-      // One forward
-      if (is_empty(g, square(5, y)))
-      {
-        actions.emplace_back(
-            color, type, piece_action_type::move, from, square(5, y)
-          
-        );
-      }
-    }
-    else if (x == 0)
-    {
-      actions.emplace_back(color, piece_type::queen, piece_action_type::promote_to_queen, from, from
-      );
-      actions.emplace_back(color, piece_type::rook, piece_action_type::promote_to_rook, from, from
-      );
-      actions.emplace_back(color, piece_type::bishop, piece_action_type::promote_to_bishop, from, from
-      );
-      actions.emplace_back(color, piece_type::knight, piece_action_type::promote_to_knight, from, from
-      );
-    }
-    else
-    {
-      assert(x - 1 >= 0);
-      if (is_empty(g, square(x - 1, y)))
-      {
-        actions.emplace_back(
-            color, type, piece_action_type::move, from, square(x - 1, y)
-          
-        );
-      }
+      actions.emplace_back(color, type, piece_action_type::move, from, two_forward);
     }
   }
-  else
+  if (is_empty(g, one_forward))
   {
-    assert(color == chess_color::white);
-    assert(get_rank(s) != 1);
-    // Move
-    if (get_rank(s) == 2)
-    {
-      // Two forward
-      if (is_empty(g, square(2, y)) && is_empty(g, square(3, y)))
-      {
-        actions.emplace_back(
-            color, type, piece_action_type::move, from, square(3, y)
-          
-        );
-      }
-      // One forward
-      if (is_empty(g, square(2, y)))
-      {
-        actions.emplace_back(
-            color, type, piece_action_type::move, from, square(2, y)
-          
-        );
-      }
-    }
-    else if (get_rank(s) == 8)
-    {
-      actions.emplace_back(color, piece_type::queen, piece_action_type::promote_to_queen, from, from
-      );
-      actions.emplace_back(color, piece_type::rook, piece_action_type::promote_to_rook, from, from
-      );
-      actions.emplace_back(color, piece_type::bishop, piece_action_type::promote_to_bishop, from, from
-      );
-      actions.emplace_back(color, piece_type::knight, piece_action_type::promote_to_knight, from, from
-      );
-    }
-    else
-    {
-      assert(x + 1 < 8);
-      if (is_empty(g, square(x + 1, y)))
-      {
-        actions.emplace_back(
-            color, type, piece_action_type::move, from, square(x + 1, y)
-          
-        );
-      }
-    }
+    actions.emplace_back(color, type, piece_action_type::move, from, one_forward);
   }
   return actions;
 }
@@ -1183,8 +1049,7 @@ int get_index_of_closest_piece_to(
     calc_distances(g.get_pieces(), coordinat)
   };
   const auto iter = std::min_element(std::begin(distances), std::end(distances));
-  const auto index = std::distance(std::begin(distances), iter);
-  return index;
+  return static_cast<int>(std::distance(std::begin(distances), iter));
 }
 
 std::vector<square> get_unique_occupied_squares(const game& g) noexcept
@@ -1312,14 +1177,12 @@ bool has_piece_with_id(
   const piece_id& id
 )
 {
-  for (const auto& p: g.get_pieces())
-  {
-    if (p.get_id() == id)
-    {
-      return true;
-    }
-  }
-  return false;
+  const auto& pieces{g.get_pieces()};
+  return std::any_of(
+    std::begin(pieces),
+    std::end(pieces),
+    [&id](const auto& p) { return p.get_id() == id; }
+  );
 }
 
 bool is_draw(const game& g)
@@ -1438,7 +1301,7 @@ bool is_square_attacked(
 void game::tick(const delta_t& dt)
 {
   // Ensure the tick size is limited to its maximum
-  const delta_t max_tick(0.25);
+  const delta_t max_tick(max_tick_in_seconds);
   delta_t to_do(dt);
   while (to_do > max_tick)
   {
@@ -1451,7 +1314,7 @@ void game::tick(const delta_t& dt)
 
 void game::tick_impl(const delta_t& dt)
 {
-  assert(dt <= delta_t(0.25));
+  assert(dt <= delta_t(max_tick_in_seconds));
 
   check_game_and_pieces_agree_on_the_time();
   assert(count_dead_pieces(m_pieces) == 0);
@@ -1507,7 +1370,8 @@ void tick_until_idle(game& g)
   int cnt{0};
   while (!is_idle(g))
   {
-    g.tick(delta_t(0.1));
+    const delta_t tick_size(0.1);
+    g.tick(tick_size);
     ++cnt;
     assert(cnt < 1000);
   }
@@ -1526,7 +1390,7 @@ std::string to_board_str(
 
 fen_string to_fen_string(const game& g)
 {
-  const int move_number = g.get_in_game_time().get(); // Round down
+  const int move_number = static_cast<int>(g.get_in_game_time().get()); // Round down
   const chess_color active_color{move_number % 2 == 0 ? chess_color::white : chess_color::black};
   const std::string castling_availability{"KQkq"};
   const std::string en_passant_target_square{"-"};

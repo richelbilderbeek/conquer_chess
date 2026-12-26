@@ -18,13 +18,13 @@ public:
   sf::Texture& get_symbol(const game_statistic_type s);
 
   /// Get the color for the outline of the bars
-  sf::Color get_outline_color(const game_statistic_type s);
+  static sf::Color get_outline_color(const game_statistic_type s);
 
   /// Get the color for the symbol
-  sf::Color get_symbol_color(const game_statistic_type s);
+  static sf::Color get_symbol_color(const game_statistic_type s);
 
   /// Get the color for the bar of the statistic
-  sf::Color get_bar_color(const game_statistic_type s, const chess_color c);
+  static sf::Color get_bar_color(const game_statistic_type s, const chess_color c);
 
   int get_n_textures() const noexcept
   {

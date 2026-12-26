@@ -1,5 +1,7 @@
 #include "chess_clock.h"
 
+#include "chess_color.h"
+
 #include "magic_enum/magic_enum.hpp" // https://github.com/Neargye/magic_enum
 
 #include <algorithm>
@@ -37,6 +39,7 @@ std::vector<clock_increment> get_all_clock_increments() noexcept { return get_al
 clock_time get_next(const clock_time t) noexcept { return get_next_value(t); }
 clock_increment get_next(const clock_increment i) noexcept { return get_next_value(i); }
 
+// These are the times that can be chosen: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
 double to_seconds(const clock_time t) noexcept
 {
   constexpr double seconds_per_minute{60.0};
@@ -66,6 +69,7 @@ double to_seconds(const clock_increment i) noexcept
       return 10.0;
   }
 }
+// NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
 
 std::string to_human_str(const clock_time t) noexcept
 {
@@ -132,7 +136,9 @@ std::string to_clock_str(const double seconds)
   const int n_seconds{static_cast<int>(seconds)};
   const int minutes{n_seconds / seconds_per_minute};
   const int rest{n_seconds % seconds_per_minute};
-  return std::to_string(minutes) + ":" + (rest < 10 ? "0" : "") + std::to_string(rest);
+  // Seconds below this value get a leading zero, as in '1:05'
+  constexpr int seconds_with_two_digits{10};
+  return std::to_string(minutes) + ":" + (rest < seconds_with_two_digits ? "0" : "") + std::to_string(rest);
 }
 
 // Tests use literal values: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)

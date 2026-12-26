@@ -20,9 +20,7 @@
 #include "render_window.h"
 #include "screen_coordinate.h"
 
-#include "board_layout.h"
 #include "draw.h"
-#include "draw_board.h"
 #include "game_options.h"
 #include "game_resources.h"
 #include "lobby_options.h"
@@ -30,6 +28,17 @@
 
 #include <cassert>
 #include <cmath>
+
+namespace {
+
+/// The character sizes of the outer and inner text of a fancy text
+constexpr int fancy_outer_character_size{64};
+constexpr int fancy_inner_character_size{60};
+
+/// The number of portraits of Themba
+constexpr int n_themba_portraits{5};
+
+} // namespace
 
 lobby_view::lobby_view()
   : m_lhs_cursor{lobby_view_item::color},
@@ -53,7 +62,7 @@ void lobby_view::tick_impl(const delta_t /*dt*/)
   assert(is_active());
   if (m_clock)
   {
-    if (m_clock.value().getElapsedTime().asSeconds() > m_countdown_secs)
+    if (m_clock.value().getElapsedTime().asSeconds() > static_cast<float>(m_countdown_secs))
     {
       // Store to the lobby options, as these settings are accepted
       m_has_accepted = true;
@@ -84,6 +93,41 @@ bool lobby_view::get_start(const side player_side) const noexcept
   return m_rhs_start;
 }
 
+void lobby_view::select(const side player_side)
+{
+  const lobby_view_item cursor{player_side == side::lhs ? m_lhs_cursor : m_rhs_cursor};
+  switch (cursor)
+  {
+    case lobby_view_item::color:
+      m_lobby_options.set_color(
+        get_next(m_lobby_options.get_color(player_side)),
+        player_side
+      );
+      m_lhs_start = false;
+      m_rhs_start = false;
+      break;
+    case lobby_view_item::race:
+      m_lobby_options.set_race(
+        get_next(m_lobby_options.get_race(player_side)),
+        player_side
+      );
+      m_lhs_start = false;
+      m_rhs_start = false;
+      break;
+    case lobby_view_item::start:
+      if (player_side == side::lhs)
+      {
+        m_lhs_start = !m_lhs_start;
+      }
+      else
+      {
+        m_rhs_start = !m_rhs_start;
+      }
+      break;
+  }
+  game_resources::get().get_sound_effects().play_hide();
+}
+
 bool lobby_view::process_event_impl(sf::Event& event)
 {
   if (event.is<sf::Event::Closed>())
@@ -101,29 +145,7 @@ bool lobby_view::process_event_impl(sf::Event& event)
     }
     if (key_pressed == sf::Keyboard::Key::Q)
     {
-      switch (m_lhs_cursor)
-      {
-        case lobby_view_item::color:
-          m_lobby_options.set_color(
-            get_next(m_lobby_options.get_color(side::lhs)),
-            side::lhs
-          );
-          m_lhs_start = false;
-          m_rhs_start = false;
-          break;
-        case lobby_view_item::race:
-          m_lobby_options.set_race(
-            get_next(m_lobby_options.get_race(side::lhs)),
-            side::lhs
-          );
-          m_lhs_start = false;
-          m_rhs_start = false;
-          break;
-        case lobby_view_item::start:
-          m_lhs_start = !m_lhs_start;
-          break;
-      }
-      game_resources::get().get_sound_effects().play_hide();
+      select(side::lhs);
     }
     else if (key_pressed == sf::Keyboard::Key::W)
     {
@@ -159,29 +181,7 @@ bool lobby_view::process_event_impl(sf::Event& event)
     }
     else if (key_pressed == sf::Keyboard::Key::I)
     {
-      switch (m_rhs_cursor)
-      {
-        case lobby_view_item::color:
-          m_lobby_options.set_color(
-            get_next(m_lobby_options.get_color(side::rhs)),
-            side::rhs
-          );
-          m_lhs_start = false;
-          m_rhs_start = false;
-          break;
-        case lobby_view_item::race:
-          m_lobby_options.set_race(
-            get_next(m_lobby_options.get_race(side::rhs)),
-            side::rhs
-          );
-          m_lhs_start = false;
-          m_rhs_start = false;
-          break;
-        case lobby_view_item::start:
-          m_rhs_start = !m_rhs_start;
-          break;
-      }
-      game_resources::get().get_sound_effects().play_hide();
+      select(side::rhs);
     }
   }
   if (m_lhs_start && m_rhs_start && !m_clock.has_value())
@@ -274,7 +274,7 @@ void draw_color_panel(lobby_view& v, const side player_side)
   );
   get_render_window().draw(rectangle);
 
-  draw_fancy_text(to_human_str(v.get_lobby_options().get_color(player_side)), screen_rect, 64, 60);
+  draw_fancy_text(to_human_str(v.get_lobby_options().get_color(player_side)), screen_rect, fancy_outer_character_size, fancy_inner_character_size);
 }
 
 void draw_countdown(lobby_view& v, const int n_left_secs)
@@ -302,7 +302,7 @@ void draw_race_panel(lobby_view& v, const side player_side)
     get_lower_half(screen_rect)
   };
   const std::string s{to_human_str(v.get_lobby_options().get_race(player_side))};
-  draw_fancy_text(s, text_rect, 64, 60);
+  draw_fancy_text(s, text_rect, fancy_outer_character_size, fancy_inner_character_size);
 }
 
 void draw_background(lobby_view& v)
@@ -335,9 +335,9 @@ void draw_king_portrait(lobby_view& v, const side player_side)
     int index{
       (1 + static_cast<int>(player_color) + (1 + static_cast<int>(player_race)))
     };
-    if (index > 5)
+    if (index > n_themba_portraits)
     {
-      index-=5;
+      index -= n_themba_portraits;
     }
     draw_texture(
       game_resources::get().get_themba_textures().get_texture(index),
@@ -399,7 +399,7 @@ void draw_ready_panel(lobby_view& v, const side player_side)
   };
   const bool is_ready{v.get_start(player_side)};
   const std::string s{is_ready ? "Ready" : "Not ready"};
-  draw_fancy_text(s, text_rect, 64, 60);
+  draw_fancy_text(s, text_rect, fancy_outer_character_size, fancy_inner_character_size);
 }
 
 void draw_lobby_title(lobby_view& v)
@@ -414,7 +414,7 @@ void draw_lobby_title(lobby_view& v)
 void lobby_view::start_impl()
 {
   game_resources::get().get_songs().get_soothing().setVolume(
-    get_music_volume_as_percentage(m_game_options)
+    static_cast<float>(get_music_volume_as_percentage(m_game_options))
   );
   game_resources::get().get_sound_effects().set_master_volume(
     m_game_options.get_sound_effects_volume()

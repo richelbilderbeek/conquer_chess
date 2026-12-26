@@ -10,8 +10,10 @@
 #include <algorithm>
 #include <cassert>
 #include <cmath>
+#include <cstddef>
 #include <iostream>
 #include <iterator>
+#include <numeric>
 #include <random>
 #include <regex>
 #include <sstream>
@@ -36,7 +38,8 @@ square::square(const game_coordinate& g)
   assert(is_valid_square_xy(m_x, m_y)); //
 }
 
-square::square(const int x, const int y)
+// x and y are the coordinates, of which the order is obvious
+square::square(const int x, const int y) // NOLINT(bugprone-easily-swappable-parameters)
   : m_x{x}, m_y{y}
 {
   assert(is_valid_square_xy(m_x, m_y));
@@ -154,7 +157,7 @@ std::vector<std::vector<square>> collect_all_bishop_target_squares(const square&
   for (const auto& delta_pair: delta_pairs)
   {
     std::vector<square> targets;
-    for (int distance{1}; distance != 8; ++distance)
+    for (int distance{1}; distance != board_size; ++distance)
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
@@ -254,7 +257,7 @@ std::vector<std::vector<square>> collect_all_queen_target_squares(const square& 
   for (const auto& delta_pair: delta_pairs)
   {
     std::vector<square> targets;
-    for (int distance{1}; distance != 8; ++distance)
+    for (int distance{1}; distance != board_size; ++distance)
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
@@ -290,7 +293,7 @@ std::vector<std::vector<square>> collect_all_rook_target_squares(const square& s
   for (const auto& delta_pair: delta_pairs)
   {
     std::vector<square> targets;
-    for (int distance{1}; distance != 8; ++distance)
+    for (int distance{1}; distance != board_size; ++distance)
     {
       const int new_x{x + (delta_pair.first * distance)};
       const int new_y{y + (delta_pair.second * distance)};
@@ -320,7 +323,7 @@ square create_random_square(
   std::default_random_engine& rng_engine
 )
 {
-  std::uniform_int_distribution<int> distribution{0, 8 - 1}; // -1 as inclusive
+  std::uniform_int_distribution<int> distribution{0, board_size - 1}; // -1 as inclusive
   const auto x{distribution(rng_engine)};
   assert(x >= 0);
   assert(x < 8);
@@ -338,7 +341,9 @@ std::vector<char> get_all_files() noexcept
 
 std::vector<int> get_all_ranks() noexcept
 {
-  return {1, 2, 3, 4, 5, 6, 7, 8};
+  std::vector<int> ranks(static_cast<std::size_t>(board_size));
+  std::iota(std::begin(ranks), std::end(ranks), 1);
+  return ranks;
 }
 
 std::vector<int> get_all_ranks_in_reversed_order() noexcept
@@ -399,7 +404,7 @@ square get_en_passant_capture_square(
 
 char get_file(const square& s) noexcept
 {
-  return 'a' + s.get_y();
+  return static_cast<char>('a' + s.get_y());
 }
 
 std::vector<square> get_intermediate_squares(
@@ -487,7 +492,7 @@ square get_king_target_square(const chess_color player_color, const piece_action
   int digit{0};
   switch (player_color)
   {
-    case chess_color::black: digit = 8; break;
+    case chess_color::black: digit = board_size; break;
     default:
     case chess_color::white:
       assert(player_color == chess_color::white);
@@ -520,7 +525,7 @@ square get_rook_target_square(const chess_color player_color, const piece_action
   int digit{0};
   switch (player_color)
   {
-    case chess_color::black: digit = 8; break;
+    case chess_color::black: digit = board_size; break;
     default:
     case chess_color::white:
       assert(player_color == chess_color::white);
@@ -545,8 +550,8 @@ square get_rook_target_square(const chess_color player_color, const piece_action
 square get_rotated_square(const square& position) noexcept
 {
   return square(
-    7 - position.get_x(),
-    7 - position.get_y()
+    board_size - 1 - position.get_x(),
+    board_size - 1 - position.get_y()
   );
 }
 
@@ -564,15 +569,15 @@ bool is_occupied(
 
 bool is_valid_square_xy(const int x, const int y) noexcept
 {
-  return x >= 0 && x < 8 && y >= 0 && y < 8;
+  return x >= 0 && x < board_size && y >= 0 && y < board_size;
 }
 
 bool is_invalid_square_xy(const int x, const int y) noexcept
 {
   return x < 0
-    || x > 7
+    || x >= board_size
     || y < 0
-    || y > 7
+    || y >= board_size
   ;
 }
 
@@ -880,9 +885,11 @@ chess_color to_color(const square& s) noexcept
 
 game_coordinate to_coordinat(const square& s) noexcept
 {
+  // From the corner of a square to its center
+  constexpr double half_square{0.5};
   return game_coordinate(
-    0.5 + static_cast<double>(s.get_x()),
-    0.5 + static_cast<double>(s.get_y())
+    half_square + static_cast<double>(s.get_x()),
+    half_square + static_cast<double>(s.get_y())
   );
 }
 
@@ -934,8 +941,8 @@ std::vector<square> to_squares(std::vector<std::pair<int, int>> xys)
 std::string to_str(const square& s) noexcept
 {
   std::stringstream st;
-  const char c1 = 'a' + s.get_y();
-  const char c2 = '1' + static_cast<char>(s.get_x());
+  const char c1 = static_cast<char>('a' + s.get_y());
+  const char c2 = static_cast<char>('1' + s.get_x());
   st << c1 << c2;
   return st.str();
 

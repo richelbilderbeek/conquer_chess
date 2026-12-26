@@ -106,6 +106,7 @@ void test_game_speed()
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+// These are the speeds that can be chosen: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
 double get_speed_multiplier(const game_speed speed) noexcept
 {
   switch (speed)
@@ -123,12 +124,13 @@ double get_speed_multiplier(const game_speed speed) noexcept
 
   }
 }
+// NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
 
 std::string to_human_str(const game_speed speed) noexcept
 {
   std::string s{to_str(speed)};
   assert(!s.empty());
-  s[0] = std::toupper(s[0]);
+  s[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(s[0])));
   return s;
 }
 

@@ -11,8 +11,19 @@
 #include <sstream>
 #include <string>
 
+namespace {
+
+/// The width and height of the board, in squares
+constexpr double board_width{static_cast<double>(board_size)};
+
+/// From the corner of a square to its center
+constexpr double half_square{0.5};
+
+} // namespace
+
+// x and y are the coordinates, of which the order is obvious
 game_coordinate::game_coordinate(
-  const double x,
+  const double x, // NOLINT(bugprone-easily-swappable-parameters)
   const double y
 ) : m_x{x}, m_y{y}
 {
@@ -38,8 +49,8 @@ double calc_length(const game_coordinate& coordinat) noexcept
 game_coordinate center_on_center(const game_coordinate& coordinat)
 {
   return game_coordinate(
-    std::trunc(coordinat.get_x()) + 0.5,
-    std::trunc(coordinat.get_y()) + 0.5
+    std::trunc(coordinat.get_x()) + half_square,
+    std::trunc(coordinat.get_y()) + half_square
   );
 }
 
@@ -55,7 +66,7 @@ game_coordinate get_above(const game_coordinate& coordinat) noexcept
   game_coordinate pos{coordinat + game_coordinate(0.0, -1.0)};
   if (pos.get_y() < 0.0)
   {
-    pos += game_coordinate(0.0, 8.0);
+    pos += game_coordinate(0.0, board_width);
   }
   return pos;
 }
@@ -63,9 +74,9 @@ game_coordinate get_above(const game_coordinate& coordinat) noexcept
 game_coordinate get_below(const game_coordinate& coordinat) noexcept
 {
   game_coordinate pos{coordinat + game_coordinate(0.0, 1.0)};
-  if (pos.get_y() > 8.0)
+  if (pos.get_y() > board_width)
   {
-    pos += game_coordinate(0.0, -8.0);
+    pos += game_coordinate(0.0, -board_width);
   }
   return pos;
 }
@@ -75,7 +86,7 @@ game_coordinate get_left(const game_coordinate& coordinat) noexcept
   game_coordinate pos{coordinat + game_coordinate(-1.0, 0.0)};
   if (pos.get_x() < 0.0)
   {
-    pos += game_coordinate(8.0, 0.0);
+    pos += game_coordinate(board_width, 0.0);
   }
   return pos;
 }
@@ -83,9 +94,9 @@ game_coordinate get_left(const game_coordinate& coordinat) noexcept
 game_coordinate get_right(const game_coordinate& coordinat) noexcept
 {
   game_coordinate pos{coordinat + game_coordinate(1.0, 0.0)};
-  if (pos.get_x() > 8.0)
+  if (pos.get_x() > board_width)
   {
-    pos += game_coordinate(-8.0, 0.0);
+    pos += game_coordinate(-board_width, 0.0);
   }
   return pos;
 }
@@ -93,8 +104,8 @@ game_coordinate get_right(const game_coordinate& coordinat) noexcept
 game_coordinate get_rotated_coordinat(const game_coordinate& coordinat) noexcept
 {
   return game_coordinate(
-    8.0 - coordinat.get_x(),
-    8.0 - coordinat.get_y()
+    board_width - coordinat.get_x(),
+    board_width - coordinat.get_y()
   );
 }
 
@@ -102,9 +113,9 @@ bool is_coordinat_on_board(const game_coordinate& c) noexcept
 {
   return
        c.get_x() >= 0.0
-    && c.get_x() <  8.0
+    && c.get_x() < board_width
     && c.get_y() >= 0.0
-    && c.get_y() <  8.0
+    && c.get_y() < board_width
   ;
 }
 
@@ -293,9 +304,9 @@ void test_game_coordinate()
 std::string to_notation(const game_coordinate& g)
 {
   if (g.get_x() >= 0.0
-    && g.get_x() < 8.0
+    && g.get_x() < board_width
     && g.get_y() >= 0.0
-    && g.get_y() < 8.0
+    && g.get_y() < board_width
   )
   {
     return to_str(square(g));
@@ -305,8 +316,10 @@ std::string to_notation(const game_coordinate& g)
 
 std::string to_str(const game_coordinate& c) noexcept
 {
-  std::string x{std::to_string(c.get_x() + 0.05)};
-  std::string y{std::to_string(c.get_y() + 0.05)};
+  // Add half of the last digit shown, so that the value is rounded
+  constexpr double rounding{0.05};
+  std::string x{std::to_string(c.get_x() + rounding)};
+  std::string y{std::to_string(c.get_y() + rounding)};
   if (x.size() > 3)
   {
     x.resize(3);

@@ -9,6 +9,7 @@
 #include "lobby_options.h"
 #include "lobby_view_layout.h"
 #include "lobby_view_item.h"
+#include "side.h"
 #include "view.h"
 
 #include <SFML/Graphics.hpp>
@@ -57,6 +58,9 @@ public:
   void tick_impl(const delta_t dt) override;
 
 private:
+
+  /// The player at the given side selects the item under his/her cursor
+  void select(const side player_side);
 
   /// Will be empty when players are chosing.
   /// When both are ready, the countdown will start
