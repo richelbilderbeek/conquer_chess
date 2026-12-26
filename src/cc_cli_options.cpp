@@ -205,6 +205,7 @@ void test_cli_options()
     assert(has_thrown);
   }
   // --assert_to_log (`R23.6`)
+  // `R23.6`: When the game crashes, it writes an error log, conquer_chess_error.txt, in the folder of the game
   {
     const cc_cli_options options_1;
     assert(!options_1.get_do_assert_to_log());
@@ -226,6 +227,7 @@ void test_cli_options()
     assert(options_2.get_do_play_standard_random_game());
   }
   // --profile (`R5.3`)
+  // `R5.3`: How long a frame takes is shown for the current version: the time for the average, median and slowest frame
   {
     const cc_cli_options options_1( { "--profile" } );
     assert(options_1.get_do_profile());

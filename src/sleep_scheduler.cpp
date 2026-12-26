@@ -30,6 +30,7 @@ void sleep_scheduler::tick()
 void test_sleep_scheduler()
 {
   // The scheduler keeps the game at a target frame rate, such as 60 frames per second (`R9.17`)
+  // `R9.17`: Conquer Chess runs at 60 frames per second
   sleep_scheduler s;
   const double target_fps{69.0};
   s.set_target_fps(target_fps);

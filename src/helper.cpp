@@ -120,6 +120,7 @@ void test_helper()
 {
 #ifndef NDEBUG
   // find_game_folder, requirement R2.4: tests are run from the game folder
+  // `R2.4`: The game finds its resources (in the resources folder of the game) when it is started from the root folder...
   {
     const auto game_folder{std::filesystem::current_path()};
     assert(find_game_folder(game_folder) == game_folder);

@@ -90,7 +90,9 @@ void test_menu_view_item()
 {
   #ifndef NDEBUG
   // The main menu has the items 'Start', 'Options', 'About' and 'Quit' (`R12.3`),
+  // `R12.3`: The main menu has the following items: 'Start', 'Options', 'About' and 'Quit'
   // where 'Options' takes the player to the 'Options' screen (`R12.5`),
+  // `R12.5`: In the main menu, navigating to 'Options' takes the player to the 'Options' screen
   // so the main menu has no sub-menu to go to
   {
     assert(get_all_menu_view_items().size() == 4);

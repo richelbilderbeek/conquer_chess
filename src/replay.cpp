@@ -204,6 +204,7 @@ void test_replay()
 #ifndef NDEBUG
   // Regular games of chess can be replayed, ending in the same position
   // as in regular chess (`R9.23`), as calculated by python-chess
+  // `R9.23`: Regular games of chess, written in PGN, can be replayed in Conquer Chess, where the game ends in the same...
   {
     const auto board_part = [](const replay& r)
     {

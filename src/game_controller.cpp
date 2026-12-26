@@ -1386,6 +1386,7 @@ void test_game_controller() //!OCLINT tests may be many
     play_random_game(n_turns);
   }
   // measure_frame_durations (`R5.3`)
+  // `R5.3`: How long a frame takes is shown for the current version: the time for the average, median and slowest frame
   {
     const int n_frames{3};
     const auto durations{measure_frame_durations(n_frames)};
@@ -1402,6 +1403,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(get_cursor_pos(c, side::rhs) == to_coordinat(square("f6")));
   }
   // Keyboard: select white king (`R22.1`)
+  // `R22.1`: Each player controls the game with a keyboard or a mouse
   {
     game_controller c;
     //game_controller c{
@@ -1416,6 +1418,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(count_selected_units(c, chess_color::white) == 1);
   }
   // 60: selectedness is transferred, for white (`F4.5`)
+  // `F4.5`: If none of the pieces touched in accordance with Article 4.3 or Article 4.4 can be moved or captured, the...
   {
     game_controller c;
     //game_controller c{
@@ -1444,9 +1447,11 @@ void test_game_controller() //!OCLINT tests may be many
     assert(!is_selected(get_piece_at(c.get_game(), "e1")));
   }
   // selectedness is transferred, for black (`F4.5`)
+  // `F4.5`: If none of the pieces touched in accordance with Article 4.3 or Article 4.4 can be moved or captured, the...
   {
     game_controller c;
     // Black has to wait one chess move before it can do anything (F1.2)
+    // `F1.2`: The player with the light-coloured pieces (White) makes the first move, then the players move alternately,...
     c.tick(delta_t(1.0));
     assert(get_in_game_time(c) >= in_game_time(1.0));
     move_cursor_to(c, "e8", side::rhs);
@@ -1483,6 +1488,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(count_selected_units(c, chess_color::white) == 1);
   }
   // Keyboard: can move pawn forward (`F3.7.1`, `R22.1`)
+  // `F3.7.1`: The pawn may move forward to the square immediately in front of it on the same file, provided that this...
+  // `R22.1`: Each player controls the game with a keyboard or a mouse
   {
     game_controller c;
     move_cursor_to(c, "e2", side::lhs);
@@ -1507,6 +1514,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(message.get_message_type() == message_type::start_move);
   }
   // Keyboard: cannot move pawn backward (`F3.7.1`)
+  // `F3.7.1`: The pawn may move forward to the square immediately in front of it on the same file, provided that this...
   {
     game_controller c{
       game(get_pieces_pawn_all_out_assault()),
@@ -1534,6 +1542,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(collect_messages(c.get_game()).size() == 1);
   }
   // white castles kingside (`F3.8.2`)
+  // `F3.8.2`: There are two different ways of moving the king: by 'castling'
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -1549,6 +1558,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(msg.at(1).get_message_type() == message_type::start_castling_kingside);
   }
   // white castles queenside (`F3.8.2`)
+  // `F3.8.2`: There are two different ways of moving the king: by 'castling'
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -1571,6 +1581,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(msg.at(2).get_message_type() == message_type::start_castling_queenside);
   }
   // Clicking a unit once with LMB selects it (`R22.1`)
+  // `R22.1`: Each player controls the game with a keyboard or a mouse
   {
     game_controller c{
       game(get_standard_starting_pieces())
@@ -1624,6 +1635,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(count_selected_units(c, chess_color::black) == 1);
   }
   // Ke8e7 works by LMB, LMB (`F3.8.1`, `R22.1`)
+  // `F3.8.1`: There are two different ways of moving the king: by moving to an adjoining square
+  // `R22.1`: Each player controls the game with a keyboard or a mouse
   {
     game_controller c{
       game(get_pieces_kings_only())
@@ -1641,6 +1654,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(count_piece_actions(c.get_game(), chess_color::black) >= 1);
   }
   // nothing selected, cursor at empty square -> no actions, lhs (`R22.4`)
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c{
       game(get_standard_starting_pieces()),
@@ -1652,6 +1666,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.empty());
   }
   // nothing selected, cursor at empty square -> no actions, rhs (`R22.4`)
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c;
     //game_controller c{create_game_controller_with_two_keyboards(create_game_with_starting_position(starting_position_type::standard))};
@@ -1660,6 +1675,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.empty());
   }
   // nothing selected, cursor at square with opponent piece -> no actions, lhs (`F4.3.2`, `R22.4`)
+  // `F4.3.2`: Except as provided in Article 4.2.1, if the player having the move touches on the chessboard, with the: one or more of his/her opponent's pieces, he/she must capture the first piece touched that can be captured
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c;
     //game_controller c{create_game_controller_with_two_keyboards(create_game_with_starting_position(starting_position_type::standard))};
@@ -1668,6 +1685,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.empty());
   }
   // 53: nothing selected, cursor at square with opponent piece -> no actions, rhs (`F4.3.2`, `R22.4`)
+  // `F4.3.2`: Except as provided in Article 4.2.1, if the player having the move touches on the chessboard, with the: one or more of his/her opponent's pieces, he/she must capture the first piece touched that can be captured
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c;
     //game_controller c{create_game_controller_with_two_keyboards(create_game_with_starting_position(starting_position_type::standard))};
@@ -1676,6 +1695,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.empty());
   }
   // nothing selected, cursor at square of own color -> select, lhs (`R22.4`)
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c;
     //game_controller c{create_game_controller_with_two_keyboards(create_game_with_starting_position(starting_position_type::standard))};
@@ -1685,6 +1705,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::select);
   }
   // 53: nothing selected, cursor at square of own color -> select, rhs (`R22.4`)
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c;
     c.tick(delta_t(1.0)); // Black can move after 1 chess move
@@ -1694,6 +1715,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::select);
   }
   // 53: selected piece, cursor still there -> unselect, lhs (`R22.4`)
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c;
     //game_controller c{create_game_controller_with_two_keyboards(create_game_with_starting_position(starting_position_type::standard))};
@@ -1707,6 +1729,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::unselect);
   }
   // Selected piece, cursor still there -> unselect, rhs (`R22.4`)
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c;
     c.tick(delta_t(1.0)); // Black can move after 1 chess move
@@ -1721,6 +1744,7 @@ void test_game_controller() //!OCLINT tests may be many
   }
 
   // 53: Piece selected, cursor at valid other selection target, lhs (`R22.4`)
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c;
     //game_controller c{create_game_controller_with_two_keyboards(create_game_with_starting_position(starting_position_type::standard))};
@@ -1731,6 +1755,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::select);
   }
   // Piece selected, cursor at valid other selection target, rhs (`R22.4`)
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c;
     c.tick(delta_t(1.0)); // Black can move after 1 chess move
@@ -1741,6 +1766,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::select);
   }
   // 53: Piece selected, cursor at valid target square -> move, lhs (`R22.4`)
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c;
     do_select(c, "d2", side::lhs);
@@ -1750,6 +1776,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::move);
   }
   // Piece selected, cursor at valid target square -> move, rhs (`R22.4`)
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c;
     c.tick(delta_t(1.0)); // Black can move after 1 chess move
@@ -1760,6 +1787,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::move);
   }
   // 53: Piece selected, opponent at target square -> attack, lhs (`R22.4`)
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c{
       game(get_pieces_queen_endgame())
@@ -1772,6 +1800,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::attack);
   }
   // Piece selected, opponent at target square -> attack, rhs (`R22.4`)
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c{
       game(get_pieces_queen_endgame())
@@ -1784,6 +1813,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::attack);
   }
   // King-side castle, cursor on empty square, lhs (`F3.8.2`, `R22.4`)
+  // `F3.8.2`: There are two different ways of moving the king: by 'castling'
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -1796,6 +1827,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[1] == piece_action_type::castle_queenside);
   }
   // King-side castle, cursor on empty square, rhs (`F3.8.2`, `R22.4`)
+  // `F3.8.2`: There are two different ways of moving the king: by 'castling'
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -1810,6 +1843,8 @@ void test_game_controller() //!OCLINT tests may be many
   }
 
   // King-side castle, cursor on friendly square, lhs (`F3.8.2`, `R22.4`)
+  // `F3.8.2`: There are two different ways of moving the king: by 'castling'
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c{
       game(get_pieces_ready_to_castle()),
@@ -1824,6 +1859,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[2] == piece_action_type::castle_queenside);
   }
   // King-side castle, cursor on friendly square, rhs (`F3.8.2`, `R22.4`)
+  // `F3.8.2`: There are two different ways of moving the king: by 'castling'
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -1838,6 +1875,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[2] == piece_action_type::castle_queenside);
   }
   // Pawns move to the square where they are promoted -> move, lhs (`F3.7.3.3`, `R22.4`)
+  // `F3.7.3.3`: When a player, having the move, plays a pawn to the rank furthest from its starting position, he/she must...
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c{
       game(get_pieces_pawns_near_promotion())
@@ -1849,6 +1888,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::move);
   }
   // 53: Pawns move to the square where they are promoted -> move, rhs (`F3.7.3.3`, `R22.4`)
+  // `F3.7.3.3`: When a player, having the move, plays a pawn to the rank furthest from its starting position, he/she must...
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c{
       game(get_pieces_pawns_near_promotion())
@@ -1861,6 +1902,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::move);
   }
   // Selected pawns at a promotion square, empty square selected -> promote, lhs (`F3.7.3.3`, `R22.4`)
+  // `F3.7.3.3`: When a player, having the move, plays a pawn to the rank furthest from its starting position, he/she must...
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1875,6 +1918,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[3] == piece_action_type::promote_to_knight);
   }
   // Selected pawns at a promotion square, empty square selected -> promote, rhs (`F3.7.3.3`, `R22.4`)
+  // `F3.7.3.3`: When a player, having the move, plays a pawn to the rank furthest from its starting position, he/she must...
+  // `R22.4`: The game shows what each action key and action button does, depending on what can be done at that moment
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1890,6 +1935,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[3] == piece_action_type::promote_to_knight);
   }
   // Promote to queen, from black pawn at h1, using keyboard (`F3.7.3.3`, `R22.1`)
+  // `F3.7.3.3`: When a player, having the move, plays a pawn to the rank furthest from its starting position, he/she must...
+  // `R22.1`: Each player controls the game with a keyboard or a mouse
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1909,6 +1956,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(get_piece_at(c.get_game(), square("h1")).get_type() == piece_type::queen);
   }
   // Promote to queen, from black pawn at h1, using mouse (`F3.7.3.3`, `R22.1`)
+  // `F3.7.3.3`: When a player, having the move, plays a pawn to the rank furthest from its starting position, he/she must...
+  // `R22.1`: Each player controls the game with a keyboard or a mouse
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1928,6 +1977,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(get_piece_at(c.get_game(), square("h1")).get_type() == piece_type::queen);
   }
   // Promote to rook, from black pawn at h1, using keyboard (`F3.7.3.3`, `R22.1`)
+  // `F3.7.3.3`: When a player, having the move, plays a pawn to the rank furthest from its starting position, he/she must...
+  // `R22.1`: Each player controls the game with a keyboard or a mouse
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1947,6 +1998,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(get_piece_at(c.get_game(), square("h1")).get_type() == piece_type::rook);
   }
   // Promote to rook, from black pawn at h1, using mouse (`F3.7.3.3`, `R22.1`)
+  // `F3.7.3.3`: When a player, having the move, plays a pawn to the rank furthest from its starting position, he/she must...
+  // `R22.1`: Each player controls the game with a keyboard or a mouse
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1966,6 +2019,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(get_piece_at(c.get_game(), square("h1")).get_type() == piece_type::rook);
   }
   // Promote to bishop, from black pawn at h1 (`F3.7.3.3`)
+  // `F3.7.3.3`: When a player, having the move, plays a pawn to the rank furthest from its starting position, he/she must...
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -1985,6 +2039,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(get_piece_at(c.get_game(), square("h1")).get_type() == piece_type::bishop);
   }
   // Promote to bishop, from black pawn at h1 (`F3.7.3.3`)
+  // `F3.7.3.3`: When a player, having the move, plays a pawn to the rank furthest from its starting position, he/she must...
   {
     game_controller c{
       game(get_pieces_pawns_at_promotion())
@@ -2025,6 +2080,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(!m.empty());
   }
   // a2-a3 takes 1 time unit (`R9.9`)
+  // `R9.9`: In general, moving a piece takes one chess move, as in regular chess: moving a pawn one square forward...
   {
     game_controller c;
     //game_controller c{create_game_controller_with_keyboard_mouse(create_game_with_starting_position(starting_position_type::standard))};
@@ -2050,6 +2106,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(is_piece_at(c, square("a3")));
   }
   // a2-a4 takes 1 time unit, after which the pawn is en-passantable (`F3.7.2`, `R9.9`)
+  // `F3.7.2`: The pawn: on its first move the pawn may move as in 3.7.1 or alternatively it may advance two squares along the same...
+  // `R9.9`: In general, moving a piece takes one chess move, as in regular chess: moving a pawn one square forward...
   {
     game_controller c;
     //game_controller c{create_game_controller_with_keyboard_mouse(create_game_with_starting_position(starting_position_type::standard))};
@@ -2071,6 +2129,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(is_piece_at(c, square("a4")));
   }
   // a2-a4 makes the pawn en-passantable (`F3.7.3.1`)
+  // `F3.7.3.1`: A pawn occupying a square on the same rank as and on an adjacent file to an opponent's pawn which has just...
   {
     game_controller c;
     //game_controller c{create_game_controller_with_keyboard_mouse(create_game_with_starting_position(starting_position_type::standard))};
@@ -2093,6 +2152,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(is_enpassantable(get_piece_at(c.get_game(), "a4"), c.get_game().get_in_game_time()));
   }
   // a2-a5 does nothing (`F3.7.2`)
+  // `F3.7.2`: The pawn: on its first move the pawn may move as in 3.7.1 or alternatively it may advance two squares along the same...
   {
     game_controller c;
     //game_controller c{create_game_controller_with_keyboard_mouse(create_game_with_starting_position(starting_position_type::standard))};
@@ -2118,6 +2178,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(!is_piece_at(c, square("a5")));
   }
   // En-passant capture (`F3.7.3.1`, `F3.7.3.2`)
+  // `F3.7.3.1`: A pawn occupying a square on the same rank as and on an adjacent file to an opponent's pawn which has just...
+  // `F3.7.3.2`: This capture is only legal on the move following this advance and is called an 'en passant' capture
   {
     game_controller c{
       game(get_pieces_before_en_passant())
@@ -2163,6 +2225,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(is_piece_at(c, square("g3"))); // Black pawn has moved here
   }
   // castling kingside works when allowed (`F3.8.2`)
+  // `F3.8.2`: There are two different ways of moving the king: by 'castling'
   {
     game_controller c{
       game(get_pieces_ready_to_castle()),
@@ -2207,6 +2270,8 @@ void test_game_controller() //!OCLINT tests may be many
   }
 
   // cannot castle through check (`F3.8.2.2.3`, `R9.14`)
+  // `F3.8.2.2.3`: Castling is prevented temporarily: 3) If the square on which the king stands, or the square which it must cross, or the square which it is to...
+  // `R9.14`: Castling works the same as in regular chess: a king cannot castle when in check, when going through check,...
   {
     game_controller c{
       game(get_pieces_ready_to_not_castle())
@@ -2227,6 +2292,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.empty());
   }
   // cannot castle when king is in check (`F3.8.2.2.3`, `R9.14`)
+  // `F3.8.2.2.3`: Castling is prevented temporarily: 3) If the square on which the king stands, or the square which it must cross, or the square which it is to...
+  // `R9.14`: Castling works the same as in regular chess: a king cannot castle when in check, when going through check,...
   {
     game_controller c{
       game(create_pieces_from_fen_string(fen_string("4k3/4q3/8/8/8/8/8/R3K2R w KQ - 0 1")))
@@ -2247,6 +2314,8 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.empty());
   }
   // cannot castle when d and f are attacked (`F3.8.2.2.3`, `R9.14`)
+  // `F3.8.2.2.3`: Castling is prevented temporarily: 3) If the square on which the king stands, or the square which it must cross, or the square which it is to...
+  // `R9.14`: Castling works the same as in regular chess: a king cannot castle when in check, when going through check,...
   {
     game_controller c{
       game(create_pieces_from_fen_string(fen_string("4k3/3r1r2/8/8/8/8/8/R3K2R w KQ - 0 1")))
@@ -2267,6 +2336,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions.empty());
   }
   // castling queenside (`F3.8.2`)
+  // `F3.8.2`: There are two different ways of moving the king: by 'castling'
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -2295,6 +2365,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(!is_piece_at(c, square("e1"))); // Empty
   }
   // A piece under attack must have decreasing health (`R9.11`)
+  // `R9.11`: Capturing a piece takes one chess move, as in regular chess: an attack lowers the health of the attacked...
   {
     game_controller c{
       game(get_pieces_bishop_and_knight_end_game()),
@@ -2318,6 +2389,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(health_after < health_before);
   }
   // Cannot attack a piece of one's own color (`F3.1`)
+  // `F3.1`: It is not permitted to move a piece to a square occupied by a piece of the same colour
   {
     game_controller c;
     //game_controller c{create_game_controller_with_keyboard_mouse(create_game_with_starting_position(starting_position_type::standard))};
@@ -2337,6 +2409,7 @@ void test_game_controller() //!OCLINT tests may be many
   }
 
   // A queen cannot attack over pieces (`F3.5`)
+  // `F3.5`: When making these moves, the bishop, rook or queen may not move over any intervening pieces
   {
     game_controller c;
     assert(is_piece_at(c, square("d1")));
@@ -2354,6 +2427,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(is_piece_at(c, square("d1")));
   }
   // Detect mate (`F1.4.1`)
+  // `F1.4.1`: The player who achieves this goal is said to have 'checkmated' the opponent's king and to have won the...
   {
     game_controller c{
       game(get_pieces_before_scholars_mate()),
@@ -2484,6 +2558,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(get_piece_actions(c, side::lhs).empty());
   }
   // A selected piece that is moving, cannot attack an enemy (`R9.13`)
+  // `R9.13`: A move, once started, cannot be stopped or undone, as in regular chess
   {
     game_controller c(
       create_game_with_starting_position(starting_position_type::queen_end_game)
@@ -2506,6 +2581,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(get_piece_actions(c, side::lhs).empty());
   }
   // A selected piece that is attacking, has no actions (`R9.13`)
+  // `R9.13`: A move, once started, cannot be stopped or undone, as in regular chess
   {
     game_controller c(
       create_game_with_starting_position(starting_position_type::queen_end_game)
@@ -2528,6 +2604,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(get_piece_actions(c, side::lhs).empty());
   }
   // A selected piece doing an en-passant capture, cannot attack anymore (`R9.13`)
+  // `R9.13`: A move, once started, cannot be stopped or undone, as in regular chess
   {
     game_controller c{
       game(get_pieces_before_en_passant())
@@ -2569,6 +2646,7 @@ void test_game_controller() //!OCLINT tests may be many
   }
 
   // a selected white king cannot castle when castling kingside (`R9.13`)
+  // `R9.13`: A move, once started, cannot be stopped or undone, as in regular chess
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -2591,6 +2669,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(actions[0] == piece_action_type::unselect);
   }
   // a selected white king cannot castle when castling queenside (`R9.13`)
+  // `R9.13`: A move, once started, cannot be stopped or undone, as in regular chess
   {
     game_controller c{
       game(get_pieces_ready_to_castle())
@@ -2660,6 +2739,7 @@ void test_game_controller() //!OCLINT tests may be many
     assert(knight_messages[4] == message_type::done);
   }
   // When two pieces of the same color want to move to the same square, one will go back (`R9.10`)
+  // `R9.10`: If two pieces move to the same square, the piece that arrives first stays on that square, and the other...
   {
     game_controller c(
       create_game_with_starting_position(starting_position_type::queen_end_game)
@@ -2708,6 +2788,7 @@ void test_game_controller() //!OCLINT tests may be many
   }
   // When a piece is attacking a piece that is fleeing successfully,
   // there is no capture (`R9.1`)
+  // `R9.1`: Conquer Chess is a real-time strategy game that is a mix between chess and classic real-time strategy games
   {
     game_controller c(
       create_game_with_starting_position(starting_position_type::kasparov_vs_topalov)
@@ -2754,12 +2835,14 @@ void test_game_controller() //!OCLINT tests may be many
     assert(white_queen_messages[2] == message_type::cannot);
   }
   // Interrupt white king-side castling, by capturing the white rook (`F3.8.CC.3.4`)
+  // `F3.8.CC.3.4`: Castling fails when the rook is killed
   {
     game_controller c(
       create_game_with_starting_position(starting_position_type::ready_to_castle)
     );
 
     // Black has to wait one chess move before it can do anything (F1.2)
+    // `F1.2`: The player with the light-coloured pieces (White) makes the first move, then the players move alternately,...
     c.tick(delta_t(1.0));
     assert(get_in_game_time(c) >= in_game_time(1.0));
 

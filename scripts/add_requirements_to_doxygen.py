@@ -16,6 +16,7 @@ Usage, as Doxygen does:
 
     python3 scripts/add_requirements_to_doxygen.py src/race.cpp
 """
+import html
 import pathlib
 import re
 import sys
@@ -41,6 +42,20 @@ def read_section_anchors():
     return anchors
 
 
+def read_summaries():
+    """Map each requirement ID to a summary: the first sentence of the requirement."""
+    summaries = {}
+    if not REQUIREMENTS_PAGE.exists():
+        return summaries
+    text = REQUIREMENTS_PAGE.read_text(encoding='utf-8')
+    for m in re.finditer(r'^\| ((?:R|F)[0-9A-DI.]+(?:\.CC\.\d+(?:\.\d+)?)?) \| (.*?) \| (?:Done|To do) \|', text, re.M):
+        t = m[2].split('<br>')[0]
+        t = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', t)
+        t = html.unescape(re.sub(r'<[^>]+>', '', t)).replace('`', '').strip()
+        summaries[m[1]] = re.split(r"(?<=[a-z0-9)'])\. ", t)[0].rstrip('.:')
+    return summaries
+
+
 def find_requirement_ids(lines):
     """Collect the requirement IDs mentioned in the comments of some lines, in order of appearance."""
     ids = []
@@ -52,15 +67,17 @@ def find_requirement_ids(lines):
     return ids
 
 
-def create_command(ids, anchors):
+def create_command(ids, anchors, summaries):
     links = []
     for requirement_id in ids:
         anchor = anchors.get(requirement_id.split('.')[0], '')
-        links.append(f'<a href="{REQUIREMENTS_URL}#{anchor}">{requirement_id}</a>')
-    return '/** \\requirements ' + ', '.join(links) + ' */ '
+        link = f'<a href="{REQUIREMENTS_URL}#{anchor}">{requirement_id}</a>'
+        summary = html.escape(summaries.get(requirement_id, '')).replace('*/', '* /')
+        links.append(f'{link}: {summary}' if summary else link)
+    return '/** \\requirements ' + '<br>'.join(links) + ' */ '
 
 
-def add_requirements(text, anchors):
+def add_requirements(text, anchors, summaries):
     lines = text.split('\n')
     for i, line in enumerate(lines):
         if not TEST_FUNCTION_RE.match(line):
@@ -69,7 +86,7 @@ def add_requirements(text, anchors):
         end = next((j for j in range(i + 1, len(lines)) if lines[j].startswith('}')), len(lines))
         ids = find_requirement_ids(lines[i + 1:end])
         if ids:
-            lines[i] = create_command(ids, anchors) + line
+            lines[i] = create_command(ids, anchors, summaries) + line
     return '\n'.join(lines)
 
 
@@ -77,7 +94,7 @@ def main():
     path = pathlib.Path(sys.argv[1])
     text = path.read_text(encoding='utf-8', errors='replace')
     if path.suffix == '.cpp':
-        text = add_requirements(text, read_section_anchors())
+        text = add_requirements(text, read_section_anchors(), read_summaries())
     sys.stdout.write(text)
 
 

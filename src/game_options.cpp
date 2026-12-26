@@ -124,6 +124,7 @@ void test_game_options()
 #ifndef NDEBUG
   // The option 'Selecting a piece means touching a piece' is 'No' by default,
   // and can be changed in the 'Laws' screen (`R16.3`)
+  // `R16.3`: In the 'Laws' screen, there is an option 'Selecting a piece means touching a piece' with the values 'Yes'...
   {
     game_options g;
     assert(!g.get_touch_move());
@@ -161,6 +162,7 @@ void test_game_options()
     assert(s == g.get_game_speed());
   }
   // decrease_music_volume and increase_music_volume (`R18.1`)
+  // `R18.1`: In the 'Audio and video' screen, a user can set the music volume and the sound effects volume
   {
     game_options g;
     const auto s{volume(50)};
@@ -171,6 +173,7 @@ void test_game_options()
     assert(s == g.get_music_volume());
   }
   // decrease_sound_effects_volume and increase_sound_effects_volume (`R18.1`)
+  // `R18.1`: In the 'Audio and video' screen, a user can set the music volume and the sound effects volume
   {
     game_options g;
     const auto s{volume(50)};

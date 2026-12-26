@@ -80,6 +80,7 @@ void test_diagnostics_file()
   f.add_screen_size(320, 200);
   f.add_footer();
   // The diagnostics are written to a file (`R23.6`)
+  // `R23.6`: When the game crashes, it writes an error log, conquer_chess_error.txt, in the folder of the game
   {
     std::ifstream in(filename);
     const std::string text{std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};

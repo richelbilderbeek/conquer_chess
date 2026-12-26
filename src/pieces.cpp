@@ -1599,6 +1599,7 @@ void test_pieces()
     }
   }
   // get_standard_starting_pieces (`F2.3`)
+  // `F2.3`: The initial position of the pieces on the chessboard is as follows
   {
     const auto pieces_1{get_standard_starting_pieces()};
     assert(pieces_1.size() == 32);
@@ -1655,12 +1656,16 @@ void test_pieces()
     assert(!has_king(pieces, chess_color::black));
   }
   // is_checkmate (`F1.4.1`)
+  // `F1.4.1`: The player who achieves this goal is said to have 'checkmated' the opponent's king and to have won the...
   {
     const auto pieces{get_standard_starting_pieces()};
     assert(!is_checkmate(pieces, chess_color::black));
     assert(!is_checkmate(pieces, chess_color::white));
   }
   // is_checkmate uses the algorithm it is given (`R9.18`, `R9.19`, `R9.21`)
+  // `R9.18`: There are two algorithms to determine if the game is checkmate: disservin and claude, set by the internal...
+  // `R9.19`: The disservin algorithm uses the chess library by Disservin
+  // `R9.21`: The claude algorithm uses a hand-coded algorithm in this repository
   {
     // Fool's mate: white is checkmated
     const std::vector<piece> pieces{
@@ -1670,6 +1675,7 @@ void test_pieces()
     assert(is_checkmate(pieces, chess_color::white, check_checkmate_method::disservin));
   }
   // The claude algorithm gives the same answers as the disservin algorithm (`R9.21`)
+  // `R9.21`: The claude algorithm uses a hand-coded algorithm in this repository
   {
     // A FEN string, the color to check for checkmate, and if it is checkmate
     std::vector<std::tuple<std::string, chess_color, bool>> cases;
@@ -1710,12 +1716,14 @@ void test_pieces()
     }
   }
   // is_king_under_attack (`F3.9.1`)
+  // `F3.9.1`: The king is said to be 'in check' if it is attacked by one or more of the opponent's pieces, even if such...
   {
     auto pieces{get_pieces_queen_endgame()};
     assert(!is_king_under_attack(pieces, chess_color::black));
     assert(!is_king_under_attack(pieces, chess_color::white));
   }
   // would_leave_king_under_attack, 1.4.1b: king cannot move into check (`F3.9.2`)
+  // `F3.9.2`: No piece can be moved that will either expose the king of the same colour to check or leave that king in check
   {
     const auto pieces{
       create_pieces_from_fen_string(fen_string("4k3/8/4q3/8/8/8/8/4K3 w - - 0 1"))
@@ -1725,6 +1733,7 @@ void test_pieces()
     assert(!would_leave_king_under_attack(pieces, square("e1"), square("f2")));
   }
   // would_leave_king_under_attack, 1.4.1c: pinned piece cannot expose king (`F3.9.2`)
+  // `F3.9.2`: No piece can be moved that will either expose the king of the same colour to check or leave that king in check
   {
     const auto pieces{
       create_pieces_from_fen_string(fen_string("4k3/8/4q3/8/8/4Q3/8/4K3 w - - 0 1"))
@@ -1735,6 +1744,7 @@ void test_pieces()
     assert(!would_leave_king_under_attack(pieces, square("e3"), square("e6")));
   }
   // would_leave_king_under_attack, king may capture an unprotected attacker (`F3.9.2`)
+  // `F3.9.2`: No piece can be moved that will either expose the king of the same colour to check or leave that king in check
   {
     const auto pieces{
       create_pieces_from_fen_string(fen_string("4k3/8/8/8/8/8/4q3/4K3 w - - 0 1"))
@@ -1742,6 +1752,7 @@ void test_pieces()
     assert(!would_leave_king_under_attack(pieces, square("e1"), square("e2")));
   }
   // would_leave_king_under_attack, king may not capture a protected attacker (`F3.9.2`)
+  // `F3.9.2`: No piece can be moved that will either expose the king of the same colour to check or leave that king in check
   {
     const auto pieces{
       create_pieces_from_fen_string(fen_string("4k3/8/8/7b/8/8/4q3/4K3 w - - 0 1"))
@@ -1786,6 +1797,7 @@ void test_pieces()
     }
   }
   // is_square_protected (`F1.2.CC.10`)
+  // `F1.2.CC.10`: A piece that is protected by another piece of its color may receive a benefit, depending on the race of...
   {
     // standard
     {
@@ -1878,6 +1890,7 @@ void test_pieces()
     }
   }
   // is_square_attacked (`F3.1.2`)
+  // `F3.1.2`: A piece is said to attack an opponent's piece if the piece could make a capture on that square according...
   {
     const auto pieces{get_pieces_kasparov_vs_topalov()};
 
