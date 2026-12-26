@@ -20,6 +20,7 @@ std::vector<race> get_all_races() noexcept
   return v;
 }
 
+// These values balance the races: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
 double get_attack_speed(const race r) noexcept
 {
   switch (r)
@@ -101,6 +102,7 @@ double get_shield_regeneration_rate(const race r) noexcept
 {
   return r == race::rooxx ? 0.25 : 0.0;
 }
+// NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
 
 race get_next(const race r) noexcept
 {
@@ -250,7 +252,7 @@ std::string to_human_str(const race c) noexcept
 {
   std::string s{to_str(c)};
   assert(!s.empty());
-  s[0] = std::toupper(s[0]);
+  s[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(s[0])));
   return s;
 }
 

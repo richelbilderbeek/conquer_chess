@@ -39,7 +39,7 @@ public:
   void process_resize_event_impl(sf::Event& event) override;
 
   /// Set the text to a uniform style
-  void set_text_style(sf::Text& t);
+  static void set_text_style(sf::Text& t);
 
   void start_impl() override;
 

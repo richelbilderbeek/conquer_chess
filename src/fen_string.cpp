@@ -54,49 +54,49 @@ chess_color get_color(const fen_string& s)
 /// Get a FEN string for a game that is over: white has no king anymore
 fen_string get_fen_string_game_over_white_no_king() noexcept
 {
-  return fen_string("4k3/8/8/8/8/8/8/8 w - - 0 1");
+  return {"4k3/8/8/8/8/8/8/8 w - - 0 1"};
 }
 
 /// Get a FEN string for a game that is over: black has no king anymore
 fen_string get_fen_string_game_over_black_no_king() noexcept
 {
-  return fen_string("8/8/8/8/8/8/8/4K3 b - - 0 1");
+  return {"8/8/8/8/8/8/8/4K3 b - - 0 1"};
 }
 
 /// Get a FEN string for a game that is over: white is in checkmate
 fen_string get_fen_string_game_over_white_checkmate() noexcept
 {
-  return fen_string("8/8/8/8/8/4k3/4q3/4K3 w - - 0 1");
+  return {"8/8/8/8/8/4k3/4q3/4K3 w - - 0 1"};
 }
 
 /// Get a FEN string for a game that is over: black is in checkmate
 fen_string get_fen_string_game_over_black_checkmate() noexcept
 {
-  return fen_string("4k3/4Q3/4K3/8/8/8/8/8 b - - 0 1");
+  return {"4k3/4Q3/4K3/8/8/8/8/8 b - - 0 1"};
 }
 
 fen_string get_fen_string_wikipedia_0() noexcept
 {
-  return fen_string("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+  return {"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"};
 }
 
 fen_string get_fen_string_wikipedia_1() noexcept
 {
 
-  return fen_string("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1");
+  return {"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1"};
 }
 
 
 fen_string get_fen_string_wikipedia_2() noexcept
 {
 
-  return fen_string("rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2");
+  return {"rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2"};
 }
 
 
 fen_string get_fen_string_wikipedia_3() noexcept
 {
-  return fen_string("rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2");
+  return {"rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2"};
 }
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

@@ -1,4 +1,7 @@
 #include "options_menu_view.h"
+#include <SFML/Window/Event.hpp>
+#include "controls_bar.h"
+#include "delta_t.h"
 
 #ifndef LOGIC_ONLY
 

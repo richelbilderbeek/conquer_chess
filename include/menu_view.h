@@ -12,6 +12,7 @@
 
 #include <SFML/Graphics.hpp>
 
+#include <optional>
 #include <random>
 
 /// The main Menu dialog.
@@ -57,6 +58,15 @@ public:
 
 
 private:
+
+  /// Activate a menu item. Returns true if the program must close
+  bool activate(menu_view_item item);
+
+  /// Get the menu item at a position, if any
+  std::optional<menu_view_item> get_item_at(const screen_coordinate& pos) const;
+
+  /// Process a key press. Returns true if the program must close
+  bool process_key_pressed(sf::Keyboard::Key key_pressed);
 
   /// Index of the background image
   int m_background_image_index;

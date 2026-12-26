@@ -135,7 +135,7 @@ sf::Texture& textures::get_occupied_square_semitransparent(
 std::string textures::get_occupied_square_filename(
     const chess_color square_color,
     const chess_color occupant_color
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << "resources/textures/" << square_color << "_" << occupant_color << ".png";
@@ -145,7 +145,7 @@ std::string textures::get_occupied_square_filename(
 std::string textures::get_occupied_square_semitransparent_filename(
     const chess_color square_color,
     const chess_color occupant_color
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << "resources/textures/" << square_color << "_" << occupant_color << "_semitransparent.png";
@@ -168,7 +168,7 @@ sf::Texture& textures::get_square(
 
 std::string textures::get_square_filename(
   const chess_color color
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << color << "_square.png";
@@ -177,7 +177,7 @@ std::string textures::get_square_filename(
 
 std::string textures::get_square_semitransparent_filename(
   const chess_color color
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << color << "_square_semitransparent.png";
@@ -186,7 +186,7 @@ std::string textures::get_square_semitransparent_filename(
 
 std::string textures::get_strip_filename(
   const chess_color color
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << color << "_strip.png";

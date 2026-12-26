@@ -88,7 +88,7 @@ std::string to_human_str(const chess_color c) noexcept
 {
   std::string s{to_str(c)};
   assert(!s.empty());
-  s[0] = std::toupper(s[0]);
+  s[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(s[0])));
   return s;
 }
 

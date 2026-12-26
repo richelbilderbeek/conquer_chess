@@ -62,7 +62,10 @@ bool about_view::process_event_impl(sf::Event& event)
 void about_view::process_resize_event_impl(sf::Event& event)
 {
   assert(event.is<sf::Event::Resized>());
-  const screen_coordinate br(event.getIf<sf::Event::Resized>()->size.x, event.getIf<sf::Event::Resized>()->size.y);
+  const screen_coordinate br(
+    static_cast<int>(event.getIf<sf::Event::Resized>()->size.x),
+    static_cast<int>(event.getIf<sf::Event::Resized>()->size.y)
+  );
 
   const screen_rect window_rect(screen_coordinate(0,0), br);
   m_layout = about_view_layout(

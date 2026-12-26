@@ -20,32 +20,32 @@ physical_controllers::physical_controllers(
 int count_keyboard_controllers(const physical_controllers& controllers) noexcept
 {
   const auto& cs{controllers.get_controllers()};
-  return std::count_if(
+  return static_cast<int>(std::count_if(
     std::begin(cs),
     std::end(cs),
     [](const auto& p)
     {
       return p.second.get_type() == physical_controller_type::keyboard;
     }
-  );
+  ));
 }
 
 int count_mouse_controllers(const physical_controllers& controllers) noexcept
 {
   const auto& cs{controllers.get_controllers()};
-  return std::count_if(
+  return static_cast<int>(std::count_if(
     std::begin(cs),
     std::end(cs),
     [](const auto& p)
     {
       return p.second.get_type() == physical_controller_type::mouse;
     }
-  );
+  ));
 }
 
 int count_n_controllers(const physical_controllers& controllers) noexcept
 {
-  return controllers.get_controllers().size();
+  return static_cast<int>(controllers.get_controllers().size());
 }
 
 physical_controllers create_keyboard_mouse_controllers() noexcept

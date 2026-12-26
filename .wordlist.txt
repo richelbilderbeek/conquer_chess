@@ -223,3 +223,4 @@ subfolder
 Topalov
 PGN
 licence
+cyclomatic

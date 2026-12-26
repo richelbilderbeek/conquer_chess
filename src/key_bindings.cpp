@@ -43,7 +43,7 @@ std::vector<user_input_type> key_bindings::create_actions(
   {
     return { user_input_type::press_down };
   }
-  else if (key_pressed == get_key_for_move_left())
+  if (key_pressed == get_key_for_move_left())
   {
     return { user_input_type::press_left };
   }

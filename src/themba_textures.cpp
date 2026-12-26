@@ -9,7 +9,9 @@
 
 themba_textures::themba_textures()
 {
-  for (int i=1; i!=6; ++i)
+  // The portraits are numbered from 1 to and including 5
+  constexpr int n_portraits{5};
+  for (int i=1; i!=n_portraits + 1; ++i)
   {
     const std::string filename_str{get_filename(i)};
     const auto filename{
@@ -26,7 +28,7 @@ themba_textures::themba_textures()
 
 std::string themba_textures::get_filename(
   const int item
-) const noexcept
+) noexcept
 {
   assert(item >= 1);
   assert(item < 6);

@@ -168,9 +168,10 @@ bool is_capture(const pgn_move_string& s)
 
 std::optional<square> get_from(const fen_string& g, const pgn_move_string& m)
 {
-  if (get_piece_type(m).has_value())
+  const auto maybe_piece_type{get_piece_type(m)};
+  if (maybe_piece_type.has_value())
   {
-    const piece_type pt{get_piece_type(m).value()};
+    const piece_type pt{maybe_piece_type.value()};
     switch (pt)
     {
       case piece_type::bishop: return get_from_for_bishop(g, m);
@@ -188,15 +189,15 @@ std::optional<square> get_from(const fen_string& g, const pgn_move_string& m)
 
 square get_from_for_bishop(const fen_string& s, const pgn_move_string& m)
 {
-  assert(get_piece_type(m).has_value());
-  assert(get_piece_type(m).value() == piece_type::bishop);
+  assert(get_piece_type(m) == piece_type::bishop);
   const auto g{create_game_from_fen_string(s)};
   const auto pieces{
     find_pieces(g, piece_type::bishop, get_color(s))
   };
   assert(!pieces.empty());
-  assert(get_square(m).has_value());
-  const square target{get_to(m).value()};
+  const auto maybe_target{get_to(m)};
+  assert(maybe_target.has_value());
+  const square target{maybe_target.value()};
 
   std::optional<square> from_square;
   for (const auto& piece: pieces)
@@ -213,8 +214,7 @@ square get_from_for_bishop(const fen_string& s, const pgn_move_string& m)
 
 square get_from_for_king(const fen_string& s, const pgn_move_string& m)
 {
-  assert(get_piece_type(m).has_value());
-  assert(get_piece_type(m).value() == piece_type::king);
+  assert(get_piece_type(m) == piece_type::king);
   const auto g{create_game_from_fen_string(s)};
   const auto pieces{
     find_pieces(g, piece_type::king, get_color(s))
@@ -226,15 +226,15 @@ square get_from_for_king(const fen_string& s, const pgn_move_string& m)
 
 square get_from_for_knight(const fen_string& s, const pgn_move_string& m)
 {
-  assert(get_piece_type(m).has_value());
-  assert(get_piece_type(m).value() == piece_type::knight);
+  assert(get_piece_type(m) == piece_type::knight);
   const auto g{create_game_from_fen_string(s)};
   const auto pieces{
     find_pieces(g, piece_type::knight, get_color(s))
   };
   assert(!pieces.empty());
-  assert(get_to(m).has_value());
-  const square target{get_to(m).value()};
+  const auto maybe_target{get_to(m)};
+  assert(maybe_target.has_value());
+  const square target{maybe_target.value()};
 
   std::optional<square> from_square;
   for (const auto& piece: pieces)
@@ -251,12 +251,13 @@ square get_from_for_knight(const fen_string& s, const pgn_move_string& m)
 
 square get_from_for_pawn(const fen_string& s, const pgn_move_string& m)
 {
-  assert(get_piece_type(m).has_value());
-  assert(get_piece_type(m).value() == piece_type::pawn);
+  assert(get_piece_type(m) == piece_type::pawn);
   const auto g{create_game_from_fen_string(s)};
   assert(!is_capture(m));
+  const auto maybe_to{get_to(m)};
+  assert(maybe_to.has_value());
   const square one_behind{
-    get_behind(get_to(m).value(), get_color(s))
+    get_behind(maybe_to.value(), get_color(s))
   };
   if (is_piece_at(g, one_behind))
   {
@@ -273,8 +274,7 @@ square get_from_for_pawn(const fen_string& s, const pgn_move_string& m)
 
 square get_from_for_queen(const fen_string& s, const pgn_move_string& m)
 {
-  assert(get_piece_type(m).has_value());
-  assert(get_piece_type(m).value() == piece_type::queen);
+  assert(get_piece_type(m) == piece_type::queen);
   const auto g{create_game_from_fen_string(s)};
   assert(!g.get_pieces().empty());
 
@@ -284,8 +284,9 @@ square get_from_for_queen(const fen_string& s, const pgn_move_string& m)
   };
 
   assert(!pieces.empty());
-  assert(get_to(m).has_value());
-  const square target{get_to(m).value()};
+  const auto maybe_target{get_to(m)};
+  assert(maybe_target.has_value());
+  const square target{maybe_target.value()};
 
   std::optional<square> from_square;
   for (const auto& piece: pieces)
@@ -307,15 +308,15 @@ square get_from_for_queen(const fen_string& s, const pgn_move_string& m)
 
 square get_from_for_rook(const fen_string& s, const pgn_move_string& m)
 {
-  assert(get_piece_type(m).has_value());
-  assert(get_piece_type(m).value() == piece_type::rook);
+  assert(get_piece_type(m) == piece_type::rook);
   const auto g{create_game_from_fen_string(s)};
   const auto pieces{
     find_pieces(g, piece_type::rook, get_color(s))
   };
   assert(!pieces.empty());
-  assert(get_to(m).has_value());
-  const square target{get_to(m).value()};
+  const auto maybe_target{get_to(m)};
+  assert(maybe_target.has_value());
+  const square target{maybe_target.value()};
 
   std::optional<square> from_square;
   for (const auto& piece: pieces)

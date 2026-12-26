@@ -93,7 +93,7 @@ void test_game_statistic_type()
 std::string to_human_str(const game_statistic_type t) noexcept
 {
   std::string s{to_str(t)};
-  s[0] = std::toupper(s[0]);
+  s[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(s[0])));
   return s;
 }
 

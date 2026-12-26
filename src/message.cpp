@@ -1,4 +1,6 @@
 #include "message.h"
+#include "in_game_time.h"
+#include "square.h"
 #include "chess_color.h"
 #include "message_type.h"
 #include "piece_type.h"
@@ -145,14 +147,17 @@ std::string to_notation_str(const piece_type t) noexcept
 
 std::string to_chess_notation(const message& m)
 {
-  if (!m.get_from().has_value() || !m.get_to().has_value() || !m.get_time().has_value())
+  const auto maybe_from{m.get_from()};
+  const auto maybe_to{m.get_to()};
+  const auto maybe_time{m.get_time()};
+  if (!maybe_from.has_value() || !maybe_to.has_value() || !maybe_time.has_value())
   {
     return "";
   }
   std::stringstream s;
-  s << std::fixed << std::setprecision(1) << m.get_time().value().get() << ' ';
-  const std::string from{to_str(m.get_from().value())};
-  const std::string to{to_str(m.get_to().value())};
+  s << std::fixed << std::setprecision(1) << maybe_time.value().get() << ' ';
+  const std::string from{to_str(maybe_from.value())};
+  const std::string to{to_str(maybe_to.value())};
   const std::string piece{to_notation_str(m.get_piece_type())};
   switch (m.get_message_type())
   {

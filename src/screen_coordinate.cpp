@@ -5,7 +5,8 @@
 #include <iostream>
 #include <string>
 
-screen_coordinate::screen_coordinate(const int x, const int y)
+// x and y are the coordinates, of which the order is obvious
+screen_coordinate::screen_coordinate(const int x, const int y) // NOLINT(bugprone-easily-swappable-parameters)
   : m_x{x}, m_y{y}
 {
 
@@ -158,8 +159,8 @@ screen_coordinate operator-(const screen_coordinate& lhs, const screen_coordinat
 screen_coordinate operator*(const screen_coordinate& lhs, const double& factor) noexcept
 {
   return screen_coordinate(
-    static_cast<double>(lhs.get_x()) * factor,
-    static_cast<double>(lhs.get_y()) * factor
+    static_cast<int>(static_cast<double>(lhs.get_x()) * factor),
+    static_cast<int>(static_cast<double>(lhs.get_y()) * factor)
   );
 }
 
@@ -167,8 +168,8 @@ screen_coordinate operator/(const screen_coordinate& lhs, const double& factor)
 {
   assert(factor != 0.0);
   return screen_coordinate(
-    static_cast<double>(lhs.get_x()) / factor,
-    static_cast<double>(lhs.get_y()) / factor
+    static_cast<int>(static_cast<double>(lhs.get_x()) / factor),
+    static_cast<int>(static_cast<double>(lhs.get_y()) / factor)
   );
 }
 

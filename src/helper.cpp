@@ -1,4 +1,5 @@
 #include "helper.h"
+#include <filesystem>
 
 #include <cassert>
 
@@ -17,12 +18,16 @@ std::string bool_to_str(const bool b) noexcept
 
 double calc_angle_degrees(const double dx, const double dy)
 {
-  return calc_angle_radians(dx, dy) * 360.0 / (2.0 * get_pi());
+  constexpr double degrees_per_turn{360.0};
+  const double radians_per_turn{2.0 * get_pi()};
+  return calc_angle_radians(dx, dy) * degrees_per_turn / radians_per_turn;
 }
 
 double calc_angle_radians(const double dx, const double dy)
 {
-  return std::atan2(dx,dy) - (0.5 * get_pi());
+  // Turn a quarter, so that an angle of zero points to the right
+  constexpr double quarter_turn{0.5};
+  return std::atan2(dx,dy) - (quarter_turn * get_pi());
 }
 
 double calc_distance(const double dx, const double dy) noexcept

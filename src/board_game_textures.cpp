@@ -3,6 +3,7 @@
 #include "game_statistic_type.h"
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/Texture.hpp>
+#include <cstdint>
 #include <functional>
 #include <stdexcept>
 #include <string>
@@ -61,28 +62,41 @@ sf::Texture& board_game_textures::get_symbol(const game_statistic_type s)
 
 }
 
+namespace {
+
+/// The highest value of a color channel
+constexpr std::uint8_t max_channel{255};
+
+/// The opacity of a symbol: half transparent
+constexpr std::uint8_t symbol_alpha{128};
+
+/// The opacity of a bar: three quarters opaque
+constexpr std::uint8_t bar_alpha{192};
+
+} // namespace
+
 sf::Color board_game_textures::get_symbol_color(const game_statistic_type s)
 {
   switch (s)
   {
-    case game_statistic_type::activity: return {0, 255, 0, 128};
-    case game_statistic_type::protectedness: return {0, 0, 255, 128};
-    case game_statistic_type::time: return {255, 255, 255, 128};
+    case game_statistic_type::activity: return {0, max_channel, 0, symbol_alpha};
+    case game_statistic_type::protectedness: return {0, 0, max_channel, symbol_alpha};
+    case game_statistic_type::time: return {max_channel, max_channel, max_channel, symbol_alpha};
     default:
     case game_statistic_type::value:
       assert(s == game_statistic_type::value);
-      return {255, 0, 0, 128};
+      return {max_channel, 0, 0, symbol_alpha};
   }
 }
 
 sf::Color board_game_textures::get_bar_color(const game_statistic_type s, const chess_color c)
 {
   const sf::Color base{get_symbol_color(s)};
-  const int hue{c == chess_color::white ? 255 : 0};
+  const int hue{c == chess_color::white ? max_channel : 0};
   const int r{(base.r + hue) / 2};
   const int g{(base.g + hue) / 2};
   const int b{(base.b + hue) / 2};
-  return {static_cast<uint8_t>(r), static_cast<uint8_t>(g), static_cast<uint8_t>(b), 128 + 64};
+  return {static_cast<std::uint8_t>(r), static_cast<std::uint8_t>(g), static_cast<std::uint8_t>(b), bar_alpha};
 }
 
 

@@ -1,4 +1,7 @@
 #include "clock_view_layout.h"
+#include "clock_view_item.h"
+#include "screen_rect.h"
+#include <cstddef>
 
 #include "screen_coordinate.h"
 

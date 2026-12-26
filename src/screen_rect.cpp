@@ -50,26 +50,20 @@ screen_rect create_partial_rect_from_rhs(const screen_rect& r, const double f)
 {
   assert(f >= 0.0);
   assert(f <= 1.0);
-  try
+  // The number of pixels of the part at the left-hand side that is not used
+  const int n_lhs_pixels{static_cast<int>(std::round((1.0 - f) * static_cast<double>(get_width(r))))};
+  const int x1{r.get_tl().get_x() + n_lhs_pixels + 1};
+  const int x2{r.get_br().get_x()};
+  // If there is no part at the left-hand side, or no part at the right-hand side left,
+  // use the full rectangle
+  if (n_lhs_pixels <= 0 || x1 >= x2)
   {
-    // Get the rectangle from the right-hand side
-    const screen_rect lhs(create_partial_rect_from_lhs(r, 1.0 - f));
-
-    const int x1{lhs.get_br().get_x() + 1};
-    const int y1{r.get_tl().get_y()};
-    const int x2{r.get_br().get_x()};
-    const int y2{r.get_br().get_y()};
-    const screen_coordinate tl(x1, y1);
-    const screen_coordinate br(x2, y2);
-    return screen_rect(tl, br);
+    return r;
   }
-  catch (std::logic_error& e)
-  {
-    // The LHS rectangle could not be created
-    // This means the LHS rectangle was 0 pixels wide
-    // That means that this rectangle is the full rectangle wide
-  }
-  return r;
+  return screen_rect(
+    screen_coordinate(x1, r.get_tl().get_y()),
+    screen_coordinate(x2, r.get_br().get_y())
+  );
 }
 
 screen_rect create_partial_rect_from_side(const side s, const screen_rect& r, const double f)
@@ -82,14 +76,14 @@ screen_rect create_partial_rect_from_side(const side s, const screen_rect& r, co
   return create_partial_rect_from_rhs(r, f);
 }
 
-screen_rect create_rect_inside(const screen_rect& r) noexcept
+screen_rect create_rect_inside(const screen_rect& r)
 {
   const auto tl{r.get_tl() + screen_coordinate(1, 1)};
   const auto br{r.get_br() - screen_coordinate(1, 1)};
   return screen_rect(tl, br);
 }
 
-screen_rect get_bottom_left_corner(const screen_rect& r) noexcept
+screen_rect get_bottom_left_corner(const screen_rect& r)
 {
   const screen_coordinate top_left(
     r.get_tl().get_x(),
@@ -103,7 +97,7 @@ screen_rect get_bottom_left_corner(const screen_rect& r) noexcept
   return corner;
 }
 
-screen_rect get_bottom_right_corner(const screen_rect& r) noexcept
+screen_rect get_bottom_right_corner(const screen_rect& r)
 {
   const screen_coordinate top_left(
     (r.get_tl().get_x() + r.get_br().get_x()) / 2,
@@ -118,7 +112,7 @@ screen_rect get_bottom_right_corner(const screen_rect& r) noexcept
 }
 
 
-screen_rect create_centered_rect(const screen_coordinate c, const int w, const int h) noexcept
+screen_rect create_centered_rect(const screen_coordinate c, const int w, const int h)
 {
   assert(w > 0);
   assert(h > 0);
@@ -141,7 +135,7 @@ screen_coordinate get_center(const screen_rect& r) noexcept
   );
 }
 
-screen_rect get_default_screen_rect() noexcept
+screen_rect get_default_screen_rect()
 {
   const screen_coordinate tl(0, 0);
   const screen_coordinate br(1920, 1080);
@@ -153,7 +147,7 @@ int get_height(const screen_rect& r) noexcept
   return r.get_br().get_y() - r.get_tl().get_y();
 }
 
-screen_rect get_lhs_half(const screen_rect& r) noexcept
+screen_rect get_lhs_half(const screen_rect& r)
 {
   const screen_coordinate top_left(
     r.get_tl().get_x(),
@@ -167,17 +161,17 @@ screen_rect get_lhs_half(const screen_rect& r) noexcept
   return half;
 }
 
-screen_rect get_lower_eighth(const screen_rect& r) noexcept
+screen_rect get_lower_eighth(const screen_rect& r)
 {
   return get_lower_half(get_lower_fourth(r));
 }
 
-screen_rect get_lower_fourth(const screen_rect& r) noexcept
+screen_rect get_lower_fourth(const screen_rect& r)
 {
   return get_lower_half(get_lower_half(r));
 }
 
-screen_rect get_lower_half(const screen_rect& r) noexcept
+screen_rect get_lower_half(const screen_rect& r)
 {
   const screen_coordinate top_left(
     r.get_tl().get_x(),
@@ -191,7 +185,7 @@ screen_rect get_lower_half(const screen_rect& r) noexcept
   return half;
 }
 
-screen_rect get_rhs_half(const screen_rect& r) noexcept
+screen_rect get_rhs_half(const screen_rect& r)
 {
   const screen_coordinate top_left(
     (r.get_tl().get_x() + r.get_br().get_x()) / 2,
@@ -204,7 +198,7 @@ screen_rect get_rhs_half(const screen_rect& r) noexcept
   const screen_rect half(top_left, bottom_right);
   return half;
 }
-screen_rect get_top_left_corner(const screen_rect& r) noexcept
+screen_rect get_top_left_corner(const screen_rect& r)
 {
   const screen_coordinate top_left(
     r.get_tl().get_x(),
@@ -218,7 +212,7 @@ screen_rect get_top_left_corner(const screen_rect& r) noexcept
   return corner;
 }
 
-screen_rect get_top_right_corner(const screen_rect& r) noexcept
+screen_rect get_top_right_corner(const screen_rect& r)
 {
   const screen_coordinate top_left(
     (r.get_tl().get_x() + r.get_br().get_x()) / 2,
@@ -232,7 +226,7 @@ screen_rect get_top_right_corner(const screen_rect& r) noexcept
   return corner;
 }
 
-screen_rect get_upper_half(const screen_rect& r) noexcept
+screen_rect get_upper_half(const screen_rect& r)
 {
   const screen_coordinate top_left(
     r.get_tl().get_x(),

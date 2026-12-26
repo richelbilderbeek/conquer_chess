@@ -24,7 +24,8 @@ navigation_controls_layout::navigation_controls_layout(const screen_rect& r)
   m_right = screen_rect(screen_coordinate(x3, y2), screen_coordinate(x4, y3));
 
 
-  m_mouse = create_centered_rect(get_center(m_background), 64, 64);
+  constexpr int mouse_symbol_size{64};
+  m_mouse = create_centered_rect(get_center(m_background), mouse_symbol_size, mouse_symbol_size);
 }
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

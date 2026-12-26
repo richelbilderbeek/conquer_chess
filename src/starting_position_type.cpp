@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cassert>
 #include <cctype>
+#include <cstddef>
 #include <iostream>
 #include <iterator>
 #include <sstream>
@@ -109,11 +110,13 @@ std::string to_human_str(const starting_position_type t) noexcept
 {
   std::string s{to_str(t)};
   assert(!s.empty());
-  s[0] = std::toupper(s[0]);
+  s[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(s[0])));
   std::replace(s.begin(), s.end(), '_', ' ');
   if (t == starting_position_type::kasparov_vs_topalov)
   {
-    s[12] = std::toupper(s[12]);
+    // Capitalize the 'T' of 'Topalov'
+    const std::size_t topalov_index{s.find(" topalov") + 1};
+    s[topalov_index] = static_cast<char>(std::toupper(static_cast<unsigned char>(s[topalov_index])));
   }
   return s;
 }

@@ -12,14 +12,14 @@ game_statistics_widget_layout::game_statistics_widget_layout(const screen_rect& 
   const int square_height{get_height(r)};
 
   const int x1{r.get_tl().get_x()};
-  const int x2 = x1 + (0.25 * square_width);
-  const int x3 = x2 + (0.25 * square_width);
-  const int x4 = x3 + (0.25 * square_width);
+  const int x2 = x1 + static_cast<int>(0.25 * square_width);
+  const int x3 = x2 + static_cast<int>(0.25 * square_width);
+  const int x4 = x3 + static_cast<int>(0.25 * square_width);
   const int x5{r.get_br().get_x()};
 
   const int y1{r.get_tl().get_y()};
-  const int y2 = y1 + (0.33 * square_height);
-  const int y3 = y2 + (0.33 * square_height);
+  const int y2 = y1 + static_cast<int>(0.33 * square_height);
+  const int y3 = y2 + static_cast<int>(0.33 * square_height);
   const int y4{r.get_br().get_y()};
 
   const int symbol_width{square_height};

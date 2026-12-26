@@ -1,4 +1,5 @@
 #include "game_statistics_widget.h"
+#include "board_game_textures.h"
 #include "game_statistic_type.h"
 #include "in_game_time.h"
 #include "screen_rect.h"
@@ -32,7 +33,7 @@ void draw_game_statistics_widget(
     draw_texture(
       game_resources::get().get_board_game_textures().get_symbol(s),
       layout.get_symbol(s),
-      game_resources::get().get_board_game_textures().get_symbol_color(s)
+      board_game_textures::get_symbol_color(s)
     );
   }
 
@@ -45,7 +46,8 @@ void draw_game_statistics_widget(
     );
     const std::string s{to_human_str(get_in_game_time(c))};
     const auto text_rect{create_centered_rect(get_center(r), 80, 48)};
-    draw_text(s, text_rect, 32);
+    constexpr int character_size{32};
+    draw_text(s, text_rect, character_size);
   }
 
   // Statistic
@@ -75,21 +77,21 @@ void draw_game_statistics_widget(
           assert(f_side <= 1.0);
           const screen_rect bar_rect{create_partial_rect_from_side(s, r, f_side)};
           const sf::Color bar_color{
-            game_resources::get().get_board_game_textures().get_bar_color(
+            board_game_textures::get_bar_color(
               statistic,
               c.get_lobby_options().get_color(s)
             )
           };
           draw_rectangle(bar_rect, bar_color);
         }
-        catch (std::logic_error& e)
+        catch (const std::logic_error&) // NOLINT(bugprone-empty-catch)
         {
-          // OK
+          // A bar that is less than a pixel wide is not drawn
         }
       }
       draw_outline(
         r_border,
-        game_resources::get().get_board_game_textures().get_outline_color(statistic),
+        board_game_textures::get_outline_color(statistic),
         1
       );
     }
@@ -114,7 +116,7 @@ void draw_game_statistics_widget(
         // Start the bar at the player's side
         const screen_rect bar_rect{create_partial_rect_from_side(s, r, f)};
         const sf::Color bar_color{
-          game_resources::get().get_board_game_textures().get_bar_color(
+          board_game_textures::get_bar_color(
             statistic,
             c.get_lobby_options().get_color(s)
           )
@@ -125,17 +127,17 @@ void draw_game_statistics_widget(
         );
         draw_outline(
           bar_rect,
-          game_resources::get().get_board_game_textures().get_outline_color(statistic),
+          board_game_textures::get_outline_color(statistic),
           1
         );
       }
-      catch (std::logic_error& e)
+      catch (const std::logic_error&) // NOLINT(bugprone-empty-catch)
       {
-        // OK
+        // A bar that is less than a pixel wide is not drawn
       }
       draw_outline(
         r_border,
-        game_resources::get().get_board_game_textures().get_outline_color(statistic),
+        board_game_textures::get_outline_color(statistic),
         1
       );
     }
