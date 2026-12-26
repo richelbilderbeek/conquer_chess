@@ -21,6 +21,12 @@ const sf::Mouse::Button& mouse_bindings::get_button_for_action(const action_numb
   return m_buttons.at(n);
 }
 
+void mouse_bindings::set_button_for_action(const action_number& n, const sf::Mouse::Button button)
+{
+  assert(m_buttons.count(n) == 1);
+  m_buttons[n] = button;
+}
+
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_mouse_bindings()
 {

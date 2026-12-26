@@ -50,6 +50,21 @@ public:
   /// Get the key for moving up
   sf::Keyboard::Key get_key_for_move_up() const noexcept { return m_up; }
 
+  /// Set the key for action 1, 2, 3 or 4 (R17.3)
+  void set_key_for_action(const action_number& number, const sf::Keyboard::Key key);
+
+  /// Set the key for moving down (R17.3)
+  void set_key_for_move_down(const sf::Keyboard::Key key) noexcept { m_down = key; }
+
+  /// Set the key for moving left (R17.3)
+  void set_key_for_move_left(const sf::Keyboard::Key key) noexcept { m_left = key; }
+
+  /// Set the key for moving right (R17.3)
+  void set_key_for_move_right(const sf::Keyboard::Key key) noexcept { m_right = key; }
+
+  /// Set the key for moving up (R17.3)
+  void set_key_for_move_up(const sf::Keyboard::Key key) noexcept { m_up = key; }
+
 private:
 
   std::vector<sf::Keyboard::Key> m_actions;

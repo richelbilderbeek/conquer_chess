@@ -45,16 +45,17 @@ controls_view::controls_view()
 }
 void controls_view::change_selected()
 {
-
-  switch (m_selected)
+  auto& c{m_pc.get_controller(m_selected_side)};
+  if (m_selected == controls_view_item::type)
   {
-    case controls_view_item::type:
-      m_pc.get_controller(m_selected_side).set_type(
-        get_next(m_pc.get_controller(m_selected_side).get_type())
-      );
-    break;
-    default:
-      assert(!"TODO");
+    c.set_type(get_next(c.get_type()));
+    return;
+  }
+  // R17.3, R17.4: wait for the new key or button,
+  // if the item fits the controller type
+  if (is_keyboard_item(m_selected) == (c.get_type() == physical_controller_type::keyboard))
+  {
+    m_is_waiting_for_input = true;
   }
 }
 
@@ -106,9 +107,9 @@ sf::Keyboard::Key  get_key_for_action_4(const controls_view& v, const side s)
   return v.get_physical_controllers().get_controller(s).get_key_bindings().get_key_for_action(action_number(4));
 }
 
-sf::Mouse::Button get_button_for_do(const controls_view& /* v */, const side /* s */)
+sf::Mouse::Button get_button_for_do(const controls_view& v, const side s)
 {
-  return sf::Mouse::Button::Left;
+  return v.get_physical_controllers().get_controller(s).get_any_mouse_bindings().get_button_for_action(action_number(1));
 }
 
 sf::Keyboard::Key get_key_for_move_down(const controls_view& v, const side s)
@@ -129,13 +130,23 @@ sf::Keyboard::Key get_key_for_move_up(const controls_view& v, const side s)
   return v.get_physical_controllers().get_controller(s).get_key_bindings().get_key_for_move_up();
 }
 
-sf::Mouse::Button get_button_for_next(const controls_view& /* v */, const side /* s */)
+sf::Mouse::Button get_button_for_next(const controls_view& v, const side s)
 {
-  return sf::Mouse::Button::Right;
+  return v.get_physical_controllers().get_controller(s).get_any_mouse_bindings().get_button_for_action(action_number(2));
 }
 
 void controls_view::process_key(const sf::Keyboard::Key key_pressed)
 {
+  if (m_is_waiting_for_input)
+  {
+    // R17.3: set the key, unless the user cancels with Escape
+    if (key_pressed != sf::Keyboard::Key::Escape)
+    {
+      set_key(m_pc.get_controller(m_selected_side), m_selected, key_pressed);
+    }
+    m_is_waiting_for_input = false;
+    return;
+  }
   if (key_pressed == sf::Keyboard::Key::Escape || key_pressed == sf::Keyboard::Key::Q)
   {
     set_next_state(program_state::options);
@@ -193,7 +204,20 @@ bool controls_view::process_event_impl(sf::Event& event)
   }
   else if (event.is<sf::Event::MouseButtonPressed>())
   {
-    change_selected();
+    if (m_is_waiting_for_input && !is_keyboard_item(m_selected))
+    {
+      // R17.4: set the mouse button
+      set_button(
+        m_pc.get_controller(m_selected_side),
+        m_selected,
+        event.getIf<sf::Event::MouseButtonPressed>()->button
+      );
+      m_is_waiting_for_input = false;
+    }
+    else if (!m_is_waiting_for_input)
+    {
+      change_selected();
+    }
   }
   return false; // Do not close the window :-)
 }
@@ -360,6 +384,11 @@ void draw_selected_panel(controls_view& v)
     )
   };
   draw_outline(select_rect);
+  if (v.is_waiting_for_input())
+  {
+    // R17.3, R17.4: show that the game waits for the new key or button
+    draw_panel(select_rect, "?", chess_color::white, true);
+  }
 }
 
 void draw_type_panel(controls_view& v, const side s)

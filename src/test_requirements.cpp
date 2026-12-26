@@ -7,6 +7,8 @@
 #include "replay_view_layout.h"
 #include "controls_view_layout.h"
 #include "controls_view_item.h"
+#include "physical_controller.h"
+#include "physical_controller_type.h"
 #include "menu_view_options_item.h"
 #include "program_state.h"
 #include "screen_rect.h"
@@ -492,6 +494,38 @@ void test_requirements()
       assert(is_in(layout.get_action_4_value(), half));
       assert(is_in(layout.get_next_value(), half));
     }
+  }
+  /// Tests R17.3: The 'Controls' screen allows a user that wants to use the keyboard to set all 8 buttons needed:
+  /// the 4 arrow directions and the 4 action buttons
+  {
+    physical_controller c;
+    set_key(c, controls_view_item::up, sf::Keyboard::Key::Y);
+    set_key(c, controls_view_item::right, sf::Keyboard::Key::J);
+    set_key(c, controls_view_item::down, sf::Keyboard::Key::H);
+    set_key(c, controls_view_item::left, sf::Keyboard::Key::G);
+    set_key(c, controls_view_item::action_1, sf::Keyboard::Key::Num1);
+    set_key(c, controls_view_item::action_2, sf::Keyboard::Key::Num2);
+    set_key(c, controls_view_item::action_3, sf::Keyboard::Key::Num3);
+    set_key(c, controls_view_item::action_4, sf::Keyboard::Key::Num4);
+    const auto& k{c.get_key_bindings()};
+    assert(k.get_key_for_move_up() == sf::Keyboard::Key::Y);
+    assert(k.get_key_for_move_right() == sf::Keyboard::Key::J);
+    assert(k.get_key_for_move_down() == sf::Keyboard::Key::H);
+    assert(k.get_key_for_move_left() == sf::Keyboard::Key::G);
+    assert(k.get_key_for_action(action_number(1)) == sf::Keyboard::Key::Num1);
+    assert(k.get_key_for_action(action_number(2)) == sf::Keyboard::Key::Num2);
+    assert(k.get_key_for_action(action_number(3)) == sf::Keyboard::Key::Num3);
+    assert(k.get_key_for_action(action_number(4)) == sf::Keyboard::Key::Num4);
+  }
+  /// Tests R17.4: The 'Controls' screen allows a user that wants to use the mouse to set all 2 buttons needed:
+  /// 'do' and 'next'
+  {
+    physical_controller c;
+    c.set_type(physical_controller_type::mouse);
+    set_button(c, controls_view_item::do_action, sf::Mouse::Button::Middle);
+    set_button(c, controls_view_item::next_action, sf::Mouse::Button::Extra1);
+    assert(c.get_mouse_bindings().get_button_for_action(action_number(1)) == sf::Mouse::Button::Middle);
+    assert(c.get_mouse_bindings().get_button_for_action(action_number(2)) == sf::Mouse::Button::Extra1);
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
