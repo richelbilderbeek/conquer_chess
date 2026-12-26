@@ -4,3 +4,6 @@
 /.github/ @richelbilderbeek
 /docs/ai_communication/ @richelbilderbeek
 /scripts/ @richelbilderbeek
+# The instructions for AI agents (R8.21)
+/AGENTS.md @richelbilderbeek
+/CLAUDE.md @richelbilderbeek
