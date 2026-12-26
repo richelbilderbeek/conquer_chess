@@ -113,7 +113,7 @@ private:
   bool m_touch_move{false};
 
   /// The starting position
-  when_to_make_a_move_law m_when_to_make_a_move_law{when_to_make_a_move_law::rts};
+  when_to_make_a_move_law m_when_to_make_a_move_law{when_to_make_a_move_law::white_first};
 };
 
 /// Decrease the game speed

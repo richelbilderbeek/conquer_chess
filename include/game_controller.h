@@ -66,10 +66,10 @@ public:
   bool get_touch_move() const noexcept { return m_touch_move; }
 
   /// The law when to make a move, as in rule `F1.2` and requirement R16.1
-  when_to_make_a_move_law get_when_to_make_a_move_law() const noexcept { return when_to_make_a_move_law::rts; }
+  when_to_make_a_move_law get_when_to_make_a_move_law() const noexcept { return m_when_to_make_a_move_law; }
 
   /// Set the law when to make a move, as in rule `F1.2` and requirement R16.1
-  void set_when_to_make_a_move_law(const when_to_make_a_move_law /* law */) noexcept { }
+  void set_when_to_make_a_move_law(const when_to_make_a_move_law law) noexcept { m_when_to_make_a_move_law = law; }
 
   /// Has the player selected a piece, without giving it an action yet?
   bool must_act_with_selected_piece(const side s) const { return m_must_act_with_selected_piece.at(s); }
@@ -113,6 +113,10 @@ private:
   /// Is the touch-move rule active, as in rule `F4.2.2`?
   /// By default, it is not, to accommodate beginners (R16.3)
   bool m_touch_move{false};
+
+  /// The law when to make a move (F1.2, R16.1).
+  /// By default, White can start at once, where Black has to wait one chess move (R20.1)
+  when_to_make_a_move_law m_when_to_make_a_move_law{when_to_make_a_move_law::white_first};
 
   /// Per player, has a piece been selected, without giving it an action yet?
   std::map<side, bool> m_must_act_with_selected_piece;

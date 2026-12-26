@@ -4,6 +4,7 @@
 #include "chess_color.h"
 #include "delta_t.h"
 #include "game_controller.h"
+#include "when_to_make_a_move_law.h"
 #include "game_coordinate.h"
 #include "game_log.h"
 #include "physical_controller_type.h"
@@ -403,8 +404,9 @@ void draw_controls(
         );
       }
     }
-    // Black can do nothing for one chess move
-    if (view.get_game_controller().get_lobby_options().get_color(player_side) == chess_color::black
+    // With the white_first law, Black can do nothing for one chess move (F1.2)
+    if (view.get_game_controller().get_when_to_make_a_move_law() == when_to_make_a_move_law::white_first
+      && view.get_game_controller().get_lobby_options().get_color(player_side) == chess_color::black
       && view.get_game().get_in_game_time() < in_game_time(1.0)
     )
     {
@@ -736,6 +738,8 @@ void game_view::reset()
   );
   // R16.3: does selecting a piece mean touching a piece?
   m_game_controller.set_touch_move(m_game_options.get_touch_move());
+  // R16.1: the law when to make a move
+  m_game_controller.set_when_to_make_a_move_law(m_game_options.get_when_to_make_a_move_law());
 }
 
 void game_view::set_lobby_options(const lobby_options& lo) noexcept
