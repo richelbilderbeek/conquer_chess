@@ -302,6 +302,10 @@ const in_game_time& get_in_game_time(
 ///
 /// For example, action 1 typically un-/selects pieces, where
 /// action 4 is only used to promote to a knight.
+/// Can the player of this color give actions now,
+/// according to the law when to make a move (F1.2, R16.1)?
+bool can_move_now(const game_controller& c, chess_color color);
+
 std::vector<piece_action_type> get_piece_actions(
   const game_controller& c,
   const side player_side

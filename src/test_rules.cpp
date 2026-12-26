@@ -1414,6 +1414,19 @@ void test_rule_6()
     assert(is_about_equal(c.get_chess_clock().value().get_time_left(chess_color::white), 58.0));
     assert(is_about_equal(c.get_chess_clock().value().get_time_left(chess_color::black), 58.0));
   }
+  // `F6.2.1`: with the `classic` law, only the clock of the player that has the move runs
+  {
+    game_controller c;
+    c.set_when_to_make_a_move_law(when_to_make_a_move_law::classic);
+    c.set_chess_clock(options, 1.0);
+    c.tick(delta_t(0.5));
+    c.tick(delta_t(0.5));
+    assert(is_about_equal(c.get_chess_clock().value().get_time_left(chess_color::white), 59.0));
+    assert(is_about_equal(c.get_chess_clock().value().get_time_left(chess_color::black), 60.0));
+    c.tick(delta_t(0.5));
+    assert(is_about_equal(c.get_chess_clock().value().get_time_left(chess_color::white), 59.0));
+    assert(is_about_equal(c.get_chess_clock().value().get_time_left(chess_color::black), 59.5));
+  }
   // `R15.7`: The increment per move is added to the clock of a player
   // each time he/she gives a piece an action
   {
