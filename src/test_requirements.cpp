@@ -3,6 +3,7 @@
 #include "action_number.h"
 #include "chess_color.h"
 #include "game_speed.h"
+#include "piece_action_type.h"
 #include "replay.h"
 #include "pgn_move_string.h"
 #include "pgn_game_string.h"
@@ -273,6 +274,98 @@ void test_requirements()
     const chess_move m(pgn_move_string("Ngf3"), fen_string("4k3/8/8/8/8/8/8/4NKN1 w - - 0 1"));
     assert(m.get_piece_type() == piece_type::knight);
     assert(m.get_to() == square("f3"));
+  }
+  /// Tests R9.8: The pieces move exactly the same as in regular chess, such as a knight jumping
+  {
+    assert(get_from(create_fen_string_of_standard_starting_position(), pgn_move_string("Nc3")) == square("b1"));
+  }
+  /// Tests `FC.10`: If two identical pieces can move to the same square,
+  /// the piece that is moved is indicated as follows:
+  /// Tests `FC.10.1`, `FC.10.1.1` and `FC.10.1.2`: If both pieces are on the same rank:
+  /// the abbreviation of the name of the piece, the file of departure and the square of arrival
+  /// Tests `FC.10.3`: If the pieces are on different ranks and files, method 1 is preferred
+  /// Tests `FC.10.3.3`: There are two knights, on the squares h2 and d4,
+  /// and one of them moves to the square f3: either Nhf3 or Ndf3
+  {
+    const fen_string fen("4k3/8/8/8/3N4/8/7N/4K3 w - - 0 1");
+    assert(get_from(fen, pgn_move_string("Nhf3")) == square("h2"));
+    assert(get_from(fen, pgn_move_string("Ndf3")) == square("d4"));
+  }
+  /// Tests `FC.10.2`, `FC.10.2.1`, `FC.10.2.2` and `FC.10.2.3`: If both pieces are on the same file:
+  /// the abbreviation of the name of the piece, the rank of the square of departure and the square of arrival
+  /// Tests `FC.10.3.2`: There are two knights, on the squares g5 and g1,
+  /// and one of them moves to the square f3: either N5f3 or N1f3
+  {
+    const fen_string fen("4k3/8/8/6N1/8/8/8/4K1N1 w - - 0 1");
+    assert(get_from(fen, pgn_move_string("N5f3")) == square("g5"));
+    assert(get_from(fen, pgn_move_string("N1f3")) == square("g1"));
+  }
+  /// Tests `FC.10.3.4`: If a capture takes place on the square f3,
+  /// the notation of the previous examples is still applicable, but an x may be inserted
+  /// Tests `FC.9` and `FC.9.1`: When a piece makes a capture, an x may be inserted between
+  /// the abbreviation of the name of the piece in question and the square of arrival
+  /// Tests `FC.13`: Abbreviations, such as `x` for a capture
+  {
+    const fen_string fen("4k3/8/8/8/3N4/5p2/7N/4K3 w - - 0 1");
+    const chess_move m(pgn_move_string("Nhxf3"), fen);
+    assert(m.get_action_type() == piece_action_type::attack);
+    assert(get_from(fen, pgn_move_string("Nhxf3")) == square("h2"));
+  }
+  /// Tests `FC.13.4`: `+` = check, as read from a PGN game
+  {
+    const chess_move m(pgn_move_string("Qh5+"), fen_string("4k3/8/8/8/8/8/8/3QK3 w - - 0 1"));
+    assert(m.get_piece_type() == piece_type::queen);
+    assert(m.get_to() == square("h5"));
+  }
+  /// Tests `FC.1`: 'piece' means a piece other than a pawn
+  /// Tests `FC.3`: For the abbreviation of the name of the pieces, each player is free
+  /// to use the name which is commonly used in his/her country: Conquer Chess uses English
+  {
+    const auto notation{[](const piece_type t)
+      {
+        message m(message_type::start_move, chess_color::white, t);
+        m.set_move(square("d1"), square("d2"), in_game_time(1.0));
+        return to_chess_notation(m);
+      }
+    };
+    assert(notation(piece_type::king) == "1.0 Kd2");
+    assert(notation(piece_type::queen) == "1.0 Qd2");
+    assert(notation(piece_type::rook) == "1.0 Rd2");
+    assert(notation(piece_type::bishop) == "1.0 Bd2");
+    assert(notation(piece_type::knight) == "1.0 Nd2");
+    assert(notation(piece_type::pawn) == "1.0 d2");
+  }
+  /// Tests `FC.5`: The eight files are indicated by the small letters a to h
+  /// Tests `FC.6`: The eight ranks are numbered 1 to 8
+  {
+    const std::vector<char> files{'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'};
+    assert(get_all_files() == files);
+    const std::vector<int> ranks{1, 2, 3, 4, 5, 6, 7, 8};
+    assert(get_all_ranks() == ranks);
+  }
+  /// Tests `F6.2`, `F6.3`, `F6.3.1`, `F6.7` and `F6.10`:
+  /// the players have the option to use a chess clock, with an allotted time per player
+  {
+    chess_clock_options options;
+    options.set_use_clock(true);
+    options.set_time(clock_time::five_minutes);
+    const chess_clock c(options);
+    assert(c.get_time_left(chess_color::white) == 300.0);
+    assert(c.get_time_left(chess_color::black) == 300.0);
+  }
+  /// Tests `F6.2.1`, `F6.2.1.1`, `F6.2.1.2` and `F6.3.2`: the clock of a player
+  /// runs while it is his/her turn, and the increment is added when he/she moves
+  {
+    chess_clock_options options;
+    options.set_use_clock(true);
+    options.set_time(clock_time::one_minute);
+    options.set_increment(clock_increment::three_seconds);
+    chess_clock c(options);
+    c.tick(chess_color::white, 10.0);
+    assert(c.get_time_left(chess_color::white) == 50.0);
+    assert(c.get_time_left(chess_color::black) == 60.0);
+    c.add_increment(chess_color::white);
+    assert(c.get_time_left(chess_color::white) == 53.0);
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

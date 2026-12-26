@@ -1180,6 +1180,7 @@ void test_rule_3_8_cc()
 {
   const chess_color white{chess_color::white};
   const chess_color black{chess_color::black};
+  /// `F3.8.CC.3`: castling can fail while ongoing, in the first half chess move, such as:
   /// `F3.8.CC.3.2` Castling fails when the rook's destination square
   /// becomes occupied by another piece
   {
@@ -1245,6 +1246,7 @@ void test_rule_3_8_cc()
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_3_10()
 {
+  /// `F3.10`: Legal and illegal moves, such as:
   /// `F3.10.1` A move is legal when all the relevant requirements of
   /// Articles `F3.1 - F3.9` have been fulfilled.
   /// `F3.1`: It is not permitted to move a piece to a square occupied by a piece of the same colour
