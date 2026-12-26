@@ -11,6 +11,7 @@
 #include "side.h"
 #include "user_inputs.h"
 
+#include <set>
 #include <cstddef>
 #include <map>
 #include <vector>
@@ -137,6 +138,12 @@ private:
 
   /// The chess clock, if one is used (R15)
   std::optional<chess_clock> m_chess_clock;
+
+  /// The colors of the players that offered a draw (F5.2.3)
+  std::set<chess_color> m_draw_offers;
+
+  /// The color of the player that resigned, if any (F5.1.2)
+  std::optional<chess_color> m_resigned;
 
   /// The number of seconds a chess move takes, to let the chess clock run
   double m_seconds_per_chess_move{1.0};

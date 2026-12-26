@@ -1131,6 +1131,14 @@ std::optional<chess_color> get_winner(const game_controller& c) noexcept
   {
     return c.get_game().get_winner();
   }
+  // F5.1.2: the player who resigns loses, unless the opponent cannot checkmate
+  for (const auto color: get_all_chess_colors())
+  {
+    if (c.has_resigned(color) && can_checkmate(c, get_other_color(color)))
+    {
+      return get_other_color(color);
+    }
+  }
   // R20.7: when the flag of a player falls, that player loses the game,
   // unless the opponent cannot checkmate (F6.9)
   if (const auto loser{get_player_with_fallen_flag(c)}; loser.has_value())
@@ -1187,6 +1195,19 @@ bool is_draw(const game_controller& c)
   if (is_draw(c.get_game()))
   {
     return true;
+  }
+  // F5.2.3: a draw by agreement
+  if (c.has_offered_draw(chess_color::white) && c.has_offered_draw(chess_color::black))
+  {
+    return true;
+  }
+  // F5.1.2: resigning when the opponent cannot checkmate is a draw
+  for (const auto color: get_all_chess_colors())
+  {
+    if (c.has_resigned(color) && !can_checkmate(c, get_other_color(color)))
+    {
+      return true;
+    }
   }
   const auto& clock{c.get_chess_clock()};
   if (!clock.has_value() || c.get_game().get_winner().has_value())
@@ -2984,26 +3005,37 @@ void game_controller::set_chess_clock(const chess_clock_options& options, const 
   m_seconds_per_chess_move = seconds_per_chess_move;
 }
 
-void game_controller::resign(const chess_color /* color */)
+void game_controller::resign(const chess_color color)
 {
+  m_resigned = color;
 }
 
-void game_controller::offer_draw(const chess_color /* color */)
+void game_controller::offer_draw(const chess_color color)
 {
+  m_draw_offers.insert(color);
 }
 
-bool game_controller::has_resigned(const chess_color /* color */) const noexcept
+bool game_controller::has_resigned(const chess_color color) const noexcept
 {
-  return false;
+  return m_resigned == color;
 }
 
-bool game_controller::has_offered_draw(const chess_color /* color */) const noexcept
+bool game_controller::has_offered_draw(const chess_color color) const noexcept
 {
-  return false;
+  return m_draw_offers.count(color) != 0;
 }
 
-std::string to_result_str(const game_controller& /* c */)
+std::string to_result_str(const game_controller& c)
 {
+  // F10.1, F10.2: a win scores 1 point, a draw a half point, a loss no points
+  if (const auto winner{get_winner(c)}; winner.has_value())
+  {
+    return winner.value() == chess_color::white ? "1-0" : "0-1";
+  }
+  if (is_draw(c))
+  {
+    return "1/2-1/2";
+  }
   return "";
 }
 
