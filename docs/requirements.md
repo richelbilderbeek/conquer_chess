@@ -151,6 +151,7 @@ These requirements come from [the guidelines for humans to contribute](contribut
 | R8.18 | The `main` and `develop` branches are protected: a change needs a pull request, which needs the CI scripts to pass and the approval of the repo owner, and these branches cannot be force pushed to or removed | Done | [1](https://github.com/richelbilderbeek/conquer_chess/rules/30508671) |
 | R8.19 | The 'Contributing' page has a section on AI-powered contributions, with a prompt that can be copy-pasted to an AI agent, so that its contribution goes smoothly | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/24245f08981c58febe87a8e636178ec067d41db4/docs/contributing.md#L83) |
 | R8.20 | The section on AI-powered contributions encourages to create an issue with `@claude` in the text when there are technical issues, so that the repo owner can answer | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/24245f08981c58febe87a8e636178ec067d41db4/docs/contributing.md#L150) |
+| R8.21 | The repository has an [`AGENTS.md`](https://github.com/richelbilderbeek/conquer_chess/blob/main/AGENTS.md) file, the standard file with instructions for AI agents, with the same rules as the section on AI-powered contributions, and a [`CLAUDE.md`](https://github.com/richelbilderbeek/conquer_chess/blob/main/CLAUDE.md) file that points to it. Changes to these files need a review by the repo owner | Done | - |
 
 ### R9. Game
 
