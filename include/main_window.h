@@ -18,6 +18,7 @@
 #include <memory>
 #include <map>
 #include <string>
+#include <vector>
 
 /// The single main window.
 class main_window
@@ -60,6 +61,9 @@ private:
 
   /// The result of the last game, such as 'White has won (1-0)' (R27.3)
   std::string m_last_game_result_text;
+
+  /// The statistics of the last game (R27.4)
+  std::vector<std::string> m_last_game_statistics_lines;
 
   /// Sleeps to achieve a frame rate of 50-60 frames per second
   sleep_scheduler m_sleep_scheduler;
