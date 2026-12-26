@@ -303,6 +303,7 @@ These are the starting positions:
 | R17.3 | The 'Controls' screen allows a user that wants to use the keyboard to set all 8 buttons needed: the 4 arrow directions and the 4 action buttons | To do | The 'Controls' screen does not have this yet, where the 'Left player controls' and 'Right player controls' screens do: [1](https://github.com/richelbilderbeek/conquer_chess/blob/cf22bf910da7cd5c858baf373ba3ba364458e23c/include/controls_view_item.h#L10) |
 | R17.4 | The 'Controls' screen allows a user that wants to use the mouse to set all 2 buttons needed: 'do' and 'next' | To do | The 'Controls' screen does not have this yet, where the 'Left player controls' and 'Right player controls' screens do: [1](https://github.com/richelbilderbeek/conquer_chess/blob/cf22bf910da7cd5c858baf373ba3ba364458e23c/include/controls_view_item.h#L11) |
 | R17.5 | The 'Controls' screen allows both players to set their controls at the same time | To do | - |
+| R17.6 | The 'Controls' screen does not display the game speed, music volume, sound effects volume, nor starting position | To do | - |
 
 ### R18. Audio and video screen
 
