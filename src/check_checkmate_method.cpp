@@ -20,7 +20,8 @@ std::vector<check_checkmate_method> get_all_check_checkmate_methods() noexcept
 
 check_checkmate_method get_default_check_checkmate_method() noexcept
 {
-  return check_checkmate_method::disservin;
+  // The fastest way (R5.9, R9.20)
+  return check_checkmate_method::claude;
 }
 
 void test_check_checkmate_method()

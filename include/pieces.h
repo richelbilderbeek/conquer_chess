@@ -10,6 +10,9 @@
 #include "starting_position_type.h"
 
 #include <optional>
+#include <ostream>
+#include <string>
+#include <vector>
 
 /// Surround the 8x8 strings of a chessboard by coordinats
 /// Without coordinats:
@@ -329,6 +332,17 @@ std::string create_checkmate_test_code(
   const std::vector<piece>& pieces,
   const chess_color player_in_checkmate,
   const bool expected_is_checkmate
+);
+
+/// Check that the 'claude' and 'disservin' algorithms agree on checkmate (R9.22).
+/// If not, the 'disservin' algorithm is assumed to be correct,
+/// and a test with this position is written to the stream (R9.29)
+bool is_checkmate_agreed(
+  const std::vector<piece>& pieces,
+  chess_color player_in_checkmate,
+  bool claude_result,
+  bool disservin_result,
+  std::ostream& os
 );
 
 /// Determine if the player is mated, using a hand-coded algorithm (R9.21)

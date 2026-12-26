@@ -36,6 +36,8 @@
 #include <cassert>
 #include <cstddef>
 #include <numeric>
+#include <iostream>
+#include <ostream>
 #include <sstream>
 #include <iterator>
 #include <optional>
@@ -1112,12 +1114,48 @@ bool has_king(
 }
 
 std::string create_checkmate_test_code(
-  const std::vector<piece>& /* pieces */,
-  const chess_color /* player_in_checkmate */,
-  const bool /* expected_is_checkmate */
+  const std::vector<piece>& pieces,
+  const chess_color player_in_checkmate,
+  const bool expected_is_checkmate
 )
 {
-  return "";
+  std::stringstream s;
+  s << "  // R9.29: the 'disservin' algorithm is assumed to be correct\n"
+    << "  {\n"
+    << "    const std::vector<piece> pieces{\n";
+  for (std::size_t i{0}; i != pieces.size(); ++i)
+  {
+    const auto& p{pieces[i]};
+    s << "      piece(chess_color::" << to_str(p.get_color())
+      << ", piece_type::" << to_str(p.get_type())
+      << ", square(\"" << to_str(p.get_current_square()) << "\")"
+      << ", race::" << to_str(p.get_race()) << ")"
+      << (i + 1 == pieces.size() ? "" : ",") << '\n';
+  }
+  s << "    };\n"
+    << "    assert(" << (expected_is_checkmate ? "" : "!")
+    << "is_checkmate_claude(pieces, chess_color::" << to_str(player_in_checkmate) << "));\n"
+    << "  }\n";
+  return s.str();
+}
+
+bool is_checkmate_agreed(
+  const std::vector<piece>& pieces,
+  const chess_color player_in_checkmate,
+  const bool claude_result,
+  const bool disservin_result,
+  std::ostream& os
+)
+{
+  if (claude_result == disservin_result)
+  {
+    return true;
+  }
+  os
+    << "The 'claude' and 'disservin' algorithms disagree on checkmate. "
+    << "Add this test to 'test_pieces', in 'src/pieces.cpp':\n"
+    << create_checkmate_test_code(pieces, player_in_checkmate, disservin_result);
+  return false;
 }
 
 bool is_checkmate(
@@ -1133,8 +1171,17 @@ bool is_checkmate(
     : is_checkmate_disservin(pieces, player_in_checkmate)
   };
   // In debug mode, check in-game that both ways give the same answer,
-  // whichever way is used (R9.22)
-  assert(is_checkmate_claude(pieces, player_in_checkmate) == is_checkmate_disservin(pieces, player_in_checkmate));
+  // whichever way is used (R9.22).
+  // If not, assume 'disservin' is correct and write a test for it (R9.29)
+  assert(
+    is_checkmate_agreed(
+      pieces,
+      player_in_checkmate,
+      is_checkmate_claude(pieces, player_in_checkmate),
+      is_checkmate_disservin(pieces, player_in_checkmate),
+      std::cerr
+    )
+  );
   return result;
 }
 
@@ -1453,6 +1500,20 @@ void test_pieces()
 #ifndef NDEBUG
   // `R9.29`: In debug mode, when the algorithms disagree, a test with that position is written
   {
+    // When the algorithms agree, nothing is written
+    {
+      std::stringstream out;
+      const std::vector<piece> two_kings{
+        piece(chess_color::white, piece_type::king, square("e1")),
+        piece(chess_color::black, piece_type::king, square("e8"))
+      };
+      assert(is_checkmate_agreed(two_kings, chess_color::white, false, false, out));
+      assert(out.str().empty());
+      // When the algorithms disagree, the test is written,
+      // assuming 'disservin' is correct
+      assert(!is_checkmate_agreed(two_kings, chess_color::white, true, false, out));
+      assert(out.str().find("assert(!is_checkmate_claude(pieces, chess_color::white));") != std::string::npos);
+    }
     const std::vector<piece> pieces{
       piece(chess_color::white, piece_type::king, square("e1")),
       piece(chess_color::black, piece_type::king, square("e8"))
