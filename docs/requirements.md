@@ -77,6 +77,7 @@ Requirements about the code of the game.
 | R4.15 | The 'FAQ' page has a 'Developers' section, with all the questions and answers for developers. There is no separate developer guide | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/8c32deaf84ba3b3a5b968e42ffe32308147f7df8/docs/faq.md#L159) |
 | R4.16 | A page called 'Graphics overview' shows the sprites of the pieces of all races, as on the 'Gameplay' page, and has a section called 'Screens' that shows a screenshot of each screen | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/8c32deaf84ba3b3a5b968e42ffe32308147f7df8/docs/graphics_overview.md#L13), [2](https://github.com/richelbilderbeek/conquer_chess/blob/8c32deaf84ba3b3a5b968e42ffe32308147f7df8/docs/graphics_overview.md#L63) |
 | R4.17 | The 'Graphics overview' page has a section called 'Obsolete graphics', with the graphics that are no longer used in the game, such as the original portraits of the Classic pieces | Done | - |
+| R4.18 | The website has a page called 'Graphics overview' at <https://richelbilderbeek.github.io/conquer_chess/graphics_overview/> that displays all currently used graphics, as well as the obsoleted ones | To do | - |
 
 ### R5. Runtime speed profile
 
