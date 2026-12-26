@@ -7,6 +7,8 @@
 #include "options_laws_item.h"
 #include "program_state.h"
 #include "screen_rect.h"
+#include <string>
+#include <cstdlib>
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/System/String.hpp>
 #include <SFML/Window/Event.hpp>
@@ -39,6 +41,24 @@ void about_view::tick_impl(const delta_t /*dt*/)
   assert(is_active());
 }
 
+namespace {
+
+/// Open a URL in the web browser of the user
+void open_url(const std::string& url)
+{
+#ifdef _WIN32
+  const std::string command{"start \"\" \"" + url + "\""};
+#elif __APPLE__
+  const std::string command{"open \"" + url + "\""};
+#else
+  const std::string command{"xdg-open \"" + url + "\" &"};
+#endif
+  // The URLs are fixed texts of the game, not input of the user
+  static_cast<void>(std::system(command.c_str())); // NOLINT(cert-env33-c,concurrency-mt-unsafe)
+}
+
+} // namespace
+
 bool about_view::process_event_impl(sf::Event& event)
 {
   if (event.is<sf::Event::Closed>())
@@ -53,6 +73,15 @@ bool about_view::process_event_impl(sf::Event& event)
     {
       set_next_state(program_state::main_menu);
       return false;
+    }
+  }
+  // R13.2, R13.3: the URLs are clickable links
+  if (const auto* const pressed{event.getIf<sf::Event::MouseButtonPressed>()})
+  {
+    const std::string url{get_clicked_url(m_layout, screen_coordinate(pressed->position.x, pressed->position.y))};
+    if (!url.empty())
+    {
+      open_url(url);
     }
   }
 
@@ -125,8 +154,12 @@ void draw_copyright(about_view& v)
     get_strip_texture(chess_color::white),
     v.get_layout().get_copyright()
   );
-  draw_normal_text(
-    sf::String("(C) 2022-2025 ") + sf::String(get_author_name()),
+  // R13.4, R13.5: the copyright, with the years of development, and the licence
+  draw_normal_texts(
+    {
+      sf::String("(C) " + get_development_years_str(get_current_year()) + " ") + sf::String(get_author_name()),
+      sf::String("Licence: " + get_licence_name())
+    },
     v.get_layout().get_copyright()
   );
 }

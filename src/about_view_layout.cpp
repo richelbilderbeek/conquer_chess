@@ -70,8 +70,18 @@ std::vector<screen_rect> get_panels(const about_view_layout& layout)
   };
 }
 
-std::string get_clicked_url(const about_view_layout& /* layout */, const screen_coordinate& /* pos */)
+std::string get_clicked_url(const about_view_layout& layout, const screen_coordinate& pos)
 {
+  // The website is shown at the upper half, the Discord server at the lower half
+  const auto& r{layout.get_url()};
+  if (is_in(pos, get_upper_half(r)))
+  {
+    return get_homepage_url();
+  }
+  if (is_in(pos, get_lower_half(r)))
+  {
+    return get_discord_url();
+  }
   return "";
 }
 
