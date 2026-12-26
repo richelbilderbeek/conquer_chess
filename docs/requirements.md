@@ -185,11 +185,43 @@ These requirements come from the 'FAQ' and 'Gameplay' pages.
 
 These requirements come from the 'Gameplay' page.
 
+The possible transitions between the screens, as in [R10.4](#r10-screens):
+
+```mermaid
+flowchart LR
+  loading[Loading] --> main_menu[Main menu]
+  main_menu --> lobby[Lobby]
+  main_menu --> options[Options]
+  main_menu --> about[About]
+  main_menu --> replay[Replay]
+  main_menu -->|F1| game[Game]
+  main_menu --> quit((Quit))
+  about --> main_menu
+  replay --> main_menu
+  lobby --> main_menu
+  lobby --> game
+  game --> lobby
+  options --> main_menu
+  options --> clock[Clock]
+  options --> laws[Laws]
+  options --> controls[Controls]
+  options --> audio_and_video[Audio and video]
+  clock --> options
+  laws --> options
+  controls --> options
+  audio_and_video --> options
+  controls --> player_controls[Controls of a player]
+  laws --> player_controls
+  audio_and_video --> player_controls
+  player_controls --> main_menu
+```
+
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R10.1 | Each screen of the game has its own section in these requirements: R11 to R21 | Done | See the sections below |
 | R10.2 | All menu screens, except the main menu, show their name at the top-center of the screen, in a font of the same size, on the lighter chess square background, as the 'Options' screen does. The 'About' screen is an exception, as it shows the logo of the game | To do | Done for the 'Options', 'Clock' and 'Lobby' screens, to do for the 'Laws', 'Controls' and 'Audio and video' screens: [1](https://github.com/richelbilderbeek/conquer_chess/blob/9a880a173e54675f6e90696489d4faacb8e18c72/src/lobby_view.cpp#L407), [2](https://github.com/richelbilderbeek/conquer_chess/blob/9a880a173e54675f6e90696489d4faacb8e18c72/src/clock_view.cpp#L48) |
 | R10.3 | All screens show the most important visual interactions at all times, using the Controls Bar | To do | All menu screens have a Controls Bar ([R22.6](#r22-controls)), where the 'Loading' screen has none yet |
+| R10.4 | This section shows a figure with the possible transitions between the screens | Done | - |
 
 ### R11. Loading screen
 
