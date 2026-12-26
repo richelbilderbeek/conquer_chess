@@ -30,6 +30,10 @@ public:
   /// Get the mouse bindings, if this is a mouse
   [[nodiscard]] const mouse_bindings& get_mouse_bindings() const;
 
+  /// Get the mouse bindings, also when this is a keyboard,
+  /// e.g. to show these in the 'Controls' screen (R17.4)
+  [[nodiscard]] const mouse_bindings& get_any_mouse_bindings() const noexcept { return m_mouse_bindings; }
+
   [[nodiscard]] const physical_controller_type& get_type() const noexcept { return m_type; }
 
   /// Process the input for this controller.
@@ -41,6 +45,12 @@ public:
   ) const;
 
   void set_type(const physical_controller_type t) noexcept { m_type = t; }
+
+  /// Set the key bindings (R17.3)
+  void set_key_bindings(const key_bindings& k) { m_key_bindings = k; }
+
+  /// Set the mouse bindings (R17.4)
+  void set_mouse_bindings(const mouse_bindings& m) { m_mouse_bindings = m; }
 
 private:
 

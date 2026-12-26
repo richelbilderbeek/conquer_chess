@@ -8,6 +8,7 @@
 #include "controls_view_layout.h"
 #include "controls_view_item.h"
 #include "physical_controller.h"
+#include "physical_controller_type.h"
 #include "menu_view_options_item.h"
 #include "program_state.h"
 #include "screen_rect.h"
@@ -520,6 +521,7 @@ void test_requirements()
   /// 'do' and 'next'
   {
     physical_controller c;
+    c.set_type(physical_controller_type::mouse);
     set_button(c, controls_view_item::do_action, sf::Mouse::Button::Middle);
     set_button(c, controls_view_item::next_action, sf::Mouse::Button::Extra1);
     assert(c.get_mouse_bindings().get_button_for_action(action_number(1)) == sf::Mouse::Button::Middle);

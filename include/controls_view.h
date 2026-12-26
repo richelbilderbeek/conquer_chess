@@ -46,6 +46,9 @@ public:
 
   const auto& get_selected() const noexcept { return m_selected; }
 
+  /// Is the screen waiting for the user to press the new key or button? (R17.3, R17.4)
+  bool is_waiting_for_input() const noexcept { return m_is_waiting_for_input; }
+
   /// Process all events
   /// @return if the user wants to quit
   bool process_event_impl(sf::Event& event) override;
@@ -83,6 +86,9 @@ private:
 
   /// The selected item
   controls_view_item m_selected;
+
+  /// Is the screen waiting for the user to press the new key or button? (R17.3, R17.4)
+  bool m_is_waiting_for_input{false};
 
   /// Process a key press
   void process_key(const sf::Keyboard::Key key_pressed);
