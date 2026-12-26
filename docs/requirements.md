@@ -349,7 +349,7 @@ These are the starting positions:
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R20.1 | White can start at once, where Black has to wait one chess move | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/cc96badd31dcf6b3197dd7bbf38aead0ff30725e/src/test_rules.cpp#L31) |
+| R20.1 | When the game starts, White can start at once. When the game has started, it depends on the 'When to move' Law when Black can move (see [R16.1](#r16-laws-screen)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/cc96badd31dcf6b3197dd7bbf38aead0ff30725e/src/test_rules.cpp#L31) |
 | R20.2 | What happens in the game is described by the requirements of the game, see R9 | Done | See [R9](#r9-game) |
 | R20.3 | If the time on the clock is not infinite, a chess clock is displayed at the top-center of the screen | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/cc96badd31dcf6b3197dd7bbf38aead0ff30725e/src/game_view_layout.cpp#L313), [2](https://github.com/richelbilderbeek/conquer_chess/blob/cc96badd31dcf6b3197dd7bbf38aead0ff30725e/src/game_view.cpp#L330) |
 | R20.4 | In the 'Game' screen, pressing the 'Pause' key pauses the game and pressing it again resumes the game. While paused, the screen shows 'Paused', time does not pass and the players cannot give actions ([issue #71](https://github.com/richelbilderbeek/conquer_chess/issues/71)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/cc96badd31dcf6b3197dd7bbf38aead0ff30725e/src/game_view.cpp#L219), [2](https://github.com/richelbilderbeek/conquer_chess/blob/cc96badd31dcf6b3197dd7bbf38aead0ff30725e/src/game_view.cpp#L70) |
