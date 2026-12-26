@@ -1,5 +1,26 @@
 # Screenshots
 
+## v0.21
+
+[![The 'Controls' screen](v0_21/controls.jpg)](v0_21/controls.jpg)
+
+> One 'Controls' screen for both players:
+> the left player at the left, the right player at the right
+
+[![Setting a key](v0_21/set_key.jpg)](v0_21/set_key.jpg)
+
+> Each key and mouse button can be set:
+> select it, press Enter, then press the new key
+
+[![The 'End of game' screen after a finished game](v0_21/end_of_game.jpg)](v0_21/end_of_game.jpg)
+
+> The 'End of game' screen shows who has won,
+> and allows to view the replay or go back to the Lobby
+
+[![The 'End of game' screen after an aborted game](v0_21/end_of_game_aborted.jpg)](v0_21/end_of_game_aborted.jpg)
+
+> After an aborted game, the players go back to the main menu
+
 ## v0.20
 
 [![The main menu with 'Replays'](v0_20/main.jpg)](v0_20/main.jpg)
