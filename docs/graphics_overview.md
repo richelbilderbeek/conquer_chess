@@ -110,6 +110,14 @@ Click on a screenshot to enlarge it.
 
 [![The 'Replay' screen](screenshots/screens/replay.jpg)](screenshots/screens/replay.jpg)
 
+### End of game
+
+[![The 'End of game' screen](screenshots/screens/end_of_game.jpg)](screenshots/screens/end_of_game.jpg)
+
+### Replay overview
+
+[![The 'Replay overview' screen](screenshots/screens/replay_overview.jpg)](screenshots/screens/replay_overview.jpg)
+
 ### Controls of a player
 
 [![The 'Controls of a player' screen](screenshots/screens/controls_of_a_player.jpg)](screenshots/screens/controls_of_a_player.jpg)

@@ -214,6 +214,9 @@ void draw_physical_controller_symbol(const physical_controller_type& t, const sc
 /// Draw a Quit menu button on the main window
 void draw_quit_button(const screen_rect& sr);
 
+/// Draw the 'Replays' button of the main menu (R12.3)
+void draw_replays_button(const screen_rect& sr);
+
 /// Draw a rectangle
 void draw_rectangle(const screen_rect& sr, const sf::Color& fill_color = sf::Color::Black);
 

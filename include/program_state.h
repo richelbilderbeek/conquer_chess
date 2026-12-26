@@ -6,6 +6,7 @@
 
 enum class program_state {
   about,
+  end_of_game,
   game,
   left_controls,
   loading,
@@ -17,6 +18,7 @@ enum class program_state {
   option_clock,
   options,
   replay,
+  replay_overview,
   right_controls
 };
 

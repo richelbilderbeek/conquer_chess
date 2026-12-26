@@ -17,7 +17,7 @@
 
 #include <SFML/Graphics.hpp>
 
-//#include <optional>
+#include <optional>
 
 /// The Game dialog.
 ///
@@ -81,6 +81,9 @@ private:
 
   /// The game clock, to measure the elapsed time
   sf::Clock m_clock;
+
+  /// Measures how long the result of a completed game is shown (R27.1)
+  std::optional<sf::Clock> m_game_over_clock;
 
   cc_cli_options m_cli_options;
 
