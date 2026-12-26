@@ -241,6 +241,8 @@ These requirements come from the 'Gameplay' page.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R13.1 | The 'About' screen shows the URL of the Discord server, `https://discord.gg/ExXmWjkmbp`, below the URL of the website ([issue #145](https://github.com/richelbilderbeek/conquer_chess/issues/145)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/326259e15c52c27495d04456fb0a42bcceece56f/src/about.cpp#L40), [2](https://github.com/richelbilderbeek/conquer_chess/blob/326259e15c52c27495d04456fb0a42bcceece56f/src/about_view.cpp#L138), [3](screenshots/screens/about.jpg) |
+| R13.2 | The 'About' screen shows the URL of the Zensical Pages of this game as a clickable link | To do | - |
+| R13.3 | The 'About' screen shows (an invite to) the Discord server of this game as a clickable link | To do | - |
 
 ### R14. Options screen
 
@@ -394,6 +396,15 @@ These requirements come from the 'Roadmap' page, and from the 'Help as a graphic
 | R24.6 | Conquer Chess allows online 1 versus 1 games, with an online Elo rating system | To do | - |
 | R24.7 | Conquer Chess has Steam achievements | To do | - |
 | R24.8 | The textures, songs and sound effects, which are placeholders now, are replaced by final versions | To do | - |
+
+### R25. Controls Bar
+
+| ID | Description | Status | Proof |
+|----|-------------|--------|-------|
+| R25.1 | The goal of the Controls Bar is to show the user how to interact with the game | To do | - |
+| R25.2 | The Controls Bar always shows the most important interactions with the program at the moment | To do | - |
+| R25.3 | The Controls Bar is located at the bottom of the screen, always at the same height of the screen | To do | - |
+| R25.4 | The Controls Bar uses the controls that the players set up in the 'Controls' screen | To do | - |
 
 ## FIDE requirements
 
