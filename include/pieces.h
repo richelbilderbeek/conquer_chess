@@ -345,6 +345,13 @@ bool is_checkmate_agreed(
   std::ostream& os
 );
 
+/// Determine if the player is in stalemate: the player has no legal move,
+/// and his/her king is not in check (F5.2.1)
+bool is_stalemate(
+  const std::vector<piece>& pieces,
+  chess_color player
+);
+
 /// Determine if the player is mated, using a hand-coded algorithm (R9.21)
 bool is_checkmate_claude(
   const std::vector<piece>& pieces,
