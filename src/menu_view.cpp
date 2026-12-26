@@ -66,6 +66,7 @@ void menu_view::draw_impl()
   draw_title_panel(*this);
   draw_subtitle_panel(*this);
   draw_start_panel(*this);
+  draw_replays_button(m_layout.get_replays());
   draw_options_panel(*this);
   draw_about_panel(*this);
   draw_quit_panel(*this);
@@ -149,6 +150,7 @@ bool menu_view::activate(const menu_view_item item)
   switch (item)
   {
     case menu_view_item::start: set_next_state(program_state::lobby); break;
+    case menu_view_item::replays: set_next_state(program_state::replay_overview); break; // R12.7
     case menu_view_item::options: set_next_state(program_state::options); break;
     case menu_view_item::about: set_next_state(program_state::about); break;
     case menu_view_item::quit: return true;
@@ -183,6 +185,7 @@ bool menu_view::process_key_pressed(const sf::Keyboard::Key key_pressed)
     case sf::Keyboard::Key::Enter: return activate(m_selected);
     case sf::Keyboard::Key::A: return activate(menu_view_item::about);
     case sf::Keyboard::Key::O: return activate(menu_view_item::options);
+    case sf::Keyboard::Key::R: return activate(menu_view_item::replays);
     case sf::Keyboard::Key::S: return activate(menu_view_item::start);
     case sf::Keyboard::Key::Q: return activate(menu_view_item::quit);
     // Developer shortcuts

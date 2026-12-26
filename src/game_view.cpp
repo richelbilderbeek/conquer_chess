@@ -96,6 +96,21 @@ void game_view::tick_impl(delta_t dt)
     // Read the pieces' messages and play their sounds
     process_piece_messages();
   }
+  else if (!m_cli_options.get_is_vbf_mode())
+  {
+    // R27.1: when the game is completed, go to the 'End of game' screen,
+    // after showing the result for a moment (R20.5)
+    constexpr float seconds_to_show_result{3.0F};
+    if (!m_game_over_clock.has_value())
+    {
+      m_game_over_clock = sf::Clock();
+    }
+    if (m_game_over_clock.value().getElapsedTime().asSeconds() > seconds_to_show_result)
+    {
+      m_game_over_clock.reset();
+      set_next_state(program_state::end_of_game);
+    }
+  }
 
   // Show the new state
   draw_impl();
@@ -195,7 +210,8 @@ bool game_view::process_event_impl(sf::Event& event)
     const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
     {
-      set_next_state(program_state::lobby);
+      // R27.3: an aborted game goes to the 'End of game' screen too
+      set_next_state(program_state::end_of_game);
       return false;
     }
     if (key_pressed == sf::Keyboard::Key::F7)
