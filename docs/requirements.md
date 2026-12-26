@@ -5,8 +5,7 @@
 
 These are the requirements of Conquer Chess.
 The status of a requirement is 'Done' or 'To do'.
-The proof of a requirement that is 'Done' links to the proof that it is done.
-A requirement that is 'To do' may link to a GitHub issue, but this is not required.
+Its proof links to the proof that it is done, or to its GitHub issue.
 This file is used to communicate about the game:
 add, change or remove requirements here.
 Requirements that are no longer needed are removed.
@@ -14,21 +13,6 @@ Requirements that are no longer needed are removed.
 As in [R1.3](#r1-requirements), the page first shows
 [the Conquer Chess requirements](#conquer-chess-requirements),
 after which it shows [the FIDE requirements](#fide-requirements).
-
-These requirements come from three places:
-
-- the requirements copied from
-  the requirements of Punl: a 2D Journey (whose website is gone),
-  leaving out those that are specific to that game
-- the requirements found on the other pages of this website,
-  such as the FAQ, the gameplay page and the roadmap,
-  in sections [R9](#r9-game) to [R24](#r24-future-features)
-- the rules of the game, in [the FIDE requirements](#fide-requirements),
-  which were the 'Rulebook' page and keep their FIDE numbers,
-  prefixed with `F` (see [R1.2](#r1-requirements))
-
-The status and proof of all requirements were assessed on 2026-12-24.
-A proof that links to code links to the code at that moment.
 
 ## Conquer Chess requirements
 
