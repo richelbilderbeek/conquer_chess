@@ -228,7 +228,7 @@ flowchart LR
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R10.1 | Each screen of the game has its own section in these requirements: R11 to R21, R27 and R28 | Done | See the sections below |
+| R10.1 | Each screen of the game has its own section in these requirements: R11 to R21, and R27 to R30 | Done | See the sections below |
 | R10.2 | All menu screens, except the main menu, show their name at the top-center of the screen, in a font of the same size, on the lighter chess square background, as the 'Options' screen does. The 'About' screen is an exception, as it shows the logo of the game | To do | Done for the 'Options', 'Clock' and 'Lobby' screens, to do for the 'Laws', 'Controls' and 'Audio and video' screens: [1](https://github.com/richelbilderbeek/conquer_chess/blob/db419738ecbaabea36da83bae2af79833c362efb/src/lobby_view.cpp#L407), [2](https://github.com/richelbilderbeek/conquer_chess/blob/db419738ecbaabea36da83bae2af79833c362efb/src/clock_view.cpp#L53) |
 | R10.3 | All screens show the most important visual interactions at all times, using the Controls Bar | To do | All menu screens have a Controls Bar ([R22.6](#r22-controls)), where the 'Loading' screen has none yet |
 | R10.4 | This section shows a figure with the possible transitions between the screens | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/db419738ecbaabea36da83bae2af79833c362efb/docs/requirements.md#L201) |
@@ -470,6 +470,22 @@ This screen does not exist yet.
 | R28.1 | The 'Replay overview' screen allows a player to see all his/her replays | To do | - |
 | R28.2 | The 'Replay overview' screen allows the player to select a replay and display it at the 'Replay' screen. Watching a replay takes the player back to the 'Replay overview' screen | To do | - |
 | R28.3 | The 'Replay overview' screen allows a player to go back to the main menu | To do | - |
+
+### R29. Controls of a player screen
+
+[![The 'Controls of a player' screen](screenshots/screens/controls_of_a_player.jpg)](screenshots/screens/controls_of_a_player.jpg)
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R29.1 | The 'Controls of a player' screen shows which controller a player uses, a keyboard or a mouse, and which key or button does which action | Done | - |
+
+### R30. Error screen
+
+[![The 'Error' screen](screenshots/screens/error.jpg)](screenshots/screens/error.jpg)
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R30.1 | When the game has an error, the 'Error' screen shows the error, that it is written to `conquer_chess_error.txt`, and where to report it (see [R23.8](#r23-platforms-and-distribution)) | Done | - |
 
 ## FIDE requirements
 
