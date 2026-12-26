@@ -147,7 +147,8 @@ void options_menu_view::process_resize_event_impl(sf::Event& event)
     screen_rect(screen_coordinate(0, 0), br),
     get_default_margin_width()
   );
-  m_controls_bar.set_screen_rect(create_controls_bar_area(br));
+  // R25.3: the Controls Bar is at the same height on all screens
+  m_controls_bar.set_screen_rect(screen_rect(screen_coordinate(0, 0), br));
 }
 
 void options_menu_view::start_impl()

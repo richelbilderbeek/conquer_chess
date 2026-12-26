@@ -106,7 +106,8 @@ void stub_view::process_resize_event_impl(sf::Event& event)
   assert(event.is<sf::Event::Resized>());
   const screen_coordinate br{to_screen_coordinate(event.getIf<sf::Event::Resized>()->size)};
   m_window = screen_rect(screen_coordinate(0, 0), br);
-  m_controls_bar.set_screen_rect(create_controls_bar_area(br));
+  // R25.3: the Controls Bar is at the same height on all screens
+  m_controls_bar.set_screen_rect(screen_rect(screen_coordinate(0, 0), br));
 }
 
 void stub_view::start_impl()

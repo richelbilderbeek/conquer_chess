@@ -29,6 +29,7 @@
 #include "user_inputs.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cassert>
 #include <chrono>
 #include <iterator>
@@ -898,6 +899,24 @@ const in_game_time& get_in_game_time(
   return c.get_game().get_in_game_time();
 }
 
+bool can_move_now(const game_controller& c, const chess_color color)
+{
+  const double t{get_in_game_time(c).get()};
+  switch (c.get_when_to_make_a_move_law())
+  {
+    case when_to_make_a_move_law::rts: return true;
+    case when_to_make_a_move_law::white_first:
+      // F1.2: Black has to wait one chess move
+      return color == chess_color::white || t >= 1.0;
+    default:
+    case when_to_make_a_move_law::classic:
+      assert(c.get_when_to_make_a_move_law() == when_to_make_a_move_law::classic);
+      // F1.2: the players move alternately: White during the first chess move,
+      // Black during the second, and so on (#111)
+      return (static_cast<int>(std::floor(t)) % 2 == 0) == (color == chess_color::white);
+  }
+}
+
 std::vector<piece_action_type> get_piece_actions(
   const game_controller& c,
   const side player_side
@@ -905,12 +924,7 @@ std::vector<piece_action_type> get_piece_actions(
 {
   std::vector<piece_action_type> actions;
 
-  // F1.2: with the white_first law, Black has to wait one chess move
-  if (
-    c.get_when_to_make_a_move_law() == when_to_make_a_move_law::white_first
-    && c.get_lobby_options().get_color(player_side) == chess_color::black
-    && get_in_game_time(c) < in_game_time(1.0)
-  )
+  if (!can_move_now(c, c.get_lobby_options().get_color(player_side)))
   {
     return actions;
   }
@@ -1131,6 +1145,14 @@ std::optional<chess_color> get_winner(const game_controller& c) noexcept
   {
     return c.get_game().get_winner();
   }
+  // F5.1.2: the player who resigns loses, unless the opponent cannot checkmate
+  for (const auto color: get_all_chess_colors())
+  {
+    if (c.has_resigned(color) && can_checkmate(c, get_other_color(color)))
+    {
+      return get_other_color(color);
+    }
+  }
   // R20.7: when the flag of a player falls, that player loses the game,
   // unless the opponent cannot checkmate (F6.9)
   if (const auto loser{get_player_with_fallen_flag(c)}; loser.has_value())
@@ -1187,6 +1209,19 @@ bool is_draw(const game_controller& c)
   if (is_draw(c.get_game()))
   {
     return true;
+  }
+  // F5.2.3: a draw by agreement
+  if (c.has_offered_draw(chess_color::white) && c.has_offered_draw(chess_color::black))
+  {
+    return true;
+  }
+  // F5.1.2: resigning when the opponent cannot checkmate is a draw
+  for (const auto color: get_all_chess_colors())
+  {
+    if (c.has_resigned(color) && !can_checkmate(c, get_other_color(color)))
+    {
+      return true;
+    }
   }
   const auto& clock{c.get_chess_clock()};
   if (!clock.has_value() || c.get_game().get_winner().has_value())
@@ -2984,6 +3019,40 @@ void game_controller::set_chess_clock(const chess_clock_options& options, const 
   m_seconds_per_chess_move = seconds_per_chess_move;
 }
 
+void game_controller::resign(const chess_color color)
+{
+  m_resigned = color;
+}
+
+void game_controller::offer_draw(const chess_color color)
+{
+  m_draw_offers.insert(color);
+}
+
+bool game_controller::has_resigned(const chess_color color) const noexcept
+{
+  return m_resigned == color;
+}
+
+bool game_controller::has_offered_draw(const chess_color color) const noexcept
+{
+  return m_draw_offers.count(color) != 0;
+}
+
+std::string to_result_str(const game_controller& c)
+{
+  // F10.1, F10.2: a win scores 1 point, a draw a half point, a loss no points
+  if (const auto winner{get_winner(c)}; winner.has_value())
+  {
+    return winner.value() == chess_color::white ? "1-0" : "0-1";
+  }
+  if (is_draw(c))
+  {
+    return "1/2-1/2";
+  }
+  return "";
+}
+
 void game_controller::tick(const delta_t& dt)
 {
   check_selected_pieces_exist();
@@ -2993,18 +3062,27 @@ void game_controller::tick(const delta_t& dt)
     // F6.2.5: Black's clock runs when Black is allowed to move
     const in_game_time t{get_in_game_time(*this)};
     const double seconds{dt.get() * m_seconds_per_chess_move};
-    m_chess_clock->tick(chess_color::white, seconds);
-    if (m_when_to_make_a_move_law != when_to_make_a_move_law::white_first)
+    switch (m_when_to_make_a_move_law)
     {
-      m_chess_clock->tick(chess_color::black, seconds);
-    }
-    else
-    {
-      // Only the part of the time step after the first chess move
-      const double black_seconds{
-        std::max(0.0, (t + dt).get() - 1.0) - std::max(0.0, t.get() - 1.0)
-      };
-      m_chess_clock->tick(chess_color::black, black_seconds * m_seconds_per_chess_move);
+      case when_to_make_a_move_law::rts:
+        m_chess_clock->tick(chess_color::white, seconds);
+        m_chess_clock->tick(chess_color::black, seconds);
+        break;
+      case when_to_make_a_move_law::white_first:
+      {
+        m_chess_clock->tick(chess_color::white, seconds);
+        // Only the part of the time step after the first chess move
+        const double black_seconds{
+          std::max(0.0, (t + dt).get() - 1.0) - std::max(0.0, t.get() - 1.0)
+        };
+        m_chess_clock->tick(chess_color::black, black_seconds * m_seconds_per_chess_move);
+        break;
+      }
+      default:
+      case when_to_make_a_move_law::classic:
+        // F6.2.1: only the clock of the player that has the move runs
+        m_chess_clock->tick(can_move_now(*this, chess_color::white) ? chess_color::white : chess_color::black, seconds);
+        break;
     }
   }
   m_game.tick(dt);
