@@ -3,6 +3,12 @@
 #include "action_number.h"
 #include "chess_color.h"
 #include "game_speed.h"
+#include "replay.h"
+#include "pgn_move_string.h"
+#include "pgn_game_string.h"
+#include "chess_move.h"
+#include "castling_type.h"
+#include "action_history.h"
 #include "user_inputs.h"
 #include "user_input.h"
 #include "game_controller.h"
@@ -235,6 +241,38 @@ void test_requirements()
     assert(get_piece_at(c.get_game(), square("g1")).get_type() == piece_type::king);
     assert(is_piece_at(c.get_game(), square("f1")));
     assert(get_piece_at(c.get_game(), square("f1")).get_type() == piece_type::rook);
+  }
+  /// Tests R21.3: Any valid replay can be displayed at the 'Replay' screen
+  /// Tests R21.1: The 'Replay' screen displays the replay of a match in time
+  {
+    replay r(create_action_history_from_pgn(get_scholars_mate_as_pgn_str()));
+    assert(!r.is_done());
+    for (int i{0}; i != 100 && !r.is_done(); ++i)
+    {
+      r.do_move();
+    }
+    assert(r.is_done());
+  }
+  /// Tests `FC.11`: In the case of the promotion of a pawn, the actual pawn move is indicated,
+  /// followed immediately by the abbreviation of the new piece
+  {
+    const chess_move m(pgn_move_string("e8=Q"), fen_string("8/4P3/8/8/8/8/8/k1K5 w - - 0 1"));
+    assert(m.get_promotion_type() == piece_type::queen);
+  }
+  /// Tests `FC.13.1`: `0-0` = castling with rook h1 or rook h8 (kingside castling)
+  /// Tests `FC.13.2`: `0-0-0` = castling with rook a1 or rook a8 (queenside castling)
+  {
+    const chess_move kingside(pgn_move_string("O-O"), fen_string("4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1"));
+    assert(kingside.get_castling_type() == castling_type::king_side);
+    const chess_move queenside(pgn_move_string("O-O-O"), fen_string("4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1"));
+    assert(queenside.get_castling_type() == castling_type::queen_side);
+  }
+  /// Tests `FC.10.3.1`: There are two knights, on the squares g1 and e1,
+  /// and one of them moves to the square f3: either Ngf3 or Nef3
+  {
+    const chess_move m(pgn_move_string("Ngf3"), fen_string("4k3/8/8/8/8/8/8/4NKN1 w - - 0 1"));
+    assert(m.get_piece_type() == piece_type::knight);
+    assert(m.get_to() == square("f3"));
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
