@@ -144,6 +144,19 @@ const screen_rect& get_cursor_rect(
 void test_lobby_view_layout()
 {
   #ifndef NDEBUG
+  // `R19.3`: The 'Lobby' screen describes what the players need to do,
+  // below the king portraits
+  {
+    const lobby_view_layout layout;
+    for (const auto s: get_all_sides())
+    {
+      const auto& r{layout.get_instructions(s)};
+      assert(get_width(r) > 0);
+      assert(get_height(r) > 0);
+      assert(is_in(r, layout.get_background()));
+      assert(r.get_tl().get_y() >= layout.get_king_portrait(s).get_br().get_y());
+    }
+  }
   // get_cursor_rect
   {
     const lobby_view_layout layout;

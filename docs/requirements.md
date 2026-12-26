@@ -316,6 +316,7 @@ These are the starting positions:
 |----|-------------|--------|-------|
 | R19.1 | In the lobby, the two players pick which side and which race they play with | Done | [1](screenshots/20250619_2.jpg), [2](https://github.com/richelbilderbeek/conquer_chess/blob/b9dffe298ef49a38d0cfd99529bcc367d1613b11/src/lobby_options.cpp#L108) |
 | R19.2 | When both players are ready, there is a countdown, after which the game starts | Done | [1](screenshots/screens/lobby.jpg) |
+| R19.3 | The 'Lobby' screen describes what the players need to do: pick a color, pick a race and press 'Ready', after which the game starts when both players are ready ([issue #155](https://github.com/richelbilderbeek/conquer_chess/issues/155)) | To do | - |
 
 ### R20. Game screen
 
