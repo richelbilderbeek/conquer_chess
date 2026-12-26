@@ -1707,6 +1707,11 @@ void test_pieces()
     cases.emplace_back("k7/2Q5/1K6/8/8/8/8/8 b - - 0 1", chess_color::black, false);
     // Double check, where only the king can move
     cases.emplace_back("4k3/8/8/8/8/8/3n4/r3K2R w - - 0 1", chess_color::white, false);
+    // `R9.24`: Checkmate is detected also in positions that cannot occur in regular chess,
+    // such as a checkmate given by pawns only
+    cases.emplace_back("7k/6PP/5PPP/8/8/8/8/K7 b - - 0 1", chess_color::black, true);
+    // Two pawns give a double check, which cannot occur in regular chess
+    cases.emplace_back("4k3/3P1P2/2P3P1/8/8/8/8/K7 b - - 0 1", chess_color::black, false);
     for (const auto& [fen, color, expected]: cases)
     {
       const std::vector<piece> pieces{create_pieces_from_fen_string(fen_string(fen))};

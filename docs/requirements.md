@@ -194,6 +194,7 @@ These requirements come from the 'FAQ' and 'Gameplay' pages.
 | R9.21 | The `claude` algorithm uses a hand-coded algorithm in this repository | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/d785e6c66adaa95b18a72e7709c7924ab48502fd/src/pieces.cpp#L1190), [2](https://github.com/richelbilderbeek/conquer_chess/blob/d785e6c66adaa95b18a72e7709c7924ab48502fd/src/pieces.cpp#L1677) |
 | R9.22 | In debug mode, the game checks in-game that the `claude` algorithm gives the same answers as the `disservin` algorithm | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/d785e6c66adaa95b18a72e7709c7924ab48502fd/src/pieces.cpp#L1125), [2](https://github.com/richelbilderbeek/conquer_chess/blob/d785e6c66adaa95b18a72e7709c7924ab48502fd/src/pieces.cpp#L1677) |
 | R9.23 | Regular games of chess, written in PGN, can be replayed in Conquer Chess, where the game ends in the same position as in regular chess. This shows that Conquer Chess follows the rules of chess ([issue #22](https://github.com/richelbilderbeek/conquer_chess/issues/22)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/d785e6c66adaa95b18a72e7709c7924ab48502fd/src/replay.cpp#L206), [2](https://github.com/richelbilderbeek/conquer_chess/blob/d785e6c66adaa95b18a72e7709c7924ab48502fd/src/replay.cpp#L145) |
+| R9.24 | Checkmate is detected also in positions that cannot occur in regular chess, such as a checkmate given by pawns only ([issue #106](https://github.com/richelbilderbeek/conquer_chess/issues/106)) | To do | - |
 
 ### R10. Screens
 
