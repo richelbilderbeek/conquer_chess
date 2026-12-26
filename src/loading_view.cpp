@@ -1,4 +1,6 @@
 #include "loading_view.h"
+
+#include "controls_bar.h"
 #include "delta_t.h"
 #include "game_resources.h"
 #include "program_state.h"
@@ -51,7 +53,8 @@ bool loading_view::process_event_impl(sf::Event& event)
   if (event.is<sf::Event::KeyPressed>())
   {
     const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
-    if (key_pressed == sf::Keyboard::Key::Escape)
+    // R10.3: the keys shown in the Controls Bar
+    if (key_pressed == sf::Keyboard::Key::Escape || key_pressed == sf::Keyboard::Key::F4)
     {
       return true; // Close the program
     }
@@ -92,6 +95,12 @@ void loading_view::draw_impl()
       static_cast<int>(window_size.x), static_cast<int>(window_size.y)
     )
   };
+  // R10.3: the text and progress bar are above the Controls Bar
+  constexpr int controls_bar_height{64};
+  const screen_rect above_controls_bar{
+    window_rect.get_tl(),
+    screen_coordinate(window_rect.get_br().get_x(), window_rect.get_br().get_y() - controls_bar_height)
+  };
   // background
   {
     sf::RectangleShape rectangle;
@@ -105,7 +114,7 @@ void loading_view::draw_impl()
   {
     sf::Text text(get_arial_font());
     const auto text_rect{
-      get_upper_half(get_lower_eighth(window_rect))
+      get_upper_half(get_lower_eighth(above_controls_bar))
     };
     set_text_style(text);
     text.setString(m_resource_loader.get_current());
@@ -116,7 +125,7 @@ void loading_view::draw_impl()
   {
     sf::RectangleShape rectangle;
     const auto progress_bar_rect{
-      get_lower_half(get_lower_eighth(window_rect))
+      get_lower_half(get_lower_eighth(above_controls_bar))
     };
     set_rect(rectangle, progress_bar_rect);
     rectangle.setFillColor(sf::Color::White);
@@ -126,7 +135,7 @@ void loading_view::draw_impl()
   {
     sf::RectangleShape rectangle;
     const auto full_progress_bar_rect{
-      get_lower_half(get_lower_eighth(window_rect))
+      get_lower_half(get_lower_eighth(above_controls_bar))
     };
     const double f_progress{get_progress(m_resource_loader)};
     const screen_rect progress_bar_rect{
@@ -142,6 +151,16 @@ void loading_view::draw_impl()
     set_rect(rectangle, progress_bar_rect);
     rectangle.setFillColor(sf::Color::Black);
     get_render_window().draw(rectangle);
+  }
+  // R10.3, R25.2: the Controls Bar, as soon as its symbols are loaded
+  if (m_resource_loader.are_input_prompt_textures_loaded())
+  {
+    controls_bar b;
+    b.set_draw_player_controls(false);
+    b.set_draw_up_down(false);
+    b.set_draw_select(false);
+    b.set_screen_rect(window_rect);
+    b.draw();
   }
 }
 
