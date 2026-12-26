@@ -8,6 +8,7 @@
 #include "options_menu_view_layout.h"
 #include "view.h"
 
+#include <optional>
 #include <SFML/Window/Event.hpp>
 
 /// The 'Options' screen, as in requirement R14.1,
@@ -28,6 +29,12 @@ public:
   auto get_selected() const noexcept { return m_selected; }
 
 private:
+
+  /// Get the item at a position, if any
+  std::optional<menu_view_options_item> get_item_at(const screen_coordinate& pos) const;
+
+  /// Process a key press
+  void process_key_pressed(sf::Keyboard::Key key);
   controls_bar m_controls_bar;
   options_menu_view_layout m_layout;
   menu_view_options_item m_selected{menu_view_options_item::clock};

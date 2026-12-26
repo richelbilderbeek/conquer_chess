@@ -30,7 +30,7 @@ options_laws_textures::options_laws_textures()
 
 std::string options_laws_textures::get_filename(
   const options_laws_item item
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << item;

@@ -60,7 +60,7 @@ void do_select(
 
 void do_select_and_move_piece(
   game_controller& c,
-  const std::string& from_square_str,
+  const std::string& from_square_str, // NOLINT(bugprone-easily-swappable-parameters)
   const std::string& to_square_str,
   const side player_side,
   const physical_controller_type t
@@ -346,7 +346,7 @@ bool operator!=(const user_inputs& lhs, const user_inputs& rhs) noexcept
 
 std::ostream& operator<<(std::ostream& os, const user_inputs& actions) noexcept
 {
-  const int n = actions.get_user_inputs().size();
+  const int n = static_cast<int>(actions.get_user_inputs().size());
   if (n == 0)
   {
     return os;

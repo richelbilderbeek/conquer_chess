@@ -328,9 +328,10 @@ void game_view::draw_impl()
     }
   }
   // R20.3: the chess clock at the top-center
-  if (m_game_controller.get_chess_clock().has_value())
+  const auto& maybe_clock{m_game_controller.get_chess_clock()};
+  if (maybe_clock.has_value())
   {
-    const auto& clock{m_game_controller.get_chess_clock().value()};
+    const auto& clock{maybe_clock.value()};
     const auto& r{m_layout.get_clock()};
     draw_texture(get_strip_texture(chess_color::white), r);
     constexpr int clock_font_size{20};

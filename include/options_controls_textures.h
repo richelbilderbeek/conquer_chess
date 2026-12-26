@@ -15,9 +15,9 @@ class options_controls_textures
 public:
   options_controls_textures();
 
-  std::string get_filename(
+  static std::string get_filename(
     const options_controls_item item
-  ) const noexcept;
+  ) noexcept;
 
   int get_n_textures() const noexcept
   {

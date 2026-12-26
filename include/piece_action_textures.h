@@ -15,9 +15,9 @@ class piece_action_textures
 public:
   piece_action_textures();
 
-  std::string get_filename(
+  static std::string get_filename(
     const piece_action_type t
-  ) const noexcept;
+  ) noexcept;
 
   int get_n_textures() const noexcept
   {

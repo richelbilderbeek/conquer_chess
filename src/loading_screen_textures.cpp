@@ -59,7 +59,7 @@ void loading_screen_textures::load(const int i)
 
 std::string loading_screen_textures::get_filename(
   const int i
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << "resources/textures/artwork/all_races_" << i << ".jpg";
