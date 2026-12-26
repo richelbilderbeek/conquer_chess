@@ -87,6 +87,11 @@ as described in [the AI collaboration requirements](requirements.md#r8-ai-collab
 An AI-powered contribution follows the same rules as any other contribution,
 and the human that runs the AI agent is responsible for it.
 
+Most AI agents automatically read the instructions in
+[`AGENTS.md`](https://github.com/richelbilderbeek/conquer_chess/blob/main/AGENTS.md),
+the standard file with instructions for AI agents,
+which has the same rules as the prompt below.
+
 To make an AI-powered contribution go smoothly,
 copy-paste the prompt below to your AI agent,
 then add what you would like to contribute at its end:
