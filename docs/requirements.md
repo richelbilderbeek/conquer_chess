@@ -237,7 +237,7 @@ These requirements come from the 'Gameplay' page.
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R13.1 | This screen has no requirements yet | To do | - |
+| R13.1 | The 'About' screen shows the URL of the Discord server, <https://discord.gg/ExXmWjkmbp>, below the URL of the website ([issue #145](https://github.com/richelbilderbeek/conquer_chess/issues/145)) | To do | - |
 
 ### R14. Options screen
 

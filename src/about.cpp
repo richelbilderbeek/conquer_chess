@@ -9,6 +9,12 @@ std::wstring get_author_name() noexcept
   return L"Richèl Bilderbeek";
 }
 
+std::string get_discord_url() noexcept
+{
+  // Stub, to be implemented
+  return "";
+}
+
 std::string get_homepage_url() noexcept
 {
   return "https://richelbilderbeek.github.io/conquer_chess/";
@@ -31,6 +37,10 @@ void test_about()
   // get_author_name
   {
     assert(get_author_name().length() > 10);
+  }
+  // `R13.1`: The 'About' screen shows the URL of the Discord server
+  {
+    assert(get_discord_url() == "https://discord.gg/ExXmWjkmbp");
   }
   // get_homepage_url
   {
