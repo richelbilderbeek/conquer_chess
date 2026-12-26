@@ -40,7 +40,7 @@ bool replay_view::process_event_impl(sf::Event& event)
 {
   if (event.is<sf::Event::Closed>())
   {
-    set_next_state(program_state::main_menu);
+    set_next_state(program_state::replay_overview); // R28.2
     return false;
   }
   if (event.is<sf::Event::KeyPressed>())
@@ -48,7 +48,7 @@ bool replay_view::process_event_impl(sf::Event& event)
     const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
     if (key_pressed == sf::Keyboard::Key::Escape)
     {
-      set_next_state(program_state::main_menu);
+      set_next_state(program_state::replay_overview); // R28.2
       return false;
     }
     if (key_pressed == sf::Keyboard::Key::F2)

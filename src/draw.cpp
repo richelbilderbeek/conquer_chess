@@ -29,7 +29,9 @@
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Graphics/Texture.hpp>
 
+#include <algorithm>
 #include <cassert>
+#include <cstddef>
 #include <sstream>
 
 
@@ -62,38 +64,58 @@ sf::IntRect get_middle_half(const sf::Texture& t)
 
 } // namespace
 
-void draw_about_button(const screen_rect& sr)
+namespace {
+
+/// The size of the symbol of a key on a menu button, which fits the button
+int get_menu_key_size(const screen_rect& sr)
 {
-  draw_texture(get_strip_texture(chess_color::white), sr);
-  draw_big_text(sf::String("About"), sr);
-  const screen_rect key_rect{
-    screen_coordinate(
-      sr.get_tl().get_x() + 16,
-      sr.get_tl().get_y() + 16
-    ),
-    screen_coordinate(
-      sr.get_tl().get_x() + 16 + 64,
-      sr.get_tl().get_y() + 16 + 64
-    )
-  };
+  constexpr int max_key_size{64};
+  constexpr int key_margin{8};
+  return std::min(max_key_size, get_height(sr) - (2 * key_margin));
+}
+
+/// Draw the symbol of a key on a menu button,
+/// as the key at the given index, counted from the left
+void draw_menu_key(const sf::Keyboard::Key k, const screen_rect& sr, const int index)
+{
+  const int key_size{get_menu_key_size(sr)};
+  const int x1{sr.get_tl().get_x() + ((get_height(sr) - key_size) / 2) + (index * key_size)};
+  const int y1{sr.get_tl().get_y() + ((get_height(sr) - key_size) / 2)};
   draw_input_prompt_symbol_on_background(
-    sf::Keyboard::Key::A,
-    key_rect,
+    k,
+    screen_rect(screen_coordinate(x1, y1), screen_coordinate(x1 + key_size, y1 + key_size)),
     semi_transparent_grey
   );
+}
+
+/// Draw a menu button: a strip, a text and the symbols of its keys
+void draw_menu_button(
+  const screen_rect& sr,
+  const sf::String& text,
+  const chess_color strip_color,
+  const std::vector<sf::Keyboard::Key>& keys
+)
+{
+  draw_texture(get_strip_texture(strip_color), sr);
+  draw_big_text(text, sr);
+  for (std::size_t i{0}; i != keys.size(); ++i)
+  {
+    draw_menu_key(keys[i], sr, static_cast<int>(i));
+  }
+}
+
+} // namespace
+
+void draw_about_button(const screen_rect& sr)
+{
+  draw_menu_button(sr, sf::String("About"), chess_color::white, {sf::Keyboard::Key::A});
+  const int logo_size{get_menu_key_size(sr)};
+  const int margin{(get_height(sr) - logo_size) / 2};
   const screen_rect discord_rect{
-    screen_coordinate(
-      sr.get_br().get_x() - 64 - 16,
-      sr.get_br().get_y() - 64 - 16
-    ),
-    screen_coordinate(
-      sr.get_br().get_x() - 16,
-      sr.get_br().get_y() - 16
-    )
+    screen_coordinate(sr.get_br().get_x() - logo_size - margin, sr.get_br().get_y() - logo_size - margin),
+    screen_coordinate(sr.get_br().get_x() - margin, sr.get_br().get_y() - margin)
   };
-  draw_discord_logo(
-    discord_rect
-  );
+  draw_discord_logo(discord_rect);
 }
 
 void draw_big_text(const sf::String& s, const screen_rect& sr)
@@ -415,23 +437,7 @@ void draw_normal_texts(const std::vector<sf::String>& s, const screen_rect& r)
 
 void draw_options_button(const screen_rect& sr)
 {
-  draw_texture(get_strip_texture(chess_color::black), sr);
-  draw_big_text(sf::String("Options"), sr);
-  const screen_rect key_rect{
-    screen_coordinate(
-      sr.get_tl().get_x() + 16,
-      sr.get_tl().get_y() + 16
-    ),
-    screen_coordinate(
-      sr.get_tl().get_x() + 16 + 64,
-      sr.get_tl().get_y() + 16 + 64
-    )
-  };
-  draw_input_prompt_symbol_on_background(
-    sf::Keyboard::Key::O,
-    key_rect,
-    semi_transparent_grey
-  );
+  draw_menu_button(sr, sf::String("Options"), chess_color::black, {sf::Keyboard::Key::O});
 }
 
 void draw_options_controls_button(const screen_rect& sr)
@@ -523,34 +529,12 @@ void draw_physical_controller_symbol(const physical_controller_type& t, const sc
 
 void draw_quit_button(const screen_rect& sr)
 {
-  assert(get_height(sr) == 100);
-  draw_texture(get_strip_texture(chess_color::black), sr);
-  draw_big_text(sf::String("Quit"), sr);
-  const int y1{sr.get_tl().get_y() + 16};
-  const int y2{y1 + 64};
-  const int x1{sr.get_tl().get_x() + 16};
-  const int x2{x1 + 64};
-  const int x3{x2 + 0};
-  const int x4{x3 + 64};
-  const screen_rect key_rect_1{
-    screen_coordinate(x1, y1),
-    screen_coordinate(x2, y2)
-  };
-  const screen_rect key_rect_2{
-    screen_coordinate(x3, y1),
-    screen_coordinate(x4, y2)
-  };
-  draw_input_prompt_symbol_on_background(
-    sf::Keyboard::Key::Q,
-    key_rect_1,
-    semi_transparent_grey
-  );
-  draw_input_prompt_symbol_on_background(
-    sf::Keyboard::Key::Escape,
-    key_rect_2,
-    semi_transparent_grey
-  );
+  draw_menu_button(sr, sf::String("Quit"), chess_color::black, {sf::Keyboard::Key::Q, sf::Keyboard::Key::Escape});
+}
 
+void draw_replays_button(const screen_rect& sr)
+{
+  draw_menu_button(sr, sf::String("Replays"), chess_color::black, {sf::Keyboard::Key::R});
 }
 
 void draw_rectangle(const screen_rect& sr, const sf::Color& fill_color)
@@ -608,23 +592,7 @@ void draw_sound_effects_volume_value(
 
 void draw_start_button(const screen_rect& sr)
 {
-  draw_texture(get_strip_texture(chess_color::white), sr);
-  draw_big_text(sf::String("Start"), sr);
-  const screen_rect key_rect{
-    screen_coordinate(
-      sr.get_tl().get_x() + 16,
-      sr.get_tl().get_y() + 16
-    ),
-    screen_coordinate(
-      sr.get_tl().get_x() + 16 + 64,
-      sr.get_tl().get_y() + 16 + 64
-    )
-  };
-  draw_input_prompt_symbol_on_background(
-    sf::Keyboard::Key::S,
-    key_rect,
-    semi_transparent_grey
-  );
+  draw_menu_button(sr, sf::String("Start"), chess_color::white, {sf::Keyboard::Key::S});
 }
 
 void draw_starting_position_label(const screen_rect& sr)

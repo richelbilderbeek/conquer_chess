@@ -19,16 +19,7 @@ std::vector<menu_view_item> get_all_menu_view_items() noexcept
 
 menu_view_item get_down(const menu_view_item there) noexcept
 {
-  switch (there)
-  {
-    case menu_view_item::start: return menu_view_item::options;
-    case menu_view_item::options: return menu_view_item::about;
-    case menu_view_item::about: return menu_view_item::quit;
-    default:
-    case menu_view_item::quit:
-      assert(there == menu_view_item::quit);
-      return menu_view_item::start;
-  }
+  return get_next(there);
 }
 
 menu_view_item get_left(const menu_view_item there) noexcept
@@ -43,20 +34,11 @@ menu_view_item get_right(const menu_view_item there) noexcept
 
 menu_view_item get_up(const menu_view_item there) noexcept
 {
-  switch (there)
-  {
-    case menu_view_item::options: return menu_view_item::start;
-    case menu_view_item::about: return menu_view_item::options;
-    case menu_view_item::quit: return menu_view_item::about;
-    default:
-    case menu_view_item::start:
-      assert(there == menu_view_item::start);
-      return menu_view_item::quit;
-  }
+  return get_previous(there);
 }
 
 
-menu_view_item get_next(const menu_view_item item)
+menu_view_item get_next(const menu_view_item item) noexcept
 {
   const auto v{get_all_menu_view_items()};
   auto there{std::find(std::begin(v), std::end(v), item)};
@@ -70,7 +52,7 @@ menu_view_item get_next(const menu_view_item item)
   return *(++there);
 }
 
-menu_view_item get_previous(const menu_view_item& item)
+menu_view_item get_previous(const menu_view_item& item) noexcept
 {
   const auto v{get_all_menu_view_items()};
   auto there{std::find(std::begin(v), std::end(v), item)};
@@ -95,12 +77,23 @@ void test_menu_view_item()
   // `R12.5`: In the main menu, navigating to 'Options' takes the player to the 'Options' screen
   // so the main menu has no sub-menu to go to
   {
-    assert(get_all_menu_view_items().size() == 4);
+    assert(get_all_menu_view_items().size() == 5);
     assert(get_right(menu_view_item::options) == menu_view_item::options);
+  }
+  /// Tests R12.3: The main menu has the items 'Start', 'Replays', 'Options', 'About' and 'Quit'
+  {
+    const std::vector<menu_view_item> expected{
+      menu_view_item::start, menu_view_item::replays, menu_view_item::options,
+      menu_view_item::about, menu_view_item::quit
+    };
+    assert(get_all_menu_view_items() == expected);
+    assert(get_down(menu_view_item::start) == menu_view_item::replays);
+    assert(get_down(menu_view_item::replays) == menu_view_item::options);
+    assert(get_up(menu_view_item::options) == menu_view_item::replays);
+    assert(get_up(menu_view_item::replays) == menu_view_item::start);
   }
   // get_up for the options items
   {
-    assert(get_up(menu_view_item::options) == menu_view_item::start);
     assert(get_up(menu_view_item::about) == menu_view_item::options);
     assert(get_up(menu_view_item::quit) == menu_view_item::about);
     assert(get_up(menu_view_item::start) == menu_view_item::quit);
@@ -110,7 +103,6 @@ void test_menu_view_item()
     assert(get_down(menu_view_item::about) == menu_view_item::quit);
     assert(get_down(menu_view_item::options) == menu_view_item::about);
     assert(get_down(menu_view_item::quit) == menu_view_item::start);
-    assert(get_down(menu_view_item::start) == menu_view_item::options);
   }
   // get_left
   {
@@ -130,7 +122,6 @@ void test_menu_view_item()
     assert(get_down(menu_view_item::about) == menu_view_item::quit);
     assert(get_down(menu_view_item::options) == menu_view_item::about);
     assert(get_down(menu_view_item::quit) == menu_view_item::start);
-    assert(get_down(menu_view_item::start) == menu_view_item::options);
   }
   // get_next and get_previous are symmetrical
   {

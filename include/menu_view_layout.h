@@ -79,6 +79,7 @@ public:
 
 
   const auto& get_quit() const noexcept { return m_quit; }
+  const auto& get_replays() const noexcept { return m_replays; }
   const auto& get_start() const noexcept { return m_start; }
   const auto& get_subtitle() const noexcept { return m_subtitle; }
   const auto& get_title() const noexcept { return m_title; }
@@ -90,6 +91,7 @@ private:
   screen_rect m_menu_panel;
   screen_rect m_options;
   screen_rect m_quit;
+  screen_rect m_replays;
   screen_rect m_start;
   screen_rect m_subtitle;
   screen_rect m_title;

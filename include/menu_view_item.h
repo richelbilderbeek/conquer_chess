@@ -6,7 +6,7 @@
 /// The items in the Menu dialog.
 enum class menu_view_item
 {
-  start, options, about, quit // Main menu
+  start, replays, options, about, quit // Main menu
 };
 
 std::vector<menu_view_item> get_all_menu_view_items() noexcept;
@@ -25,10 +25,10 @@ menu_view_item get_right(const menu_view_item there) noexcept;
 menu_view_item get_up(const menu_view_item there) noexcept;
 
 /// Go through the enum values
-menu_view_item get_next(const menu_view_item item);
+menu_view_item get_next(const menu_view_item item) noexcept;
 
 /// Go through the enum values
-menu_view_item get_previous(const menu_view_item& item);
+menu_view_item get_previous(const menu_view_item& item) noexcept;
 
 void test_menu_view_item();
 
