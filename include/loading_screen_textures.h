@@ -17,9 +17,9 @@ class loading_screen_textures
 public:
   loading_screen_textures();
 
-  std::string get_filename(
+  static std::string get_filename(
     const int i
-  ) const noexcept;
+  ) noexcept;
 
   int get_n_textures() const noexcept
   {

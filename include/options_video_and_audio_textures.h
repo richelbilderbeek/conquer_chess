@@ -15,9 +15,9 @@ class options_video_and_audio_textures
 public:
   options_video_and_audio_textures();
 
-  std::string get_filename(
+  static std::string get_filename(
     const options_video_and_audio_item item
-  ) const noexcept;
+  ) noexcept;
 
   int get_n_textures() const noexcept
   {
