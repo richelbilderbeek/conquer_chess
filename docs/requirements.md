@@ -256,6 +256,7 @@ flowchart LR
 | R13.1 | The 'About' screen shows the URL of the Discord server, `https://discord.gg/ExXmWjkmbp`, below the URL of the website ([issue #145](https://github.com/richelbilderbeek/conquer_chess/issues/145)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/16dc8815efcff11e313537fe5f8f7ef73c11d8bd/src/about.cpp#L40), [2](https://github.com/richelbilderbeek/conquer_chess/blob/16dc8815efcff11e313537fe5f8f7ef73c11d8bd/src/about_view.cpp#L138), [3](screenshots/screens/about.jpg) |
 | R13.2 | The 'About' screen shows the URL of the Zensical Pages of this game as a clickable link | To do | The URL is shown, but cannot be clicked yet |
 | R13.3 | The 'About' screen shows (an invite to) the Discord server of this game as a clickable link | To do | The URL is shown, but cannot be clicked yet |
+| R13.4 | The 'About' screen shows: the game title, the copyright, the licence, the collaborators, the URL to the game's website and a link to the Discord server | To do | - |
 
 ### R14. Options screen
 
