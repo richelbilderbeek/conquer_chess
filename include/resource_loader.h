@@ -26,6 +26,10 @@ public:
   /// Get the index of the current progress
   int get_index() const noexcept { return m_index; }
 
+  /// Are the input prompt textures loaded,
+  /// so that the Controls Bar can be drawn? (R10.3)
+  bool are_input_prompt_textures_loaded() const noexcept;
+
   /// Are all resources loaded?
   bool is_done() const noexcept;
 
