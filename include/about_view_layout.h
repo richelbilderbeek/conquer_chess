@@ -2,6 +2,8 @@
 #define ABOUT_VIEW_LAYOUT_H
 
 #include "screen_rect.h"
+
+#include <string>
 #include "layout.h"
 
 #include <vector>
@@ -81,6 +83,9 @@ private:
 std::vector<screen_rect> get_panels(const about_view_layout& layout);
 
 /// Test the about_view_layout class
+/// The URL that is clicked at a position, which is empty if none (R13.2, R13.3)
+std::string get_clicked_url(const about_view_layout& layout, const screen_coordinate& pos);
+
 void test_about_view_layout();
 
 #endif // ABOUT_VIEW_LAYOUT_H
