@@ -46,6 +46,9 @@ public:
 
   const auto& get_game_controller() const noexcept { return m_game_controller; }
 
+  /// Was the game aborted by pressing Escape? (R27.3, R27.7)
+  bool is_aborted() const noexcept { return m_is_aborted; }
+
   const auto& get_game_options() const noexcept { return m_game_options; }
 
   const auto& get_layout() const noexcept { return m_layout; }
@@ -81,6 +84,10 @@ public:
   void stop_impl() override;
 
 private:
+
+  /// Was the game aborted by pressing Escape? (R27.3, R27.7)
+  bool m_is_aborted{false};
+
 
   /// The game clock, to measure the elapsed time
   sf::Clock m_clock;

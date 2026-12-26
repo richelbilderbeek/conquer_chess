@@ -21,6 +21,7 @@
 
 #include "about_view.h"
 #include "controls_view.h"
+#include "end_of_game.h"
 #include "diagnostics_file.h"
 #include "draw.h"
 #include "game_options.h"
@@ -207,6 +208,9 @@ void main_window::collect_from_view()
     auto *const p{dynamic_cast<game_view*>(m_views[program_state::game].get())};
     assert(p);
     m_replay = p->get_replay();
+    // R27.3: remember the result, to show at the 'End of game' screen
+    m_is_last_game_aborted = p->is_aborted();
+    m_last_game_result_text = get_end_of_game_result_text(p->get_game_controller(), m_is_last_game_aborted);
   }
   // Get the lobby options
   else if (m_program_state == program_state::lobby)
@@ -267,6 +271,12 @@ void main_window::pass_to_view(const program_state s)
     p->set_lobby_options(m_lobby_options);
     p->set_cli_options(m_cli_options);
     p->set_physical_controllers(m_physical_controllers);
+  }
+  else if (s == program_state::end_of_game)
+  {
+    auto *const p{dynamic_cast<stub_view*>(m_views[program_state::end_of_game].get())};
+    assert(p);
+    set_end_of_game(*p, m_last_game_result_text, m_is_last_game_aborted);
   }
   else if (s == program_state::lobby)
   {

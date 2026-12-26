@@ -17,6 +17,7 @@
 
 #include <memory>
 #include <map>
+#include <string>
 
 /// The single main window.
 class main_window
@@ -53,6 +54,12 @@ private:
 
   /// The replay of the last game
   replay m_replay;
+
+  /// Was the last game aborted? (R27.3, R27.7)
+  bool m_is_last_game_aborted{false};
+
+  /// The result of the last game, such as 'White has won (1-0)' (R27.3)
+  std::string m_last_game_result_text;
 
   /// Sleeps to achieve a frame rate of 50-60 frames per second
   sleep_scheduler m_sleep_scheduler;

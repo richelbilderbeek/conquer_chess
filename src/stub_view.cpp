@@ -1,5 +1,9 @@
 #include "stub_view.h"
 
+#include "end_of_game.h"
+
+#include <string>
+
 #ifndef LOGIC_ONLY
 
 #include "artwork_textures.h"
@@ -130,23 +134,24 @@ void stub_view::tick_impl(const delta_t /* dt */)
 
 stub_view create_end_of_game_view()
 {
-  return stub_view(
-    sf::String("End of game"),
-    {
-      sf::String("This screen is not finished yet (R27)."),
-      sf::String("It will show who won and the statistics,"),
-      sf::String("and allow to save and view the replay."),
-      sf::String(""),
-      sf::String("Press 'R' to view the replay (R27.6)"),
-      sf::String("Press 'Enter' to go back to the Lobby (R27.8)"),
-      sf::String("Press 'Escape' to go back to the main menu (R27.7)")
-    },
-    {
-      {sf::Keyboard::Key::R, program_state::replay},
-      {sf::Keyboard::Key::Enter, program_state::lobby},
-      {sf::Keyboard::Key::Escape, program_state::main_menu}
-    }
-  );
+  // The lines and keys are set after each game, see 'set_end_of_game'
+  return {sf::String("End of game"), {}, {}};
+}
+
+void set_end_of_game(stub_view& v, const std::string& result_text, const bool is_aborted)
+{
+  // R27.3: show who has won, or that the game ended in a draw or was aborted
+  std::vector<sf::String> lines{
+    sf::String(result_text),
+    sf::String("")
+  };
+  const auto next_states{get_end_of_game_next_states(is_aborted)};
+  for (const auto& [key, state]: next_states)
+  {
+    lines.emplace_back(get_end_of_game_key_text(key, state));
+  }
+  v.set_lines(lines);
+  v.set_next_states(next_states);
 }
 
 stub_view create_replay_overview_view()

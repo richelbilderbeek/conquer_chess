@@ -16,6 +16,10 @@ std::string get_end_of_game_result_text(const game_controller& c, const bool is_
 /// The screens the 'End of game' screen can go to, per key (R27.6, R27.7, R27.8)
 std::map<sf::Keyboard::Key, program_state> get_end_of_game_next_states(const bool is_aborted);
 
+/// The text that explains a key at the 'End of game' screen,
+/// such as "Press 'Enter' to go back to the Lobby"
+std::string get_end_of_game_key_text(const sf::Keyboard::Key key, const program_state state);
+
 /// Test the functions in this file
 void test_end_of_game();
 
