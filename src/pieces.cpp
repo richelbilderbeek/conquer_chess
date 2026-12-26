@@ -1275,6 +1275,14 @@ bool is_checkmate_claude(
   return true;
 }
 
+bool is_stalemate(
+  const std::vector<piece>& /* pieces */,
+  const chess_color /* player */
+)
+{
+  return false;
+}
+
 bool is_checkmate_disservin(
   const std::vector<piece>& pieces,
   const chess_color player_in_checkmate
