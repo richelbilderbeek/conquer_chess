@@ -66,6 +66,7 @@ void test_menu_view_options_item()
 {
   #ifndef NDEBUG
   // The 'Options' screen has the buttons 'Clock', 'Laws', 'Controls', 'Audio and video' and 'Go back' (`R14.1`)
+  // `R14.1`: The 'Options' screen has the following buttons: 'Clock', 'Laws', 'Controls', 'Audio and video' and 'Go back'
   {
     assert(get_all_menu_view_options_items().size() == 5);
     assert(get_next(menu_view_options_item::clock) == menu_view_options_item::laws);
@@ -80,6 +81,7 @@ void test_menu_view_options_item()
     assert(get_previous(menu_view_options_item::laws) == menu_view_options_item::clock);
   }
   // to_human_str gives the text on the buttons (`R14.1`)
+  // `R14.1`: The 'Options' screen has the following buttons: 'Clock', 'Laws', 'Controls', 'Audio and video' and 'Go back'
   {
     assert(to_human_str(menu_view_options_item::clock) == "Clock");
     assert(to_human_str(menu_view_options_item::laws) == "Laws");

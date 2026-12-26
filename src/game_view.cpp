@@ -64,6 +64,12 @@ void game_view::tick_impl(delta_t dt)
 {
   assert(is_active());
 
+  // R20.4: while paused, time does not pass
+  if (m_is_paused)
+  {
+    return;
+  }
+
   //const game& g{m_game_controller.get_game()};
 
   const int n_logs_per_time_unit{8};
@@ -204,6 +210,18 @@ bool game_view::process_event_impl(sf::Event& event)
     {
       reset();
     }
+    if (key_pressed == sf::Keyboard::Key::Pause)
+    {
+      // R20.4: pause or resume the game
+      m_is_paused = !m_is_paused;
+      return false;
+    }
+  }
+
+  // R20.4: while paused, the players cannot give actions
+  if (m_is_paused)
+  {
+    return false;
   }
 
   // Become unresponsive when there is a winner
@@ -304,6 +322,12 @@ void game_view::draw_impl()
       reset();
       assert(!m_game_controller.get_game().get_winner().has_value());
     }
+  }
+  // R20.4: show that the game is paused
+  if (m_is_paused)
+  {
+    constexpr int paused_font_size{200};
+    draw_text("Paused", m_layout.get_background(), paused_font_size);
   }
   // General controls bar
   m_controls_bar.draw();
@@ -695,6 +719,7 @@ void draw_unit_info(game_view& view, const side player_side)
 void game_view::reset()
 {
   m_clock.restart();
+  m_is_paused = false;
   game_resources::get().get_songs().get_wonderful_time().setVolume(
     static_cast<float>(get_music_volume_as_percentage(m_game_options))
   );

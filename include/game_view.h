@@ -87,6 +87,9 @@ private:
   /// The game controller, interacts with game
   game_controller m_game_controller;
 
+  /// Is the game paused (R20.4)?
+  bool m_is_paused{false};
+
   /// The game logic
   game_view_layout m_layout;
 

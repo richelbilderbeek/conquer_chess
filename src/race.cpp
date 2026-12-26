@@ -135,6 +135,7 @@ void test_race()
 {
 #ifndef NDEBUG
   // get_attack_speed, rule `F1.2.CC.9`
+  // `F1.2.CC.9`: All pieces of a race do an equal amount of damage to a piece-to-be-captured, where this attack speed is...
   {
     assert(get_attack_speed(race::classic) == 1.0);
     assert(get_attack_speed(race::kingdom) == 1.0);
@@ -142,6 +143,7 @@ void test_race()
     assert(get_attack_speed(race::spawn) == 0.9);
   }
   // get_health_regeneration_rate, rule `F1.2.CC.6`
+  // `F1.2.CC.6`: A piece of the Spawn race can regenerate its health
   {
     assert(get_health_regeneration_rate(race::classic) == 0.0);
     assert(get_health_regeneration_rate(race::rooxx) == 0.0);
@@ -149,6 +151,7 @@ void test_race()
     assert(get_health_regeneration_rate(race::spawn) == 0.25);
   }
   // get_shield_regeneration_rate, rule `F1.2.CC.7`
+  // `F1.2.CC.7`: A piece of the Rooxx race can regenerate its shield
   {
     assert(get_shield_regeneration_rate(race::classic) == 0.0);
     assert(get_shield_regeneration_rate(race::rooxx) == 0.25);
@@ -156,6 +159,7 @@ void test_race()
     assert(get_shield_regeneration_rate(race::spawn) == 0.0);
   }
   // get_protected_health_regeneration_rate, rule `F1.2.CC.10`
+  // `F1.2.CC.10`: A piece that is protected by another piece of its color may receive a benefit, depending on the race of...
   {
     assert(get_protected_health_regeneration_rate(race::classic) == 0.0);
     assert(get_protected_health_regeneration_rate(race::rooxx) == 0.0);
@@ -163,6 +167,7 @@ void test_race()
     assert(get_protected_health_regeneration_rate(race::spawn) == 0.0);
   }
   // get_protected_movement_speed_factor, rule `F1.2.CC.10`
+  // `F1.2.CC.10`: A piece that is protected by another piece of its color may receive a benefit, depending on the race of...
   {
     assert(get_protected_movement_speed_factor(race::classic) == 1.0);
     assert(get_protected_movement_speed_factor(race::rooxx) == 1.2);
@@ -170,6 +175,7 @@ void test_race()
     assert(get_protected_movement_speed_factor(race::spawn) == 1.0);
   }
   // get_protected_attack_speed_factor, rule `F1.2.CC.10`
+  // `F1.2.CC.10`: A piece that is protected by another piece of its color may receive a benefit, depending on the race of...
   {
     assert(get_protected_attack_speed_factor(race::classic) == 1.0);
     assert(get_protected_attack_speed_factor(race::rooxx) == 1.0);
@@ -177,6 +183,7 @@ void test_race()
     assert(get_protected_attack_speed_factor(race::spawn) == 1.2);
   }
   // get_max_health (`F1.2.CC.4`)
+  // `F1.2.CC.4`: All pieces of the a race have an equal amount of maximum health, where the maximum health level is defined...
   {
     assert(get_max_health(race::classic) == 1.0);
     assert(get_max_health(race::rooxx) == 0.5);
@@ -184,6 +191,7 @@ void test_race()
     assert(get_max_health(race::spawn) == 0.5);
   }
   // get_max_shield (`F1.2.CC.5`)
+  // `F1.2.CC.5`: All pieces of the Rooxx race have a shield, other races do not have a shield
   {
     assert(get_max_shield(race::classic) == 0.0);
     assert(get_max_shield(race::rooxx) == 0.5);
@@ -192,6 +200,7 @@ void test_race()
 
   }
   // get_movement_speed (`F1.2.CC.8`)
+  // `F1.2.CC.8`: All pieces of a race take an equal amount of time to move to a new square, where the speed is defined to...
   {
     for (const auto c: get_all_races())
     {

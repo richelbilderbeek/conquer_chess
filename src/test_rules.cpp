@@ -235,6 +235,7 @@ void test_rule_1_4_1()
   ///
 
   // F1.4.1a
+  // `F1.4`: The objective of each player is to place the opponent's king 'under attack' in such a way that the...
   // The player who achieves this goal is said to have ‘checkmated’
   //   the opponent’s king and to have won the game.
   {
@@ -267,6 +268,7 @@ void test_rule_1_4_1()
     assert(get_winner(c).value() == chess_color::white);
   }
   // F1.4.1b
+  // `F1.4`: The objective of each player is to place the opponent's king 'under attack' in such a way that the...
   // Leaving one’s own king under attack is not allowed.
   {
     game_controller c{
@@ -281,6 +283,7 @@ void test_rule_1_4_1()
     assert(get_piece_actions(c, side::lhs).empty()); // Cannot
   }
   // F1.4.1c
+  // `F1.4`: The objective of each player is to place the opponent's king 'under attack' in such a way that the...
   // Exposing one’s own king to attack is not allowed
   {
     game_controller c{
@@ -295,6 +298,7 @@ void test_rule_1_4_1()
     assert(get_piece_actions(c, side::lhs).empty()); // Cannot
   }
   // F1.4.1d
+  // `F1.4`: The objective of each player is to place the opponent's king 'under attack' in such a way that the...
   //
   // ’capturing’ the opponent’s king is not allowed in regular chess.
   //
@@ -337,6 +341,7 @@ void test_rule_1_5()
   /// the opponent’s king, the game is drawn (see Article 5.2.2).
 
   // Position without checkmate possible (`F1.5`)
+  // `F1.5`: If the position is such that neither player can possibly checkmate the opponent's king, the game is drawn...
   {
     const game_controller c{
       game(create_game_from_fen_string(fen_string("4k3/8/8/8/8/8/8/4K3 w - - 0 1")))
@@ -346,6 +351,7 @@ void test_rule_1_5()
 
   }
   // Position with checkmate possible (`F1.5`)
+  // `F1.5`: If the position is such that neither player can possibly checkmate the opponent's king, the game is drawn...
   {
     const game_controller c;
     assert(!has_winner(c));
@@ -544,6 +550,7 @@ void test_rule_3_1()
     assert(is_piece_at(c.get_game(), square("c4")));
   }
   // scenario 2: c4xb5, beats a4xb5 (`F3.1.1.CC.1`)
+  // `F3.1.1.CC.1`: If two pieces attack the same piece, the piece that started the attack first, will end up on the square of...
   {
     game_controller c{
       create_game_with_starting_position(starting_position_type::pawn_all_out_assault)
@@ -738,6 +745,7 @@ void test_rule_3_7()
     assert(can_move_on_empty_board(chess_color::white, piece_type::pawn, square("e4"), square("e5")));
   }
   /// `F3.7.2` on its first move the pawn may move as in 3.7.1 or
+  /// `F3.7.2`: The pawn: on its first move the pawn may move as in 3.7.1 or alternatively it may advance two squares along the same...
   ///  alternatively it may advance two squares along the same file,
   ///  provided that both squares are unoccupied, or
   {
@@ -760,6 +768,7 @@ void test_rule_3_7()
     assert(!can_do_move(g, get_piece_at(g, "h3"), square("h5"), white));
   }
   /// `F3.7.3` the pawn may move to a square occupied by an opponent's piece
+  /// `F3.7.3`: The pawn: the pawn may move to a square occupied by an opponent's piece diagonally in front of it on an adjacent...
   ///  diagonally in front of it on an adjacent file, capturing that piece.
   {
     const chess_color white{chess_color::white};
@@ -838,6 +847,7 @@ void test_rule_3_7()
   ///  This is called the square of ‘promotion'.
   {
     // `F4.6.1` In Conquer Chess, the pawn must first be moved to the square of arrival, before it can promote
+    // `F4.6.1`: The act of promotion may be performed in various ways: the pawn does not have to be placed on the square of arrival
     assert(can_promote(piece(chess_color::white, piece_type::pawn, square("e8"))));
     assert(!can_promote(piece(chess_color::white, piece_type::pawn, square("e7"))));
     assert(can_promote(piece(chess_color::black, piece_type::pawn, square("e1"))));
@@ -855,12 +865,15 @@ void test_rule_3_7()
     assert(actions[3] == piece_action_type::promote_to_knight);
   }
   /// `F3.7.3.3` In Conquer Chess, when a player plays a pawn to the rank
+  /// `F3.7.3.3`: When a player, having the move, plays a pawn to the rank furthest from its starting position, he/she must...
   /// furthest from its starting position, the pawn moves to the square of promotion.
   /// At the moment the pawn arrives, the pawn can instantaneously be exchanged
   /// for a queen, rook, bishop or knight of the same colour on that square.
   /// `F4.4.4` In Conquer Chess, the player must select the pawn,
+  /// `F4.4.4`: If a player having the move: promotes a pawn, the choice of the piece is finalised when the piece has touched the square of promotion
   /// then select what to promote it to. The promotion is then instantaneous
   /// `F4.6` In Conquer Chess, there is only one way to promote:
+  /// `F4.6`: The act of promotion may be performed in various ways
   /// select the pawn, then select what to promote the pawn to
   {
     game_controller c{game(get_pieces_pawns_at_promotion())};
@@ -945,6 +958,7 @@ void test_rule_3_8()
     assert(!can_move_on_empty_board(white, piece_type::king, square("e4"), square("c4")));
   }
   /// `F3.8.2` by 'castling'.
+  /// `F3.8.2`: There are two different ways of moving the king: by 'castling'
   {
     const game g(get_pieces_ready_to_castle());
     assert(can_do_castle_kingside(g, get_piece_at(g, "e1"), white));
@@ -952,6 +966,7 @@ void test_rule_3_8()
   }
   /// `F3.8.2.1` The right to castle has been lost:
   /// `F3.8.2.1.1` If the king has already moved, or
+  /// `F3.8.2.1.1`: The right to castle has been lost: 1) If the king has already moved, or
   {
     game g(get_pieces_ready_to_castle());
     do_move_and_wait(g, "e1", "f1");
@@ -960,6 +975,7 @@ void test_rule_3_8()
     assert(!can_do_castle_queenside(g, get_piece_at(g, "e1"), white));
   }
   /// `F3.8.2.1.2` With a rook that has already moved.
+  /// `F3.8.2.1.2`: The right to castle has been lost: 2) With a rook that has already moved
   {
     game g(get_pieces_ready_to_castle());
     do_move_and_wait(g, "h1", "h2");
@@ -984,6 +1000,7 @@ void test_rule_3_8()
     assert(!can_do_castle_kingside(g, get_piece_at(g, "e1"), white));
   }
   /// `F3.8.2.2.4` If there is any piece between the king and the rook with
+  /// `F3.8.2.2.4`: Castling is prevented temporarily: 4) If there is any piece between the king and the rook with which castling is to be effected
   /// which castling is to be effected.
   {
     const game g(
@@ -1006,6 +1023,7 @@ void test_rule_3_9()
 {
   /// `F3.9` The king in check:
   /// `F3.9.1` The king is said to be 'in check'
+  /// `F3.9.1`: The king is said to be 'in check' if it is attacked by one or more of the opponent's pieces, even if such...
   /// if it is attacked by one or more of the opponent's pieces,
   /// even if such pieces are constrained from moving to the square
   /// occupied by the king because they would then leave or expose
@@ -1145,6 +1163,8 @@ void test_rule_3_10()
 {
   /// `F3.10.1` A move is legal when all the relevant requirements of
   /// Articles `F3.1 - F3.9` have been fulfilled.
+  /// `F3.1`: It is not permitted to move a piece to a square occupied by a piece of the same colour
+  /// `F3.9`: The king in check
   /// `F3.10.2` A move is illegal when it fails to meet the relevant
   /// requirements of Articles `F3.1 - F3.9`.
   const game g;
@@ -1179,8 +1199,11 @@ void test_rule_4_3()
 {
 #ifndef NDEBUG
   /// `F4.2.2` In Conquer Chess, if the option 'Selecting a piece means touching a piece'
+  /// `F4.2.2`: Any other physical contact with a piece, except for clearly accidental contact, shall be considered to be...
   /// is 'Yes' (`R16.3`), selecting a piece is considered physical contact with a piece.
+  /// `R16.3`: In the 'Laws' screen, there is an option 'Selecting a piece means touching a piece' with the values 'Yes'...
   /// `F4.3.1` In Conquer Chess, when selecting a piece means touching a piece,
+  /// `F4.3.1`: Except as provided in Article 4.2.1, if the player having the move touches on the chessboard, with the: one or more of his/her own pieces, he/she must move the first piece touched that can be moved
   /// a player that has selected one of his/her pieces
   /// must give it an action before he/she can select another piece
   {
@@ -1194,6 +1217,7 @@ void test_rule_4_3()
     assert(is_selected(get_piece_at(c.get_game(), "e2"), c));
     assert(!is_selected(get_piece_at(c.get_game(), "d2"), c));
     // F4.3: Cannot unselect the piece
+    // `F4.3`: Except as provided in Article 4.2.1, if the player having the move touches on the chessboard, with the...
     press_at(c, "e2");
     assert(is_selected(get_piece_at(c.get_game(), "e2"), c));
     // Give the selected piece an action, then select another piece
@@ -1202,6 +1226,8 @@ void test_rule_4_3()
     assert(is_selected(get_piece_at(c.get_game(), "d2"), c));
   }
   /// `F4.2.2` By default, this option is 'No', to accommodate beginners (`R16.3`)
+  /// `F4.2.2`: Any other physical contact with a piece, except for clearly accidental contact, shall be considered to be...
+  /// `R16.3`: In the 'Laws' screen, there is an option 'Selecting a piece means touching a piece' with the values 'Yes'...
   {
     game_controller c;
     assert(!c.get_touch_move());
@@ -1210,6 +1236,7 @@ void test_rule_4_3()
     assert(is_selected(get_piece_at(c.get_game(), "d2"), c));
   }
   /// `F4.5` In Conquer Chess, when selecting a piece means touching a piece,
+  /// `F4.5`: If none of the pieces touched in accordance with Article 4.3 or Article 4.4 can be moved or captured, the...
   /// a player that has selected a piece that cannot move or capture, may select another piece
   {
     game_controller c;
@@ -1228,6 +1255,7 @@ void test_real_time()
   const chess_color white{chess_color::white};
   const chess_color black{chess_color::black};
   /// `R9.9` Moving a piece takes one chess move, as in regular chess:
+  /// `R9.9`: In general, moving a piece takes one chess move, as in regular chess: moving a pawn one square forward...
   /// moving a pawn one square forward takes as long as moving a queen
   /// across the board
   {

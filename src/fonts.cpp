@@ -53,6 +53,7 @@ void test_fonts()
     sf::Font font;
     bool has_thrown{false};
     // SFML writes an error: hide it, as the game runs without warnings (R2.6)
+    // `R2.6`: The game compiles without warnings in debug mode, and runs without warnings
     const std::stringstream sfml_error;
     auto * const old_buf{sf::err().rdbuf(sfml_error.rdbuf())};
     try

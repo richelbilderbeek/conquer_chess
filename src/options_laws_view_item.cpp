@@ -91,6 +91,7 @@ void test_options_laws_view_item()
 {
 #ifndef NDEBUG
   // The 'Laws' screen has the option 'Selecting a piece means touching a piece' (`R16.3`)
+  // `R16.3`: In the 'Laws' screen, there is an option 'Selecting a piece means touching a piece' with the values 'Yes'...
   {
     assert(get_below(options_laws_view_item::when_to_make_a_move) == options_laws_view_item::touch_move);
   }

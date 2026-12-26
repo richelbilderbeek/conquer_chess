@@ -32,6 +32,7 @@ void test_program_state()
     assert(to_str(program_state::about) == "about");
     assert(to_str(program_state::game) == "game");
     // There is an 'Options' screen (`R12.5`)
+    // `R12.5`: In the main menu, navigating to 'Options' takes the player to the 'Options' screen
     assert(to_str(program_state::options) == "options");
   }
   // operator<<

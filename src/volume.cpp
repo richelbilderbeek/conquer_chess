@@ -43,6 +43,8 @@ void test_volume()
     assert(next_volume.get_percentage() == volume_in_percent + 1);
   }
   // get_next loops: a volume is between (and including) 0 and 100% (`R18.2`, `R18.3`)
+  // `R18.2`: The music volume can be set between (and including) 0 and 100%
+  // `R18.3`: The sound effects volume can be set between (and including) 0 and 100%
   {
     const volume v(100);
     const auto next_volume{get_next(v)};

@@ -202,6 +202,24 @@ void replay::reset() noexcept
 void test_replay()
 {
 #ifndef NDEBUG
+  // Regular games of chess can be replayed, ending in the same position
+  // as in regular chess (`R9.23`), as calculated by python-chess
+  // `R9.23`: Regular games of chess, written in PGN, can be replayed in Conquer Chess, where the game ends in the same...
+  {
+    const auto board_part = [](const replay& r)
+    {
+      const std::string fen{to_fen_str(r.get_game().get_pieces())};
+      return fen.substr(0, fen.find(' '));
+    };
+    assert(board_part(get_played_kasparov_vs_topalov()) == "8/Q6p/6p1/5p2/5P2/2p3P1/3r3P/2K1k3");
+    replay r(create_action_history_from_pgn(get_replay_1_as_pgn_str()), game_controller());
+    const int n_moves{get_n_moves(r)};
+    for (int i{0}; i != n_moves; ++i)
+    {
+      r.do_move();
+    }
+    assert(board_part(r) == "r2kQb1r/pbpp3p/1pn1p3/7B/3PP2q/P1N5/1PP2PPP/R3K2R");
+  }
   // replayer can replay the game it replayed exactly
   {
     const game g{play_random_game(2, 42)};
