@@ -4,11 +4,60 @@
 #include <string>
 #include <vector>
 
-std::vector<clock_view_item> get_all_clock_view_items() noexcept { return {}; }
-clock_view_item get_below(const clock_view_item item, const bool /* use_clock */) noexcept { return item; }
-clock_view_item get_above(const clock_view_item item, const bool /* use_clock */) noexcept { return item; }
-bool is_enabled(const clock_view_item /* item */, const bool /* use_clock */) noexcept { return false; }
-std::string to_human_str(const clock_view_item /* item */) noexcept { return ""; }
+std::vector<clock_view_item> get_all_clock_view_items() noexcept
+{
+  return {
+    clock_view_item::use_clock,
+    clock_view_item::time,
+    clock_view_item::increment,
+    clock_view_item::go_back
+  };
+}
+
+bool is_enabled(const clock_view_item item, const bool use_clock) noexcept
+{
+  return use_clock || item == clock_view_item::use_clock || item == clock_view_item::go_back;
+}
+
+clock_view_item get_below(const clock_view_item item, const bool use_clock) noexcept
+{
+  const auto v{get_all_clock_view_items()};
+  const auto n{v.size()};
+  std::size_t i{static_cast<std::size_t>(item)};
+  do
+  {
+    i = (i + 1) % n;
+  }
+  while (!is_enabled(v[i], use_clock));
+  return v[i];
+}
+
+clock_view_item get_above(const clock_view_item item, const bool use_clock) noexcept
+{
+  const auto v{get_all_clock_view_items()};
+  const auto n{v.size()};
+  std::size_t i{static_cast<std::size_t>(item)};
+  do
+  {
+    i = (i + n - 1) % n;
+  }
+  while (!is_enabled(v[i], use_clock));
+  return v[i];
+}
+
+std::string to_human_str(const clock_view_item item) noexcept
+{
+  switch (item)
+  {
+    case clock_view_item::use_clock: return "Use clock?";
+    case clock_view_item::time: return "Time on the clock";
+    case clock_view_item::increment: return "Increment per move";
+    default:
+    case clock_view_item::go_back:
+      assert(item == clock_view_item::go_back);
+      return "Go back";
+  }
+}
 
 void test_clock_view_item()
 {

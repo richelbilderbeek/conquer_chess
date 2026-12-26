@@ -57,7 +57,7 @@ public:
   const chess_clock_options& get_chess_clock_options() const noexcept { return m_chess_clock_options; }
 
   /// Set the settings of the chess clock (R15)
-  void set_chess_clock_options(const chess_clock_options& /* options */) noexcept { }
+  void set_chess_clock_options(const chess_clock_options& options) noexcept { m_chess_clock_options = options; }
 
   /// Set if selecting a piece means touching a piece, as in rule `F4.2.2` and requirement R16.3
   void set_touch_move(const bool touch_move) noexcept { m_touch_move = touch_move; }
