@@ -15,9 +15,9 @@ class map_textures
 public:
   map_textures();
 
-  std::string get_filename(
+  static std::string get_filename(
     const race race
-  ) const noexcept;
+  ) noexcept;
 
   int get_n_textures() const noexcept
   {
