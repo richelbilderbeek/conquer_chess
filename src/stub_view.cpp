@@ -61,12 +61,12 @@ screen_rect get_text_rect(const screen_rect& window, const int n_lines)
 } // namespace
 
 stub_view::stub_view(
-  const sf::String& title,
-  const std::vector<sf::String>& lines,
-  const std::map<sf::Keyboard::Key, program_state>& next_states
-) : m_lines{lines},
-    m_next_states{next_states},
-    m_title{title}
+  sf::String title,
+  std::vector<sf::String> lines,
+  std::map<sf::Keyboard::Key, program_state> next_states
+) : m_lines{std::move(lines)},
+    m_next_states{std::move(next_states)},
+    m_title{std::move(title)}
 {
   m_controls_bar.set_draw_player_controls(false);
 }

@@ -23,9 +23,9 @@ class stub_view : public view
 {
 public:
   stub_view(
-    const sf::String& title,
-    const std::vector<sf::String>& lines,
-    const std::map<sf::Keyboard::Key, program_state>& next_states
+    sf::String title,
+    std::vector<sf::String> lines,
+    std::map<sf::Keyboard::Key, program_state> next_states
   );
 
   const auto& get_lines() const noexcept { return m_lines; }
