@@ -96,6 +96,7 @@ Requirements about the code of the game.
 | R6.1 | A new release is created when a version tag is pushed. This version tag triggers a CI script that builds the game for Linux, Windows and macOS, and attaches these files to a GitHub release | To do | - |
 | R6.2 | The version of the game in the build files matches the latest release, which the release workflow checks | To do | - |
 | R6.3 | Before each release, the 'Screenshots' page has a section for that version, with screenshots of its new features | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/27ba83991fd7a3f3e295f2aebcf45e1269fc0f75/docs/screenshots/README.md) |
+| R6.4 | Releases are created regularly, so that each release can be summarized to a reasonably short text | Done | - |
 
 ### R7. Collaboration
 
