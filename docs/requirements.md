@@ -344,7 +344,9 @@ These are the starting positions:
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R21.1 | This screen has no requirements yet | To do | - |
+| R21.1 | The 'Replay' screen displays the replay of a match in time | Done | - |
+| R21.2 | The 'Replay' screen displays the chess board at the left half and a plot with statistics at the right | Done | - |
+| R21.3 | Any valid replay can be displayed at the 'Replay' screen | Done | - |
 
 ### R22. Controls
 
