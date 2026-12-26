@@ -26,6 +26,9 @@ public:
   /// Get the button to do the selected action
   const sf::Mouse::Button& get_button_for_action(const action_number& n) const;
 
+  /// Set the button for 'do' (action 1) or 'next' (action 2) (R17.4)
+  void set_button_for_action(const action_number& n, const sf::Mouse::Button button);
+
 private:
 
   std::map<action_number, sf::Mouse::Button> m_buttons;

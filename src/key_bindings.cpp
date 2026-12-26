@@ -104,6 +104,14 @@ sf::Keyboard::Key key_bindings::get_key_for_action(const action_number& number) 
   return m_actions[i];
 }
 
+void key_bindings::set_key_for_action(const action_number& number, const sf::Keyboard::Key key)
+{
+  const int i{number.get_number() - 1};
+  assert(i >= 0);
+  assert(i < static_cast<int>(m_actions.size()));
+  m_actions[i] = key;
+}
+
 sf::Keyboard::Key get_key_for_action(const key_bindings& k, const action_number& action) noexcept
 {
   return k.get_key_for_action(action);
