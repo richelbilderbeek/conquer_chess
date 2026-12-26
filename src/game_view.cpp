@@ -84,7 +84,8 @@ void game_view::tick_impl(delta_t dt)
   // Disard old messages
   m_log.tick();
 
-  if (!get_winner(m_game_controller).has_value())
+  // R20.5: a draw ends the game
+  if (!get_winner(m_game_controller).has_value() && !is_draw(m_game_controller))
   {
 
     // Do a tick, so that one delta_t equals one second under normal game speed
@@ -225,8 +226,8 @@ bool game_view::process_event_impl(sf::Event& event)
     return false;
   }
 
-  // Become unresponsive when there is a winner
-  if (!m_game_controller.get_game().get_winner().has_value())
+  // Become unresponsive when there is a winner or a draw (R20.5)
+  if (!m_game_controller.get_game().get_winner().has_value() && !is_draw(m_game_controller))
   {
     ::process_event(m_game_controller, m_pc, event, m_layout);
     m_game_controller.apply_user_inputs_to_game();
@@ -323,6 +324,12 @@ void game_view::draw_impl()
       reset();
       assert(!m_game_controller.get_game().get_winner().has_value());
     }
+  }
+  // R20.5: show that the game is a draw
+  if (!m_game_controller.get_game().get_winner().has_value() && is_draw(m_game_controller))
+  {
+    constexpr int draw_font_size{200};
+    draw_text("Draw", m_layout.get_background(), draw_font_size);
   }
   // R20.4: show that the game is paused
   if (m_is_paused)
