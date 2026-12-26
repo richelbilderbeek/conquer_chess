@@ -233,7 +233,7 @@ These requirements come from the 'Gameplay' page.
 
 ### R15. Clock screen
 
-This screen does not exist yet.
+[![The 'Clock' screen](screenshots/screens/clock.jpg)](screenshots/screens/clock.jpg)
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
