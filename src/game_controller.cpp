@@ -895,9 +895,10 @@ std::vector<piece_action_type> get_piece_actions(
 {
   std::vector<piece_action_type> actions;
 
-  // 1.2
+  // F1.2: with the white_first law, Black has to wait one chess move
   if (
-    c.get_lobby_options().get_color(player_side) == chess_color::black
+    c.get_when_to_make_a_move_law() == when_to_make_a_move_law::white_first
+    && c.get_lobby_options().get_color(player_side) == chess_color::black
     && get_in_game_time(c) < in_game_time(1.0)
   )
   {

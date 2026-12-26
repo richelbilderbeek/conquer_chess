@@ -5,6 +5,8 @@
 #include "fen_string.h"
 #include "game.h"
 #include "game_controller.h"
+#include "game_options.h"
+#include "when_to_make_a_move_law.h"
 #include "lobby_options.h"
 #include "piece.h"
 #include "piece_action_type.h"
@@ -50,6 +52,21 @@ void test_rule_1_2()
     // Could move already
     assert(!get_piece_actions(c, side::lhs).empty());
     // Can move now
+    assert(!get_piece_actions(c, side::rhs).empty());
+  }
+  /// `F1.2` In Conquer Chess, one can decide how this works,
+  /// with the law when to make a move (`R16.1`): by default, this is `white_first`,
+  /// as in `R20.1`: White can start at once, where Black has to wait one chess move
+  {
+    const game_controller c;
+    assert(c.get_when_to_make_a_move_law() == when_to_make_a_move_law::white_first);
+    assert(game_options().get_when_to_make_a_move_law() == when_to_make_a_move_law::white_first);
+  }
+  /// `F1.2` With the `rts` law, both players always can make a move
+  {
+    game_controller c;
+    c.set_when_to_make_a_move_law(when_to_make_a_move_law::rts);
+    move_cursor_to(c, "e7", side::rhs);
     assert(!get_piece_actions(c, side::rhs).empty());
   }
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
@@ -349,6 +366,34 @@ void test_rule_1_5()
     assert(!has_winner(c));
     assert(is_draw(c));
 
+  }
+  // `R9.25`: The game detects a draw when neither player can checkmate the opponent's king
+  {
+    // A FEN string and if it is a draw
+    std::vector<std::pair<std::string, bool>> cases;
+    // King versus king
+    cases.emplace_back("4k3/8/8/8/8/8/8/4K3 w - - 0 1", true);
+    // King and bishop versus king
+    cases.emplace_back("4k3/8/8/8/8/8/8/2B1K3 w - - 0 1", true);
+    // King and knight versus king
+    cases.emplace_back("4k3/8/8/8/8/8/8/1N2K3 w - - 0 1", true);
+    // King versus king and knight
+    cases.emplace_back("1n2k3/8/8/8/8/8/8/4K3 w - - 0 1", true);
+    // King and bishop versus king and bishop, with the bishops on squares of the same colour
+    cases.emplace_back("2b1k3/8/8/8/8/8/8/5BK1 w - - 0 1", true);
+    // King and bishop versus king and bishop, with the bishops on squares of different colours
+    cases.emplace_back("3bk3/8/8/8/8/8/8/5BK1 w - - 0 1", false);
+    // King and two knights versus king: checkmate is possible (with help)
+    cases.emplace_back("4k3/8/8/8/8/8/8/1NN1K3 w - - 0 1", false);
+    // King and pawn versus king
+    cases.emplace_back("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1", false);
+    // King and rook versus king
+    cases.emplace_back("4k3/8/8/8/8/8/8/R3K3 w - - 0 1", false);
+    for (const auto& [fen, expected]: cases)
+    {
+      const game_controller c{game(create_game_from_fen_string(fen_string(fen)))};
+      assert(is_draw(c) == expected);
+    }
   }
   // Position with checkmate possible (`F1.5`)
   // `F1.5`: If the position is such that neither player can possibly checkmate the opponent's king, the game is drawn...

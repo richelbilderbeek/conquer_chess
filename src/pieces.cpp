@@ -1230,7 +1230,38 @@ bool is_checkmate_disservin(
 
 bool is_draw(const std::vector<piece>& pieces)
 {
-  return pieces.size() <= 2;
+  // R9.25: a draw when neither player can checkmate the opponent's king (F1.5)
+  std::vector<piece> others; // All pieces that are not kings
+  std::copy_if(
+    std::begin(pieces), std::end(pieces), std::back_inserter(others),
+    [](const piece& p) { return p.get_type() != piece_type::king; }
+  );
+  // A pawn, rook or queen can always (help) checkmate
+  if (std::any_of(std::begin(others), std::end(others), [](const piece& p)
+    {
+      return p.get_type() == piece_type::pawn
+        || p.get_type() == piece_type::rook
+        || p.get_type() == piece_type::queen;
+    }
+  ))
+  {
+    return false;
+  }
+  // King versus king, or a single bishop or knight
+  if (others.size() <= 1)
+  {
+    return true;
+  }
+  // Only bishops, all on squares of the same colour
+  const auto square_colour = [](const piece& p)
+  {
+    return (p.get_current_square().get_x() + p.get_current_square().get_y()) % 2;
+  };
+  return std::all_of(std::begin(others), std::end(others), [&](const piece& p)
+    {
+      return p.get_type() == piece_type::bishop && square_colour(p) == square_colour(others.front());
+    }
+  );
 }
 
 bool is_king_under_attack(
@@ -1707,6 +1738,11 @@ void test_pieces()
     cases.emplace_back("k7/2Q5/1K6/8/8/8/8/8 b - - 0 1", chess_color::black, false);
     // Double check, where only the king can move
     cases.emplace_back("4k3/8/8/8/8/8/3n4/r3K2R w - - 0 1", chess_color::white, false);
+    // `R9.24`: Checkmate is detected also in positions that cannot occur in regular chess,
+    // such as a checkmate given by pawns only
+    cases.emplace_back("7k/6PP/5PPP/8/8/8/8/K7 b - - 0 1", chess_color::black, true);
+    // Two pawns give a double check, which cannot occur in regular chess
+    cases.emplace_back("4k3/3P1P2/2P3P1/8/8/8/8/K7 b - - 0 1", chess_color::black, false);
     for (const auto& [fen, color, expected]: cases)
     {
       const std::vector<piece> pieces{create_pieces_from_fen_string(fen_string(fen))};

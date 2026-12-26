@@ -4,6 +4,7 @@
 #include "chess_color.h"
 #include "delta_t.h"
 #include "game_controller.h"
+#include "when_to_make_a_move_law.h"
 #include "game_coordinate.h"
 #include "game_log.h"
 #include "physical_controller_type.h"
@@ -83,7 +84,8 @@ void game_view::tick_impl(delta_t dt)
   // Disard old messages
   m_log.tick();
 
-  if (!get_winner(m_game_controller).has_value())
+  // R20.5: a draw ends the game
+  if (!get_winner(m_game_controller).has_value() && !is_draw(m_game_controller))
   {
 
     // Do a tick, so that one delta_t equals one second under normal game speed
@@ -224,8 +226,8 @@ bool game_view::process_event_impl(sf::Event& event)
     return false;
   }
 
-  // Become unresponsive when there is a winner
-  if (!m_game_controller.get_game().get_winner().has_value())
+  // Become unresponsive when there is a winner or a draw (R20.5)
+  if (!m_game_controller.get_game().get_winner().has_value() && !is_draw(m_game_controller))
   {
     ::process_event(m_game_controller, m_pc, event, m_layout);
     m_game_controller.apply_user_inputs_to_game();
@@ -323,6 +325,12 @@ void game_view::draw_impl()
       assert(!m_game_controller.get_game().get_winner().has_value());
     }
   }
+  // R20.5: show that the game is a draw
+  if (!m_game_controller.get_game().get_winner().has_value() && is_draw(m_game_controller))
+  {
+    constexpr int draw_font_size{200};
+    draw_text("Draw", m_layout.get_background(), draw_font_size);
+  }
   // R20.4: show that the game is paused
   if (m_is_paused)
   {
@@ -403,8 +411,9 @@ void draw_controls(
         );
       }
     }
-    // Black can do nothing for one chess move
-    if (view.get_game_controller().get_lobby_options().get_color(player_side) == chess_color::black
+    // With the white_first law, Black can do nothing for one chess move (F1.2)
+    if (view.get_game_controller().get_when_to_make_a_move_law() == when_to_make_a_move_law::white_first
+      && view.get_game_controller().get_lobby_options().get_color(player_side) == chess_color::black
       && view.get_game().get_in_game_time() < in_game_time(1.0)
     )
     {
@@ -736,6 +745,8 @@ void game_view::reset()
   );
   // R16.3: does selecting a piece mean touching a piece?
   m_game_controller.set_touch_move(m_game_options.get_touch_move());
+  // R16.1: the law when to make a move
+  m_game_controller.set_when_to_make_a_move_law(m_game_options.get_when_to_make_a_move_law());
 }
 
 void game_view::set_lobby_options(const lobby_options& lo) noexcept
