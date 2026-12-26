@@ -26,6 +26,7 @@
 #include "board_to_text_options.h"
 #include "castling_type.h"
 #include "check_checkmate_method.h"
+#include "checkmate_speed.h"
 #include "chess_clock.h"
 #include "clock_view_item.h"
 #include "clock_view_layout.h"
@@ -115,6 +116,7 @@
 #include "user_inputs.h"
 #include "volume.h"
 #include "when_to_make_a_move_law.h"
+#include <exception>
 #include <string>
 #ifndef LOGIC_ONLY
 #include "loading_view.h"
@@ -173,6 +175,7 @@ void test()
   test_board_to_text_options();
   test_castling_type();
   test_check_checkmate_method();
+  test_checkmate_speed();
   test_chess_clock();
   test_clock_view_item();
   test_clock_view_layout();
