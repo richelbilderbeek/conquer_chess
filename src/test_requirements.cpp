@@ -3,6 +3,8 @@
 #include "action_number.h"
 #include "chess_color.h"
 #include "game_speed.h"
+#include "piece_action.h"
+#include "replay_view_layout.h"
 #include "piece_action_type.h"
 #include "replay.h"
 #include "pgn_move_string.h"
@@ -366,6 +368,25 @@ void test_requirements()
     assert(c.get_time_left(chess_color::black) == 60.0);
     c.add_increment(chess_color::white);
     assert(c.get_time_left(chess_color::white) == 53.0);
+  }
+  /// Tests `F4.6.3`: If an opponent's piece stands on the square of promotion, it must be captured.
+  /// In Conquer Chess, the regular capturing rules apply here: a pawn cannot move forward onto it
+  {
+    const auto g{create_game_from_fen_string(fen_string("3nr2k/4P3/8/8/8/8/8/K7 w - - 0 1"))};
+    const auto actions{collect_all_pawn_actions(g, get_piece_at(g, square("e7")))};
+    for (const auto& a: actions)
+    {
+      assert(!(a.get_action_type() == piece_action_type::move && a.get_to() == square("e8")));
+    }
+    assert(std::any_of(std::begin(actions), std::end(actions),
+      [](const auto& a) { return a.get_action_type() == piece_action_type::attack && a.get_to() == square("d8"); }
+    ));
+  }
+  /// Tests R21.2: The 'Replay' screen displays the chess board at the left half
+  /// and a plot with statistics at the right
+  {
+    const replay_view_layout layout;
+    assert(layout.get_board().get_board().get_br().get_x() <= layout.get_statistics().get_tl().get_x());
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

@@ -38,6 +38,8 @@ void test_rule_1_2()
   /// In Conquer Chess, white can make multiple moves during the time of the first
   /// move. After waiting for the duration of one chess move, black can start
   /// doing its many moves.
+  ///
+  /// `F4.4`: In Conquer Chess, a player always has the move, except for black for one chess move
   {
     game_controller c;
 
@@ -1329,6 +1331,30 @@ void test_rule_4_3()
     press_at(c, "d1"); // The queen cannot move at the start
     press_at(c, "d2");
     assert(is_selected(get_piece_at(c.get_game(), "d2"), c));
+  }
+  /// `F4.3.3`: In Conquer Chess, when selecting a piece means touching a piece,
+  /// only the first selected piece of his/her own must be moved
+  /// `F4.4.1` and `F4.4.3`: In Conquer Chess, when selecting a piece means touching a piece,
+  /// a player that has selected his/her king cannot select a rook:
+  /// castling is done by giving the selected king the castling action
+  {
+    game_controller c{game(get_pieces_ready_to_castle())};
+    c.set_touch_move(true);
+    press_at(c, "e1");
+    press_at(c, "h1");
+    assert(is_selected(get_piece_at(c.get_game(), "e1"), c));
+    assert(!is_selected(get_piece_at(c.get_game(), "h1"), c));
+  }
+  /// `F4.4.2`: In Conquer Chess, when selecting a piece means touching a piece,
+  /// a player that has selected a rook cannot select his/her king,
+  /// until he/she has given the rook an action
+  {
+    game_controller c{game(get_pieces_ready_to_castle())};
+    c.set_touch_move(true);
+    press_at(c, "h1");
+    press_at(c, "e1");
+    assert(is_selected(get_piece_at(c.get_game(), "h1"), c));
+    assert(!is_selected(get_piece_at(c.get_game(), "e1"), c));
   }
 }
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
