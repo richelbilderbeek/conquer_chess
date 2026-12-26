@@ -4,6 +4,7 @@
 #include "delta_t.h"
 #include "fen_string.h"
 #include "game.h"
+#include "chess_clock.h"
 #include "game_controller.h"
 #include "game_options.h"
 #include "when_to_make_a_move_law.h"
@@ -1326,6 +1327,107 @@ void test_rule_4_3()
 }
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 
+
+// Tests use literal values, assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+void test_rule_6()
+{
+#ifndef NDEBUG
+  // A chess clock with 1 minute per player, where 1 chess move takes 1 second
+  chess_clock_options options;
+  options.set_use_clock(true);
+  options.set_time(clock_time::one_minute);
+  // `R15.8`: By default, no chess clock is used
+  {
+    const game_controller c;
+    assert(!c.get_chess_clock().has_value());
+  }
+  // `F6.6`: At the time determined for the start of the game White's clock is started.
+  // `F6.2.5`: In Conquer Chess, White always has its clock running
+  // where Black always has its clock running when it is allowed to move
+  {
+    game_controller c;
+    c.set_chess_clock(options, 1.0);
+    assert(c.get_chess_clock().has_value());
+    c.tick(delta_t(0.5));
+    c.tick(delta_t(0.5));
+    c.tick(delta_t(0.5));
+    c.tick(delta_t(0.5));
+    assert(is_about_equal(c.get_chess_clock().value().get_time_left(chess_color::white), 58.0));
+    // Black has to wait one chess move, so its clock runs for one second only
+    assert(is_about_equal(c.get_chess_clock().value().get_time_left(chess_color::black), 59.0));
+  }
+  // `F6.1`: In Conquer Chess, the chess clock can run for both sides at the same time
+  {
+    game_controller c;
+    c.set_when_to_make_a_move_law(when_to_make_a_move_law::rts);
+    c.set_chess_clock(options, 1.0);
+    c.tick(delta_t(1.0));
+    c.tick(delta_t(1.0));
+    assert(is_about_equal(c.get_chess_clock().value().get_time_left(chess_color::white), 58.0));
+    assert(is_about_equal(c.get_chess_clock().value().get_time_left(chess_color::black), 58.0));
+  }
+  // `R15.7`: The increment per move is added to the clock of a player
+  // each time he/she gives a piece an action
+  {
+    chess_clock_options with_increment{options};
+    with_increment.set_increment(clock_increment::three_seconds);
+    game_controller c;
+    c.set_chess_clock(with_increment, 1.0);
+    do_select(c, "e2", side::lhs);
+    move_cursor_to(c, "e4", side::lhs);
+    add_user_input(c, create_press_action_1(side::lhs));
+    c.apply_user_inputs_to_game();
+    assert(is_about_equal(c.get_chess_clock().value().get_time_left(chess_color::white), 63.0));
+  }
+  // `R20.7`: When the flag of a player falls, that player loses the game
+  {
+    game_controller c;
+    c.set_chess_clock(options, 100.0); // 1 chess move takes 100 seconds
+    c.tick(delta_t(1.0));
+    assert(has_flag_fallen(c.get_chess_clock().value(), chess_color::white));
+    assert(!has_flag_fallen(c.get_chess_clock().value(), chess_color::black));
+    assert(get_winner(c).has_value());
+    assert(get_winner(c).value() == chess_color::black);
+    assert(!is_draw(c));
+  }
+  // `R20.7`: ... unless the opponent cannot checkmate (`F6.9`)
+  {
+    game_controller c{
+      game(
+        {
+          piece(chess_color::white, piece_type::king, square("e1")),
+          piece(chess_color::white, piece_type::queen, square("d1")),
+          piece(chess_color::black, piece_type::king, square("e8"))
+        }
+      )
+    };
+    c.set_chess_clock(options, 100.0);
+    c.tick(delta_t(1.0));
+    assert(has_flag_fallen(c.get_chess_clock().value(), chess_color::white));
+    assert(!get_winner(c).has_value());
+    assert(is_draw(c));
+  }
+  // `R20.7`: When both flags fall at the same time, the game is a draw (`F6.1.1`)
+  {
+    game_controller c;
+    c.set_when_to_make_a_move_law(when_to_make_a_move_law::rts);
+    c.set_chess_clock(options, 100.0);
+    c.tick(delta_t(1.0));
+    assert(has_flag_fallen(c.get_chess_clock().value(), chess_color::white));
+    assert(has_flag_fallen(c.get_chess_clock().value(), chess_color::black));
+    assert(!get_winner(c).has_value());
+    assert(is_draw(c));
+  }
+  // A chess clock that is not used
+  {
+    game_controller c;
+    c.set_chess_clock(chess_clock_options(), 1.0);
+    assert(!c.get_chess_clock().has_value());
+  }
+#endif // NDEBUG
+}
+// NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_real_time()
 {
@@ -1433,6 +1535,7 @@ void test_rules()
   test_rule_3_9();
   test_rule_3_10();
   test_rule_4_3();
+  test_rule_6();
   test_rule_3_1_3();
   test_real_time();
 #endif // NDEBUG // no tests in release

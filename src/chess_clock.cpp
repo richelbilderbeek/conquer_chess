@@ -8,30 +8,132 @@
 #include <string>
 #include <vector>
 
-std::vector<clock_time> get_all_clock_times() noexcept { return {}; }
-std::vector<clock_increment> get_all_clock_increments() noexcept { return {}; }
-clock_time get_next(const clock_time t) noexcept { return t; }
-clock_increment get_next(const clock_increment i) noexcept { return i; }
-double to_seconds(const clock_time /* t */) noexcept { return 0.0; }
-double to_seconds(const clock_increment /* i */) noexcept { return 0.0; }
-std::string to_human_str(const clock_time /* t */) noexcept { return ""; }
-std::string to_human_str(const clock_increment /* i */) noexcept { return ""; }
-
-chess_clock::chess_clock(const chess_clock_options& /* options */)
-  : m_increment{0.0}
+namespace
 {
-  // Stub, to be implemented
+/// Get all the values of an enum
+template <class T>
+std::vector<T> get_all_values() noexcept
+{
+  const auto a{magic_enum::enum_values<T>()};
+  std::vector<T> v;
+  v.reserve(a.size());
+  std::copy(std::begin(a), std::end(a), std::back_inserter(v));
+  return v;
 }
 
-void chess_clock::add_increment(const chess_color /* c */) { }
+/// Get the next value of an enum, going back to the first after the last
+template <class T>
+T get_next_value(const T t) noexcept
+{
+  const auto v{get_all_values<T>()};
+  const auto there{std::find(std::begin(v), std::end(v), t)};
+  assert(there != std::end(v));
+  return std::next(there) == std::end(v) ? v.front() : *std::next(there);
+}
+} // namespace
 
-double chess_clock::get_time_left(const chess_color /* c */) const { return 0.0; }
+std::vector<clock_time> get_all_clock_times() noexcept { return get_all_values<clock_time>(); }
+std::vector<clock_increment> get_all_clock_increments() noexcept { return get_all_values<clock_increment>(); }
+clock_time get_next(const clock_time t) noexcept { return get_next_value(t); }
+clock_increment get_next(const clock_increment i) noexcept { return get_next_value(i); }
 
-void chess_clock::tick(const chess_color /* c */, const double /* seconds */) { }
+double to_seconds(const clock_time t) noexcept
+{
+  constexpr double seconds_per_minute{60.0};
+  switch (t)
+  {
+    case clock_time::one_minute: return 1.0 * seconds_per_minute;
+    case clock_time::three_minutes: return 3.0 * seconds_per_minute;
+    case clock_time::five_minutes: return 5.0 * seconds_per_minute;
+    case clock_time::ten_minutes: return 10.0 * seconds_per_minute;
+    default:
+    case clock_time::fifteen_minutes:
+      assert(t == clock_time::fifteen_minutes);
+      return 15.0 * seconds_per_minute;
+  }
+}
 
-bool has_flag_fallen(const chess_clock& /* c */, const chess_color /* color */) { return false; }
+double to_seconds(const clock_increment i) noexcept
+{
+  switch (i)
+  {
+    case clock_increment::none: return 0.0;
+    case clock_increment::one_second: return 1.0;
+    case clock_increment::three_seconds: return 3.0;
+    default:
+    case clock_increment::ten_seconds:
+      assert(i == clock_increment::ten_seconds);
+      return 10.0;
+  }
+}
 
-std::string to_clock_str(const double /* seconds */) { return ""; }
+std::string to_human_str(const clock_time t) noexcept
+{
+  switch (t)
+  {
+    case clock_time::one_minute: return "1 minute";
+    case clock_time::three_minutes: return "3 minutes";
+    case clock_time::five_minutes: return "5 minutes";
+    case clock_time::ten_minutes: return "10 minutes";
+    default:
+    case clock_time::fifteen_minutes:
+      assert(t == clock_time::fifteen_minutes);
+      return "15 minutes";
+  }
+}
+
+std::string to_human_str(const clock_increment i) noexcept
+{
+  switch (i)
+  {
+    case clock_increment::none: return "None";
+    case clock_increment::one_second: return "1 second";
+    case clock_increment::three_seconds: return "3 seconds";
+    default:
+    case clock_increment::ten_seconds:
+      assert(i == clock_increment::ten_seconds);
+      return "10 seconds";
+  }
+}
+
+chess_clock::chess_clock(const chess_clock_options& options)
+  : m_increment{to_seconds(options.get_increment())},
+    m_time_left{
+      {chess_color::white, to_seconds(options.get_time())},
+      {chess_color::black, to_seconds(options.get_time())}
+    }
+{
+}
+
+void chess_clock::add_increment(const chess_color c)
+{
+  m_time_left[c] += m_increment;
+}
+
+double chess_clock::get_time_left(const chess_color c) const
+{
+  return m_time_left.at(c);
+}
+
+void chess_clock::tick(const chess_color c, const double seconds)
+{
+  assert(seconds >= 0.0);
+  m_time_left[c] = std::max(0.0, m_time_left[c] - seconds);
+}
+
+bool has_flag_fallen(const chess_clock& c, const chess_color color)
+{
+  return c.get_time_left(color) <= 0.0;
+}
+
+std::string to_clock_str(const double seconds)
+{
+  constexpr int seconds_per_minute{60};
+  const int n_seconds{static_cast<int>(seconds)};
+  const int minutes{n_seconds / seconds_per_minute};
+  const int rest{n_seconds % seconds_per_minute};
+  return std::to_string(minutes) + ":" + (rest < 10 ? "0" : "") + std::to_string(rest);
+}
 
 // Tests use literal values: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
 void test_chess_clock()

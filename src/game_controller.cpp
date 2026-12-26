@@ -2891,6 +2891,11 @@ void test_game_controller() //!OCLINT tests may be many
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+void game_controller::set_chess_clock(const chess_clock_options& /* options */, const double /* seconds_per_chess_move */)
+{
+  // Stub, to be implemented
+}
+
 void game_controller::tick(const delta_t& dt)
 {
   check_selected_pieces_exist();
