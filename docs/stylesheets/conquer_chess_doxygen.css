@@ -101,3 +101,10 @@ table.doxtable tr:nth-child(even) td, .directory tr.even {
 .memtitle, .memproto {
   background-color: #f5f5f0;
 }
+
+/* The selected item in the navigation tree is black, as a dark square */
+#nav-tree .selected {
+  background-image: none;
+  background-color: #111111;
+  text-shadow: none;
+}
