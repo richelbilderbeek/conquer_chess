@@ -28,6 +28,7 @@
 #include "check_checkmate_method.h"
 #include "chess_clock.h"
 #include "clock_view_item.h"
+#include "clock_view_layout.h"
 #include "cc_cli_options.h"
 #include "chess_color.h"
 #include "chess_move.h"
@@ -174,6 +175,7 @@ void test()
   test_check_checkmate_method();
   test_chess_clock();
   test_clock_view_item();
+  test_clock_view_layout();
   test_chess_color();
   test_chess_move();
   test_control_action_type();
