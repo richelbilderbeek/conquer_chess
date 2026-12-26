@@ -343,7 +343,7 @@ void game_view::draw_impl()
   {
     constexpr int winner_font_size{200};
     draw_text(
-      "Winner: " + to_human_str(winner.value()) + " (" + to_result_str(m_game_controller) + ")", // F10.1
+      "Winner: " + to_human_str(winner.value()) + "\n" + to_result_str(m_game_controller), // F10.1
       m_layout.get_background(),
       winner_font_size
     );
@@ -373,7 +373,7 @@ void game_view::draw_impl()
   if (!get_winner(m_game_controller).has_value() && is_draw(m_game_controller))
   {
     constexpr int draw_font_size{200};
-    draw_text("Draw (" + to_result_str(m_game_controller) + ")", m_layout.get_background(), draw_font_size); // F10.1
+    draw_text("Draw\n" + to_result_str(m_game_controller), m_layout.get_background(), draw_font_size); // F10.1
   }
   // R20.4: show that the game is paused
   if (m_is_paused)
