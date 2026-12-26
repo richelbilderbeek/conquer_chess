@@ -277,7 +277,7 @@ void test_requirements()
   }
   /// Tests R9.8: The pieces move exactly the same as in regular chess, such as a knight jumping
   {
-    assert(get_from(create_fen_string_of_standard_starting_position(), pgn_move_string("Nc3")) == square("b1"));
+    assert(chess_move(pgn_move_string("Nc3")).get_from() == square("b1"));
   }
   /// Tests `FC.10`: If two identical pieces can move to the same square,
   /// the piece that is moved is indicated as follows:
@@ -288,8 +288,8 @@ void test_requirements()
   /// and one of them moves to the square f3: either Nhf3 or Ndf3
   {
     const fen_string fen("4k3/8/8/8/3N4/8/7N/4K3 w - - 0 1");
-    assert(get_from(fen, pgn_move_string("Nhf3")) == square("h2"));
-    assert(get_from(fen, pgn_move_string("Ndf3")) == square("d4"));
+    assert(chess_move(pgn_move_string("Nhf3"), fen).get_from() == square("h2"));
+    assert(chess_move(pgn_move_string("Ndf3"), fen).get_from() == square("d4"));
   }
   /// Tests `FC.10.2`, `FC.10.2.1`, `FC.10.2.2` and `FC.10.2.3`: If both pieces are on the same file:
   /// the abbreviation of the name of the piece, the rank of the square of departure and the square of arrival
@@ -297,8 +297,8 @@ void test_requirements()
   /// and one of them moves to the square f3: either N5f3 or N1f3
   {
     const fen_string fen("4k3/8/8/6N1/8/8/8/4K1N1 w - - 0 1");
-    assert(get_from(fen, pgn_move_string("N5f3")) == square("g5"));
-    assert(get_from(fen, pgn_move_string("N1f3")) == square("g1"));
+    assert(chess_move(pgn_move_string("N5f3"), fen).get_from() == square("g5"));
+    assert(chess_move(pgn_move_string("N1f3"), fen).get_from() == square("g1"));
   }
   /// Tests `FC.10.3.4`: If a capture takes place on the square f3,
   /// the notation of the previous examples is still applicable, but an x may be inserted
@@ -309,7 +309,7 @@ void test_requirements()
     const fen_string fen("4k3/8/8/8/3N4/5p2/7N/4K3 w - - 0 1");
     const chess_move m(pgn_move_string("Nhxf3"), fen);
     assert(m.get_action_type() == piece_action_type::attack);
-    assert(get_from(fen, pgn_move_string("Nhxf3")) == square("h2"));
+    assert(chess_move(pgn_move_string("Nhxf3"), fen).get_from() == square("h2"));
   }
   /// Tests `FC.13.4`: `+` = check, as read from a PGN game
   {
