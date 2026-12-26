@@ -322,6 +322,7 @@ These are the starting positions:
 | R20.1 | White can start at once, where Black has to wait one chess move | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/8e1092388df5842e33d2bc2eb14ebd363255f822/src/test_rules.cpp#L28) |
 | R20.2 | What happens in the game is described by the requirements of the game, see R9 | Done | See [R9](#r9-game) |
 | R20.3 | If the time on the clock is not infinite, a chess clock is displayed at the top-center of the screen | To do | - |
+| R20.4 | In the 'Game' screen, pressing the 'Pause' key pauses the game and pressing it again resumes the game. While paused, the screen shows 'Paused', time does not pass and the players cannot give actions ([issue #71](https://github.com/richelbilderbeek/conquer_chess/issues/71)) | To do | - |
 
 ### R21. Replay screen
 
