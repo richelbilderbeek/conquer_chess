@@ -60,28 +60,28 @@ public:
 
   input_prompt_textures& get_input_prompt_textures();
 
-  int get_n_fonts() noexcept;
-  int get_n_artwork_textures() noexcept;
-  int get_n_board_game_textures() noexcept;
-  int get_n_input_prompt_textures() noexcept;
-  int get_n_loading_screen_fonts() noexcept;
-  int get_n_loading_screen_songs() noexcept;
-  int get_n_loading_screen_textures() noexcept;
-  int get_n_lobby_menu_textures() noexcept;
-  int get_n_map_textures() noexcept;
-  int get_n_misc_textures() noexcept;
-  //int get_n_options_menu_textures() noexcept;
-  int get_n_options_controls_textures() noexcept;
-  int get_n_options_laws_textures() noexcept;
-  int get_n_options_video_and_audio_textures() noexcept;
-  int get_n_physical_controller_type_textures() noexcept;
-  int get_n_piece_action_textures() noexcept;
-  int get_n_piece_portrait_textures() noexcept;
-  int get_n_piece_textures() noexcept;
-  int get_n_songs() noexcept;
-  int get_n_sound_effects() noexcept;
-  int get_n_themba_textures() noexcept;
-  int get_n_textures() noexcept;
+  int get_n_fonts();
+  int get_n_artwork_textures();
+  int get_n_board_game_textures();
+  int get_n_input_prompt_textures();
+  int get_n_loading_screen_fonts();
+  int get_n_loading_screen_songs();
+  int get_n_loading_screen_textures();
+  int get_n_lobby_menu_textures();
+  int get_n_map_textures();
+  int get_n_misc_textures();
+  //int get_n_options_menu_textures();
+  int get_n_options_controls_textures();
+  int get_n_options_laws_textures();
+  int get_n_options_video_and_audio_textures();
+  int get_n_physical_controller_type_textures();
+  int get_n_piece_action_textures();
+  int get_n_piece_portrait_textures();
+  int get_n_piece_textures();
+  int get_n_songs();
+  int get_n_sound_effects();
+  int get_n_themba_textures();
+  int get_n_textures();
 
   loading_screen_fonts& get_loading_screen_fonts();
 
@@ -144,38 +144,38 @@ private:
 };
 
 
-sf::Texture& get_about_texture() noexcept;
+sf::Texture& get_about_texture();
 
 sf::Texture& get_action_icon(
   piece_action_type t
-) noexcept;
+);
 
 /// Get the Arial font
-sf::Font& get_arial_font() noexcept;
+sf::Font& get_arial_font();
 
 /// Get the Code Squared font
-sf::Font& get_code_squared_font() noexcept;
+sf::Font& get_code_squared_font();
 
 /// Get an icon that accompanies a Controls option,
 /// to be used in the Options screen
 sf::Texture& get_game_controls_icon(
   const options_controls_item item
-) noexcept;
+);
 
 /// Get an icon that accompanies a Laws option,
 /// to be used in the Options screen
 sf::Texture& get_game_laws_icon(
   const options_laws_item item
-) noexcept;
+);
 
 /// Get an icon that accompanies a Video and Audio option,
 /// to be used in the Options screen
 sf::Texture& get_game_video_and_audio_icon(
   const options_video_and_audio_item item
-) noexcept;
+);
 
 
-sf::Texture& get_options_texture(game_resources& r) noexcept;
+sf::Texture& get_options_texture(game_resources& r);
 
 /// Get texture of a piece
 sf::Texture& get_piece_texture(
@@ -191,18 +191,18 @@ sf::Texture& get_piece_portrait_texture(
   const piece_type type
 );
 
-sf::Texture& get_quit_texture(game_resources& r) noexcept;
+sf::Texture& get_quit_texture(game_resources& r);
 
 /// Get the map for a race
 sf::Texture& get_map_texture(
   const race r
-) noexcept;
+);
 
-sf::Texture& get_start_texture() noexcept;
+sf::Texture& get_start_texture();
 
-sf::Texture& get_strip_texture(const chess_color c) noexcept;
-sf::Texture& get_subtitle_texture() noexcept;
-sf::Texture& get_title_texture() noexcept;
+sf::Texture& get_strip_texture(const chess_color c);
+sf::Texture& get_subtitle_texture();
+sf::Texture& get_title_texture();
 
 /// Play a sound effect
 void play_sound_effect(const message& effect);

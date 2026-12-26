@@ -42,12 +42,12 @@ game_resources::game_resources()
 
 sf::Texture& get_action_icon(
   piece_action_type t
-) noexcept
+)
 {
   return game_resources::get().get_piece_action_textures().get_texture(t);
 }
 
-sf::Font& get_arial_font() noexcept
+sf::Font& get_arial_font()
 {
   return game_resources::get().get_fonts().get_arial_font();
 }
@@ -72,7 +72,7 @@ board_game_textures& game_resources::get_board_game_textures()
   return m_board_game_textures.value();
 }
 
-sf::Font& get_code_squared_font() noexcept
+sf::Font& get_code_squared_font()
 {
   return game_resources::get().get_fonts().get_code_squared_font();
 }
@@ -91,7 +91,7 @@ fonts& game_resources::get_fonts()
 /*
 sf::Texture& get_game_option_icon(
   const options_view_item item
-) noexcept
+)
 {
   return game_resources::get().get_options_menu_textures().get_texture(item);
 }
@@ -99,21 +99,21 @@ sf::Texture& get_game_option_icon(
 
 sf::Texture& get_game_controls_icon(
   const options_controls_item item
-) noexcept
+)
 {
   return game_resources::get().get_options_controls_textures().get_texture(item);
 }
 
 sf::Texture& get_game_laws_icon(
   const options_laws_item item
-) noexcept
+)
 {
   return game_resources::get().get_options_laws_textures().get_texture(item);
 }
 
 sf::Texture& get_game_video_and_audio_icon(
   const options_video_and_audio_item item
-) noexcept
+)
 {
   return game_resources::get().get_options_video_and_audio_textures().get_texture(item);
 }
@@ -177,7 +177,7 @@ options_video_and_audio_textures& game_resources::get_options_video_and_audio_te
   return m_options_video_and_audio_textures.value();
 }
 
-int game_resources::get_n_fonts() noexcept
+int game_resources::get_n_fonts()
 {
   return get_fonts().get_n_fonts();
 }
@@ -215,7 +215,7 @@ loading_screen_textures& game_resources::get_loading_screen_textures()
 
 sf::Texture& get_map_texture(
   const race r
-) noexcept
+)
 {
   return game_resources::get().get_map_textures().get_map(r);
 }
@@ -239,109 +239,109 @@ misc_textures& game_resources::get_misc_textures()
   return m_misc_textures.value();
 }
 
-int game_resources::get_n_artwork_textures() noexcept
+int game_resources::get_n_artwork_textures()
 {
   return get_artwork_textures().get_n_textures();
 }
 
-int game_resources::get_n_board_game_textures() noexcept
+int game_resources::get_n_board_game_textures()
 {
   return get_board_game_textures().get_n_textures();
 }
 
-int game_resources::get_n_input_prompt_textures() noexcept
+int game_resources::get_n_input_prompt_textures()
 {
   return get_input_prompt_textures().get_n_textures();
 }
 
-int game_resources::get_n_lobby_menu_textures() noexcept
+int game_resources::get_n_lobby_menu_textures()
 {
   return get_lobby_menu_textures().get_n_textures();
 }
 
 /*
-int game_resources::get_n_options_menu_textures() noexcept
+int game_resources::get_n_options_menu_textures()
 {
   return get_options_menu_textures().get_n_textures();
 }
 */
 
-int game_resources::get_n_options_controls_textures() noexcept
+int game_resources::get_n_options_controls_textures()
 {
   return get_options_controls_textures().get_n_textures();
 }
 
-int game_resources::get_n_options_laws_textures() noexcept
+int game_resources::get_n_options_laws_textures()
 {
   return get_options_laws_textures().get_n_textures();
 }
 
-int game_resources::get_n_options_video_and_audio_textures() noexcept
+int game_resources::get_n_options_video_and_audio_textures()
 {
   return get_options_video_and_audio_textures().get_n_textures();
 }
 
-int game_resources::get_n_loading_screen_fonts() noexcept
+int game_resources::get_n_loading_screen_fonts()
 {
   return get_loading_screen_fonts().get_n_fonts();
 }
 
-int game_resources::get_n_loading_screen_songs() noexcept
+int game_resources::get_n_loading_screen_songs()
 {
   return get_loading_screen_songs().get_n_songs();
 }
 
-int game_resources::get_n_loading_screen_textures() noexcept
+int game_resources::get_n_loading_screen_textures()
 {
   return get_loading_screen_textures().get_n_textures();
 }
 
-int game_resources::get_n_map_textures() noexcept
+int game_resources::get_n_map_textures()
 {
   return get_map_textures().get_n_textures();
 }
 
-int game_resources::get_n_misc_textures() noexcept
+int game_resources::get_n_misc_textures()
 {
   return get_misc_textures().get_n_textures();
 }
 
-int game_resources::get_n_physical_controller_type_textures() noexcept
+int game_resources::get_n_physical_controller_type_textures()
 {
   return get_physical_controller_textures().get_n_textures();
 }
 
-int game_resources::get_n_piece_action_textures() noexcept
+int game_resources::get_n_piece_action_textures()
 {
   return get_piece_action_textures().get_n_textures();
 }
 
-int game_resources::get_n_piece_portrait_textures() noexcept
+int game_resources::get_n_piece_portrait_textures()
 {
   return get_piece_portrait_textures().get_n_textures();
 }
 
-int game_resources::get_n_piece_textures() noexcept
+int game_resources::get_n_piece_textures()
 {
   return get_piece_textures().get_n_textures();
 }
 
-int game_resources::get_n_songs() noexcept
+int game_resources::get_n_songs()
 {
   return get_songs().get_n_songs();
 }
 
-int game_resources::get_n_sound_effects() noexcept
+int game_resources::get_n_sound_effects()
 {
   return get_sound_effects().get_n_sound_effects();
 }
 
-int game_resources::get_n_textures() noexcept
+int game_resources::get_n_textures()
 {
   return get_textures().get_n_textures();
 }
 
-int game_resources::get_n_themba_textures() noexcept
+int game_resources::get_n_themba_textures()
 {
   return get_themba_textures().get_n_textures();
 }
@@ -448,17 +448,17 @@ themba_textures& game_resources::get_themba_textures()
   return m_themba_textures.value();
 }
 
-sf::Texture& get_strip_texture(const chess_color c) noexcept
+sf::Texture& get_strip_texture(const chess_color c)
 {
   return game_resources::get().get_textures().get_strip(c);
 }
 
-sf::Texture& get_subtitle_texture() noexcept
+sf::Texture& get_subtitle_texture()
 {
   return game_resources::get().get_textures().get_subtitle();
 }
 
-sf::Texture& get_title_texture() noexcept
+sf::Texture& get_title_texture()
 {
   return game_resources::get().get_textures().get_title();
 }

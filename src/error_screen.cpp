@@ -4,11 +4,65 @@
 #include <string>
 #include <vector>
 
-std::vector<std::string> create_error_screen_text(const std::string& /* error_message */)
+std::vector<std::string> create_error_screen_text(const std::string& error_message)
 {
-  // Stub, to be implemented
-  return {};
+  return {
+    "Conquer Chess has an error:",
+    error_message,
+    "",
+    "This error is also written to 'conquer_chess_error.txt'.",
+    "Please report it at https://github.com/richelbilderbeek/conquer_chess/issues",
+    "",
+    "Press any key to quit"
+  };
 }
+
+#ifndef LOGIC_ONLY
+
+#include <SFML/Graphics/Font.hpp>
+#include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/Graphics/Text.hpp>
+#include <SFML/Window/Event.hpp>
+#include <SFML/Window/VideoMode.hpp>
+
+#include <sstream>
+
+void show_error_screen(const std::string& error_message)
+{
+  // A font of the game. If it cannot be loaded, only the terminal shows the error
+  sf::Font font;
+  if (!font.openFromFile("resources/fonts/arial.ttf"))
+  {
+    return;
+  }
+  constexpr unsigned int width{1200};
+  constexpr unsigned int height{400};
+  sf::RenderWindow window(sf::VideoMode({width, height}), "Conquer Chess: error");
+  std::stringstream s;
+  for (const auto& line: create_error_screen_text(error_message))
+  {
+    s << line << '\n';
+  }
+  constexpr unsigned int font_size{24};
+  sf::Text text(font, s.str(), font_size);
+  constexpr float margin{20.0F};
+  text.setPosition({margin, margin});
+  while (window.isOpen())
+  {
+    while (const auto event{window.pollEvent()})
+    {
+      if (event->is<sf::Event::Closed>() || event->is<sf::Event::KeyPressed>())
+      {
+        window.close();
+      }
+    }
+    window.clear(sf::Color::Black);
+    window.draw(text);
+    window.display();
+  }
+}
+
+#endif // LOGIC_ONLY
 
 void test_error_screen()
 {
