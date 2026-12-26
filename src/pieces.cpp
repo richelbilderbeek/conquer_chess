@@ -1230,7 +1230,38 @@ bool is_checkmate_disservin(
 
 bool is_draw(const std::vector<piece>& pieces)
 {
-  return pieces.size() <= 2;
+  // R9.25: a draw when neither player can checkmate the opponent's king (F1.5)
+  std::vector<piece> others; // All pieces that are not kings
+  std::copy_if(
+    std::begin(pieces), std::end(pieces), std::back_inserter(others),
+    [](const piece& p) { return p.get_type() != piece_type::king; }
+  );
+  // A pawn, rook or queen can always (help) checkmate
+  if (std::any_of(std::begin(others), std::end(others), [](const piece& p)
+    {
+      return p.get_type() == piece_type::pawn
+        || p.get_type() == piece_type::rook
+        || p.get_type() == piece_type::queen;
+    }
+  ))
+  {
+    return false;
+  }
+  // King versus king, or a single bishop or knight
+  if (others.size() <= 1)
+  {
+    return true;
+  }
+  // Only bishops, all on squares of the same colour
+  const auto square_colour = [](const piece& p)
+  {
+    return (p.get_current_square().get_x() + p.get_current_square().get_y()) % 2;
+  };
+  return std::all_of(std::begin(others), std::end(others), [&](const piece& p)
+    {
+      return p.get_type() == piece_type::bishop && square_colour(p) == square_colour(others.front());
+    }
+  );
 }
 
 bool is_king_under_attack(
