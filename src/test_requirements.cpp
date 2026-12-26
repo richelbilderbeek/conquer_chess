@@ -3,6 +3,10 @@
 #include "action_number.h"
 #include "chess_color.h"
 #include "game_speed.h"
+#include "game_view_layout.h"
+#include "game.h"
+#include "fen_string.h"
+#include "delta_t.h"
 #include "in_game_time.h"
 #include "key_bindings.h"
 #include "message.h"
@@ -120,6 +124,44 @@ void test_requirements()
     message m(message_type::start_en_passant_attack, chess_color::white, piece_type::pawn);
     m.set_move(square("e5"), square("d6"), in_game_time(3.0));
     assert(to_chess_notation(m) == "3.0 exd6 e.p.");
+  }
+  /// Tests R9.7: The game is timed in chess moves
+  /// Tests `F1.1.CC.0`: The time unit used in the game is a chess move
+  {
+    game g;
+    g.tick(delta_t(1.0));
+    assert(g.get_in_game_time() == in_game_time(1.0));
+  }
+  /// Tests `F1.4.2`: The opponent whose king has been checkmated has lost the game
+  {
+    const auto g{create_game_from_fen_string(get_fen_string_game_over_black_checkmate())};
+    assert(is_checkmate(g.get_pieces(), chess_color::black));
+    assert(!is_checkmate(g.get_pieces(), chess_color::white));
+  }
+  /// Tests `F5.2.2`: The game is drawn when a position has arisen in which
+  /// neither player can checkmate the opponent's king
+  {
+    const std::vector<piece> two_kings{
+      piece(chess_color::white, piece_type::king, square("e1")),
+      piece(chess_color::black, piece_type::king, square("e8"))
+    };
+    assert(is_draw(two_kings));
+  }
+  /// Tests `F2.3.CC.1`: The board is rotated as if the White player
+  /// is at the left-hand side of the screen
+  {
+    const game_view_layout layout;
+    const auto white_side{convert_to_screen_coordinate(to_coordinat(square("e1")), layout)};
+    const auto black_side{convert_to_screen_coordinate(to_coordinat(square("e8")), layout)};
+    assert(white_side.get_x() < black_side.get_x());
+  }
+  /// Tests `FC.9.3`: When a pawn makes a capture, the file of departure must be indicated,
+  /// then an `x` may be inserted, then the square of arrival
+  /// Tests `FC.13.3`: `x` = captures
+  {
+    message m(message_type::start_attack, chess_color::white, piece_type::pawn);
+    m.set_move(square("e4"), square("d5"), in_game_time(2.0));
+    assert(to_chess_notation(m) == "2.0 exd5");
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
