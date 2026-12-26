@@ -75,3 +75,17 @@ do
     done
   done
 done
+
+# The obsolete portraits of the Classic pieces,
+# shown in the 'Obsolete graphics' section of the 'Graphics overview' page (R4.17)
+mkdir -p docs/images/obsolete
+for from in resources/textures/portraits/obsolete/classic_*_portrait.jpg
+do
+  to="docs/images/obsolete/$(basename "${from}")"
+  if command -v convert > /dev/null
+  then
+    convert "${from}" -resize 64x64 "${to}"
+  else
+    cp "${from}" "${to}"
+  fi
+done
