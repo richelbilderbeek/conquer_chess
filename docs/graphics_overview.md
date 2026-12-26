@@ -110,6 +110,14 @@ Click on a screenshot to enlarge it.
 
 [![The 'Replay' screen](screenshots/screens/replay.jpg)](screenshots/screens/replay.jpg)
 
+### Controls of a player
+
+[![The 'Controls of a player' screen](screenshots/screens/controls_of_a_player.jpg)](screenshots/screens/controls_of_a_player.jpg)
+
+### Error
+
+[![The 'Error' screen](screenshots/screens/error.jpg)](screenshots/screens/error.jpg)
+
 ## Obsolete graphics
 
 These graphics are no longer used in the game.
