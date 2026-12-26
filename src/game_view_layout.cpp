@@ -152,6 +152,11 @@ game_view_layout::game_view_layout(
   // Board
   assert(board_width % 8 == 0 && "All squares must be of equal size");
   assert(board_height % 8 == 0 && "All squares must be of equal size");
+  // R20.3: the chess clock at the top-center, above the board
+  m_clock = screen_rect(
+    screen_coordinate(x3, 0),
+    screen_coordinate(x3 + board_width, debug_top_bar_height)
+  );
   m_board = board_layout(
     screen_rect(
       screen_coordinate(x3, y1),
