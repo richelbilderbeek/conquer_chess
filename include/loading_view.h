@@ -15,6 +15,10 @@
 ///
 /// The Loading screen loads the game resources
 /// and shows the progress in doing so.
+///
+/// The 'Loading' screen (R26.5):
+///
+/// \image html loading.jpg
 class loading_view : public view
 {
 public:

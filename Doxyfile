@@ -1,5 +1,5 @@
 # Doxygen configuration for the code documentation of Conquer Chess,
-# as in requirements R4.5 to R4.8.
+# as in requirements R26.1 to R26.4.
 # Settings that are not here have their default value.
 #
 # Use scripts/create_documentation.sh to create the documentation
@@ -39,3 +39,12 @@ DOT_GRAPH_MAX_NODES    = 100
 ALIASES                = "requirements=\xrefitem requirements \"Requirements\" \"Requirements\""
 FILTER_PATTERNS        = "*.cpp=python3 scripts/add_requirements_to_doxygen.py"
 FILTER_SOURCE_FILES    = NO
+# The screenshots of the screens, shown in the documentation of their classes (R26.5)
+IMAGE_PATH             = docs/screenshots/screens
+# Show the code: the source files, and the code of each function
+# in its documentation, such as of 'is_checkmate' (R26.6)
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = YES
+STRIP_CODE_COMMENTS    = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES

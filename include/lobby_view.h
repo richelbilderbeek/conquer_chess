@@ -16,6 +16,10 @@
 #include <optional>
 
 /// The lobby screen.
+///
+/// The 'Lobby' screen (R26.5):
+///
+/// \image html lobby.jpg
 class lobby_view : public view
 {
 public:

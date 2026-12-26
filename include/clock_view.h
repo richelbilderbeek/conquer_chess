@@ -12,6 +12,10 @@
 #include <SFML/Window/Event.hpp>
 
 /// The 'Clock' screen, where the player sets up the chess clock (R15)
+///
+/// The 'Clock' screen (R26.5):
+///
+/// \image html clock.jpg
 class clock_view : public view
 {
 public:

@@ -16,6 +16,10 @@
 #include <random>
 
 /// The main Menu dialog.
+///
+/// The 'Main menu' screen (R26.5):
+///
+/// \image html main_menu.jpg
 class menu_view : public view
 {
 public:
