@@ -2,6 +2,7 @@
 #include "about.h"
 #include "screen_rect.h"
 
+#include <string>
 #include <cassert>
 #include <cmath>
 #include <vector>
