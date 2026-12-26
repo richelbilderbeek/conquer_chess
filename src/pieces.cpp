@@ -1275,6 +1275,38 @@ bool is_checkmate_claude(
   return true;
 }
 
+bool is_stalemate(
+  const std::vector<piece>& pieces,
+  const chess_color player
+)
+{
+  // F5.2.1: no legal move, while the king is not in check
+  if (!has_king(pieces, player) || is_king_under_attack(pieces, player))
+  {
+    return false;
+  }
+  return std::none_of(
+    std::begin(pieces),
+    std::end(pieces),
+    [&pieces, player](const piece& p)
+    {
+      if (p.get_color() != player)
+      {
+        return false;
+      }
+      const auto targets{get_targets(pieces, p)};
+      return std::any_of(
+        std::begin(targets),
+        std::end(targets),
+        [&pieces, &p](const square& target)
+        {
+          return !would_leave_king_under_attack(pieces, p.get_current_square(), target);
+        }
+      );
+    }
+  );
+}
+
 bool is_checkmate_disservin(
   const std::vector<piece>& pieces,
   const chess_color player_in_checkmate
@@ -1288,6 +1320,11 @@ bool is_checkmate_disservin(
 
 bool is_draw(const std::vector<piece>& pieces)
 {
+  // F5.2.1: a stalemate is a draw
+  if (is_stalemate(pieces, chess_color::white) || is_stalemate(pieces, chess_color::black))
+  {
+    return true;
+  }
   // R9.25: a draw when neither player can checkmate the opponent's king (F1.5)
   std::vector<piece> others; // All pieces that are not kings
   std::copy_if(
