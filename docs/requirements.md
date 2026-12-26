@@ -208,6 +208,7 @@ These requirements come from the 'Gameplay' page.
 |----|-------------|--------|-------|
 | R10.1 | Each screen of the game has its own section in these requirements: R11 to R21 | Done | See the sections below |
 | R10.2 | All menu screens, except the main menu, show their name at the top-center of the screen, in a font of the same size, on the lighter chess square background, as the 'Options' screen does. The 'About' screen is an exception, as it shows the logo of the game | To do | Done for the 'Options', 'Clock' and 'Lobby' screens, to do for the 'Laws', 'Controls' and 'Audio and video' screens: [1](https://github.com/richelbilderbeek/conquer_chess/blob/f45cef0e5b8f931f2066d6c697bcf376cec3d4c6/src/lobby_view.cpp#L407), [2](https://github.com/richelbilderbeek/conquer_chess/blob/f45cef0e5b8f931f2066d6c697bcf376cec3d4c6/src/clock_view.cpp#L48) |
+| R10.3 | All screens show the most important visual interactions at all times, using the Controls Bar | To do | - |
 
 ### R11. Loading screen
 
@@ -314,6 +315,7 @@ These are the starting positions:
 | R18.1 | In the 'Audio and video' screen, a user can set the music volume and the sound effects volume | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/f45cef0e5b8f931f2066d6c697bcf376cec3d4c6/include/options_video_and_audio_view_item.h#L15), [2](https://github.com/richelbilderbeek/conquer_chess/blob/f45cef0e5b8f931f2066d6c697bcf376cec3d4c6/include/options_video_and_audio_view_item.h#L17), [3](https://github.com/richelbilderbeek/conquer_chess/blob/f45cef0e5b8f931f2066d6c697bcf376cec3d4c6/src/game_options.cpp#L173) |
 | R18.2 | The music volume can be set between (and including) 0 and 100% | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/f45cef0e5b8f931f2066d6c697bcf376cec3d4c6/src/volume.cpp#L11), [2](https://github.com/richelbilderbeek/conquer_chess/blob/f45cef0e5b8f931f2066d6c697bcf376cec3d4c6/src/volume.cpp#L45) |
 | R18.3 | The sound effects volume can be set between (and including) 0 and 100% | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/f45cef0e5b8f931f2066d6c697bcf376cec3d4c6/src/volume.cpp#L11), [2](https://github.com/richelbilderbeek/conquer_chess/blob/f45cef0e5b8f931f2066d6c697bcf376cec3d4c6/src/volume.cpp#L45) |
+| R18.4 | The 'Audio and video' screen does not display the game speed, nor starting position | To do | - |
 
 ### R19. Lobby screen
 
