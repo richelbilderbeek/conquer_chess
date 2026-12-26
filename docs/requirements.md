@@ -364,6 +364,7 @@ These requirements come from the 'Build and run', 'Launch on Steam', 'Report a b
 | R23.5 | When the game cannot start, running it from a terminal shows an error message | To do | - |
 | R23.6 | When the game crashes, it writes an error log, `conquer_chess_error.txt`, in the folder of the game | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/84e20f204f26f3580f46c103044d1cb7679f1309/src/diagnostics_file.cpp#L87) |
 | R23.7 | Each release increases the minor version number, and has a patch number of zero, e.g. the release after v0.13.2 is v0.14 | Done | [1](https://github.com/richelbilderbeek/conquer_chess/releases/tag/v0.14), [2](https://github.com/richelbilderbeek/conquer_chess/releases/tag/v0.15), [3](https://github.com/richelbilderbeek/conquer_chess/releases/tag/v0.16) |
+| R23.8 | When the game has an error, it shows an error screen with the error message and where to report it, instead of just crashing. The error message is also shown in the terminal and written to the error log ([issue #131](https://github.com/richelbilderbeek/conquer_chess/issues/131)) | To do | - |
 
 ### R24. Future features
 
