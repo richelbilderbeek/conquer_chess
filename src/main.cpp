@@ -28,6 +28,8 @@
 #include "check_checkmate_method.h"
 #include "checkmate_speed.h"
 #include "test_requirements.h"
+#include "settings.h"
+#include "settings_view_layout.h"
 #include "chess_clock.h"
 #include "clock_view_item.h"
 #include "clock_view_layout.h"
@@ -75,14 +77,8 @@
 #include "mouse_bindings.h"
 #include "navigation_controls_layout.h"
 #include "options_controls_item.h"
-#include "options_controls_view_item.h"
-#include "options_controls_view_layout.h"
 #include "options_laws_item.h"
-#include "options_laws_view_item.h"
-#include "options_laws_view_layout.h"
 #include "options_video_and_audio_item.h"
-#include "options_video_and_audio_view_item.h"
-#include "options_video_and_audio_view_layout.h"
 #include "pgn_game_string.h"
 #include "pgn_move_string.h"
 #include "physical_controller.h"
@@ -179,6 +175,8 @@ void test()
   test_check_checkmate_method();
   test_checkmate_speed();
   test_requirements();
+  test_settings();
+  test_settings_view_layout();
   test_chess_clock();
   test_clock_view_item();
   test_clock_view_layout();
@@ -229,14 +227,8 @@ void test()
   test_menu_view_options_item();
   test_options_menu_view_layout();
   test_options_controls_item();
-  test_options_controls_view_item();
-  test_options_controls_view_layout();
   test_options_laws_item();
-  test_options_laws_view_item();
-  test_options_laws_view_layout();
   test_options_video_and_audio_item();
-  test_options_video_and_audio_view_layout();
-  test_options_video_and_audio_view_item();
   //test_options_view_item();
   //test_options_view_layout();
   test_pgn_game_string();
