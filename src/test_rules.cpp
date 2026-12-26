@@ -367,6 +367,34 @@ void test_rule_1_5()
     assert(is_draw(c));
 
   }
+  // `R9.25`: The game detects a draw when neither player can checkmate the opponent's king
+  {
+    // A FEN string and if it is a draw
+    std::vector<std::pair<std::string, bool>> cases;
+    // King versus king
+    cases.emplace_back("4k3/8/8/8/8/8/8/4K3 w - - 0 1", true);
+    // King and bishop versus king
+    cases.emplace_back("4k3/8/8/8/8/8/8/2B1K3 w - - 0 1", true);
+    // King and knight versus king
+    cases.emplace_back("4k3/8/8/8/8/8/8/1N2K3 w - - 0 1", true);
+    // King versus king and knight
+    cases.emplace_back("1n2k3/8/8/8/8/8/8/4K3 w - - 0 1", true);
+    // King and bishop versus king and bishop, with the bishops on squares of the same colour
+    cases.emplace_back("2b1k3/8/8/8/8/8/8/5BK1 w - - 0 1", true);
+    // King and bishop versus king and bishop, with the bishops on squares of different colours
+    cases.emplace_back("3bk3/8/8/8/8/8/8/5BK1 w - - 0 1", false);
+    // King and two knights versus king: checkmate is possible (with help)
+    cases.emplace_back("4k3/8/8/8/8/8/8/1NN1K3 w - - 0 1", false);
+    // King and pawn versus king
+    cases.emplace_back("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1", false);
+    // King and rook versus king
+    cases.emplace_back("4k3/8/8/8/8/8/8/R3K3 w - - 0 1", false);
+    for (const auto& [fen, expected]: cases)
+    {
+      const game_controller c{game(create_game_from_fen_string(fen_string(fen)))};
+      assert(is_draw(c) == expected);
+    }
+  }
   // Position with checkmate possible (`F1.5`)
   // `F1.5`: If the position is such that neither player can possibly checkmate the opponent's king, the game is drawn...
   {

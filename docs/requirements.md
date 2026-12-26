@@ -195,6 +195,7 @@ These requirements come from the 'FAQ' and 'Gameplay' pages.
 | R9.22 | In debug mode, the game checks in-game that the `claude` algorithm gives the same answers as the `disservin` algorithm | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/847761338731c8cffc9bf131f39b947824c9b3ba/src/pieces.cpp#L1125), [2](https://github.com/richelbilderbeek/conquer_chess/blob/847761338731c8cffc9bf131f39b947824c9b3ba/src/pieces.cpp#L1677) |
 | R9.23 | Regular games of chess, written in PGN, can be replayed in Conquer Chess, where the game ends in the same position as in regular chess. This shows that Conquer Chess follows the rules of chess ([issue #22](https://github.com/richelbilderbeek/conquer_chess/issues/22)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/847761338731c8cffc9bf131f39b947824c9b3ba/src/replay.cpp#L206), [2](https://github.com/richelbilderbeek/conquer_chess/blob/847761338731c8cffc9bf131f39b947824c9b3ba/src/replay.cpp#L145) |
 | R9.24 | Checkmate is detected also in positions that cannot occur in regular chess, such as a checkmate given by pawns only ([issue #106](https://github.com/richelbilderbeek/conquer_chess/issues/106)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/847761338731c8cffc9bf131f39b947824c9b3ba/src/pieces.cpp#L1710) |
+| R9.25 | The game detects a draw when neither player can checkmate the opponent's king (`F1.5`): king versus king, king and bishop versus king, king and knight versus king, and king and bishop versus king and bishop, with the bishops on squares of the same colour ([issue #112](https://github.com/richelbilderbeek/conquer_chess/issues/112)) | To do | - |
 
 ### R10. Screens
 
@@ -324,6 +325,7 @@ These are the starting positions:
 | R20.2 | What happens in the game is described by the requirements of the game, see R9 | Done | See [R9](#r9-game) |
 | R20.3 | If the time on the clock is not infinite, a chess clock is displayed at the top-center of the screen | To do | - |
 | R20.4 | In the 'Game' screen, pressing the 'Pause' key pauses the game and pressing it again resumes the game. While paused, the screen shows 'Paused', time does not pass and the players cannot give actions ([issue #71](https://github.com/richelbilderbeek/conquer_chess/issues/71)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/847761338731c8cffc9bf131f39b947824c9b3ba/src/game_view.cpp#L216), [2](https://github.com/richelbilderbeek/conquer_chess/blob/847761338731c8cffc9bf131f39b947824c9b3ba/src/game_view.cpp#L68) |
+| R20.5 | When the game is a draw (R9.25), the 'Game' screen shows 'Draw', and the game ends ([issue #112](https://github.com/richelbilderbeek/conquer_chess/issues/112)) | To do | - |
 
 ### R21. Replay screen
 
