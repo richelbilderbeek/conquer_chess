@@ -47,11 +47,7 @@
 #include <SFML/Window/Keyboard.hpp>
 #include <SFML/Window/Mouse.hpp>
 #include <utility>
-#include <algorithm>
 #include <filesystem>
-#include <iterator>
-#include <string>
-#include <vector>
 
 #include <algorithm>
 #include <cassert>
