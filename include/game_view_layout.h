@@ -75,6 +75,9 @@ public:
 
   const auto& get_board() const noexcept { return m_board; }
 
+  /// The area of the chess clock, at the top-center (R20.3)
+  const auto& get_clock() const noexcept { return m_clock; }
+
   const in_game_controls_layout& get_controls(const side player) const noexcept;
 
   const screen_rect& get_debug(const side player) const noexcept;
@@ -90,6 +93,9 @@ public:
   const screen_rect& get_unit_info(const side player) const noexcept;
 
 private:
+
+  /// The area of the chess clock, at the top-center (R20.3)
+  screen_rect m_clock;
 
   screen_rect m_background;
   board_layout m_board;

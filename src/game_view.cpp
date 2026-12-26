@@ -1,4 +1,6 @@
 #include "game_view.h"
+#include "chess_clock.h"
+#include "game_speed.h"
 #include "action_history.h"
 #include "action_number.h"
 #include "chess_color.h"
@@ -227,7 +229,7 @@ bool game_view::process_event_impl(sf::Event& event)
   }
 
   // Become unresponsive when there is a winner or a draw (R20.5)
-  if (!m_game_controller.get_game().get_winner().has_value() && !is_draw(m_game_controller))
+  if (!get_winner(m_game_controller).has_value() && !is_draw(m_game_controller))
   {
     ::process_event(m_game_controller, m_pc, event, m_layout);
     m_game_controller.apply_user_inputs_to_game();
@@ -310,7 +312,7 @@ void game_view::draw_impl()
   }
 
   // Draw winner
-  if (const auto winner{m_game_controller.get_game().get_winner()}; winner.has_value())
+  if (const auto winner{get_winner(m_game_controller)}; winner.has_value())
   {
     constexpr int winner_font_size{200};
     draw_text(
@@ -322,11 +324,25 @@ void game_view::draw_impl()
     if (m_cli_options.get_is_vbf_mode())
     {
       reset();
-      assert(!m_game_controller.get_game().get_winner().has_value());
+      assert(!get_winner(m_game_controller).has_value());
     }
   }
+  // R20.3: the chess clock at the top-center
+  if (m_game_controller.get_chess_clock().has_value())
+  {
+    const auto& clock{m_game_controller.get_chess_clock().value()};
+    const auto& r{m_layout.get_clock()};
+    draw_texture(get_strip_texture(chess_color::white), r);
+    constexpr int clock_font_size{20};
+    draw_text(
+      "White " + to_clock_str(clock.get_time_left(chess_color::white))
+        + "   Black " + to_clock_str(clock.get_time_left(chess_color::black)),
+      r,
+      clock_font_size
+    );
+  }
   // R20.5: show that the game is a draw
-  if (!m_game_controller.get_game().get_winner().has_value() && is_draw(m_game_controller))
+  if (!get_winner(m_game_controller).has_value() && is_draw(m_game_controller))
   {
     constexpr int draw_font_size{200};
     draw_text("Draw", m_layout.get_background(), draw_font_size);
@@ -747,6 +763,11 @@ void game_view::reset()
   m_game_controller.set_touch_move(m_game_options.get_touch_move());
   // R16.1: the law when to make a move
   m_game_controller.set_when_to_make_a_move_law(m_game_options.get_when_to_make_a_move_law());
+  // R15: the chess clock, where a chess move takes 1 / speed multiplier seconds
+  m_game_controller.set_chess_clock(
+    m_game_options.get_chess_clock_options(),
+    1.0 / get_speed_multiplier(m_game_options.get_game_speed())
+  );
 }
 
 void game_view::set_lobby_options(const lobby_options& lo) noexcept

@@ -32,6 +32,7 @@
 #include "menu_view.h"
 //#include "options_view.h"
 #include "options_controls_view.h"
+#include "clock_view.h"
 #include "options_laws_view.h"
 #include "options_menu_view.h"
 #include "options_video_and_audio_view.h"
@@ -63,6 +64,7 @@ main_window::main_window(cc_cli_options  options)
   m_views[program_state::option_laws] = std::make_unique<options_laws_view>();
   m_views[program_state::option_video_and_audio] = std::make_unique<option_video_and_audio_view>();
   m_views[program_state::options] = std::make_unique<options_menu_view>();
+  m_views[program_state::option_clock] = std::make_unique<clock_view>();
   m_views[program_state::replay] = std::make_unique<replay_view>();
   m_views[program_state::right_controls] = std::make_unique<controls_view>(side::rhs);
 
@@ -218,6 +220,13 @@ void main_window::set_new_state(const program_state s)
           m_game_options = p->get_game_options();
       }
     }
+    else if (m_program_state == program_state::option_clock)
+    {
+      // R15: the settings of the chess clock are used at once
+      auto *const p{dynamic_cast<clock_view*>(m_views[program_state::option_clock].get())};
+      assert(p);
+      m_game_options = p->get_game_options();
+    }
     else if (m_program_state == program_state::option_laws)
     {
       auto *const p{dynamic_cast<options_laws_view*>(m_views[program_state::option_laws].get())};
@@ -261,6 +270,12 @@ void main_window::set_new_state(const program_state s)
     else if (s == program_state::option_controls)
     {
       auto *const p{dynamic_cast<options_controls_view*>(m_views[program_state::option_controls].get())};
+      assert(p);
+      p->set_game_options(m_game_options);
+    }
+    else if (s == program_state::option_clock)
+    {
+      auto *const p{dynamic_cast<clock_view*>(m_views[program_state::option_clock].get())};
       assert(p);
       p->set_game_options(m_game_options);
     }

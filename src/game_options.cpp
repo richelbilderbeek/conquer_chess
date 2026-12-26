@@ -122,6 +122,15 @@ void toggle_touch_move(game_options& g) noexcept
 void test_game_options()
 {
 #ifndef NDEBUG
+  // `R15.8`: By default, no chess clock is used
+  {
+    game_options g;
+    assert(!g.get_chess_clock_options().get_use_clock());
+    chess_clock_options c;
+    c.set_use_clock(true);
+    g.set_chess_clock_options(c);
+    assert(g.get_chess_clock_options().get_use_clock());
+  }
   // The option 'Selecting a piece means touching a piece' is 'No' by default,
   // and can be changed in the 'Laws' screen (`R16.3`)
   // `R16.3`: In the 'Laws' screen, there is an option 'Selecting a piece means touching a piece' with the values 'Yes'...

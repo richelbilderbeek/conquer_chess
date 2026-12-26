@@ -152,6 +152,11 @@ game_view_layout::game_view_layout(
   // Board
   assert(board_width % 8 == 0 && "All squares must be of equal size");
   assert(board_height % 8 == 0 && "All squares must be of equal size");
+  // R20.3: the chess clock at the top-center, above the board
+  m_clock = screen_rect(
+    screen_coordinate(x3, 0),
+    screen_coordinate(x3 + board_width, debug_top_bar_height)
+  );
   m_board = board_layout(
     screen_rect(
       screen_coordinate(x3, y1),
@@ -305,6 +310,14 @@ const screen_rect& game_view_layout::get_unit_info(const side player) const noex
 void test_game_view_layout()
 {
   #ifndef NDEBUG
+  // `R20.3`: If the time on the clock is not infinite,
+  // a chess clock is displayed at the top-center of the screen
+  {
+    const game_view_layout layout;
+    assert(get_height(layout.get_clock()) > 0);
+    assert(layout.get_clock().get_br().get_y() <= layout.get_board().get_board().get_tl().get_y());
+    assert(get_center(layout.get_clock()).get_x() == get_center(layout.get_board().get_board()).get_x());
+  }
   {
     const game_view_layout layout;
     assert(layout.get_board().get_board().get_br().get_x() > 0.0);

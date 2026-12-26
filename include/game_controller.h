@@ -5,6 +5,7 @@
 #include "piece_action_type.h"
 #include "game_coordinate.h"
 #include "game.h"
+#include "chess_clock.h"
 #include "lobby_options.h"
 #include "when_to_make_a_move_law.h"
 #include "side.h"
@@ -65,6 +66,13 @@ public:
   /// Is the touch-move rule active, as in rule `F4.2.2`?
   bool get_touch_move() const noexcept { return m_touch_move; }
 
+  /// The chess clock, if one is used (R15)
+  const std::optional<chess_clock>& get_chess_clock() const noexcept { return m_chess_clock; }
+
+  /// Set the chess clock (R15), where a chess move takes a number of seconds.
+  /// If no clock is used, there is no chess clock
+  void set_chess_clock(const chess_clock_options& options, double seconds_per_chess_move);
+
   /// The law when to make a move, as in rule `F1.2` and requirement R16.1
   when_to_make_a_move_law get_when_to_make_a_move_law() const noexcept { return m_when_to_make_a_move_law; }
 
@@ -113,6 +121,12 @@ private:
   /// Is the touch-move rule active, as in rule `F4.2.2`?
   /// By default, it is not, to accommodate beginners (R16.3)
   bool m_touch_move{false};
+
+  /// The chess clock, if one is used (R15)
+  std::optional<chess_clock> m_chess_clock;
+
+  /// The number of seconds a chess move takes, to let the chess clock run
+  double m_seconds_per_chess_move{1.0};
 
   /// The law when to make a move (F1.2, R16.1).
   /// By default, White can start at once, where Black has to wait one chess move (R20.1)
@@ -346,7 +360,7 @@ user_inputs get_user_inputs_to_move_cursor_to(
   const physical_controller_type t
 );
 
-const std::optional<chess_color>& get_winner(const game_controller& c) noexcept;
+std::optional<chess_color> get_winner(const game_controller& c) noexcept;
 
 /// See if there is at least 1 piece selected
 /// @param g a game

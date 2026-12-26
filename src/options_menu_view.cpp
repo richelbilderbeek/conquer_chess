@@ -48,9 +48,7 @@ void options_menu_view::activate(const menu_view_options_item item)
 {
   switch (item)
   {
-    case menu_view_options_item::clock:
-      // The 'Clock' screen does not exist yet (R15.1)
-      break;
+    case menu_view_options_item::clock: set_next_state(program_state::option_clock); break; // R15.6
     case menu_view_options_item::laws: set_next_state(program_state::option_laws); break;
     case menu_view_options_item::controls: set_next_state(program_state::option_controls); break;
     case menu_view_options_item::audio_and_video: set_next_state(program_state::option_video_and_audio); break;
