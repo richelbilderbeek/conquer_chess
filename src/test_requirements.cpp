@@ -432,6 +432,20 @@ void test_requirements()
     e.offer_draw(chess_color::black);
     assert(to_result_str(e) == "1/2-1/2");
   }
+  /// Tests `F5.2.1`: The game is drawn when the player to move has no legal move
+  /// and his/her king is not in check. The game is said to end in 'stalemate'
+  {
+    const auto g{create_game_from_fen_string(fen_string("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"))};
+    assert(is_stalemate(g.get_pieces(), chess_color::black));
+    assert(!is_stalemate(g.get_pieces(), chess_color::white));
+    assert(is_draw(g.get_pieces()));
+    // Not a stalemate: in check without a legal move is checkmate
+    const auto mate{create_game_from_fen_string(get_fen_string_game_over_black_checkmate())};
+    assert(!is_stalemate(mate.get_pieces(), chess_color::black));
+    // Not a stalemate: the standard starting position
+    assert(!is_stalemate(get_standard_starting_pieces(), chess_color::white));
+    assert(!is_stalemate(get_standard_starting_pieces(), chess_color::black));
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
