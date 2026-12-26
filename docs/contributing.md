@@ -144,3 +144,7 @@ When you are done:
 
 What I would like to contribute is:
 ```
+
+If there are technical issues, you are encouraged to
+[create an issue](https://github.com/richelbilderbeek/conquer_chess/issues/new)
+with `@claude` in the text, so that the repo owner can answer.
