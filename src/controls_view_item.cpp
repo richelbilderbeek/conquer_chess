@@ -98,6 +98,14 @@ void set_button(physical_controller& c, const controls_view_item item, const sf:
   c.set_mouse_bindings(m);
 }
 
+std::optional<std::pair<side, controls_navigation>> to_controls_navigation(
+  const physical_controllers& /* pc */,
+  const sf::Keyboard::Key /* key */
+)
+{
+  return {};
+}
+
 void test_controls_view_item()
 {
 #ifndef NDEBUG
