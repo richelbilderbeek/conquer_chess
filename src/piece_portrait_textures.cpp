@@ -39,7 +39,7 @@ std::string piece_portrait_textures::get_filename(
   const race r,
   const chess_color color,
   const piece_type type
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << r << "_" << color << "_" << type << "_portrait.jpg";

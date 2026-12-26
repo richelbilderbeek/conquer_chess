@@ -32,4 +32,7 @@ commands = [
 with open('build/clang_tidy/compile_commands.json', 'w') as f:
     json.dump(commands, f, indent=1)
 PYTHON
-run-clang-tidy -p build/clang_tidy -quiet -j "$(nproc)" "$@"
+# Use the versioned names, as on Ubuntu, if the plain names are absent
+run_clang_tidy=$(command -v run-clang-tidy || command -v run-clang-tidy-18)
+clang_tidy=$(command -v clang-tidy || command -v clang-tidy-18)
+"${run_clang_tidy}" -clang-tidy-binary "${clang_tidy}" -p build/clang_tidy -quiet -j "$(nproc)" "$@"

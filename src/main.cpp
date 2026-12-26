@@ -156,7 +156,8 @@ std::string summarize_frame_durations(std::vector<double> durations)
 /// Get the winner of a game as text, which is 'None' if there is no winner
 std::string to_winner_str(const game& g)
 {
-  return g.get_winner().has_value() ? to_str(g.get_winner().value()) : "None";
+  const auto winner{g.get_winner()};
+  return winner.has_value() ? to_str(winner.value()) : "None";
 }
 
 /// All tests are called from here, only in debug mode
@@ -369,11 +370,12 @@ int main(int argc, char **argv) //!OCLINT tests may be long
   {
     // Set up the signal handler for SIGABRT
     // From https://www.geeksforgeeks.org/cpp/how-to-handle-sigabrt-signal-in-cpp/
-    signal(SIGABRT, handle_abort_signal);
+    static_cast<void>(std::signal(SIGABRT, handle_abort_signal));
 
     // Redirect errors to the error log filename:
     // errors will be appended
-    std::freopen(get_default_diagnostics_filename().c_str(), "a", stderr);
+    // stderr is owned by the C library, not by this program
+    static_cast<void>(std::freopen(get_default_diagnostics_filename().c_str(), "a", stderr)); // NOLINT(cppcoreguidelines-owning-memory)
   }
 
 

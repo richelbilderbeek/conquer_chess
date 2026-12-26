@@ -30,7 +30,7 @@ options_controls_textures::options_controls_textures()
 
 std::string options_controls_textures::get_filename(
   const options_controls_item item
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << item;

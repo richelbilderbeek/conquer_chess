@@ -17,11 +17,11 @@ class piece_textures
 public:
   piece_textures();
 
-  std::string get_filename(
+  static std::string get_filename(
     const race race,
     const chess_color color,
     const piece_type type
-  ) const noexcept;
+  ) noexcept;
 
   int get_n_textures() const noexcept
   {

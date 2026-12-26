@@ -67,6 +67,18 @@ public:
 
 private:
 
+  /// Respond to the 'Left' key
+  void press_left();
+
+  /// Respond to the 'Right' key
+  void press_right();
+
+  /// Respond to a key press
+  void process_key_pressed(sf::Keyboard::Key key_pressed);
+
+  /// Respond to the mouse moving
+  void process_mouse_moved(const screen_coordinate& mouse_screen_pos);
+
   /// Has the user accepted these settings?
   ///
   /// This is signalled by how this window is closed:

@@ -30,7 +30,7 @@ options_video_and_audio_textures::options_video_and_audio_textures()
 
 std::string options_video_and_audio_textures::get_filename(
   const options_video_and_audio_item item
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << item;

@@ -26,7 +26,7 @@ piece_action_textures::piece_action_textures()
 
 std::string piece_action_textures::get_filename(
   const piece_action_type t
-) const noexcept
+) noexcept
 {
   return get_image_filename(t);
 }
