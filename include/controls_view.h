@@ -33,6 +33,9 @@ public:
 
   const auto& get_physical_controllers() const noexcept { return m_pc; }
 
+  /// Set the controls of the players
+  void set_physical_controllers(const physical_controllers& pc) { m_pc = pc; }
+
   /// The player we are setting up the controls of
   side get_player_side() const { return m_player_side; }
 

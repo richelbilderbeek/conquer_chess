@@ -68,7 +68,8 @@ void replay_view::process_resize_event_impl(sf::Event& event)
 
   const screen_rect window_rect(screen_coordinate(0,0), br);
   m_layout = replay_view_layout(window_rect);
-  m_controls_bar.set_screen_rect(create_controls_bar_area(br));
+  // R25.3: the Controls Bar is at the same height on all screens
+  m_controls_bar.set_screen_rect(screen_rect(screen_coordinate(0, 0), br));
 }
 
 

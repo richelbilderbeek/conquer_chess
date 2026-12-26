@@ -9,6 +9,7 @@
 #include "program_state.h"
 #include "game_options.h"
 #include "lobby_options.h"
+#include "physical_controllers.h"
 #include "replay.h"
 #include "view.h"
 
@@ -29,6 +30,12 @@ public:
   const auto& get_program_state() const noexcept { return m_program_state; }
 
 private:
+
+  /// Collect the settings of the current view, when it closes
+  void collect_from_view();
+
+  /// Pass the settings to the view of the new state, before it starts
+  void pass_to_view(program_state s);
   /// The command-line options at startup
   cc_cli_options m_cli_options;
 
@@ -40,6 +47,9 @@ private:
   ///
   /// Will only be updated by the lobby screen
   lobby_options m_lobby_options;
+
+  /// The controls of the players, as set up in the 'Controls of a player' screens (R22.7, R25.4)
+  physical_controllers m_physical_controllers;
 
   /// The replay of the last game
   replay m_replay;
