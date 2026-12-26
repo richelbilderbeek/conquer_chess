@@ -3,6 +3,9 @@
 #include "action_number.h"
 #include "chess_color.h"
 #include "game_speed.h"
+#include "user_inputs.h"
+#include "user_input.h"
+#include "game_controller.h"
 #include "starting_position_type.h"
 #include "side.h"
 #include "lobby_options.h"
@@ -214,6 +217,24 @@ void test_requirements()
     assert(can_castle_kingside(get_piece_at(can_castle, square("e1")), can_castle));
     const auto in_check{create_game_from_fen_string(fen_string("4r1k1/8/8/8/8/8/8/4K2R w K - 0 1"))};
     assert(!can_castle_kingside(get_piece_at(in_check, square("e1")), in_check));
+  }
+  /// Tests `F3.8.CC.1`: Castling is the only chess move in which two pieces
+  /// are moved at the same time: the king moves two squares towards the rook,
+  /// and the rook moves to the square the king crossed
+  {
+    game_controller c{game(get_pieces_ready_to_castle())};
+    do_select(c, "e1", side::lhs);
+    move_cursor_to(c, "g1", side::lhs);
+    add_user_input(c, create_press_action_1(side::lhs));
+    c.apply_user_inputs_to_game();
+    for (int i{0}; i != 20; ++i)
+    {
+      c.tick(delta_t(0.1));
+    }
+    assert(is_piece_at(c.get_game(), square("g1")));
+    assert(get_piece_at(c.get_game(), square("g1")).get_type() == piece_type::king);
+    assert(is_piece_at(c.get_game(), square("f1")));
+    assert(get_piece_at(c.get_game(), square("f1")).get_type() == piece_type::rook);
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
