@@ -88,7 +88,8 @@ Functions that take less than 0.5% of the time are not shown.
 
 This plot shows how long a frame takes,
 for each commit that changed the run-time speed,
-from old (left) to new (right):
+from old (left) to new (right).
+The dashed line is the maximum time a frame can take, at 60 frames per second:
 
 [![How long a frame takes per commit](runtime_speed_profiles.png)](runtime_speed_profiles.png)
 

@@ -1,2 +1,2 @@
 Commit,Average frame (ms),Median frame (ms),Slowest frame (ms),Commit message
-08ae7e5b73233b0204d9e0faa1c814cc745cb749,0.2942,0.2969,1.5535,R2.4 is done
+cc2e8546842532afbb90f6c1d901c1b6e10dafe1,0.2942,0.2969,1.5535,"Statuses: the chess clock is done (R15, R20.3, R20.7, F6)"

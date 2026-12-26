@@ -108,6 +108,7 @@ Requirements about the code of the game.
 | R5.5 | The 'Run-time speed profile' page is updated by the CI script that builds the website or whenever the code changes | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/da98dc83e03d73ba4e5a44c0a6acf9284075bf40/.github/workflows/create_zensical_website.yaml#L106) |
 | R5.6 | The table that contains the commits that changed the runtime speed is displayed as a timeplot, where each commit is a timepoint. The commit numbers are not visible. On the y-axis it shows the time in milliseconds. Each of the three times (average, median and slowest) are shown by a differently colored line. The script to create this plot is [`docs/scripts/create_runtime_speed_profile_plot.py`](https://github.com/richelbilderbeek/conquer_chess/blob/main/docs/scripts/create_runtime_speed_profile_plot.py) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/da98dc83e03d73ba4e5a44c0a6acf9284075bf40/docs/scripts/create_runtime_speed_profile_plot.py), [2](https://github.com/richelbilderbeek/conquer_chess/blob/da98dc83e03d73ba4e5a44c0a6acf9284075bf40/docs/runtime_speed_profiles.png) |
 | R5.7 | The 'Run-time speed profile' page also shows a call graph | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/da98dc83e03d73ba4e5a44c0a6acf9284075bf40/scripts/create_runtime_speed_profile_page.py#L83), [2](https://github.com/richelbilderbeek/conquer_chess/blob/da98dc83e03d73ba4e5a44c0a6acf9284075bf40/scripts/create_runtime_speed_profile_page.py#L296) |
+| R5.8 | The vertical axis of the history plot goes up to the maximum time the calculation of a frame can take, which is 1000 / 60 ≈ 16.7 milliseconds at 60 frames per second (R9.17). This maximum is shown as a horizontal dashed line | To do | - |
 
 ### R6. Release
 
@@ -356,6 +357,7 @@ These requirements come from the 'FAQ' page.
 | R22.3 | A mouse player has 2 action buttons | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/da98dc83e03d73ba4e5a44c0a6acf9284075bf40/src/mouse_bindings.cpp#L32) |
 | R22.4 | The game shows what each action key and action button does, depending on what can be done at that moment | Done | [1](screenshots/20250703_1.jpg) |
 | R22.5 | When there are more actions than action keys or buttons, the actions that do not fit cannot be chosen. For example, a keyboard player with a selected pawn that is ready to promote cannot promote to a knight, and a mouse player with a selected king that can castle both ways cannot castle queenside | Done | [1](screenshots/20250703_1.jpg), [2](screenshots/20250703_2.jpg) |
+| R22.6 | All menu screens have a bar at the bottom, the `controls_bar`, that shows which interactions with the screen are possible | Done | - |
 
 ### R23. Platforms and distribution
 

@@ -18,6 +18,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 CSV_FILE = pathlib.Path('docs/runtime_speed_profiles.csv')
 PLOT_FILE = pathlib.Path('docs/runtime_speed_profiles.png')
+# The maximum time the calculation of a frame can take,
+# at 60 frames per second (R9.17), in milliseconds (R5.8)
+MAX_FRAME_TIME = 1000.0 / 60.0
 COLUMNS = {
     'Average frame (ms)': '#1f77b4',
     'Median frame (ms)': '#2ca02c',
@@ -36,7 +39,11 @@ def main():
     ax.set_xticks([])
     ax.set_xlabel('Commits that changed the run-time speed, from old to new')
     ax.set_ylabel('Time (ms)')
-    ax.set_ylim(bottom=0)
+    # R5.8: the vertical axis goes up to the maximum time a frame can take,
+    # shown as a horizontal dashed line
+    highest = max([MAX_FRAME_TIME] + [float(r[c]) for r in rows for c in COLUMNS])
+    ax.axhline(MAX_FRAME_TIME, color='black', linestyle='--', label='Maximum (60 frames per second)')
+    ax.set_ylim(bottom=0, top=1.05 * highest)
     ax.legend()
     fig.tight_layout()
     fig.savefig(PLOT_FILE, dpi=100)
