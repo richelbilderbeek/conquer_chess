@@ -2,6 +2,10 @@
 
 #include "game_options.h"
 #include "program_state.h"
+#include "when_to_make_a_move_law.h"
+#include "volume.h"
+#include "starting_position_type.h"
+#include "game_speed.h"
 
 #include <SFML/Window/Keyboard.hpp>
 
@@ -13,17 +17,71 @@
 
 std::vector<setting> get_laws_settings()
 {
-  return {};
+  return {
+    {
+      "When to make a move", // R16.1
+      sf::Keyboard::Key::W,
+      [](const game_options& o) { return to_human_str(o.get_when_to_make_a_move_law()); },
+      increase_when_to_make_a_move,
+      decrease_when_to_make_a_move,
+      {}
+    },
+    {
+      "Selecting a piece means touching a piece", // R16.3
+      sf::Keyboard::Key::P,
+      [](const game_options& o) { return std::string(o.get_touch_move() ? "Yes" : "No"); },
+      toggle_touch_move,
+      toggle_touch_move,
+      {}
+    },
+    {
+      "Starting position", // R16.2
+      sf::Keyboard::Key::T,
+      [](const game_options& o) { return to_human_str(o.get_starting_position()); },
+      increase_starting_position,
+      decrease_starting_position,
+      {}
+    },
+    {
+      "Game speed", // R9.15
+      sf::Keyboard::Key::G,
+      [](const game_options& o) { return to_human_str(o.get_game_speed()); },
+      increase_game_speed,
+      decrease_game_speed,
+      {}
+    }
+  };
 }
 
 std::vector<setting> get_audio_and_video_settings()
 {
-  return {};
+  return {
+    {
+      "Music volume", // R18.2
+      sf::Keyboard::Key::M,
+      [](const game_options& o) { return std::to_string(o.get_music_volume().get_percentage()) + " %"; },
+      increase_music_volume,
+      decrease_music_volume,
+      {}
+    },
+    {
+      "Sound effects volume", // R18.3
+      sf::Keyboard::Key::S,
+      [](const game_options& o) { return std::to_string(o.get_sound_effects_volume().get_percentage()) + " %"; },
+      increase_sound_effects_volume,
+      decrease_sound_effects_volume,
+      {}
+    }
+  };
 }
 
 std::vector<setting> get_controls_settings()
 {
-  return {};
+  // R17.1: the controls are set per player, in the 'Controls of a player' screen (R29)
+  return {
+    {"Controls of player 1", sf::Keyboard::Key::Num1, {}, {}, {}, program_state::left_controls},
+    {"Controls of player 2", sf::Keyboard::Key::Num2, {}, {}, {}, program_state::right_controls}
+  };
 }
 
 std::vector<std::string> get_labels(const std::vector<setting>& settings)
