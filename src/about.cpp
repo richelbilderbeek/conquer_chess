@@ -11,8 +11,7 @@ std::wstring get_author_name() noexcept
 
 std::string get_discord_url() noexcept
 {
-  // Stub, to be implemented
-  return "";
+  return "https://discord.gg/ExXmWjkmbp";
 }
 
 std::string get_homepage_url() noexcept

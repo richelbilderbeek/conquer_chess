@@ -135,8 +135,12 @@ void draw_url(about_view& v)
     v.get_layout().get_url()
   );
 
-  draw_normal_text(
-    sf::String(get_homepage_url()),
+  // R13.1: the URL of the Discord server, below the URL of the website
+  draw_normal_texts(
+    {
+      sf::String(get_homepage_url()),
+      sf::String(get_discord_url())
+    },
     v.get_layout().get_url()
   );
 }
