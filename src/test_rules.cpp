@@ -73,6 +73,23 @@ void test_rule_1_2()
     move_cursor_to(c, "e7", side::rhs);
     assert(!get_piece_actions(c, side::rhs).empty());
   }
+  /// `F1.2` With the `classic` law, the players move alternately (#111):
+  /// White can give actions during the first chess move, Black during the second, and so on
+  {
+    game_controller c;
+    c.set_when_to_make_a_move_law(when_to_make_a_move_law::classic);
+    move_cursor_to(c, "e2", side::lhs);
+    move_cursor_to(c, "e7", side::rhs);
+    c.tick(delta_t(0.5));
+    assert(!get_piece_actions(c, side::lhs).empty());
+    assert(get_piece_actions(c, side::rhs).empty());
+    c.tick(delta_t(1.0));
+    assert(get_piece_actions(c, side::lhs).empty());
+    assert(!get_piece_actions(c, side::rhs).empty());
+    c.tick(delta_t(1.0));
+    assert(!get_piece_actions(c, side::lhs).empty());
+    assert(get_piece_actions(c, side::rhs).empty());
+  }
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
