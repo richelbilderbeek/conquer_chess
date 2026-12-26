@@ -25,6 +25,10 @@
 
 > The Doxygen documentation shows which requirements each test makes come true
 
+[![The Pieces section of the Gameplay page](20261225_16.jpg)](20261225_16.jpg)
+
+> The 'Gameplay' page shows each piece and its portrait, per race
+
 ## v0.15
 
 [![A Spawn pawn arrives before a Rooxx pawn](20261225_8.jpg)](20261225_8.jpg)

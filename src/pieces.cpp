@@ -14,6 +14,7 @@
 #include <cctype>
 #include <string>
 #include <utility>
+#include <tuple>
 #include <vector>
 
 // Ignore warnings on Windows, thanks https://stackoverflow.com/a/5850405/3364162
@@ -1120,16 +1121,100 @@ bool is_checkmate(
     return is_checkmate_claude(pieces, player_in_checkmate);
   }
   assert(method == check_checkmate_method::disservin);
-  return is_checkmate_disservin(pieces, player_in_checkmate);
+  const bool result{is_checkmate_disservin(pieces, player_in_checkmate)};
+  // In debug mode, test in-game that the claude algorithm gives the same answer (R9.21)
+  assert(result == is_checkmate_claude(pieces, player_in_checkmate));
+  return result;
 }
 
-bool is_checkmate_claude(
-  const std::vector<piece>& /* pieces */,
-  const chess_color /* player_in_checkmate */
+namespace
+{
+/// The squares a pawn can legally go to, ignoring en passant
+/// and ignoring if this leaves the king in check
+std::vector<square> get_pawn_targets(
+  const std::vector<piece>& pieces,
+  const piece& pawn
 )
 {
-  // Stub, to be implemented (R9.21)
-  return false;
+  const int x{pawn.get_current_square().get_x()};
+  const int y{pawn.get_current_square().get_y()};
+  const int dx{pawn.get_color() == chess_color::white ? 1 : -1};
+  const int start_x{pawn.get_color() == chess_color::white ? 1 : board_size - 2};
+  std::vector<square> targets;
+  // Forward, one or two squares
+  if (is_valid_square_xy(x + dx, y) && !is_piece_at(pieces, square(x + dx, y)))
+  {
+    targets.emplace_back(x + dx, y);
+    if (x == start_x && !is_piece_at(pieces, square(x + (2 * dx), y)))
+    {
+      targets.emplace_back(x + (2 * dx), y);
+    }
+  }
+  // Capture diagonally
+  for (const int dy: {-1, 1})
+  {
+    if (is_valid_square_xy(x + dx, y + dy)
+      && is_piece_at(pieces, square(x + dx, y + dy))
+      && get_piece_at(pieces, square(x + dx, y + dy)).get_color() != pawn.get_color()
+    )
+    {
+      targets.emplace_back(x + dx, y + dy);
+    }
+  }
+  return targets;
+}
+
+/// The squares a piece can go to, ignoring if this leaves the king in check
+std::vector<square> get_targets(
+  const std::vector<piece>& pieces,
+  const piece& p
+)
+{
+  if (p.get_type() == piece_type::pawn)
+  {
+    return get_pawn_targets(pieces, p);
+  }
+  std::vector<square> targets;
+  for (const auto& s: get_possible_moves(pieces, p))
+  {
+    // Cannot move to a square occupied by a piece of the same colour (F3.1)
+    if (!is_piece_at(pieces, s) || get_piece_at(pieces, s).get_color() != p.get_color())
+    {
+      targets.push_back(s);
+    }
+  }
+  return targets;
+}
+} // namespace
+
+bool is_checkmate_claude(
+  const std::vector<piece>& pieces,
+  const chess_color player_in_checkmate
+)
+{
+  // R9.21: checkmate is being in check (F1.4), without a legal move
+  // that gets the king out of check
+  if (!has_king(pieces, player_in_checkmate)
+    || !is_king_under_attack(pieces, player_in_checkmate)
+  )
+  {
+    return false;
+  }
+  for (const auto& p: pieces)
+  {
+    if (p.get_color() != player_in_checkmate)
+    {
+      continue;
+    }
+    for (const auto& target: get_targets(pieces, p))
+    {
+      if (!would_leave_king_under_attack(pieces, p.get_current_square(), target))
+      {
+        return false;
+      }
+    }
+  }
+  return true;
 }
 
 bool is_checkmate_disservin(
@@ -1583,9 +1668,46 @@ void test_pieces()
     };
     assert(is_checkmate_disservin(pieces, chess_color::white));
     assert(is_checkmate(pieces, chess_color::white, check_checkmate_method::disservin));
-    // The claude algorithm is a stub for now, that never finds a checkmate
-    assert(!is_checkmate(pieces, chess_color::white, check_checkmate_method::claude));
-    assert(!is_checkmate_claude(pieces, chess_color::white));
+  }
+  // The claude algorithm gives the same answers as the disservin algorithm (`R9.21`)
+  {
+    // A FEN string, the color to check for checkmate, and if it is checkmate
+    std::vector<std::tuple<std::string, chess_color, bool>> cases;
+    // Fool's mate
+    cases.emplace_back("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3", chess_color::white, true);
+    // Scholar's mate
+    cases.emplace_back("r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4", chess_color::black, true);
+    // Back rank mate
+    cases.emplace_back("R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1", chess_color::black, true);
+    // Smothered mate
+    cases.emplace_back("6rk/5Npp/8/8/8/8/8/6K1 b - - 0 1", chess_color::black, true);
+    // Mate by a protected queen
+    cases.emplace_back("k7/1Q6/2K5/8/8/8/8/8 b - - 0 1", chess_color::black, true);
+    // The starting position
+    cases.emplace_back("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", chess_color::white, false);
+    // In check, but the king can escape
+    cases.emplace_back("4k3/8/8/8/8/8/8/4RK2 b - - 0 1", chess_color::black, false);
+    // In check, but a piece can block the check
+    cases.emplace_back("k6R/pp6/8/8/8/8/8/2r3K1 b - - 0 1", chess_color::black, false);
+    // In check, but the attacker can be captured
+    cases.emplace_back("k6R/pp6/8/8/8/8/8/K6r b - - 0 1", chess_color::black, false);
+    // In check, but the king can capture the unprotected attacker
+    cases.emplace_back("k7/1Q6/8/8/8/8/8/K7 b - - 0 1", chess_color::black, false);
+    // In check, but a pawn can capture the attacker
+    cases.emplace_back("kr6/1p6/Q7/8/8/8/8/K7 b - - 0 1", chess_color::black, false);
+    // In check, and a pawn could block the check by moving two squares
+    cases.emplace_back("4k3/8/8/8/1b6/8/2P5/r3K2r w - - 0 1", chess_color::white, false);
+    // Stalemate is not checkmate
+    cases.emplace_back("k7/2Q5/1K6/8/8/8/8/8 b - - 0 1", chess_color::black, false);
+    // Double check, where only the king can move
+    cases.emplace_back("4k3/8/8/8/8/8/3n4/r3K2R w - - 0 1", chess_color::white, false);
+    for (const auto& [fen, color, expected]: cases)
+    {
+      const std::vector<piece> pieces{create_pieces_from_fen_string(fen_string(fen))};
+      assert(is_checkmate_disservin(pieces, color) == expected);
+      assert(is_checkmate_claude(pieces, color) == expected);
+      assert(is_checkmate(pieces, color, check_checkmate_method::claude) == expected);
+    }
   }
   // is_king_under_attack (`F3.9.1`)
   {
