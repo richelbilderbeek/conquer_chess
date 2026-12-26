@@ -712,7 +712,11 @@ void draw_texts(
       screen_coordinate(x1, y1),
       screen_coordinate(x2, y2)
     );
-    draw_text(s[i], row_rect, character_size, fill_color);
+    // An empty line is a blank row, which has nothing to draw
+    if (!s[i].isEmpty())
+    {
+      draw_text(s[i], row_rect, character_size, fill_color);
+    }
   }
 
 }
