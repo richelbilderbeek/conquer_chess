@@ -401,6 +401,49 @@ void test_requirements()
     // Not a stalemate: the standard starting position
     assert(!is_stalemate(get_standard_starting_pieces(), chess_color::white));
     assert(!is_stalemate(get_standard_starting_pieces(), chess_color::black));
+  /// Tests `F5.1.2`: The game is lost by the player who declares he/she resigns
+  /// (this immediately ends the game)
+  {
+    game_controller c;
+    assert(!get_winner(c).has_value());
+    c.resign(chess_color::white);
+    assert(get_winner(c) == chess_color::black);
+  }
+  /// Tests `F5.1.2`: ... unless the position is such that the opponent cannot checkmate
+  /// the player's king by any possible series of legal moves: then it is a draw
+  {
+    game_controller c{game(std::vector<piece>{
+      piece(chess_color::white, piece_type::king, square("e1")),
+      piece(chess_color::white, piece_type::queen, square("d1")),
+      piece(chess_color::black, piece_type::king, square("e8"))
+    })};
+    c.resign(chess_color::white);
+    assert(!get_winner(c).has_value());
+    assert(is_draw(c));
+  }
+  /// Tests `F5.2.3`: The game is drawn upon agreement between the two players during the game
+  {
+    game_controller c;
+    c.offer_draw(chess_color::white);
+    assert(!is_draw(c));
+    c.offer_draw(chess_color::black);
+    assert(is_draw(c));
+  }
+  /// Tests `F10.1`: a player who wins scores one point (`1`), a player who loses scores no points (`0`),
+  /// and a player who draws scores a half point (`½`)
+  /// Tests `F10.2`: The total score of any game can never exceed the maximum score normally given for that game
+  {
+    game_controller c;
+    assert(to_result_str(c).empty());
+    c.resign(chess_color::black);
+    assert(to_result_str(c) == "1-0");
+    game_controller d;
+    d.resign(chess_color::white);
+    assert(to_result_str(d) == "0-1");
+    game_controller e;
+    e.offer_draw(chess_color::white);
+    e.offer_draw(chess_color::black);
+    assert(to_result_str(e) == "1/2-1/2");
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
