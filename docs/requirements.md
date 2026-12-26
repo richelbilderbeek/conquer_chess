@@ -193,6 +193,7 @@ These requirements come from the 'FAQ' and 'Gameplay' pages.
 | R9.20 | The `disservin` algorithm is used by default, for now | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/808a216764406104b6ddd5b1a872ea0f4726643a/src/check_checkmate_method.cpp#L35) |
 | R9.21 | The `claude` algorithm uses a hand-coded algorithm in this repository | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/808a216764406104b6ddd5b1a872ea0f4726643a/src/pieces.cpp#L1190), [2](https://github.com/richelbilderbeek/conquer_chess/blob/808a216764406104b6ddd5b1a872ea0f4726643a/src/pieces.cpp#L1672) |
 | R9.22 | In debug mode, the game checks in-game that the `claude` algorithm gives the same answers as the `disservin` algorithm | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/808a216764406104b6ddd5b1a872ea0f4726643a/src/pieces.cpp#L1125), [2](https://github.com/richelbilderbeek/conquer_chess/blob/808a216764406104b6ddd5b1a872ea0f4726643a/src/pieces.cpp#L1672) |
+| R9.23 | Regular games of chess, written in PGN, can be replayed in Conquer Chess, where the game ends in the same position as in regular chess. This shows that Conquer Chess follows the rules of chess ([issue #22](https://github.com/richelbilderbeek/conquer_chess/issues/22)) | To do | - |
 
 ### R10. Screens
 
