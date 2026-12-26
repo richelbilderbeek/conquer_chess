@@ -32,7 +32,7 @@ private:
 /// @param c the location of the center
 /// @param w the width of the rectangle
 /// @param h the height of the rectangle
-screen_rect create_centered_rect(const screen_coordinate c, const int w, const int h) noexcept;
+screen_rect create_centered_rect(const screen_coordinate c, const int w, const int h);
 
 /// Create a partial rectangle, from the left hand side
 ///
@@ -85,47 +85,47 @@ screen_rect create_partial_rect_from_rhs(const screen_rect& r, const double f);
 screen_rect create_partial_rect_from_side(const side s, const screen_rect& r, const double f);
 
 /// Create a rectangle that is exactly one pixel inside the given one
-screen_rect create_rect_inside(const screen_rect& r) noexcept;
+screen_rect create_rect_inside(const screen_rect& r);
 
 screen_coordinate get_center(const screen_rect& r) noexcept;
 
 /// Get the bottom-left corner (i.e. 25% of the rect)
-screen_rect get_bottom_left_corner(const screen_rect& r) noexcept;
+screen_rect get_bottom_left_corner(const screen_rect& r);
 
 /// Get the bottom-right corner (i.e. 25% of the rect)
-screen_rect get_bottom_right_corner(const screen_rect& r) noexcept;
+screen_rect get_bottom_right_corner(const screen_rect& r);
 
 /// Get the default screen rectangle.
 ///
 /// This is used mostly in testing of layouts.
-screen_rect get_default_screen_rect() noexcept;
+screen_rect get_default_screen_rect();
 
 int get_height(const screen_rect& r) noexcept;
 
 /// Get the left-hand side half (i.e. 50% of the rect)
-screen_rect get_lhs_half(const screen_rect& r) noexcept;
+screen_rect get_lhs_half(const screen_rect& r);
 
 /// Get the lower eighth (i.e. 12.5% of the rect,
 /// half of the half of the lower half)
-screen_rect get_lower_eighth(const screen_rect& r) noexcept;
+screen_rect get_lower_eighth(const screen_rect& r);
 
 /// Get the lower fourth (i.e. 25% of the rect, half of the lower half)
-screen_rect get_lower_fourth(const screen_rect& r) noexcept;
+screen_rect get_lower_fourth(const screen_rect& r);
 
 /// Get the lower half (i.e. 50% of the rect)
-screen_rect get_lower_half(const screen_rect& r) noexcept;
+screen_rect get_lower_half(const screen_rect& r);
 
 /// Get the right-hand side half (i.e. 50% of the rect)
-screen_rect get_rhs_half(const screen_rect& r) noexcept;
+screen_rect get_rhs_half(const screen_rect& r);
 
 /// Get the top-left corner (i.e. 25% of the rect)
-screen_rect get_top_left_corner(const screen_rect& r) noexcept;
+screen_rect get_top_left_corner(const screen_rect& r);
 
 /// Get the top-right corner (i.e. 25% of the rect)
-screen_rect get_top_right_corner(const screen_rect& r) noexcept;
+screen_rect get_top_right_corner(const screen_rect& r);
 
 /// Get the upper half (i.e. 50% of the rect)
-screen_rect get_upper_half(const screen_rect& r) noexcept;
+screen_rect get_upper_half(const screen_rect& r);
 
 int get_width(const screen_rect& r) noexcept;
 

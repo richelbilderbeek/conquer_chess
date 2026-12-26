@@ -51,12 +51,14 @@ bool do_show_selected(const game_options& g) noexcept
 
 volume get_default_music_volume() noexcept
 {
-  return volume(20);
+  const int default_music_volume_percentage{20};
+  return volume(default_music_volume_percentage);
 }
 
 volume get_default_sound_effects_volume() noexcept
 {
-  return volume(40);
+  const int default_sound_effects_volume_percentage{40};
+  return volume(default_sound_effects_volume_percentage);
 }
 
 const volume& get_music_volume(const game_options& g) noexcept

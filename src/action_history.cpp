@@ -62,7 +62,7 @@ action_history create_action_history_from_pgn(const pgn_game_string& s)
   action_history h;
 
   const auto move_strs{split_pgn_str(s)};
-  const int n_moves = move_strs.size();
+  const int n_moves = static_cast<int>(move_strs.size());
   game_controller c;
   for (int i{0}; i!=n_moves; ++i)
   {
@@ -72,10 +72,14 @@ action_history create_action_history_from_pgn(const pgn_game_string& s)
     const chess_color piece_color{m.get_color()};
     const std::optional<piece_type> pt{m.get_piece_type()};
     const std::optional<piece_action_type> at{m.get_action_type()};
+    const std::optional<square> maybe_from{m.get_from()};
+    const std::optional<square> maybe_to{m.get_to()};
     if (pt.has_value() && at.has_value()) // A win is not a piece action
     {
-      const square& from{m.get_from().value()};
-      const square& to{m.get_to().value()};
+      assert(maybe_from.has_value());
+      assert(maybe_to.has_value());
+      const square& from{maybe_from.value()};
+      const square& to{maybe_to.value()};
       const piece_action pa(
         piece_color,
         pt.value(),
@@ -88,7 +92,9 @@ action_history create_action_history_from_pgn(const pgn_game_string& s)
       if (is_castling(m))
       {
         // The rook castles too
-        const castling_type ct{m.get_castling_type().value()};
+        const auto maybe_castling_type{m.get_castling_type()};
+        assert(maybe_castling_type.has_value());
+        const castling_type ct{maybe_castling_type.value()};
         const square rook_from{get_initial_rook_square(piece_color, ct)};
         const piece_action rook_action(
           piece_color,
@@ -112,7 +118,7 @@ void create_r_script_from_pgn(const pgn_game_string& s, const std::string& r_fil
   std::vector<std::string> cmds; // For the R script
 
   const auto move_strs{split_pgn_str(s)};
-  const int n_moves = move_strs.size();
+  const int n_moves = static_cast<int>(move_strs.size());
   game_controller c;
   for (int i{0}; i!=n_moves; ++i)
   {
@@ -122,10 +128,14 @@ void create_r_script_from_pgn(const pgn_game_string& s, const std::string& r_fil
     const chess_color piece_color{m.get_color()};
     const std::optional<piece_type> pt{m.get_piece_type()};
     const std::optional<piece_action_type> at{m.get_action_type()};
+    const std::optional<square> maybe_from{m.get_from()};
+    const std::optional<square> maybe_to{m.get_to()};
     if (pt.has_value() && at.has_value()) // A win is not a piece action
     {
-      const square& from{m.get_from().value()};
-      const square& to{m.get_to().value()};
+      assert(maybe_from.has_value());
+      assert(maybe_to.has_value());
+      const square& from{maybe_from.value()};
+      const square& to{maybe_to.value()};
 
       /*
       const piece_action pa(
@@ -173,7 +183,7 @@ const piece_action& get_last_action(const action_history& history)
 
 int get_n_piece_actions(const action_history& r) noexcept
 {
-  return r.get().size();
+  return static_cast<int>(r.get().size());
 }
 
 bool has_actions(const action_history& history) noexcept
@@ -197,14 +207,11 @@ bool has_just_double_moved(
       start_latest
     )
   };
-  for (const piece_action a: actions)
-  {
-    if (is_double_move(a))
-    {
-      return true;
-    }
-  }
-  return false;
+  return std::any_of(
+    std::begin(actions),
+    std::end(actions),
+    [](const piece_action& a) { return is_double_move(a); }
+  );
 }
 
 bool is_enpassantable(

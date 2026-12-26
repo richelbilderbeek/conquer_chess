@@ -1,6 +1,7 @@
 #include "clock_view_item.h"
 
 #include <cassert>
+#include <cstddef>
 #include <string>
 #include <vector>
 
@@ -24,11 +25,11 @@ clock_view_item get_below(const clock_view_item item, const bool use_clock) noex
   const auto v{get_all_clock_view_items()};
   const auto n{v.size()};
   std::size_t i{static_cast<std::size_t>(item)};
-  do
+  i = (i + 1) % n;
+  while (!is_enabled(v[i], use_clock))
   {
     i = (i + 1) % n;
   }
-  while (!is_enabled(v[i], use_clock));
   return v[i];
 }
 
@@ -37,11 +38,11 @@ clock_view_item get_above(const clock_view_item item, const bool use_clock) noex
   const auto v{get_all_clock_view_items()};
   const auto n{v.size()};
   std::size_t i{static_cast<std::size_t>(item)};
-  do
+  i = (i + n - 1) % n;
+  while (!is_enabled(v[i], use_clock))
   {
     i = (i + n - 1) % n;
   }
-  while (!is_enabled(v[i], use_clock));
   return v[i];
 }
 

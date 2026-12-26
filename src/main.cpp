@@ -337,6 +337,8 @@ void get_runtime_speed_profile()
   #ifdef NDEBUG
   // Do the profile here
   std::cout << summarize_frame_durations(measure_frame_durations(8123, 42));
+  // Which way to determine checkmate is the fastest (R5.9)
+  std::cout << summarize_checkmate_speeds(1000);
   #else
   std::cerr << "Do not profile in debug mode\n";
   #endif

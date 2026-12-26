@@ -5,6 +5,7 @@
 #include "pieces.h"
 #include "race.h"
 #include "screen_rect.h"
+#include "square.h"
 #include "square_layout.h"
 #include <SFML/Graphics/CircleShape.hpp>
 #include <SFML/Graphics/Color.hpp>

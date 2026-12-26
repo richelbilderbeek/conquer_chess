@@ -16,7 +16,7 @@
 cc_cli_options::cc_cli_options(const std::vector<std::string>& args) :
   m_args{args}
 {
-  const int n_args = args.size();
+  const int n_args = static_cast<int>(args.size());
   if (n_args != 0)
   {
     m_conquer_chess_exe_path = args[0];
@@ -102,7 +102,8 @@ cc_cli_options::cc_cli_options(const std::vector<std::string>& args) :
 
 std::vector<std::string> collect_args(int argc, char **argv)
 {
-  std::vector<std::string> v(argv, argv + argc);
+  // argv is the C array of the arguments of main
+  std::vector<std::string> v(argv, argv + argc); // NOLINT(cppcoreguidelines-pro-bounds-pointer-arithmetic)
   return v;
 }
 
@@ -280,12 +281,8 @@ void test_cli_options()
   // get_is_compiled_in_debug_move
   {
     const cc_cli_options options;
-    #ifndef NDEBUG
+    // Tests are only run in debug mode
     assert(options.get_compiled_in_debug_mode());
-    #else
-    assert(!options.get_compiled_in_debug_mode());
-    assert(1 == 2); // This will never happen :-)
-    #endif
   }
   // is_valid_cli_arg
   {

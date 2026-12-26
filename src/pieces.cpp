@@ -2,6 +2,7 @@
 
 #include "action_history.h"
 #include "board_to_text_options.h"
+#include "check_checkmate_method.h"
 #include "chess_color.h"
 #include "fen_string.h"
 #include "game_coordinate.h"
@@ -1116,14 +1117,15 @@ bool is_checkmate(
   const check_checkmate_method method
 )
 {
-  if (method == check_checkmate_method::claude)
-  {
-    return is_checkmate_claude(pieces, player_in_checkmate);
-  }
-  assert(method == check_checkmate_method::disservin);
-  const bool result{is_checkmate_disservin(pieces, player_in_checkmate)};
-  // In debug mode, test in-game that the claude algorithm gives the same answer (R9.21)
-  assert(result == is_checkmate_claude(pieces, player_in_checkmate));
+  assert(method == check_checkmate_method::claude || method == check_checkmate_method::disservin);
+  const bool result{
+    method == check_checkmate_method::claude
+    ? is_checkmate_claude(pieces, player_in_checkmate)
+    : is_checkmate_disservin(pieces, player_in_checkmate)
+  };
+  // In debug mode, check in-game that both ways give the same answer,
+  // whichever way is used (R9.22)
+  assert(is_checkmate_claude(pieces, player_in_checkmate) == is_checkmate_disservin(pieces, player_in_checkmate));
   return result;
 }
 

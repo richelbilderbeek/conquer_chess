@@ -38,20 +38,17 @@ void controls_bar::draw()
   const int label_select_width{100};
   const int label_increase_width{120};
   const int label_decrease_width{120};
-  int label_quit_width{0};
-  if (m_escape_button_text == "Quit")
-  {
-    label_quit_width = 80;
-  }
-  else
-  {
-    assert(m_escape_button_text == "Reject changes and go back");
-    label_quit_width = 350;
-  }
-  assert(label_quit_width > 0);
+  const int label_quit_short_width{80};
+  const int label_quit_long_width{350};
+  assert(m_escape_button_text == "Quit" || m_escape_button_text == "Reject changes and go back");
+  const int label_quit_width{m_escape_button_text == "Quit" ? label_quit_short_width : label_quit_long_width};
 
 
   const sf::Color semi_transparent(128, 128, 128, 128);
+
+  // The width of a symbol and of a spacer
+  constexpr int symbol_width{64};
+  constexpr int spacer_width{16};
 
   // x coordinate of the last element
   int x{controls_bar_rect.get_tl().get_x()};
@@ -62,7 +59,7 @@ void controls_bar::draw()
   auto show_key = [&x, &w, y1, y2, semi_transparent](const sf::Keyboard::Key k)
   {
     x += w;
-    w = 64;
+    w = symbol_width;
     const screen_rect r(screen_coordinate(x, y1), screen_coordinate(x + w, y2));
     draw_rectangle(r, semi_transparent);
     draw_input_prompt_symbol(k, r);
@@ -72,7 +69,7 @@ void controls_bar::draw()
   auto show_button = [&x, &w, y1, y2, semi_transparent](const sf::Mouse::Button b)
   {
     x += w;
-    w = 64;
+    w = symbol_width;
     const screen_rect r(screen_coordinate(x, y1), screen_coordinate(x + w, y2));
     draw_rectangle(r, semi_transparent);
     draw_input_prompt_symbol(b, r);
@@ -81,7 +78,7 @@ void controls_bar::draw()
   auto show_physical_controller_type_symbol = [&x, &w, y1, y2, semi_transparent](const physical_controller_type t)
   {
     x += w;
-    w = 64;
+    w = symbol_width;
     const screen_rect r(screen_coordinate(x, y1), screen_coordinate(x + w, y2));
     draw_rectangle(r, semi_transparent);
     draw_physical_controller_symbol(t, r);
@@ -101,7 +98,7 @@ void controls_bar::draw()
   auto show_spacer = [&x, &w, y1, y2, semi_transparent]()
   {
     x += w;
-    w = 16;
+    w = spacer_width;
     const screen_rect r(screen_coordinate(x, y1), screen_coordinate(x + w, y2));
     draw_rectangle(r, semi_transparent);
   };
@@ -170,7 +167,7 @@ void controls_bar::draw()
         c.get_key_bindings().get_key_for_move_down(),
         c.get_key_bindings().get_key_for_action(action_number(1))
       };
-      if (m_player_keys.count(player_side) != 0u)
+      if (m_player_keys.count(player_side) != 0U)
       {
         keys = m_player_keys.at(player_side);
       }
