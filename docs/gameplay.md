@@ -139,6 +139,33 @@ or when the partnering rook has moved.
 
 Detailed rules can be found in [the requirements](requirements.md#fide-requirements).
 
+### In-game statistics
+
+[![The in-game statistics](screenshots/in_game_statistics.jpg)](screenshots/in_game_statistics.jpg)
+
+Below the board, the game shows some statistics,
+so that the players can see how the game is going:
+
+- Time (hourglass): the in-game time, in chess moves
+- Value (red, dollar sign): the total value of the pieces of a player,
+  as a fraction of the value at the start of the game.
+  A pawn is worth 1, a knight and a bishop 3, a rook 5, a queen 10
+- Activity (green, flag): the fraction of the pieces of a player
+  that are doing something, such as moving or attacking
+- Protectedness (blue, shield): the fraction of the pieces of a player
+  that are protected by another piece of the same player
+
+Each statistic has three bars:
+
+- The top bar compares the two players:
+  the lighter part is the share of white,
+  the darker part is the share of black
+- The middle bar shows the value for white, from 0 to 1
+- The bottom bar shows the value for black, from 0 to 1
+
+The statistics are updated continuously during the game.
+The 'Replay' screen shows how these statistics changed over time.
+
 ## Pieces
 
 Each race has its own pieces.
