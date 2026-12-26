@@ -257,6 +257,10 @@ This screen does not exist yet.
 | R15.2 | In the 'Clock' screen, there is an option called 'Use clock?'. Its values can be 'Yes' or 'No'. In case of 'No', the more detailed chess clock options are disabled, which is indicated visually | To do | - |
 | R15.3 | In the 'Clock' screen, there is an option called 'Time on the clock'. Possible times are '1 minute', '3 minutes', '5 minutes', '10 minutes' and '15 minutes' | To do | - |
 | R15.4 | In the 'Clock' screen, there is an option called 'Increment per move'. Possible times are 'None', '1 second', '3 seconds' and '10 seconds' | To do | - |
+| R15.5 | The 'Clock' screen has a 'Go back' button, that takes the player back to the 'Options' screen | To do | - |
+| R15.6 | The 'Options' screen's 'Clock' button takes the player to the 'Clock' screen | To do | - |
+| R15.7 | The increment per move is added to the clock of a player each time he/she gives a piece an action | To do | - |
+| R15.8 | By default, no chess clock is used | To do | - |
 
 ### R16. Laws screen
 
@@ -330,6 +334,7 @@ These are the starting positions:
 | R20.4 | In the 'Game' screen, pressing the 'Pause' key pauses the game and pressing it again resumes the game. While paused, the screen shows 'Paused', time does not pass and the players cannot give actions ([issue #71](https://github.com/richelbilderbeek/conquer_chess/issues/71)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/d2da5a9a4d9957a2dde70639e11256a6f28ede88/src/game_view.cpp#L217), [2](https://github.com/richelbilderbeek/conquer_chess/blob/d2da5a9a4d9957a2dde70639e11256a6f28ede88/src/game_view.cpp#L68) |
 | R20.5 | When the game is a draw ([R9.25](#r9-game)), the 'Game' screen shows 'Draw', and the game ends ([issue #112](https://github.com/richelbilderbeek/conquer_chess/issues/112)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/d2da5a9a4d9957a2dde70639e11256a6f28ede88/src/game_view.cpp#L328), [2](https://github.com/richelbilderbeek/conquer_chess/blob/d2da5a9a4d9957a2dde70639e11256a6f28ede88/src/game_view.cpp#L87) |
 | R20.6 | In the log of the 'Game' screen, a move that starts is shown in chess notation, after the time in chess moves, such as `0.1 e4`, `1.2 Nf3`, `2.0 exd5` or `3.5 O-O` ([issue #129](https://github.com/richelbilderbeek/conquer_chess/issues/129)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/d2da5a9a4d9957a2dde70639e11256a6f28ede88/src/message.cpp#L58), [2](https://github.com/richelbilderbeek/conquer_chess/blob/d2da5a9a4d9957a2dde70639e11256a6f28ede88/src/game.cpp#L1256) |
+| R20.7 | When the flag of a player falls, that player loses the game, unless the opponent cannot checkmate (`F6.9`). When both flags fall at the same time, the game is a draw (`F6.1.1`) | To do | - |
 
 ### R21. Replay screen
 
