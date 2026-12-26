@@ -216,6 +216,8 @@ void main_window::collect_from_view()
     // R27.3: remember the result, to show at the 'End of game' screen
     m_is_last_game_aborted = p->is_aborted();
     m_last_game_result_text = get_end_of_game_result_text(p->get_game_controller(), m_is_last_game_aborted);
+    // R27.4: remember the statistics, to show at the 'End of game' screen
+    m_last_game_statistics_lines = get_end_of_game_statistics_lines(p->get_game_controller());
   }
   // Get the lobby options
   else if (m_program_state == program_state::lobby)
@@ -284,6 +286,8 @@ void main_window::pass_to_view(const program_state s)
     set_end_of_game(*p, m_last_game_result_text, m_is_last_game_aborted);
     // R27.5: save the replay
     std::vector<sf::String> lines{p->get_lines()};
+    // R27.4: show the statistics below the result
+    lines.insert(std::next(std::begin(lines)), std::begin(m_last_game_statistics_lines), std::end(m_last_game_statistics_lines));
     lines.emplace_back("Press 'S' to save the replay");
     p->set_lines(lines);
     p->set_actions(
