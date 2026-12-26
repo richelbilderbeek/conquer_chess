@@ -6,6 +6,7 @@
 #include "game_coordinate.h"
 #include "game.h"
 #include "lobby_options.h"
+#include "when_to_make_a_move_law.h"
 #include "side.h"
 #include "user_inputs.h"
 
@@ -63,6 +64,12 @@ public:
 
   /// Is the touch-move rule active, as in rule `F4.2.2`?
   bool get_touch_move() const noexcept { return m_touch_move; }
+
+  /// The law when to make a move, as in rule `F1.2` and requirement R16.1
+  when_to_make_a_move_law get_when_to_make_a_move_law() const noexcept { return when_to_make_a_move_law::rts; }
+
+  /// Set the law when to make a move, as in rule `F1.2` and requirement R16.1
+  void set_when_to_make_a_move_law(const when_to_make_a_move_law /* law */) noexcept { }
 
   /// Has the player selected a piece, without giving it an action yet?
   bool must_act_with_selected_piece(const side s) const { return m_must_act_with_selected_piece.at(s); }

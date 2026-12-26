@@ -5,6 +5,8 @@
 #include "fen_string.h"
 #include "game.h"
 #include "game_controller.h"
+#include "game_options.h"
+#include "when_to_make_a_move_law.h"
 #include "lobby_options.h"
 #include "piece.h"
 #include "piece_action_type.h"
@@ -50,6 +52,21 @@ void test_rule_1_2()
     // Could move already
     assert(!get_piece_actions(c, side::lhs).empty());
     // Can move now
+    assert(!get_piece_actions(c, side::rhs).empty());
+  }
+  /// `F1.2` In Conquer Chess, one can decide how this works,
+  /// with the law when to make a move (`R16.1`): by default, this is `white_first`,
+  /// as in `R20.1`: White can start at once, where Black has to wait one chess move
+  {
+    const game_controller c;
+    assert(c.get_when_to_make_a_move_law() == when_to_make_a_move_law::white_first);
+    assert(game_options().get_when_to_make_a_move_law() == when_to_make_a_move_law::white_first);
+  }
+  /// `F1.2` With the `rts` law, both players always can make a move
+  {
+    game_controller c;
+    c.set_when_to_make_a_move_law(when_to_make_a_move_law::rts);
+    move_cursor_to(c, "e7", side::rhs);
     assert(!get_piece_actions(c, side::rhs).empty());
   }
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
