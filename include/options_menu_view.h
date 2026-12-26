@@ -13,6 +13,10 @@
 /// The 'Options' screen, as in requirement R14.1,
 /// from which the player goes to the 'Clock', 'Laws', 'Controls'
 /// and 'Audio and video' screens, or goes back to the main menu
+///
+/// The 'Options' screen (R26.5):
+///
+/// \image html options.jpg
 class options_menu_view : public view
 {
 public:

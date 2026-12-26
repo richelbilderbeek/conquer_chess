@@ -1,5 +1,36 @@
 # Screenshots
 
+## v0.17
+
+[![The Clock screen](screens/clock.jpg)](screens/clock.jpg)
+
+> The new 'Clock' screen, reached from the 'Options' screen,
+> sets up the chess clock: whether to use it,
+> the time on the clock and the increment per move
+
+[![A game with a chess clock](20261226_1.jpg)](20261226_1.jpg)
+
+> When a chess clock is used, it is shown above the board.
+> The log at the bottom shows the moves in chess notation, here `e5`
+
+[![A paused game](20261226_2.jpg)](20261226_2.jpg)
+
+> A game can be paused, also pausing the chess clock
+
+[![The Lobby screen](20261226_3.jpg)](20261226_3.jpg)
+
+> The 'Lobby' screen shows its title, as all menu screens do,
+> and tells the players what to do
+
+[![The About screen](screens/about.jpg)](screens/about.jpg)
+
+> The 'About' screen shows the URL of the Discord server
+
+[![The Doxygen documentation in the Classic theme](20261226_4.jpg)](20261226_4.jpg)
+
+> The Doxygen documentation has the Classic theme of the website,
+> and shows a screenshot of each screen at the class of that screen
+
 ## v0.16
 
 [![The Options screen](20261225_11.jpg)](20261225_11.jpg)

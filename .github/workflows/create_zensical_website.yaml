@@ -6,7 +6,7 @@ on:
   push:
     branches:
       - main
-    # The website shows the code documentation, so the code triggers it too (R4.5)
+    # The website shows the code documentation, so the code triggers it too (R26.1)
     paths:
       - .github/workflows/create_zensical_website.yaml
       - 'docs/**'
@@ -118,7 +118,7 @@ jobs:
           sudo apt-get install -y doxygen graphviz
       # R4.9: images are stored once, then copied to the website
       - run: ./scripts/copy_images_to_website.sh
-      # R4.5 to R4.8: the code documentation and the 'Documentation' page
+      # R26.1 to R26.4: the code documentation and the 'Documentation' page
       - run: ./scripts/create_documentation.sh
       - run: zensical build --clean --strict
       - name: Add the Doxygen documentation to the website
