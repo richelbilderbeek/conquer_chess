@@ -56,10 +56,11 @@ void diagnostics_file::add_footer()
 {
   const auto now = std::chrono::system_clock::now();
   const std::time_t now_time = std::chrono::system_clock::to_time_t(now);
+  const std::string now_str{to_local_time_str(now_time)};
 
   std::ofstream f(m_filename, std::ios::app); // Append
   f
-    << "Game ended successfully at " << to_local_time_str(now_time) << '\n'
+    << "Game ended successfully at " << now_str << '\n'
   ;
 }
 
@@ -67,6 +68,7 @@ void diagnostics_file::add_header()
 {
   const auto now = std::chrono::system_clock::now();
   const std::time_t now_time = std::chrono::system_clock::to_time_t(now);
+  const std::string now_str{to_local_time_str(now_time)};
 
   std::ofstream f(m_filename, std::ios::app); // Append
   f
@@ -75,7 +77,7 @@ void diagnostics_file::add_header()
     << "Conquer Chess log file." << '\n'
     << "Compile date: " << __DATE__ << '\n'
     << "Compile time: " << __TIME__ << '\n'
-    << "Current time and date: " << to_local_time_str(now_time) << '\n'
+    << "Current time and date: " << now_str << '\n'
     << "SFML version: " << get_sfml_version() << '\n'
   ;
 }
