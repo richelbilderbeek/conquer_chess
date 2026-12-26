@@ -33,6 +33,7 @@
 #include "controls_view_layout.h"
 #include "delta_t.h"
 #include "diagnostics_file.h"
+#include "error_screen.h"
 #include "fen_string.h"
 #include "fonts.h"
 #include "fps_clock.h"
@@ -123,6 +124,7 @@
 #include <csignal>
 #include <cstdio>
 #include <filesystem>
+#include <fstream>
 #include <algorithm>
 #include <iostream>
 #include <numeric>
@@ -177,6 +179,7 @@ void test()
   test_cli_options();
   test_delta_t();
   test_diagnostics_file();
+  test_error_screen();
   test_fen_string();
   test_fonts();
   test_fps_clock();
@@ -382,8 +385,22 @@ int main(int argc, char **argv) //!OCLINT tests may be long
 
   #ifndef LOGIC_ONLY
   std::clog << "Starting game\n";
-  main_window v(options);
-  v.exec();
+  try
+  {
+    main_window v(options);
+    v.exec();
+  }
+  catch (const std::exception& e)
+  {
+    // R23.8: show the error in the terminal, the error log and the error screen
+    std::cerr << "Conquer Chess has an error: " << e.what() << '\n';
+    {
+      std::ofstream log(get_default_diagnostics_filename(), std::ios::app);
+      log << "Error: " << e.what() << '\n';
+    }
+    show_error_screen(e.what());
+    return 1;
+  }
   #endif // LOGIC_ONLY
 
   // Game ended successfully

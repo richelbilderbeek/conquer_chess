@@ -1246,13 +1246,20 @@ std::vector<message> collect_messages(const game& g) noexcept
       std::begin(es),
       std::end(es),
       std::back_inserter(effects),
-      [piece](const message_type type)
+      [piece, &g](const message_type type)
       {
-        return message(
+        message m(
           type,
           piece.get_color(),
           piece.get_type()
         );
+        // R20.6: a move that starts is shown in chess notation
+        if (!piece.get_actions().empty())
+        {
+          const auto& action{piece.get_actions().front()};
+          m.set_move(action.get_from(), action.get_to(), g.get_in_game_time());
+        }
+        return m;
       }
     );
   }
