@@ -9,6 +9,8 @@
 #include "screen_rect.h"
 #include "side.h"
 #include "starting_position_type.h"
+#include <vector>
+#include <utility>
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Window/Event.hpp>
 #include <SFML/Window/Keyboard.hpp>
@@ -101,6 +103,156 @@ void draw_panel(
   draw_normal_text(panel_text, panel_position);
 }
 
+namespace {
+
+/// Increase the option, or decrease it when shift is pressed
+void increase_or_decrease(
+  game_options& options,
+  void (*increase)(game_options&), // NOLINT(bugprone-easily-swappable-parameters)
+  void (*decrease)(game_options&)
+)
+{
+  if (is_shift_pressed())
+  {
+    decrease(options);
+  }
+  else
+  {
+    increase(options);
+  }
+}
+
+} // namespace
+
+void option_video_and_audio_view::press_left()
+{
+  switch (m_selected)
+  {
+    case options_video_and_audio_view_item::game_speed:
+    default:
+    assert(m_selected == options_video_and_audio_view_item::game_speed);
+    case options_video_and_audio_view_item::music_volume:
+    case options_video_and_audio_view_item::sound_effects_volume:
+    case options_video_and_audio_view_item::starting_position:
+      decrease_selected();
+    break;
+    case options_video_and_audio_view_item::left_controls:
+    case options_video_and_audio_view_item::right_controls:
+      set_selected(get_left_of(m_selected));
+    break;
+  }
+}
+
+void option_video_and_audio_view::press_right()
+{
+  switch (m_selected)
+  {
+    case options_video_and_audio_view_item::game_speed:
+    default:
+    assert(m_selected == options_video_and_audio_view_item::game_speed);
+    case options_video_and_audio_view_item::music_volume:
+    case options_video_and_audio_view_item::sound_effects_volume:
+    case options_video_and_audio_view_item::starting_position:
+      increase_selected();
+    break;
+    case options_video_and_audio_view_item::left_controls:
+    case options_video_and_audio_view_item::right_controls:
+      set_selected(get_right_of(m_selected));
+    break;
+  }
+}
+
+void option_video_and_audio_view::process_key_pressed(const sf::Keyboard::Key key_pressed)
+{
+  if (key_pressed == sf::Keyboard::Key::Escape)
+  {
+    set_next_state(program_state::options); // Go back to the Options screen (R14.1)
+    return;
+  }
+  if (key_pressed == sf::Keyboard::Key::Enter)
+  {
+    m_has_accepted = true;
+    set_next_state(program_state::options); // Go back to the Options screen (R14.1)
+    return;
+  }
+  if (key_pressed == sf::Keyboard::Key::G)
+  {
+    increase_or_decrease(m_game_options, increase_game_speed, decrease_game_speed);
+    return;
+  }
+  if (key_pressed == sf::Keyboard::Key::M)
+  {
+    increase_or_decrease(m_game_options, increase_music_volume, decrease_music_volume);
+    return;
+  }
+  if (key_pressed == sf::Keyboard::Key::Q)
+  {
+    set_next_state(program_state::options); // Go back to the Options screen (R14.1)
+    return;
+  }
+  if (key_pressed == sf::Keyboard::Key::S)
+  {
+    increase_or_decrease(m_game_options, increase_sound_effects_volume, decrease_sound_effects_volume);
+    return;
+  }
+  if (key_pressed == sf::Keyboard::Key::T)
+  {
+    increase_or_decrease(m_game_options, increase_starting_position, decrease_starting_position);
+    return;
+  }
+  if (key_pressed == sf::Keyboard::Key::Num1)
+  {
+    set_next_state(program_state::left_controls);
+    return;
+  }
+  if (key_pressed == sf::Keyboard::Key::Num2)
+  {
+    set_next_state(program_state::right_controls);
+    return;
+  }
+  if (key_pressed == sf::Keyboard::Key::Up)
+  {
+    set_selected(get_above(m_selected));
+  }
+  else if (key_pressed == sf::Keyboard::Key::Right)
+  {
+    press_right();
+  }
+  else if (key_pressed == sf::Keyboard::Key::Down)
+  {
+    set_selected(get_below(m_selected));
+  }
+  else if (key_pressed == sf::Keyboard::Key::Left)
+  {
+    press_left();
+  }
+  else if (key_pressed == sf::Keyboard::Key::Space)
+  {
+    increase_selected();
+  }
+}
+
+void option_video_and_audio_view::process_mouse_moved(const screen_coordinate& mouse_screen_pos)
+{
+  // The first area that contains the mouse is selected
+  const std::vector<std::pair<screen_rect, options_video_and_audio_view_item>> areas{
+    {m_layout.get_game_speed_value(), options_video_and_audio_view_item::game_speed},
+    {m_layout.get_controller_type_value(side::lhs), options_video_and_audio_view_item::left_controls},
+    {m_layout.get_music_volume_value(), options_video_and_audio_view_item::music_volume},
+    {m_layout.get_controller_type_value(side::rhs), options_video_and_audio_view_item::right_controls},
+    {m_layout.get_sound_effects_volume_value(), options_video_and_audio_view_item::sound_effects_volume},
+    {m_layout.get_starting_pos_value(), options_video_and_audio_view_item::starting_position}
+  };
+  for (const auto& [area, area_item]: areas)
+  {
+    if (is_in(mouse_screen_pos, area))
+    {
+      set_selected(area_item);
+      return;
+    }
+  }
+}
+
 bool option_video_and_audio_view::process_event_impl(sf::Event& event)
 {
   if (event.is<sf::Event::Closed>())
@@ -108,158 +260,26 @@ bool option_video_and_audio_view::process_event_impl(sf::Event& event)
     set_next_state(program_state::options); // Go back to the Options screen (R14.1)
     return false;
   }
-  if (event.is<sf::Event::KeyPressed>())
+  if (const auto* const key{event.getIf<sf::Event::KeyPressed>()})
   {
-    const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
-    if (key_pressed == sf::Keyboard::Key::Escape)
-    {
-      set_next_state(program_state::options); // Go back to the Options screen (R14.1)
-      return false;
-    }
-    if (key_pressed == sf::Keyboard::Key::Enter)
-    {
-      m_has_accepted = true;
-      set_next_state(program_state::options); // Go back to the Options screen (R14.1)
-      return false;
-    }
-    if (key_pressed == sf::Keyboard::Key::G)
-    {
-      if (is_shift_pressed())
-      {
-        decrease_game_speed(m_game_options);
-      }
-      else
-      {
-        increase_game_speed(m_game_options);
-      }
-      return false;
-    }
-    if (key_pressed == sf::Keyboard::Key::M)
-    {
-      if (is_shift_pressed())
-      {
-        decrease_music_volume(m_game_options);
-      }
-      else
-      {
-        increase_music_volume(m_game_options);
-      }
-      return false;
-    }
-    if (key_pressed == sf::Keyboard::Key::Q)
-    {
-      set_next_state(program_state::options); // Go back to the Options screen (R14.1)
-      return false;
-    }
-    if (key_pressed == sf::Keyboard::Key::S)
-    {
-      if (is_shift_pressed())
-      {
-        decrease_sound_effects_volume(m_game_options);
-      }
-      else
-      {
-        increase_sound_effects_volume(m_game_options);
-      }
-      return false;
-    }
-    if (key_pressed == sf::Keyboard::Key::T)
-    {
-      if (is_shift_pressed())
-      {
-        decrease_starting_position(m_game_options);
-      }
-      else
-      {
-        increase_starting_position(m_game_options);
-      }
-      return false;
-    }
-    if (key_pressed == sf::Keyboard::Key::Num1)
-    {
-      set_next_state(program_state::left_controls);
-      return false;
-    }
-    if (key_pressed == sf::Keyboard::Key::Num2)
-    {
-      set_next_state(program_state::right_controls);
-      return false;
-    }
-    if (key_pressed == sf::Keyboard::Key::Up)
-    {
-      set_selected(get_above(m_selected));
-    }
-    else if (key_pressed == sf::Keyboard::Key::Right)
-    {
-      switch (m_selected)
-      {
-        case options_video_and_audio_view_item::game_speed:
-        default:
-        assert(m_selected == options_video_and_audio_view_item::game_speed);
-        case options_video_and_audio_view_item::music_volume:
-        case options_video_and_audio_view_item::sound_effects_volume:
-        case options_video_and_audio_view_item::starting_position:
-          increase_selected();
-        break;
-        case options_video_and_audio_view_item::left_controls:
-        case options_video_and_audio_view_item::right_controls:
-          set_selected(get_right_of(m_selected));
-        break;
-      }
-    }
-    else if (key_pressed == sf::Keyboard::Key::Down)
-    {
-      set_selected(get_below(m_selected));
-    }
-    else if (key_pressed == sf::Keyboard::Key::Left)
-    {
-      switch (m_selected)
-      {
-        case options_video_and_audio_view_item::game_speed:
-        default:
-        assert(m_selected == options_video_and_audio_view_item::game_speed);
-        case options_video_and_audio_view_item::music_volume:
-        case options_video_and_audio_view_item::sound_effects_volume:
-        case options_video_and_audio_view_item::starting_position:
-          decrease_selected();
-        break;
-        case options_video_and_audio_view_item::left_controls:
-        case options_video_and_audio_view_item::right_controls:
-          set_selected(get_left_of(m_selected));
-        break;
-      }
-    }
-    else if (key_pressed == sf::Keyboard::Key::Space)
+    process_key_pressed(key->code);
+  }
+  else if (const auto* const moved{event.getIf<sf::Event::MouseMoved>()})
+  {
+    process_mouse_moved(screen_coordinate(moved->position.x, moved->position.y));
+  }
+  else if (const auto* const pressed{event.getIf<sf::Event::MouseButtonPressed>()})
+  {
+    if (pressed->button == sf::Mouse::Button::Left)
     {
       increase_selected();
     }
-  }
-  else if (event.is<sf::Event::MouseMoved>())
-  {
-    const auto mouse_screen_pos{
-      screen_coordinate(event.getIf<sf::Event::MouseMoved>()->position.x, event.getIf<sf::Event::MouseMoved>()->position.y)
-    };
-    if (is_in(mouse_screen_pos, m_layout.get_chess_board().get_board())) { set_selected(options_video_and_audio_view_item::starting_position);
-    } else if (is_in(mouse_screen_pos, m_layout.get_game_speed_value())) { set_selected(options_video_and_audio_view_item::game_speed);
-    } else if (is_in(mouse_screen_pos, m_layout.get_controller_type_value(side::lhs))) { set_selected(options_video_and_audio_view_item::left_controls);
-    } else if (is_in(mouse_screen_pos, m_layout.get_music_volume_value())) { set_selected(options_video_and_audio_view_item::music_volume);
-    } else if (is_in(mouse_screen_pos, m_layout.get_controller_type_value(side::rhs))) { set_selected(options_video_and_audio_view_item::right_controls);
-    } else if (is_in(mouse_screen_pos, m_layout.get_sound_effects_volume_value())) { set_selected(options_video_and_audio_view_item::sound_effects_volume);
-    } else if (is_in(mouse_screen_pos, m_layout.get_starting_pos_value())) { set_selected(options_video_and_audio_view_item::starting_position);
-}
-  }
-  else if (event.is<sf::Event::MouseButtonPressed>())
-  {
-    if (event.getIf<sf::Event::MouseButtonPressed>()->button == sf::Mouse::Button::Left)
-    {
-      increase_selected();
-    }
-    else if (event.getIf<sf::Event::MouseButtonPressed>()->button == sf::Mouse::Button::Right)
+    else if (pressed->button == sf::Mouse::Button::Right)
     {
       decrease_selected();
     }
   }
-  return false; // if no events proceed with tick
+  return false;
 }
 
 

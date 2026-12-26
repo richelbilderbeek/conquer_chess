@@ -57,7 +57,9 @@ void replay::do_move(const delta_t& dt)
 
     // Forward to the next move
     const double forward_time_raw{next_action_time.get() - g.get_in_game_time().get()};
-    assert(forward_time_raw >= -0.00000001);
+    // Allow for a tiny rounding error
+    const double max_rounding_error{0.00000001};
+    assert(forward_time_raw >= -max_rounding_error);
     const delta_t forward_time{std::max(forward_time_raw, 0.0)};
     m_game_controller.tick(forward_time);
     dt_to_do = dt_to_do - forward_time;

@@ -1,4 +1,5 @@
 #include "options_menu_view.h"
+#include <optional>
 #include <SFML/Window/Event.hpp>
 #include "controls_bar.h"
 #include "delta_t.h"
@@ -76,6 +77,38 @@ void options_menu_view::draw_impl()
   m_controls_bar.draw();
 }
 
+std::optional<menu_view_options_item> options_menu_view::get_item_at(const screen_coordinate& pos) const
+{
+  for (const auto item: get_all_menu_view_options_items())
+  {
+    if (is_in(pos, m_layout.get_button(item)))
+    {
+      return item;
+    }
+  }
+  return {};
+}
+
+void options_menu_view::process_key_pressed(const sf::Keyboard::Key key)
+{
+  switch (key)
+  {
+    case sf::Keyboard::Key::Up: m_selected = get_previous(m_selected); break;
+    case sf::Keyboard::Key::Down: m_selected = get_next(m_selected); break;
+    case sf::Keyboard::Key::Space:
+    case sf::Keyboard::Key::Enter: activate(m_selected); break;
+    default:
+      for (const auto item: get_all_menu_view_options_items())
+      {
+        if (key == get_key(item))
+        {
+          activate(item);
+        }
+      }
+      break;
+  }
+}
+
 bool options_menu_view::process_event_impl(sf::Event& event)
 {
   if (event.is<sf::Event::Closed>())
@@ -84,46 +117,22 @@ bool options_menu_view::process_event_impl(sf::Event& event)
   }
   if (const auto *const key{event.getIf<sf::Event::KeyPressed>()})
   {
-    switch (key->code)
-    {
-      case sf::Keyboard::Key::Up: m_selected = get_previous(m_selected); break;
-      case sf::Keyboard::Key::Down: m_selected = get_next(m_selected); break;
-      case sf::Keyboard::Key::Space:
-      case sf::Keyboard::Key::Enter: activate(m_selected); break;
-      default:
-        for (const auto item: get_all_menu_view_options_items())
-        {
-          if (key->code == get_key(item))
-          {
-            activate(item);
-          }
-        }
-        break;
-    }
+    process_key_pressed(key->code);
   }
   else if (const auto *const moved{event.getIf<sf::Event::MouseMoved>()})
   {
-    const screen_coordinate pos(moved->position.x, moved->position.y);
-    for (const auto item: get_all_menu_view_options_items())
+    const auto item{get_item_at(screen_coordinate(moved->position.x, moved->position.y))};
+    if (item.has_value())
     {
-      if (is_in(pos, m_layout.get_button(item)))
-      {
-        m_selected = item;
-      }
+      m_selected = item.value();
     }
   }
   else if (const auto *const pressed{event.getIf<sf::Event::MouseButtonPressed>()})
   {
-    if (pressed->button == sf::Mouse::Button::Left)
+    const auto item{get_item_at(screen_coordinate(pressed->position.x, pressed->position.y))};
+    if (pressed->button == sf::Mouse::Button::Left && item.has_value())
     {
-      const screen_coordinate pos(pressed->position.x, pressed->position.y);
-      for (const auto item: get_all_menu_view_options_items())
-      {
-        if (is_in(pos, m_layout.get_button(item)))
-        {
-          activate(item);
-        }
-      }
+      activate(item.value());
     }
   }
   return false;

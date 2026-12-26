@@ -4,37 +4,37 @@
 #include <string>
 
 template <typename T>
-bool operator==(const read_only<T>& lhs, const read_only<T>& rhs) noexcept
+bool operator==(const read_only<T>& lhs, const read_only<T>& rhs)
 {
   return lhs.get_value() == rhs.get_value();
 }
 
 template <typename T>
-bool operator!=(const read_only<T>& lhs, const read_only<T>& rhs) noexcept
+bool operator!=(const read_only<T>& lhs, const read_only<T>& rhs)
 {
   return lhs.get_value() != rhs.get_value();
 }
 
 template <typename T>
-bool operator<(const read_only<T>& lhs, const read_only<T>& rhs) noexcept
+bool operator<(const read_only<T>& lhs, const read_only<T>& rhs)
 {
   return lhs.get_value() < rhs.get_value();
 }
 
 template <typename T>
-bool operator>(const read_only<T>& lhs, const read_only<T>& rhs) noexcept
+bool operator>(const read_only<T>& lhs, const read_only<T>& rhs)
 {
   return lhs.get_value() > rhs.get_value();
 }
 
 template <typename T>
-bool operator<=(const read_only<T>& lhs, const read_only<T>& rhs) noexcept
+bool operator<=(const read_only<T>& lhs, const read_only<T>& rhs)
 {
     return lhs.get_value() <= rhs.get_value();
 }
 
 template <typename T>
-bool operator>=(const read_only<T>& lhs, const read_only<T>& rhs) noexcept
+bool operator>=(const read_only<T>& lhs, const read_only<T>& rhs)
 {
     return lhs.get_value() >= rhs.get_value();
 }
