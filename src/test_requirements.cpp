@@ -401,6 +401,7 @@ void test_requirements()
     // Not a stalemate: the standard starting position
     assert(!is_stalemate(get_standard_starting_pieces(), chess_color::white));
     assert(!is_stalemate(get_standard_starting_pieces(), chess_color::black));
+  }
   /// Tests `F5.1.2`: The game is lost by the player who declares he/she resigns
   /// (this immediately ends the game)
   {
