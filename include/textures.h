@@ -55,27 +55,27 @@ private:
   sf::Texture m_subtitle;
   sf::Texture m_title;
 
-  std::string get_occupied_square_filename(
+  static std::string get_occupied_square_filename(
     const chess_color square_color,
     const chess_color occupant_color
-  ) const noexcept;
+  ) noexcept;
 
-  std::string get_occupied_square_semitransparent_filename(
+  static std::string get_occupied_square_semitransparent_filename(
     const chess_color square_color,
     const chess_color occupant_color
-  ) const noexcept;
+  ) noexcept;
 
-  std::string get_square_filename(
+  static std::string get_square_filename(
     const chess_color color
-  ) const noexcept;
+  ) noexcept;
 
-  std::string get_square_semitransparent_filename(
+  static std::string get_square_semitransparent_filename(
     const chess_color color
-  ) const noexcept;
+  ) noexcept;
 
-  std::string get_strip_filename(
+  static std::string get_strip_filename(
     const chess_color color
-  ) const noexcept;
+  ) noexcept;
 };
 
 #endif // LOGIC_ONLY

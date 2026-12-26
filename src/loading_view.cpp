@@ -18,6 +18,13 @@
 #include <cassert>
 #include <cmath>
 
+namespace {
+
+/// The character size of the text on the 'Loading' screen
+constexpr unsigned int loading_text_character_size{44};
+
+} // namespace
+
 loading_view::loading_view()
 = default;
 
@@ -62,7 +69,7 @@ void loading_view::set_text_style(sf::Text& text)
 {
   text.setFont(get_arial_font());
   text.setStyle(sf::Text::Bold);
-  text.setCharacterSize(44);
+  text.setCharacterSize(loading_text_character_size);
   text.setFillColor(sf::Color::White);
 }
 
@@ -70,7 +77,7 @@ sf::Text get_loading_screen_text() noexcept
 {
   sf::Text text(get_arial_font());
   text.setStyle(sf::Text::Bold);
-  text.setCharacterSize(44);
+  text.setCharacterSize(loading_text_character_size);
   text.setFillColor(sf::Color::White);
   return text;
 }
@@ -82,7 +89,7 @@ void loading_view::draw_impl()
   const screen_rect window_rect{
     screen_coordinate(0, 0),
     screen_coordinate(
-      window_size.x, window_size.y
+      static_cast<int>(window_size.x), static_cast<int>(window_size.y)
     )
   };
   // background
@@ -127,7 +134,7 @@ void loading_view::draw_impl()
         full_progress_bar_rect.get_tl(),
         screen_coordinate(
           full_progress_bar_rect.get_tl().get_x()
-          + (f_progress * get_width(full_progress_bar_rect)),
+          + static_cast<int>(f_progress * get_width(full_progress_bar_rect)),
           full_progress_bar_rect.get_br().get_y()
         )
       )

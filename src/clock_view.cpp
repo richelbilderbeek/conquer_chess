@@ -1,4 +1,9 @@
 #include "clock_view.h"
+#include "clock_view_item.h"
+#include "controls_bar.h"
+#include "delta_t.h"
+#include <SFML/Window/Event.hpp>
+#include <string>
 
 #ifndef LOGIC_ONLY
 

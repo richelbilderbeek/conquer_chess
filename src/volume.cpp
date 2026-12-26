@@ -11,17 +11,24 @@ volume::volume(const int volume_in_percent)
   assert(m_volume_in_percent <= 100);
 }
 
+namespace {
+
+/// The number of possible percentages, from 0 to 100
+constexpr int n_percentages{101};
+
+} // namespace
+
 volume get_next(const volume& v) noexcept
 {
   return volume(
-    (v.get_percentage() + 1) % 101
+    (v.get_percentage() + 1) % n_percentages
   );
 }
 
 volume get_previous(const volume& v) noexcept
 {
   return volume(
-    (v.get_percentage() - 1 + 101) % 101
+    (v.get_percentage() - 1 + n_percentages) % n_percentages
   );
 }
 

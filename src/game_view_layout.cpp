@@ -22,6 +22,13 @@
 #include <sstream>
 #include <vector>
 
+namespace {
+
+/// The width and height of the board, in squares
+constexpr double board_width{static_cast<double>(board_size)};
+
+} // namespace
+
 game_view_layout::game_view_layout(
   const screen_rect& r
 ) : m_background{r}
@@ -214,8 +221,8 @@ game_coordinate convert_to_game_coordinate(
     static_cast<double>(screen_on_board_y) / static_cast<double>(get_board_height(layout))
   };
   return game_coordinate(
-    8.0 * f_x,
-    8.0 * f_y
+    board_width * f_x,
+    board_width * f_y
   );
 }
 
@@ -225,15 +232,15 @@ screen_coordinate convert_to_screen_coordinate(
 )
 {
   const screen_rect r{layout.get_board().get_board()};
-  const double square_width{(1.0 / 8.0) * get_width(r)};
-  const double square_height{(1.0 / 8.0) * get_height(r)};
+  const double square_width{static_cast<double>(get_width(r)) / board_width};
+  const double square_height{static_cast<double>(get_height(r)) / board_width};
   assert(square_width > 1.0);
   assert(square_height > 1.0);
 
   const double n_squares_up{c.get_x()}; // This is what it means
   const double n_squares_down{c.get_y()};
-  const int pixel_x = r.get_tl().get_x() + (n_squares_up * square_width);
-  const int pixel_y = r.get_tl().get_y() + (n_squares_down * square_height);
+  const int pixel_x = r.get_tl().get_x() + static_cast<int>(n_squares_up * square_width);
+  const int pixel_y = r.get_tl().get_y() + static_cast<int>(n_squares_down * square_height);
   const screen_coordinate pixel(pixel_x, pixel_y);
   return pixel;
 }
@@ -293,12 +300,12 @@ const navigation_controls_layout& game_view_layout::get_navigation_controls(cons
 
 double get_square_height(const game_view_layout& layout) noexcept
 {
-  return static_cast<double>(get_board_height(layout)) / 8.0;
+  return static_cast<double>(get_board_height(layout)) / board_width;
 }
 
 double get_square_width(const game_view_layout& layout) noexcept
 {
-  return static_cast<double>(get_board_width(layout)) / 8.0;
+  return static_cast<double>(get_board_width(layout)) / board_width;
 }
 
 const screen_rect& game_view_layout::get_unit_info(const side player) const noexcept

@@ -15,10 +15,10 @@ square_layout::square_layout(const screen_rect& r)
 
   // Health bar
   {
-    const int x1 = r.get_tl().get_x() + (0.1 * square_width);
-    const int y1 = r.get_tl().get_y() + (0.05 * square_height);
-    const int x2 = r.get_br().get_x() - (0.1 * square_width);
-    const int y2 = r.get_tl().get_y() + (0.15 * square_height);
+    const int x1 = r.get_tl().get_x() + static_cast<int>(0.1 * square_width);
+    const int y1 = r.get_tl().get_y() + static_cast<int>(0.05 * square_height);
+    const int x2 = r.get_br().get_x() - static_cast<int>(0.1 * square_width);
+    const int y2 = r.get_tl().get_y() + static_cast<int>(0.15 * square_height);
     m_health_bar = screen_rect(
       screen_coordinate(x1, y1),
       screen_coordinate(x2, y2)
@@ -26,10 +26,10 @@ square_layout::square_layout(const screen_rect& r)
   }
   // Piece
   {
-    const int x1 = r.get_tl().get_x() + (0.1 * square_width);
-    const int y1 = r.get_tl().get_y() + (0.2 * square_height);
-    const int x2 = r.get_br().get_x() - (0.1 * square_width);
-    const int y2 = r.get_br().get_y() - (0.0 * square_height);
+    const int x1 = r.get_tl().get_x() + static_cast<int>(0.1 * square_width);
+    const int y1 = r.get_tl().get_y() + static_cast<int>(0.2 * square_height);
+    const int x2 = r.get_br().get_x() - static_cast<int>(0.1 * square_width);
+    const int y2 = r.get_br().get_y() - static_cast<int>(0.0 * square_height);
     m_piece = screen_rect(
       screen_coordinate(x1, y1),
       screen_coordinate(x2, y2)

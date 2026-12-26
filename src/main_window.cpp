@@ -45,11 +45,20 @@
 #include <optional>
 #include <utility>
 
+namespace {
+
+/// The character size of the debug text
+constexpr int debug_character_size{16};
+
+} // namespace
+
 main_window::main_window(cc_cli_options  options)
   : m_cli_options{std::move(options)}
 {
+  // The music in the 'Loading' screen is soft
+  constexpr float loading_music_volume_percentage{10.0F};
   game_resources::get().get_loading_screen_songs().get_heroes().setVolume(
-    10
+    loading_music_volume_percentage
   );
   game_resources::get().get_loading_screen_songs().get_heroes().play();
 
@@ -93,7 +102,8 @@ main_window::main_window(cc_cli_options  options)
     assert(!m_views[s]->is_active());
     m_views[s]->start();
     assert(m_views[s]->is_active());
-    m_views[s]->tick(delta_t(0.01));
+    const delta_t short_tick(0.01);
+    m_views[s]->tick(short_tick);
     m_views[s]->draw();
     m_views[s]->stop();
     assert(!m_views[s]->is_active());
@@ -169,7 +179,10 @@ void main_window::process_resize_event(sf::Event& event)
   assert(event.is<sf::Event::Resized>());
 
   // Add screen size to diagnostics file
-  diagnostics_file().add_screen_size(event.getIf<sf::Event::Resized>()->size.x, event.getIf<sf::Event::Resized>()->size.y);
+  diagnostics_file().add_screen_size(
+    static_cast<int>(event.getIf<sf::Event::Resized>()->size.x),
+    static_cast<int>(event.getIf<sf::Event::Resized>()->size.y)
+  );
 
   // From https://www.sfml-dev.org/tutorials/2.2/graphics-view.php#showing-more-when-the-window-is-resized
   const sf::FloatRect visible_area(
@@ -344,7 +357,7 @@ void main_window::show_debug_info()
     + std::string(" vs ")
     + to_str(m_lobby_options.get_race(side::rhs)),
     debug_rect,
-    16
+    debug_character_size
   );
 }
 
@@ -373,8 +386,9 @@ void main_window::tick()
 
   m_views[m_program_state]->tick(dt);
 
-  if (m_views[m_program_state]->get_next_state().has_value()) {
-    set_new_state(m_views[m_program_state]->get_next_state().value());
+  const auto next_state{m_views[m_program_state]->get_next_state()};
+  if (next_state.has_value()) {
+    set_new_state(next_state.value());
   }
 }
 

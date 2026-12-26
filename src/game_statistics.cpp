@@ -54,9 +54,11 @@ game_statistics create_test_game_statistics()
   s[game_statistic_type::value][side::rhs] = 1.0;
   s[game_statistic_type::activity][side::lhs] = 0.0;
   s[game_statistic_type::activity][side::rhs] = 0.0;
-  s[game_statistic_type::protectedness][side::lhs] = 14.0 / 16.0;
-  s[game_statistic_type::protectedness][side::rhs] = 14.0 / 16.0;
-  return game_statistics(s);
+  // At the start, 14 of the 16 pieces are protected: all but the rooks
+  const double protectedness_at_start{14.0 / 16.0};
+  s[game_statistic_type::protectedness][side::lhs] = protectedness_at_start;
+  s[game_statistic_type::protectedness][side::rhs] = protectedness_at_start;
+  return {s};
 }
 
 std::vector<double> flatten_to_row(const game_statistics& s)
