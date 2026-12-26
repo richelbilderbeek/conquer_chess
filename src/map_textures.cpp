@@ -24,7 +24,7 @@ map_textures::map_textures()
 
 std::string map_textures::get_filename(
   const race r
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << "resources/textures/maps/" << r << "_map.jpg";

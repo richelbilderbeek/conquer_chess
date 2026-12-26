@@ -1,5 +1,6 @@
 #include "checkmate_speed.h"
 
+#include "check_checkmate_method.h"
 #include "chess_color.h"
 #include "fen_string.h"
 #include "game.h"

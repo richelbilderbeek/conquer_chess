@@ -1,3 +1,4 @@
+#include "artwork_textures.h"
 #include "clock_view.h"
 #include "clock_view_item.h"
 #include "controls_bar.h"
@@ -46,7 +47,7 @@ void clock_view::activate(const clock_view_item item)
 void clock_view::draw_impl()
 {
   draw_texture(
-    game_resources::get().get_artwork_textures().get_all_races(1),
+    artwork_textures::get_all_races(1),
     m_layout.get_background()
   );
   draw_outline(m_layout.get_menu_panel());

@@ -117,7 +117,9 @@ user_input create_useful_random_user_input(
 )
 {
   const side player{create_random_side(rng_engine)};
-  std::uniform_int_distribution<int> distribution(0, 7);
+  // There are 8 kinds of useful user inputs
+  const int n_kinds{8};
+  std::uniform_int_distribution<int> distribution(0, n_kinds - 1);
   switch (distribution(rng_engine))
   {
     case 0: return create_press_up_action(player);
@@ -264,9 +266,10 @@ std::ostream& operator<<(std::ostream& os, const user_input& a) noexcept
 {
   os
     << "coordinat: ";
-  if (a.get_coordinat())
+  const auto maybe_coordinat{a.get_coordinat()};
+  if (maybe_coordinat.has_value())
   {
-    os << a.get_coordinat().value();
+    os << maybe_coordinat.value();
   }
   else
   {

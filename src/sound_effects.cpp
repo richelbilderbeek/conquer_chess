@@ -108,8 +108,8 @@ void sound_effects::play(const message& effect)
       switch (piece_type)
       {
         case piece_type::bishop: m_done_high.play(); break;
-        case piece_type::king: m_done_mid.play(); break;
-        case piece_type::knight: m_done_mid.play(); break;
+        case piece_type::king:
+        case piece_type::knight:
         case piece_type::pawn: m_done_mid.play(); break;
         case piece_type::queen: m_done_high.play(); break;
         default:
@@ -158,34 +158,17 @@ void sound_effects::play(const message& effect)
       break;
     }
     case message_type::start_castling_kingside:
-    {
-      switch (piece_type)
-      {
-        case piece_type::bishop: break;
-        case piece_type::king: m_lets_rule.play(); break;
-        case piece_type::knight: break;
-        case piece_type::pawn: break;
-        case piece_type::queen: break;
-        case piece_type::rook:
-          assert(piece_type == piece_type::rook);
-          m_its_time_to_rock.play();
-          break;
-      }
-    }
-    break;
     case message_type::start_castling_queenside:
     {
+      // Only the king and rook castle
       switch (piece_type)
       {
-        case piece_type::bishop: break;
         case piece_type::king: m_lets_rule.play(); break;
-        case piece_type::knight: break;
-        case piece_type::pawn: break;
+        case piece_type::rook: m_its_time_to_rock.play(); break;
+        case piece_type::bishop:
+        case piece_type::knight:
+        case piece_type::pawn:
         case piece_type::queen: break;
-        case piece_type::rook:
-          assert(piece_type == piece_type::rook);
-          m_its_time_to_rock.play();
-          break;
       }
     }
     break;
@@ -196,7 +179,7 @@ void sound_effects::play(const message& effect)
       switch (piece_type)
       {
         case piece_type::bishop: m_attacking_high.play(); break;
-        case piece_type::king: m_attacking_mid.play(); break;
+        case piece_type::king:
         case piece_type::knight: m_attacking_mid.play(); break;
         case piece_type::pawn: m_attacking_low.play(); break;
         case piece_type::queen: m_attacking_high.play(); break;
@@ -246,7 +229,7 @@ void sound_effects::set_master_volume(const volume& v)
 {
   for (auto& row: get_table())
   {
-    std::get<0>(row).get().setVolume(v.get_percentage());
+    std::get<0>(row).get().setVolume(static_cast<float>(v.get_percentage()));
   }
 }
 

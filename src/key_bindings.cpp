@@ -9,8 +9,9 @@
 #include <sstream>
 #include <vector>
 
+// The keys are named, so their order is clear
 key_bindings::key_bindings(
-  const sf::Keyboard::Key up,
+  const sf::Keyboard::Key up, // NOLINT(bugprone-easily-swappable-parameters)
   const sf::Keyboard::Key right,
   const sf::Keyboard::Key down,
   const sf::Keyboard::Key left,
@@ -47,19 +48,19 @@ std::vector<user_input_type> key_bindings::create_actions(
   {
     return { user_input_type::press_left };
   }
-  else if (key_pressed == get_key_for_action(action_number(1)))
+  if (key_pressed == get_key_for_action(action_number(1)))
   {
     return { user_input_type::press_action_1 };
   }
-  else if (key_pressed == get_key_for_action(action_number(2)))
+  if (key_pressed == get_key_for_action(action_number(2)))
   {
     return { user_input_type::press_action_2 };
   }
-  else if (key_pressed == get_key_for_action(action_number(3)))
+  if (key_pressed == get_key_for_action(action_number(3)))
   {
     return { user_input_type::press_action_3 };
   }
-  else if (key_pressed == get_key_for_action(action_number(4)))
+  if (key_pressed == get_key_for_action(action_number(4)))
   {
     return { user_input_type::press_action_4 };
   }
@@ -69,7 +70,7 @@ std::vector<user_input_type> key_bindings::create_actions(
 
 key_bindings create_left_keyboard_key_bindings() noexcept
 {
-  return key_bindings(
+  return {
     sf::Keyboard::Key::W,
     sf::Keyboard::Key::D,
     sf::Keyboard::Key::S,
@@ -78,12 +79,12 @@ key_bindings create_left_keyboard_key_bindings() noexcept
     sf::Keyboard::Key::E,
     sf::Keyboard::Key::Z,
     sf::Keyboard::Key::C
-  );
+  };
 }
 
 key_bindings create_right_keyboard_key_bindings() noexcept
 {
-  return key_bindings(
+  return {
     sf::Keyboard::Key::I,
     sf::Keyboard::Key::L,
     sf::Keyboard::Key::K,
@@ -92,7 +93,7 @@ key_bindings create_right_keyboard_key_bindings() noexcept
     sf::Keyboard::Key::O,
     sf::Keyboard::Key::M,
     sf::Keyboard::Key::Period
-  );
+  };
 }
 
 sf::Keyboard::Key key_bindings::get_key_for_action(const action_number& number) const

@@ -21,7 +21,7 @@ public:
   /// Get texture of a artwork with all races
   ///
   /// This uses \link{loading_screen_textures}.
-  sf::Texture& get_all_races(
+  static sf::Texture& get_all_races(
     const int i
   );
 
