@@ -38,6 +38,7 @@
 #include "options_video_and_audio_view.h"
 #include "render_window.h"
 #include "replay_view.h"
+#include "stub_view.h"
 #include "screen_rect.h"
 
 #include <cassert>
@@ -75,6 +76,8 @@ main_window::main_window(cc_cli_options  options)
   m_views[program_state::options] = std::make_unique<options_menu_view>();
   m_views[program_state::option_clock] = std::make_unique<clock_view>();
   m_views[program_state::replay] = std::make_unique<replay_view>();
+  m_views[program_state::replay_overview] = std::make_unique<stub_view>(create_replay_overview_view());
+  m_views[program_state::end_of_game] = std::make_unique<stub_view>(create_end_of_game_view());
   m_views[program_state::right_controls] = std::make_unique<controls_view>(side::rhs);
 
   #define REPLAY_SIMPLE_GAME
