@@ -1,0 +1,393 @@
+#include "test_requirements.h"
+
+#include "action_number.h"
+#include "chess_color.h"
+#include "game_speed.h"
+#include "piece_action.h"
+#include "replay_view_layout.h"
+#include "piece_action_type.h"
+#include "replay.h"
+#include "pgn_move_string.h"
+#include "pgn_game_string.h"
+#include "chess_move.h"
+#include "castling_type.h"
+#include "action_history.h"
+#include "user_inputs.h"
+#include "user_input.h"
+#include "game_controller.h"
+#include "starting_position_type.h"
+#include "side.h"
+#include "lobby_options.h"
+#include "game_options.h"
+#include "chess_clock.h"
+#include "game_view_layout.h"
+#include "game.h"
+#include "fen_string.h"
+#include "delta_t.h"
+#include "in_game_time.h"
+#include "key_bindings.h"
+#include "message.h"
+#include "message_type.h"
+#include "mouse_bindings.h"
+#include "piece.h"
+#include "piece_type.h"
+#include "pieces.h"
+#include "race.h"
+#include "square.h"
+
+#include <SFML/Window/Keyboard.hpp>
+#include <SFML/Window/Mouse.hpp>
+
+#include <algorithm>
+#include <cassert>
+#include <iterator>
+#include <string>
+#include <vector>
+
+// Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+void test_requirements()
+{
+#ifndef NDEBUG
+  /// Tests R9.4: There are four races: Classic, Kingdom, Rooxx and Spawn
+  /// Tests `F1.2.CC.3`: Races are: Classic, Kingdom, Rooxx and Spawn
+  {
+    const auto races{get_all_races()};
+    assert(races.size() == 4);
+    assert(std::count(std::begin(races), std::end(races), race::classic) == 1);
+    assert(std::count(std::begin(races), std::end(races), race::kingdom) == 1);
+    assert(std::count(std::begin(races), std::end(races), race::rooxx) == 1);
+    assert(std::count(std::begin(races), std::end(races), race::spawn) == 1);
+  }
+  /// Tests `F1.2.CC.1`: The pieces of one color are from a race
+  {
+    const auto pieces{get_standard_starting_pieces()};
+    for (const auto color: get_all_chess_colors())
+    {
+      const auto first{std::find_if(std::begin(pieces), std::end(pieces), [color](const piece& p) { return p.get_color() == color; })};
+      assert(first != std::end(pieces));
+      for (const auto& p: pieces)
+      {
+        assert(p.get_color() != color || p.get_race() == first->get_race());
+      }
+    }
+  }
+  /// Tests `F1.1`: The game of chess is played between two opponents
+  /// who move their pieces on a square board called a 'chessboard'
+  {
+    assert(get_all_chess_colors().size() == 2);
+    static_assert(board_size == 8);
+  }
+  /// Tests `F2.4`: The eight vertical columns of squares are called 'files'.
+  /// The eight horizontal rows of squares are called 'ranks'
+  {
+    assert(get_file(square("a1")) == 'a');
+    assert(get_file(square("h1")) == 'h');
+    assert(get_rank(square("a1")) == 1);
+    assert(get_rank(square("a8")) == 8);
+  }
+  /// Tests `FC.7`: each of the sixty-four squares is invariably indicated
+  /// by a unique combination of a letter and a number
+  {
+    std::vector<std::string> names;
+    for (const char file: get_all_files())
+    {
+      for (const int rank: get_all_ranks())
+      {
+        names.push_back(std::string(1, file) + std::to_string(rank));
+      }
+    }
+    std::sort(std::begin(names), std::end(names));
+    assert(std::unique(std::begin(names), std::end(names)) == std::end(names));
+    assert(names.size() == 64);
+  }
+  /// Tests R9.15: The game speed is set as the time a chess move takes
+  {
+    assert(get_speed_multiplier(game_speed::normal) == 1.0);
+    assert(get_speed_multiplier(game_speed::fast) > get_speed_multiplier(game_speed::normal));
+    assert(get_speed_multiplier(game_speed::slow) < get_speed_multiplier(game_speed::normal));
+  }
+  /// Tests R22.2: A keyboard player has 4 action keys
+  {
+    const auto k{create_left_keyboard_key_bindings()};
+    assert(k.get_key_for_action(action_number(1)) == sf::Keyboard::Key::Q);
+    assert(k.get_key_for_action(action_number(2)) == sf::Keyboard::Key::E);
+    assert(k.get_key_for_action(action_number(3)) == sf::Keyboard::Key::Z);
+    assert(k.get_key_for_action(action_number(4)) == sf::Keyboard::Key::C);
+  }
+  /// Tests R22.3: A mouse player has 2 action buttons
+  {
+    const mouse_bindings m;
+    assert(m.get_button_for_action(action_number(1)) == sf::Mouse::Button::Left);
+    assert(m.get_button_for_action(action_number(2)) == sf::Mouse::Button::Right);
+  }
+  /// Tests `FC.2`: Each piece is indicated by an abbreviation,
+  /// such as N for a knight
+  /// Tests `FC.8`: Each move of a piece is indicated by the abbreviation
+  /// of the name of the piece in question and the square of arrival
+  {
+    message m(message_type::start_move, chess_color::white, piece_type::knight);
+    m.set_move(square("g1"), square("f3"), in_game_time(1.0));
+    assert(to_chess_notation(m) == "1.0 Nf3");
+  }
+  /// Tests `FC.4`: Pawns are not indicated by their first letter,
+  /// but are recognised by the absence of such a letter
+  {
+    message m(message_type::start_move, chess_color::white, piece_type::pawn);
+    m.set_move(square("e2"), square("e4"), in_game_time(1.0));
+    assert(to_chess_notation(m) == "1.0 e4");
+  }
+  /// Tests `FC.13.6`: `e.p.` = captures 'en passant'
+  {
+    message m(message_type::start_en_passant_attack, chess_color::white, piece_type::pawn);
+    m.set_move(square("e5"), square("d6"), in_game_time(3.0));
+    assert(to_chess_notation(m) == "3.0 exd6 e.p.");
+  }
+  /// Tests R9.7: The game is timed in chess moves
+  /// Tests `F1.1.CC.0`: The time unit used in the game is a chess move
+  {
+    game g;
+    g.tick(delta_t(1.0));
+    assert(g.get_in_game_time() == in_game_time(1.0));
+  }
+  /// Tests `F1.4.2`: The opponent whose king has been checkmated has lost the game
+  {
+    const auto g{create_game_from_fen_string(get_fen_string_game_over_black_checkmate())};
+    assert(is_checkmate(g.get_pieces(), chess_color::black));
+    assert(!is_checkmate(g.get_pieces(), chess_color::white));
+  }
+  /// Tests `F5.2.2`: The game is drawn when a position has arisen in which
+  /// neither player can checkmate the opponent's king
+  {
+    const std::vector<piece> two_kings{
+      piece(chess_color::white, piece_type::king, square("e1")),
+      piece(chess_color::black, piece_type::king, square("e8"))
+    };
+    assert(is_draw(two_kings));
+  }
+  /// Tests `F2.3.CC.1`: The board is rotated as if the White player
+  /// is at the left-hand side of the screen
+  {
+    const game_view_layout layout;
+    const auto white_side{convert_to_screen_coordinate(to_coordinat(square("e1")), layout)};
+    const auto black_side{convert_to_screen_coordinate(to_coordinat(square("e8")), layout)};
+    assert(white_side.get_x() < black_side.get_x());
+  }
+  /// Tests `FC.9.3`: When a pawn makes a capture, the file of departure must be indicated,
+  /// then an `x` may be inserted, then the square of arrival
+  /// Tests `FC.13.3`: `x` = captures
+  {
+    message m(message_type::start_attack, chess_color::white, piece_type::pawn);
+    m.set_move(square("e4"), square("d5"), in_game_time(2.0));
+    assert(to_chess_notation(m) == "2.0 exd5");
+  }
+  /// Tests R19.1: In the lobby, the two players pick which side and which race they play with
+  {
+    lobby_options options;
+    options.set_color(chess_color::black, side::lhs);
+    options.set_race(race::rooxx, side::lhs);
+    assert(options.get_color(side::lhs) == chess_color::black);
+    assert(options.get_color(side::rhs) == chess_color::white);
+    assert(options.get_race(side::lhs) == race::rooxx);
+  }
+  /// Tests R15.1: In the 'Clock' screen, the player sets up the settings of the chess clock
+  {
+    chess_clock_options options;
+    options.set_use_clock(true);
+    options.set_time(clock_time::three_minutes);
+    options.set_increment(clock_increment::one_second);
+    assert(options.get_use_clock());
+    assert(options.get_time() == clock_time::three_minutes);
+    assert(options.get_increment() == clock_increment::one_second);
+  }
+  /// Tests R16.2: In the 'Laws' screen, the player can pick a starting position
+  {
+    assert(get_all_starting_position_types().size() > 1);
+    game_options options;
+    const auto before{options.get_starting_position()};
+    increase_starting_position(options);
+    assert(options.get_starting_position() != before);
+  }
+  /// Tests `F6.4`: when the time of a player is up, his/her flag falls
+  {
+    chess_clock_options options;
+    options.set_use_clock(true);
+    options.set_time(clock_time::one_minute);
+    chess_clock c(options);
+    c.tick(chess_color::white, 59.0);
+    assert(!has_flag_fallen(c, chess_color::white));
+    c.tick(chess_color::white, 2.0);
+    assert(has_flag_fallen(c, chess_color::white));
+    assert(!has_flag_fallen(c, chess_color::black));
+  }
+  /// Tests `F3.8.CC.2`: As per regular chess, castling is only possible
+  /// when the king is not in check
+  {
+    const auto can_castle{create_game_from_fen_string(fen_string("4k3/8/8/8/8/8/8/4K2R w K - 0 1"))};
+    assert(can_castle_kingside(get_piece_at(can_castle, square("e1")), can_castle));
+    const auto in_check{create_game_from_fen_string(fen_string("4r1k1/8/8/8/8/8/8/4K2R w K - 0 1"))};
+    assert(!can_castle_kingside(get_piece_at(in_check, square("e1")), in_check));
+  }
+  /// Tests `F3.8.CC.1`: Castling is the only chess move in which two pieces
+  /// are moved at the same time: the king moves two squares towards the rook,
+  /// and the rook moves to the square the king crossed
+  {
+    game_controller c{game(get_pieces_ready_to_castle())};
+    do_select(c, "e1", side::lhs);
+    move_cursor_to(c, "g1", side::lhs);
+    add_user_input(c, create_press_action_1(side::lhs));
+    c.apply_user_inputs_to_game();
+    for (int i{0}; i != 20; ++i)
+    {
+      c.tick(delta_t(0.1));
+    }
+    assert(is_piece_at(c.get_game(), square("g1")));
+    assert(get_piece_at(c.get_game(), square("g1")).get_type() == piece_type::king);
+    assert(is_piece_at(c.get_game(), square("f1")));
+    assert(get_piece_at(c.get_game(), square("f1")).get_type() == piece_type::rook);
+  }
+  /// Tests R21.3: Any valid replay can be displayed at the 'Replay' screen
+  /// Tests R21.1: The 'Replay' screen displays the replay of a match in time
+  {
+    replay r(create_action_history_from_pgn(get_scholars_mate_as_pgn_str()));
+    assert(!r.is_done());
+    for (int i{0}; i != 100 && !r.is_done(); ++i)
+    {
+      r.do_move();
+    }
+    assert(r.is_done());
+  }
+  /// Tests `FC.11`: In the case of the promotion of a pawn, the actual pawn move is indicated,
+  /// followed immediately by the abbreviation of the new piece
+  {
+    const chess_move m(pgn_move_string("e8=Q"), fen_string("8/4P3/8/8/8/8/8/k1K5 w - - 0 1"));
+    assert(m.get_promotion_type() == piece_type::queen);
+  }
+  /// Tests `FC.13.1`: `0-0` = castling with rook h1 or rook h8 (kingside castling)
+  /// Tests `FC.13.2`: `0-0-0` = castling with rook a1 or rook a8 (queenside castling)
+  {
+    const chess_move kingside(pgn_move_string("O-O"), fen_string("4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1"));
+    assert(kingside.get_castling_type() == castling_type::king_side);
+    const chess_move queenside(pgn_move_string("O-O-O"), fen_string("4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1"));
+    assert(queenside.get_castling_type() == castling_type::queen_side);
+  }
+  /// Tests `FC.10.3.1`: There are two knights, on the squares g1 and e1,
+  /// and one of them moves to the square f3: either Ngf3 or Nef3
+  {
+    const chess_move m(pgn_move_string("Ngf3"), fen_string("4k3/8/8/8/8/8/8/4NKN1 w - - 0 1"));
+    assert(m.get_piece_type() == piece_type::knight);
+    assert(m.get_to() == square("f3"));
+  }
+  /// Tests R9.8: The pieces move exactly the same as in regular chess, such as a knight jumping
+  {
+    assert(chess_move(pgn_move_string("Nc3")).get_from() == square("b1"));
+  }
+  /// Tests `FC.10`: If two identical pieces can move to the same square,
+  /// the piece that is moved is indicated as follows:
+  /// Tests `FC.10.1`, `FC.10.1.1` and `FC.10.1.2`: If both pieces are on the same rank:
+  /// the abbreviation of the name of the piece, the file of departure and the square of arrival
+  /// Tests `FC.10.3`: If the pieces are on different ranks and files, method 1 is preferred
+  /// Tests `FC.10.3.3`: There are two knights, on the squares h2 and d4,
+  /// and one of them moves to the square f3: either Nhf3 or Ndf3
+  {
+    const fen_string fen("4k3/8/8/8/3N4/8/7N/4K3 w - - 0 1");
+    assert(chess_move(pgn_move_string("Nhf3"), fen).get_from() == square("h2"));
+    assert(chess_move(pgn_move_string("Ndf3"), fen).get_from() == square("d4"));
+  }
+  /// Tests `FC.10.2`, `FC.10.2.1`, `FC.10.2.2` and `FC.10.2.3`: If both pieces are on the same file:
+  /// the abbreviation of the name of the piece, the rank of the square of departure and the square of arrival
+  /// Tests `FC.10.3.2`: There are two knights, on the squares g5 and g1,
+  /// and one of them moves to the square f3: either N5f3 or N1f3
+  {
+    const fen_string fen("4k3/8/8/6N1/8/8/8/4K1N1 w - - 0 1");
+    assert(chess_move(pgn_move_string("N5f3"), fen).get_from() == square("g5"));
+    assert(chess_move(pgn_move_string("N1f3"), fen).get_from() == square("g1"));
+  }
+  /// Tests `FC.10.3.4`: If a capture takes place on the square f3,
+  /// the notation of the previous examples is still applicable, but an x may be inserted
+  /// Tests `FC.9` and `FC.9.1`: When a piece makes a capture, an x may be inserted between
+  /// the abbreviation of the name of the piece in question and the square of arrival
+  /// Tests `FC.13`: Abbreviations, such as `x` for a capture
+  {
+    const fen_string fen("4k3/8/8/8/3N4/5p2/7N/4K3 w - - 0 1");
+    const chess_move m(pgn_move_string("Nhxf3"), fen);
+    assert(m.get_action_type() == piece_action_type::attack);
+    assert(chess_move(pgn_move_string("Nhxf3"), fen).get_from() == square("h2"));
+  }
+  /// Tests `FC.13.4`: `+` = check, as read from a PGN game
+  {
+    const chess_move m(pgn_move_string("Qh5+"), fen_string("4k3/8/8/8/8/8/8/3QK3 w - - 0 1"));
+    assert(m.get_piece_type() == piece_type::queen);
+    assert(m.get_to() == square("h5"));
+  }
+  /// Tests `FC.1`: 'piece' means a piece other than a pawn
+  /// Tests `FC.3`: For the abbreviation of the name of the pieces, each player is free
+  /// to use the name which is commonly used in his/her country: Conquer Chess uses English
+  {
+    const auto notation{[](const piece_type t)
+      {
+        message m(message_type::start_move, chess_color::white, t);
+        m.set_move(square("d1"), square("d2"), in_game_time(1.0));
+        return to_chess_notation(m);
+      }
+    };
+    assert(notation(piece_type::king) == "1.0 Kd2");
+    assert(notation(piece_type::queen) == "1.0 Qd2");
+    assert(notation(piece_type::rook) == "1.0 Rd2");
+    assert(notation(piece_type::bishop) == "1.0 Bd2");
+    assert(notation(piece_type::knight) == "1.0 Nd2");
+    assert(notation(piece_type::pawn) == "1.0 d2");
+  }
+  /// Tests `FC.5`: The eight files are indicated by the small letters a to h
+  /// Tests `FC.6`: The eight ranks are numbered 1 to 8
+  {
+    const std::vector<char> files{'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'};
+    assert(get_all_files() == files);
+    const std::vector<int> ranks{1, 2, 3, 4, 5, 6, 7, 8};
+    assert(get_all_ranks() == ranks);
+  }
+  /// Tests `F6.2`, `F6.3`, `F6.3.1`, `F6.7` and `F6.10`:
+  /// the players have the option to use a chess clock, with an allotted time per player
+  {
+    chess_clock_options options;
+    options.set_use_clock(true);
+    options.set_time(clock_time::five_minutes);
+    const chess_clock c(options);
+    assert(c.get_time_left(chess_color::white) == 300.0);
+    assert(c.get_time_left(chess_color::black) == 300.0);
+  }
+  /// Tests `F6.2.1`, `F6.2.1.1`, `F6.2.1.2` and `F6.3.2`: the clock of a player
+  /// runs while it is his/her turn, and the increment is added when he/she moves
+  {
+    chess_clock_options options;
+    options.set_use_clock(true);
+    options.set_time(clock_time::one_minute);
+    options.set_increment(clock_increment::three_seconds);
+    chess_clock c(options);
+    c.tick(chess_color::white, 10.0);
+    assert(c.get_time_left(chess_color::white) == 50.0);
+    assert(c.get_time_left(chess_color::black) == 60.0);
+    c.add_increment(chess_color::white);
+    assert(c.get_time_left(chess_color::white) == 53.0);
+  }
+  /// Tests `F4.6.3`: If an opponent's piece stands on the square of promotion, it must be captured.
+  /// In Conquer Chess, the regular capturing rules apply here: a pawn cannot move forward onto it
+  {
+    const auto g{create_game_from_fen_string(fen_string("3nr2k/4P3/8/8/8/8/8/K7 w - - 0 1"))};
+    const auto actions{collect_all_pawn_actions(g, get_piece_at(g, square("e7")))};
+    for (const auto& a: actions)
+    {
+      assert(a.get_action_type() != piece_action_type::move || a.get_to() != square("e8"));
+    }
+    assert(std::any_of(std::begin(actions), std::end(actions),
+      [](const auto& a) { return a.get_action_type() == piece_action_type::attack && a.get_to() == square("d8"); }
+    ));
+  }
+  /// Tests R21.2: The 'Replay' screen displays the chess board at the left half
+  /// and a plot with statistics at the right
+  {
+    const replay_view_layout layout;
+    assert(layout.get_board().get_board().get_br().get_x() <= layout.get_statistics().get_tl().get_x());
+  }
+#endif // NDEBUG
+  // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+}
