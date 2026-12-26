@@ -264,6 +264,7 @@ flowchart LR
 | R13.2 | The 'About' screen shows the URL of the Zensical Pages of this game as a clickable link | To do | The URL is shown, but cannot be clicked yet |
 | R13.3 | The 'About' screen shows (an invite to) the Discord server of this game as a clickable link | To do | The URL is shown, but cannot be clicked yet |
 | R13.4 | The 'About' screen shows: the game title, the copyright, the licence, the collaborators, the URL to the game's website and a link to the Discord server | To do | All is shown, except for the licence (`GPL-3.0`) |
+| R13.5 | The 'About' screen shows when the game has been under development, which is from 2022 to the present, e.g. 2022-2026 | To do | - |
 
 ### R14. Options screen
 
