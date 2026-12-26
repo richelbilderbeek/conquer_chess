@@ -207,7 +207,7 @@ These requirements come from the 'Gameplay' page.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R10.1 | Each screen of the game has its own section in these requirements: R11 to R21 | Done | See the sections below |
-| R10.2 | All menu screens, except the main menu, show their name at the top-center of the screen, in a font of the same size, on the lighter chess square background, as the 'Options' screen does | To do | - |
+| R10.2 | All menu screens, except the main menu, show their name at the top-center of the screen, in a font of the same size, on the lighter chess square background, as the 'Options' screen does. The 'About' screen is an exception, as it shows the logo of the game | To do | - |
 
 ### R11. Loading screen
 
@@ -357,7 +357,8 @@ These requirements come from the 'FAQ' page.
 | R22.3 | A mouse player has 2 action buttons | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/033e58f109469aea74ac1077d45a1dfac10f42ea/src/mouse_bindings.cpp#L32) |
 | R22.4 | The game shows what each action key and action button does, depending on what can be done at that moment | Done | [1](screenshots/20250703_1.jpg) |
 | R22.5 | When there are more actions than action keys or buttons, the actions that do not fit cannot be chosen. For example, a keyboard player with a selected pawn that is ready to promote cannot promote to a knight, and a mouse player with a selected king that can castle both ways cannot castle queenside | Done | [1](screenshots/20250703_1.jpg), [2](screenshots/20250703_2.jpg) |
-| R22.6 | All menu screens have a bar at the bottom, the `controls_bar`, that shows which interactions with the screen are possible | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/033e58f109469aea74ac1077d45a1dfac10f42ea/include/controls_bar.h#L16), [2](https://github.com/richelbilderbeek/conquer_chess/blob/033e58f109469aea74ac1077d45a1dfac10f42ea/include/options_menu_view.h#L27), [3](https://github.com/richelbilderbeek/conquer_chess/blob/033e58f109469aea74ac1077d45a1dfac10f42ea/include/clock_view.h#L30) |
+| R22.6 | All menu screens have a bar, the so-called 'Controls Bar' (class `controls_bar`), at the bottom that shows which interactions with the screen are possible | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/033e58f109469aea74ac1077d45a1dfac10f42ea/include/controls_bar.h#L16), [2](https://github.com/richelbilderbeek/conquer_chess/blob/033e58f109469aea74ac1077d45a1dfac10f42ea/include/options_menu_view.h#L27), [3](https://github.com/richelbilderbeek/conquer_chess/blob/033e58f109469aea74ac1077d45a1dfac10f42ea/include/clock_view.h#L30) |
+| R22.7 | The Controls Bar is updated when the player controls are changed in the 'Controls' screen | To do | - |
 
 ### R23. Platforms and distribution
 

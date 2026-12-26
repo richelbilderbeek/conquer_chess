@@ -404,9 +404,10 @@ void draw_ready_panel(lobby_view& v, const side player_side)
 
 void draw_lobby_title(lobby_view& v)
 {
+  // R10.2: the name of the screen at the top-center, on the lighter chess square background
   const auto screen_rect{v.get_layout().get_title()};
-  draw_squares(board_layout(screen_rect), true);
-  draw_fancy_text("Lobby", screen_rect, 120, 116);
+  draw_texture(get_strip_texture(chess_color::white), screen_rect);
+  draw_big_text(sf::String("Lobby"), screen_rect);
 
 }
 
