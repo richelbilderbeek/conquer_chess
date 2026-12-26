@@ -34,7 +34,12 @@ public:
   void set_draw_up_down(const bool b) noexcept { m_draw_up_down = b; }
   void set_draw_select(const bool b) noexcept { m_draw_select = b; }
 
+  /// Set the rectangle of the whole window: the Controls Bar is drawn
+  /// at the bottom of it, at the same height on all screens (R25.3)
   void set_screen_rect(const screen_rect& r) noexcept { m_background = r; }
+
+  /// Use the controls that the players set up (R22.7, R25.4)
+  void set_physical_controllers(const physical_controllers& pc) { m_pc = pc; }
 
   /// Set the text for the escape button, e.g. 'Quit'
   void set_escape_button_text(const std::string& s) { m_escape_button_text = s; }

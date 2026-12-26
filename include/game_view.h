@@ -55,6 +55,9 @@ public:
 
   const auto& get_physical_controllers() const noexcept { return m_pc; }
 
+  /// Set the controls of the players, also used by the Controls Bar (R22.7, R25.4)
+  void set_physical_controllers(const physical_controllers& pc) { m_pc = pc; m_controls_bar.set_physical_controllers(pc); }
+
   [[nodiscard]] replay get_replay() const;
 
   /// Process all events
