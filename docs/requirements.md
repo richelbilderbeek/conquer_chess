@@ -98,6 +98,7 @@ Requirements about the code of the game.
 | R6.2 | The version of the game in the build files matches the latest release, which the release workflow checks | To do | - |
 | R6.3 | Before each release, the 'Screenshots' page has a section for that version, with screenshots of its new features | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/67bbacc44e52ab27a9ea1e14d7bdf6184e644d2a/docs/screenshots/README.md) |
 | R6.4 | Releases are created regularly, so that each release can be summarized to a reasonably short text | Done | [1](https://github.com/richelbilderbeek/conquer_chess/releases) |
+| R6.5 | When an AI prepares a release, it gives the repo owner the Bash commands to create the release tag | Done | - |
 
 ### R7. Collaboration
 
