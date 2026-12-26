@@ -567,7 +567,7 @@ void test_requirements()
   /// with one action per line, including its in-game time,
   /// so that a replay plays back exactly as played
   {
-    const auto h{get_played_scholars_mate().get_action_history()};
+    const auto h{get_played_scholars_mate().get_action_history().get_value()};
     const std::string text{to_replay_file_str(h)};
     assert(std::count(std::begin(text), std::end(text), '\n') == static_cast<int>(h.get().size()));
     assert(create_action_history_from_replay_file_str(text) == h);
@@ -581,11 +581,11 @@ void test_requirements()
     const std::string folder{"test_replays_folder"};
     std::filesystem::remove_all(folder);
     assert(get_replay_filenames(folder).empty());
-    const auto h{get_played_scholars_mate().get_action_history()};
+    const auto h{get_played_scholars_mate().get_action_history().get_value()};
     const std::string filename{save_replay(h, folder)};
     assert(std::filesystem::exists(filename));
     assert(get_replay_filenames(folder) == std::vector<std::string>{filename});
-    assert(load_replay(filename).get_action_history() == h);
+    assert(load_replay(filename).get_action_history().get_value() == h);
     std::filesystem::remove_all(folder);
   }
 #endif // NDEBUG
