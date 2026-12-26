@@ -280,6 +280,11 @@ bool can_do_en_passant(
   const auto player_square{selected_piece.get_current_square()};
   assert(is_piece_at(g, player_square));
   assert(get_piece_at(g, player_square).get_color() == player_color);
+  // R9.26: only a pawn can capture en passant
+  if (selected_piece.get_type() != piece_type::pawn)
+  {
+    return false;
+  }
   if (is_piece_at(g, cursor_square))
   {
     return false;
