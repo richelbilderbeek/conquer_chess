@@ -524,6 +524,7 @@ void test_requirements()
     const auto next_states{get_end_of_game_next_states(false)};
     assert(next_states.at(sf::Keyboard::Key::Enter) == program_state::lobby);
     assert(next_states.count(sf::Keyboard::Key::Escape) == 0);
+  }
   /// Tests R17.3: The 'Controls' screen allows a user that wants to use the keyboard to set all 8 buttons needed:
   /// the 4 arrow directions and the 4 action buttons
   {
