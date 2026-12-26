@@ -1,5 +1,19 @@
 # Screenshots
 
+## v0.19
+
+[![The 'Controls of a player' screen](screens/controls_of_a_player.jpg)](screens/controls_of_a_player.jpg)
+
+> The 'Controls of a player' screen now has its own section in the requirements,
+> as do all other screens
+
+[![The 'Error' screen](screens/error.jpg)](screens/error.jpg)
+
+> The 'Error' screen, shown when the game has an error,
+> such as when an image cannot be found
+
+The code now passes the strict linter clang-tidy, which a CI script checks for every change
+
 ## v0.18
 
 [![The new Classic portraits in the Lobby](20261226_5.jpg)](20261226_5.jpg)
