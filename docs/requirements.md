@@ -206,6 +206,7 @@ These requirements come from the 'Gameplay' page.
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R10.1 | Each screen of the game has its own section in these requirements: R11 to R21 | Done | See the sections below |
+| R10.2 | All menu screens, except the main menu, show their name at the top-center of the screen, in a font of the same size, on the lighter chess square background, as the 'Options' screen does | To do | - |
 
 ### R11. Loading screen
 
