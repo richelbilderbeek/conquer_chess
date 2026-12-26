@@ -39,21 +39,21 @@ constexpr int symbol_size{64};
 
 controls_view::controls_view()
   : m_selected_side{side::lhs},
-    m_selected{controls_view_item::type}
+    m_selected{{side::lhs, controls_view_item::type}, {side::rhs, controls_view_item::type}}
 {
   m_controls_bar.set_draw_player_controls(false);
 }
 void controls_view::change_selected()
 {
   auto& c{m_pc.get_controller(m_selected_side)};
-  if (m_selected == controls_view_item::type)
+  if (m_selected.at(m_selected_side) == controls_view_item::type)
   {
     c.set_type(get_next(c.get_type()));
     return;
   }
   // R17.3, R17.4: wait for the new key or button,
   // if the item fits the controller type
-  if (is_keyboard_item(m_selected) == (c.get_type() == physical_controller_type::keyboard))
+  if (is_keyboard_item(m_selected.at(m_selected_side)) == (c.get_type() == physical_controller_type::keyboard))
   {
     m_is_waiting_for_input = true;
   }
@@ -135,6 +135,26 @@ sf::Mouse::Button get_button_for_next(const controls_view& v, const side s)
   return v.get_physical_controllers().get_controller(s).get_any_mouse_bindings().get_button_for_action(action_number(2));
 }
 
+void controls_view::process_navigation(const side s, const controls_navigation n)
+{
+  m_selected_side = s;
+  switch (n)
+  {
+    case controls_navigation::up:
+      m_selected.at(m_selected_side) = get_previous(m_selected.at(m_selected_side));
+      game_resources::get().get_sound_effects().play_hide();
+      break;
+    case controls_navigation::down:
+      m_selected.at(m_selected_side) = get_next(m_selected.at(m_selected_side));
+      game_resources::get().get_sound_effects().play_hide();
+      break;
+    default:
+    case controls_navigation::select:
+      change_selected();
+      break;
+  }
+}
+
 void controls_view::process_key(const sf::Keyboard::Key key_pressed)
 {
   if (m_is_waiting_for_input)
@@ -142,23 +162,28 @@ void controls_view::process_key(const sf::Keyboard::Key key_pressed)
     // R17.3: set the key, unless the user cancels with Escape
     if (key_pressed != sf::Keyboard::Key::Escape)
     {
-      set_key(m_pc.get_controller(m_selected_side), m_selected, key_pressed);
+      set_key(m_pc.get_controller(m_selected_side), m_selected.at(m_selected_side), key_pressed);
     }
     m_is_waiting_for_input = false;
     return;
   }
-  if (key_pressed == sf::Keyboard::Key::Escape || key_pressed == sf::Keyboard::Key::Q)
+  if (key_pressed == sf::Keyboard::Key::Escape)
   {
     set_next_state(program_state::options);
   }
+  else if (const auto navigation{to_controls_navigation(m_pc, key_pressed)}; navigation.has_value())
+  {
+    // R17.5: each player navigates his/her own controls with his/her own keys
+    process_navigation(navigation.value().first, navigation.value().second);
+  }
   else if (key_pressed == sf::Keyboard::Key::Up)
   {
-    m_selected = get_previous(m_selected);
+    m_selected.at(m_selected_side) = get_previous(m_selected.at(m_selected_side));
     game_resources::get().get_sound_effects().play_hide();
   }
   else if (key_pressed == sf::Keyboard::Key::Down)
   {
-    m_selected = get_next(m_selected);
+    m_selected.at(m_selected_side) = get_next(m_selected.at(m_selected_side));
     game_resources::get().get_sound_effects().play_hide();
   }
   else if (key_pressed == sf::Keyboard::Key::Left || key_pressed == sf::Keyboard::Key::Right)
@@ -197,19 +222,19 @@ bool controls_view::process_event_impl(sf::Event& event)
         if (is_in(mouse_screen_pos, layout.get_selectable_rect(item)))
         {
           m_selected_side = s;
-          m_selected = item;
+          m_selected.at(m_selected_side) = item;
         }
       }
     }
   }
   else if (event.is<sf::Event::MouseButtonPressed>())
   {
-    if (m_is_waiting_for_input && !is_keyboard_item(m_selected))
+    if (m_is_waiting_for_input && !is_keyboard_item(m_selected.at(m_selected_side)))
     {
       // R17.4: set the mouse button
       set_button(
         m_pc.get_controller(m_selected_side),
-        m_selected,
+        m_selected.at(m_selected_side),
         event.getIf<sf::Event::MouseButtonPressed>()->button
       );
       m_is_waiting_for_input = false;
@@ -378,16 +403,16 @@ void draw_layout_panels(controls_view& v, const side s)
 
 void draw_selected_panel(controls_view& v)
 {
-  const auto select_rect{
-    v.get_layout(v.get_selected_side()).get_selectable_rect(
-      v.get_selected()
-    )
-  };
-  draw_outline(select_rect);
-  if (v.is_waiting_for_input())
+  // R17.5: each player has his/her own selected item
+  for (const auto s: get_all_sides())
   {
-    // R17.3, R17.4: show that the game waits for the new key or button
-    draw_panel(select_rect, "?", chess_color::white, true);
+    const auto select_rect{v.get_layout(s).get_selectable_rect(v.get_selected(s))};
+    draw_outline(select_rect);
+    if (v.is_waiting_for_input() && s == v.get_selected_side())
+    {
+      // R17.3, R17.4: show that the game waits for the new key or button
+      draw_panel(select_rect, "?", chess_color::white, true);
+    }
   }
 }
 
