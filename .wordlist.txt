@@ -224,3 +224,4 @@ Topalov
 PGN
 licence
 cyclomatic
+protectedness
