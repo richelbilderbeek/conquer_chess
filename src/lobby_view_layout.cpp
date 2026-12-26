@@ -86,6 +86,16 @@ lobby_view_layout::lobby_view_layout(
     screen_coordinate(x7, y1),
     screen_coordinate(x8, portrait_height)
   );
+
+  // R19.3: what the players need to do, below the portraits
+  m_instructions[side::lhs] = screen_rect(
+    screen_coordinate(x1, portrait_height + margin_width),
+    screen_coordinate(x2, y8)
+  );
+  m_instructions[side::rhs] = screen_rect(
+    screen_coordinate(x7, portrait_height + margin_width),
+    screen_coordinate(x8, y8)
+  );
 }
 
 
