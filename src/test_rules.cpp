@@ -1407,6 +1407,23 @@ void test_rule_6()
     assert(!get_winner(c).has_value());
     assert(is_draw(c));
   }
+  // `R20.7`: ... where two minor pieces can checkmate (`F6.9`)
+  {
+    game_controller c{
+      game(
+        {
+          piece(chess_color::white, piece_type::king, square("e1")),
+          piece(chess_color::black, piece_type::bishop, square("c8")),
+          piece(chess_color::black, piece_type::knight, square("b8")),
+          piece(chess_color::black, piece_type::king, square("e8"))
+        }
+      )
+    };
+    c.set_chess_clock(options, 100.0);
+    c.tick(delta_t(1.0));
+    assert(get_winner(c).has_value());
+    assert(get_winner(c).value() == chess_color::black);
+  }
   // `R20.7`: When both flags fall at the same time, the game is a draw (`F6.1.1`)
   {
     game_controller c;

@@ -198,6 +198,14 @@ void game_controller::apply_action_type_to_game(game& g, const piece_action_type
   }
   // Touch-move (F4.3.1): a newly selected piece must be given an action first
   m_must_act_with_selected_piece[s] = t == piece_action_type::select;
+  // R15.7: the increment per move is added when a piece is given an action
+  if (m_chess_clock.has_value()
+    && t != piece_action_type::select
+    && t != piece_action_type::unselect
+  )
+  {
+    m_chess_clock->add_increment(m_lobby_options.get_color(s));
+  }
 }
 
 void game_controller::apply_action_type_attack_to_game(game& g, const side s)
@@ -1073,9 +1081,61 @@ user_inputs get_user_inputs_to_move_cursor_to(
   return get_keyboard_inputs_to_move_cursor_from_to(from, to, player_side);
 }
 
-const std::optional<chess_color>& get_winner(const game_controller& c) noexcept
+namespace
 {
-  return c.get_game().get_winner();
+/// Can the player checkmate the opponent with his/her pieces (F6.9)?
+bool can_checkmate(const game_controller& c, const chess_color color)
+{
+  int n_minor_pieces{0};
+  for (const auto& p: c.get_game().get_pieces())
+  {
+    if (p.get_color() != color) continue;
+    if (p.get_type() == piece_type::pawn || p.get_type() == piece_type::rook || p.get_type() == piece_type::queen)
+    {
+      return true;
+    }
+    if (p.get_type() == piece_type::bishop || p.get_type() == piece_type::knight)
+    {
+      ++n_minor_pieces;
+    }
+  }
+  return n_minor_pieces >= 2;
+}
+
+/// The player whose flag has fallen, if only the flag of one player has fallen
+std::optional<chess_color> get_player_with_fallen_flag(const game_controller& c)
+{
+  if (!c.get_chess_clock().has_value())
+  {
+    return {};
+  }
+  const bool white{has_flag_fallen(c.get_chess_clock().value(), chess_color::white)};
+  const bool black{has_flag_fallen(c.get_chess_clock().value(), chess_color::black)};
+  if (white == black)
+  {
+    return {};
+  }
+  return white ? chess_color::white : chess_color::black;
+}
+} // namespace
+
+std::optional<chess_color> get_winner(const game_controller& c) noexcept
+{
+  if (c.get_game().get_winner().has_value())
+  {
+    return c.get_game().get_winner();
+  }
+  // R20.7: when the flag of a player falls, that player loses the game,
+  // unless the opponent cannot checkmate (F6.9)
+  if (const auto loser{get_player_with_fallen_flag(c)}; loser.has_value())
+  {
+    const chess_color winner{get_other_color(loser.value())};
+    if (can_checkmate(c, winner))
+    {
+      return winner;
+    }
+  }
+  return {};
 }
 
 bool has_selected_pieces(
@@ -1118,7 +1178,23 @@ bool is_cursor_on_selected_piece(
 
 bool is_draw(const game_controller& c)
 {
-  return is_draw(c.get_game());
+  if (is_draw(c.get_game()))
+  {
+    return true;
+  }
+  if (!c.get_chess_clock().has_value() || c.get_game().get_winner().has_value())
+  {
+    return false;
+  }
+  // R20.7: when both flags fall at the same time, the game is a draw (F6.1.1)
+  const bool white{has_flag_fallen(c.get_chess_clock().value(), chess_color::white)};
+  const bool black{has_flag_fallen(c.get_chess_clock().value(), chess_color::black)};
+  if (white && black)
+  {
+    return true;
+  }
+  // R20.7: a flag falls, but the opponent cannot checkmate (F6.9)
+  return (white || black) && !get_winner(c).has_value();
 }
 
 bool is_piece_at(
@@ -2891,14 +2967,39 @@ void test_game_controller() //!OCLINT tests may be many
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
-void game_controller::set_chess_clock(const chess_clock_options& /* options */, const double /* seconds_per_chess_move */)
+void game_controller::set_chess_clock(const chess_clock_options& options, const double seconds_per_chess_move)
 {
-  // Stub, to be implemented
+  m_chess_clock.reset();
+  if (options.get_use_clock())
+  {
+    m_chess_clock = chess_clock(options);
+  }
+  m_seconds_per_chess_move = seconds_per_chess_move;
 }
 
 void game_controller::tick(const delta_t& dt)
 {
   check_selected_pieces_exist();
+  if (m_chess_clock.has_value())
+  {
+    // F6.6: White's clock runs from the start.
+    // F6.2.5: Black's clock runs when Black is allowed to move
+    const in_game_time t{get_in_game_time(*this)};
+    const double seconds{dt.get() * m_seconds_per_chess_move};
+    m_chess_clock->tick(chess_color::white, seconds);
+    if (m_when_to_make_a_move_law != when_to_make_a_move_law::white_first)
+    {
+      m_chess_clock->tick(chess_color::black, seconds);
+    }
+    else
+    {
+      // Only the part of the time step after the first chess move
+      const double black_seconds{
+        std::max(0.0, (t + dt).get() - 1.0) - std::max(0.0, t.get() - 1.0)
+      };
+      m_chess_clock->tick(chess_color::black, black_seconds * m_seconds_per_chess_move);
+    }
+  }
   m_game.tick(dt);
 
   update_selectedness_due_to_captures();

@@ -149,6 +149,9 @@ void test_chess_clock()
     assert(to_human_str(clock_time::ten_minutes) == "10 minutes");
     assert(to_human_str(clock_time::fifteen_minutes) == "15 minutes");
     assert(to_seconds(clock_time::one_minute) == 60.0);
+    assert(to_seconds(clock_time::three_minutes) == 180.0);
+    assert(to_seconds(clock_time::five_minutes) == 300.0);
+    assert(to_seconds(clock_time::ten_minutes) == 600.0);
     assert(to_seconds(clock_time::fifteen_minutes) == 900.0);
     assert(get_next(clock_time::one_minute) == clock_time::three_minutes);
     assert(get_next(clock_time::fifteen_minutes) == clock_time::one_minute);
@@ -162,6 +165,8 @@ void test_chess_clock()
     assert(to_human_str(clock_increment::three_seconds) == "3 seconds");
     assert(to_human_str(clock_increment::ten_seconds) == "10 seconds");
     assert(to_seconds(clock_increment::none) == 0.0);
+    assert(to_seconds(clock_increment::one_second) == 1.0);
+    assert(to_seconds(clock_increment::three_seconds) == 3.0);
     assert(to_seconds(clock_increment::ten_seconds) == 10.0);
     assert(get_next(clock_increment::none) == clock_increment::one_second);
     assert(get_next(clock_increment::ten_seconds) == clock_increment::none);
