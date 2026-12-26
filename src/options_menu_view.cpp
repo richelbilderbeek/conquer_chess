@@ -1,3 +1,4 @@
+#include "artwork_textures.h"
 #include "options_menu_view.h"
 #include <optional>
 #include <SFML/Window/Event.hpp>
@@ -63,7 +64,7 @@ void options_menu_view::activate(const menu_view_options_item item)
 void options_menu_view::draw_impl()
 {
   draw_texture(
-    game_resources::get().get_artwork_textures().get_all_races(1),
+    artwork_textures::get_all_races(1),
     m_layout.get_background()
   );
   draw_outline(m_layout.get_menu_panel());
