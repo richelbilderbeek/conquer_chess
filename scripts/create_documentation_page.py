@@ -3,7 +3,7 @@
 
 The page shows the class diagrams of the code and lists all classes and
 files, each linking to its Doxygen documentation,
-as in requirements R4.5, R4.6 and R4.8.
+as in requirements R26.1, R26.2 and R26.4.
 
 It reads the XML that Doxygen creates, so run Doxygen first:
 

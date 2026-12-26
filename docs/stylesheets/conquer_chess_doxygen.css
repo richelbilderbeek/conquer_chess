@@ -1,57 +1,73 @@
 /*
- * Gives the Doxygen documentation the Kingdom theme of the website
- * (R4.7, R4.13): the 'Lato' font, a royal blue header with a silver title, as metal,
- * and the colors of the Kingdom theme
+ * Gives the Doxygen documentation the Classic theme of the website
+ * (R26.3, R4.13.1): a chess theme, black and white,
+ * with chessboard squares below the header and behind the page,
+ * and the 'Playfair Display' font for the headings
  */
-@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=JetBrains+Mono&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=JetBrains+Mono&display=swap");
 
 html {
-  --primary-color: #0d2a6e;
-  --primary-dark-color: #0d1450;
-  --primary-light-color: #3949ab;
-  --page-link-color: #0d2a6e;
-  --header-background-color: #0d2a6e;
-  --font-family-normal: "Lato", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+  --primary-color: #111111;
+  --primary-dark-color: #000000;
+  --primary-light-color: #555555;
+  --page-link-color: #222222;
+  --header-background-color: #111111;
   --font-family-monospace: "JetBrains Mono", SFMono-Regular, Consolas, Menlo, monospace;
-}
-
-body, table, div, p, dl, .title, .navpath li.navelem a, #projectname, #projectbrief {
-  font-family: var(--font-family-normal);
 }
 
 code, pre, .fragment, div.line, tt, .memname, .memproto {
   font-family: var(--font-family-monospace);
 }
 
+/* The page lies on a faint chessboard */
 body {
-  background-color: #eef1f6;
+  background-color: #fbfbf8;
+  background-image: repeating-conic-gradient(#f0f0ea 0 25%, transparent 0 50%);
+  background-size: 64px 64px;
 }
 
+/* The header is black, with a row of chessboard squares under it */
 #titlearea, #titlearea table {
-  background-color: #0d2a6e;
-  border-bottom: none;
+  background-color: #111111;
+}
+
+#titlearea {
+  border-bottom: 8px solid transparent;
+  border-image: repeating-linear-gradient(90deg, #000 0 16px, #fff 16px 32px) 8;
 }
 
 #projectname, #projectbrief {
-  color: #e6ebf2;
+  color: #ffffff;
+  font-family: "Playfair Display", serif;
 }
 
+h1, h2, h3, .title {
+  font-family: "Playfair Display", serif;
+  color: #000000;
+}
+
+/* Links are underlined as the lines of a board */
 a, a:visited, .contents a:visited {
-  color: #0d2a6e;
+  color: #222222;
+}
+
+.contents a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
 }
 
 .navpath ul, .sm-dox, .sm-dox a, .sm-dox a:focus, .sm-dox a:active,
 .tabs, .tabs2, .tabs3 {
   background-image: none;
-  background-color: #0d2a6e;
+  background-color: #111111;
   color: #ffffff;
   text-shadow: none;
 }
 
 .sm-dox a:hover {
   background-image: none;
-  background-color: #0d1450;
-  color: #e6ebf2;
+  background-color: #555555;
+  color: #ffffff;
 }
 
 .sm-dox a span.sub-arrow {
@@ -64,8 +80,18 @@ a, a:visited, .contents a:visited {
 }
 
 h2.groupheader {
-  color: #0d2a6e;
-  border-bottom: 1px solid #c79100;
+  color: #000000;
+  border-bottom: 1px solid #000000;
+}
+
+/* Tables are a chessboard: alternating dark and light rows */
+table.memberdecls tr.heading h2, .fieldtable th, table.doxtable th {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+table.doxtable tr:nth-child(even) td, .directory tr.even {
+  background-color: #ecece6;
 }
 
 .memtitle, .memproto, .memdoc {
@@ -73,5 +99,5 @@ h2.groupheader {
 }
 
 .memtitle, .memproto {
-  background-color: #f5f5f5;
+  background-color: #f5f5f0;
 }

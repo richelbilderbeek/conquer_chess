@@ -1,5 +1,5 @@
 # Doxygen configuration for the code documentation of Conquer Chess,
-# as in requirements R4.5 to R4.8.
+# as in requirements R26.1 to R26.4.
 # Settings that are not here have their default value.
 #
 # Use scripts/create_documentation.sh to create the documentation
