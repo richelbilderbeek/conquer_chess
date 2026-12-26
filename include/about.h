@@ -23,6 +23,16 @@ std::string get_discord_url() noexcept;
 std::vector<sf::String> get_contributor_names() noexcept;
 
 /// Test these functions
+/// The current year, such as 2026
+int get_current_year();
+
+/// The years the game has been under development, from 2022 to the given year,
+/// such as '2022-2026' (R13.5)
+std::string get_development_years_str(int current_year);
+
+/// The name of the licence of the game (R13.4)
+std::string get_licence_name() noexcept;
+
 void test_about();
 
 #endif // ABOUT_H
