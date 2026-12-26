@@ -1,5 +1,44 @@
 # Screenshots
 
+## v0.20
+
+[![The main menu with 'Replays'](v0_20/main.jpg)](v0_20/main.jpg)
+
+> The main menu has a 'Replays' button, which leads to the 'Replay overview' screen
+
+[![The 'Laws' screen](v0_20/laws.jpg)](v0_20/laws.jpg)
+
+> The 'Laws' screen sets when to make a move, touch-move,
+> the starting position and the game speed
+
+[![The 'Audio and video' screen](v0_20/av.jpg)](v0_20/av.jpg)
+
+> The 'Audio and video' screen sets the music and sound effects volume
+
+[![The 'Controls' screen](v0_20/controls.jpg)](v0_20/controls.jpg)
+
+> The 'Controls' screen leads to the controls of each player
+
+[![The 'About' screen](v0_20/about.jpg)](v0_20/about.jpg)
+
+> The 'About' screen shows the years of development, the licence
+> and links to the website and the Discord server, which can be clicked
+
+[![A player resigned](v0_20/resign.jpg)](v0_20/resign.jpg)
+
+> A player can resign (F9, F10) or offer a draw (F11, F12).
+> The result is shown as 1-0, 1/2-1/2 or 0-1
+
+[![The 'End of game' screen](v0_20/end.jpg)](v0_20/end.jpg)
+
+> After the game ends, the 'End of game' screen is shown (a stub for now)
+
+Also new:
+
+- Stalemate is a draw
+- The 'White first' law: White and Black take turns, as in classical chess
+- The Controls Bar uses the controls chosen by the players
+
 ## v0.19
 
 [![The 'Controls of a player' screen](screens/controls_of_a_player.jpg)](screens/controls_of_a_player.jpg)
