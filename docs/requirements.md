@@ -147,6 +147,7 @@ These requirements come from [the guidelines for humans to contribute](contribut
 | R8.16 | Changes to the CI scripts, the scripts and the AI communication files need a review by the repo owner, as set in [`.github/CODEOWNERS`](https://github.com/richelbilderbeek/conquer_chess/blob/main/.github/CODEOWNERS) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/8c32deaf84ba3b3a5b968e42ffe32308147f7df8/.github/CODEOWNERS), [2](https://github.com/richelbilderbeek/conquer_chess/rules/30508671) |
 | R8.17 | The CI scripts can only read the repository, so that a changed CI script cannot change the repository | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/8c32deaf84ba3b3a5b968e42ffe32308147f7df8/.github/workflows/check_build.yaml#L30), [2](https://github.com/richelbilderbeek/conquer_chess/blob/8c32deaf84ba3b3a5b968e42ffe32308147f7df8/.github/workflows/check_ai_communication.yaml#L19) |
 | R8.18 | The `main` and `develop` branches are protected: a change needs a pull request, which needs the CI scripts to pass and the approval of the repo owner, and these branches cannot be force pushed to or removed | Done | [1](https://github.com/richelbilderbeek/conquer_chess/rules/30508671) |
+| R8.19 | The 'Contributing' page has a section on AI-powered contributions, with a prompt that can be copy-pasted to an AI agent, so that its contribution goes smoothly | Done | - |
 
 ### R9. Game
 
