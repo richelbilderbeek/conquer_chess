@@ -2,6 +2,7 @@
 
 #include <SFML/System/String.hpp>
 #include <cassert>
+#include <ctime>
 #include <string>
 #include <vector>
 std::wstring get_author_name() noexcept
@@ -17,6 +18,31 @@ std::string get_discord_url() noexcept
 std::string get_homepage_url() noexcept
 {
   return "https://richelbilderbeek.github.io/conquer_chess/";
+}
+
+int get_current_year()
+{
+  const std::time_t now{std::time(nullptr)};
+  std::tm local_time{};
+#ifdef _WIN32
+  localtime_s(&local_time, &now);
+#else
+  localtime_r(&now, &local_time);
+#endif
+  constexpr int first_year_of_tm{1900};
+  return local_time.tm_year + first_year_of_tm;
+}
+
+std::string get_development_years_str(const int current_year)
+{
+  // The year development started
+  constexpr int first_year{2022};
+  return std::to_string(first_year) + "-" + std::to_string(current_year);
+}
+
+std::string get_licence_name() noexcept
+{
+  return "GPL-3.0";
 }
 
 std::vector<sf::String> get_contributor_names() noexcept
@@ -44,6 +70,18 @@ void test_about()
   // get_homepage_url
   {
     assert(get_homepage_url().length() > 10);
+  }
+  /// Tests R13.5: The 'About' screen shows when the game has been under development,
+  /// which is from 2022 to the present, e.g. 2022-2026
+  {
+    assert(get_development_years_str(2026) == "2022-2026");
+    assert(get_development_years_str(2030) == "2022-2030");
+    assert(get_development_years_str(get_current_year()).find("2022-") == 0);
+    assert(get_current_year() >= 2026);
+  }
+  /// Tests R13.4: The 'About' screen shows the licence
+  {
+    assert(get_licence_name() == "GPL-3.0");
   }
   // get_contributor_names
   {
