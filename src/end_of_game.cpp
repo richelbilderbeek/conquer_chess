@@ -6,7 +6,14 @@
 
 #include <SFML/Window/Keyboard.hpp>
 
+#include "game_statistic_type.h"
+#include "game_statistics.h"
+#include "lobby_options.h"
+#include "side.h"
+
 #include <cassert>
+#include <cmath>
+#include <vector>
 #include <map>
 #include <string>
 
@@ -47,9 +54,28 @@ std::string get_end_of_game_key_text(const sf::Keyboard::Key key, const program_
   return "Press '" + key_names.at(key) + "' to " + whats.at(state);
 }
 
-std::vector<std::string> get_end_of_game_statistics_lines(const game_controller& /* c */)
+std::vector<std::string> get_end_of_game_statistics_lines(const game_controller& c)
 {
-  return {};
+  // R27.4: the statistics of the game, per color
+  const game_statistics statistics(c);
+  const side white_side{c.get_lobby_options().get_side(chess_color::white)};
+  const side black_side{get_other_side(white_side)};
+  const auto to_percentage{
+    [](const double f) { return std::to_string(static_cast<int>(std::round(f * 100.0))) + "%"; }
+  };
+  std::vector<std::string> lines;
+  for (const auto t: get_all_game_statistic_types())
+  {
+    if (t == game_statistic_type::time)
+    {
+      continue;
+    }
+    lines.push_back(
+      to_human_str(t) + ": White " + to_percentage(statistics.get(t, white_side))
+      + ", Black " + to_percentage(statistics.get(t, black_side))
+    );
+  }
+  return lines;
 }
 
 void test_end_of_game()
