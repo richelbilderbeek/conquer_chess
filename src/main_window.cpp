@@ -22,6 +22,11 @@
 #include "about_view.h"
 #include "controls_view.h"
 #include "end_of_game.h"
+#include "replay_file.h"
+
+#include <functional>
+#include <map>
+#include <vector>
 #include "diagnostics_file.h"
 #include "draw.h"
 #include "game_options.h"
@@ -277,6 +282,50 @@ void main_window::pass_to_view(const program_state s)
     auto *const p{dynamic_cast<stub_view*>(m_views[program_state::end_of_game].get())};
     assert(p);
     set_end_of_game(*p, m_last_game_result_text, m_is_last_game_aborted);
+    // R27.5: save the replay
+    std::vector<sf::String> lines{p->get_lines()};
+    lines.emplace_back("Press 'S' to save the replay");
+    p->set_lines(lines);
+    p->set_actions(
+      {
+        {
+          sf::Keyboard::Key::S,
+          [this, p]()
+          {
+            const std::string filename{save_replay(m_replay.get_action_history().get_value())};
+            std::vector<sf::String> new_lines{p->get_lines()};
+            new_lines.back() = sf::String("Saved the replay as " + filename);
+            p->set_lines(new_lines);
+          }
+        }
+      }
+    );
+  }
+  else if (s == program_state::replay_overview)
+  {
+    // R28.1: show the replays, R28.2: view one
+    auto *const p{dynamic_cast<stub_view*>(m_views[program_state::replay_overview].get())};
+    assert(p);
+    const auto filenames{get_replay_filenames()};
+    std::vector<sf::String> lines;
+    for (const auto& line: get_replay_overview_lines(filenames))
+    {
+      lines.emplace_back(line);
+    }
+    lines.emplace_back("Press 'Escape' to go back to the main menu");
+    p->set_lines(lines);
+    std::map<sf::Keyboard::Key, std::function<void()>> actions;
+    std::map<sf::Keyboard::Key, program_state> next_states{{sf::Keyboard::Key::Escape, program_state::main_menu}};
+    const int n_replays{static_cast<int>(get_replay_overview_lines(filenames).size())};
+    for (int number{1}; !filenames.empty() && number <= n_replays; ++number)
+    {
+      const auto key{static_cast<sf::Keyboard::Key>(static_cast<int>(sf::Keyboard::Key::Num0) + number)};
+      const std::string filename{get_replay_overview_filename(filenames, number)};
+      actions[key] = [this, filename]() { m_replay = load_replay(filename); };
+      next_states[key] = program_state::replay;
+    }
+    p->set_actions(actions);
+    p->set_next_states(next_states);
   }
   else if (s == program_state::lobby)
   {

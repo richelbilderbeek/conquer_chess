@@ -96,6 +96,10 @@ bool stub_view::process_event_impl(sf::Event& event)
   }
   if (const auto* const key{event.getIf<sf::Event::KeyPressed>()})
   {
+    if (const auto action{m_actions.find(key->code)}; action != std::end(m_actions))
+    {
+      action->second();
+    }
     const auto there{m_next_states.find(key->code)};
     if (there != std::end(m_next_states))
     {
@@ -156,20 +160,13 @@ void set_end_of_game(stub_view& v, const std::string& result_text, const bool is
 
 stub_view create_replay_overview_view()
 {
-  return stub_view(
+  // The lines and keys are set each time the screen is shown,
+  // see 'main_window::pass_to_view' (R28.1, R28.2)
+  return {
     sf::String("Replays"),
-    {
-      sf::String("This screen is not finished yet (R28)."),
-      sf::String("It will show all your replays."),
-      sf::String(""),
-      sf::String("Press 'Enter' to view the example replay (R28.2)"),
-      sf::String("Press 'Escape' to go back to the main menu (R28.3)")
-    },
-    {
-      {sf::Keyboard::Key::Enter, program_state::replay},
-      {sf::Keyboard::Key::Escape, program_state::main_menu}
-    }
-  );
+    {},
+    {{sf::Keyboard::Key::Escape, program_state::main_menu}}
+  };
 }
 
 #endif // LOGIC_ONLY
