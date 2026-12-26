@@ -95,12 +95,23 @@ void test_menu_view_item()
   // `R12.5`: In the main menu, navigating to 'Options' takes the player to the 'Options' screen
   // so the main menu has no sub-menu to go to
   {
-    assert(get_all_menu_view_items().size() == 4);
+    assert(get_all_menu_view_items().size() == 5);
     assert(get_right(menu_view_item::options) == menu_view_item::options);
+  }
+  /// Tests R12.3: The main menu has the items 'Start', 'Replays', 'Options', 'About' and 'Quit'
+  {
+    const std::vector<menu_view_item> expected{
+      menu_view_item::start, menu_view_item::replays, menu_view_item::options,
+      menu_view_item::about, menu_view_item::quit
+    };
+    assert(get_all_menu_view_items() == expected);
+    assert(get_down(menu_view_item::start) == menu_view_item::replays);
+    assert(get_down(menu_view_item::replays) == menu_view_item::options);
+    assert(get_up(menu_view_item::options) == menu_view_item::replays);
+    assert(get_up(menu_view_item::replays) == menu_view_item::start);
   }
   // get_up for the options items
   {
-    assert(get_up(menu_view_item::options) == menu_view_item::start);
     assert(get_up(menu_view_item::about) == menu_view_item::options);
     assert(get_up(menu_view_item::quit) == menu_view_item::about);
     assert(get_up(menu_view_item::start) == menu_view_item::quit);
@@ -110,7 +121,6 @@ void test_menu_view_item()
     assert(get_down(menu_view_item::about) == menu_view_item::quit);
     assert(get_down(menu_view_item::options) == menu_view_item::about);
     assert(get_down(menu_view_item::quit) == menu_view_item::start);
-    assert(get_down(menu_view_item::start) == menu_view_item::options);
   }
   // get_left
   {
