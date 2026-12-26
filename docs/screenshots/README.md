@@ -1,5 +1,20 @@
 # Screenshots
 
+## v0.18
+
+[![The new Classic portraits in the Lobby](20261226_5.jpg)](20261226_5.jpg)
+
+> The portraits of the Classic pieces now fit the style of the game,
+> while resembling the original portraits
+
+[![A new Classic portrait in the game](20261226_6.jpg)](20261226_6.jpg)
+
+> The new Classic portraits are shown in the game too, here the white pawn
+
+[![The code of a function in the Doxygen documentation](20261226_7.jpg)](20261226_7.jpg)
+
+> The Doxygen documentation shows the code of each function
+
 ## v0.17
 
 [![The Clock screen](screens/clock.jpg)](screens/clock.jpg)
