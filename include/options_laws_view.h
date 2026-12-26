@@ -15,6 +15,10 @@
 #include <SFML/Graphics.hpp>
 
 /// The Options dialog.
+///
+/// The 'Laws' screen (R26.5):
+///
+/// \image html laws.jpg
 class options_laws_view : public view
 {
 public:

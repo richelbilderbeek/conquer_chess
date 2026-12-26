@@ -12,6 +12,10 @@
 
 
 /// Dialog to view a played Conquer Chess game
+///
+/// The 'Replay' screen (R26.5):
+///
+/// \image html replay.jpg
 class replay_view : public view
 {
 public:

@@ -15,6 +15,10 @@
 #include <SFML/Graphics.hpp>
 
 /// The Options dialog.
+///
+/// The 'Controls' screen (R26.5):
+///
+/// \image html controls.jpg
 class options_controls_view : public view
 {
 public:

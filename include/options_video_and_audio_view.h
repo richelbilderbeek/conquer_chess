@@ -15,6 +15,10 @@
 #include <SFML/Graphics.hpp>
 
 /// The Options dialog.
+///
+/// The 'Audio and video' screen (R26.5):
+///
+/// \image html audio_and_video.jpg
 class option_video_and_audio_view : public view
 {
 public:

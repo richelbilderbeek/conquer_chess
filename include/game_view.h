@@ -24,6 +24,10 @@
 /// The Game dialog shows the game and
 /// displays the \link{game} class.
 /// Here is where most of the action happens.
+///
+/// The 'Game' screen (R26.5):
+///
+/// \image html game.jpg
 class game_view : public view
 {
 public:

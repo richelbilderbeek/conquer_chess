@@ -11,6 +11,10 @@
 #include <SFML/Graphics.hpp>
 
 /// The About screen.
+///
+/// The 'About' screen (R26.5):
+///
+/// \image html about.jpg
 class about_view : public view
 {
 public:
