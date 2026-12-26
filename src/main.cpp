@@ -28,6 +28,7 @@
 #include "check_checkmate_method.h"
 #include "checkmate_speed.h"
 #include "test_requirements.h"
+#include "settings.h"
 #include "chess_clock.h"
 #include "clock_view_item.h"
 #include "clock_view_layout.h"
@@ -179,6 +180,7 @@ void test()
   test_check_checkmate_method();
   test_checkmate_speed();
   test_requirements();
+  test_settings();
   test_chess_clock();
   test_clock_view_item();
   test_clock_view_layout();
