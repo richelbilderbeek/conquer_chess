@@ -20,6 +20,7 @@ std::vector<piece_type> get_all_piece_types() noexcept
 
 int get_piece_value(const piece_type type)
 {
+// These are the values of the pieces in chess: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
   switch (type)
   {
     case piece_type::bishop: return 3;
@@ -33,6 +34,7 @@ int get_piece_value(const piece_type type)
       return 5;
   }
 }
+// NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_piece_type()

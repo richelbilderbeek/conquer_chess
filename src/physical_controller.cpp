@@ -50,7 +50,7 @@ sf::Event create_key_pressed_event(const sf::Keyboard::Key k)
 {
   sf::Event::KeyPressed key_pressed;
   key_pressed.code = k;
-  return sf::Event(key_pressed);
+  return {key_pressed};
 }
 
 physical_controller create_left_keyboard_controller() noexcept
@@ -70,14 +70,14 @@ sf::Event create_mouse_button_pressed_event(
   sf::Event::MouseButtonPressed button_pressed;
   button_pressed.button = mouse_button;
   button_pressed.position = sf::Vector2i(cursor_pos.get_x(), cursor_pos.get_y());
-  return sf::Event(button_pressed);
+  return {button_pressed};
 }
 
 sf::Event create_mouse_moved_event(const screen_coordinate& cursor_pos)
 {
   sf::Event::MouseMoved mouse_moved;
   mouse_moved.position = sf::Vector2i(cursor_pos.get_x(), cursor_pos.get_y());
-  return sf::Event(mouse_moved);
+  return {mouse_moved};
 }
 
 physical_controller create_right_keyboard_controller() noexcept
@@ -175,7 +175,7 @@ std::string get_text_for_action(
     switch (action_key_number.get_number())
     {
       case 1: return key_str + "\nSelect";
-      case 2: return key_str;
+      case 2:
       case 3: return key_str;
       case 4:
         default:
@@ -233,7 +233,7 @@ for (const auto t: actions_types)
 user_inputs physical_controller::process_mouse_pressed(
   const sf::Event& event,
   const side player_side
-) const
+)
 {
   assert(event.is<sf::Event::MouseButtonPressed>());
   if (event.getIf<sf::Event::MouseButtonPressed>()->button == sf::Mouse::Button::Left)
@@ -258,7 +258,7 @@ user_inputs physical_controller::process_mouse_moved(
   const sf::Event& event,
   const side player_side,
   const game_view_layout& layout
-) const
+)
 {
   assert(event.is<sf::Event::MouseMoved>());
   const auto mouse_screen_pos{

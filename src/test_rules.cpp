@@ -23,6 +23,7 @@
 #include <cassert>
 #include <cmath>
 #include <map>
+#include <utility>
 #include <vector>
 
 #ifndef NDEBUG // no tests in release
@@ -76,7 +77,8 @@ void test_rule_1_2()
 /// Are two doubles about equal?
 bool is_about_equal(const double a, const double b)
 {
-  return std::abs(a - b) < 0.0001;
+  const double max_difference{0.0001};
+  return std::abs(a - b) < max_difference;
 }
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
@@ -152,7 +154,8 @@ void test_rule_1_2_cc()
       get_piece_at(g, "a1").add_action(
         piece_action(white, piece_type::rook, piece_action_type::move, square("a1"), square("a3"))
       );
-      for (double done{0.0}; done < t; done += 0.01)
+      const int n_ticks{static_cast<int>(t / 0.01)};
+      for (int i{0}; i != n_ticks; ++i)
       {
         g.tick(delta_t(0.01));
       }
@@ -207,7 +210,10 @@ void test_rule_1_2_cc()
       piece(white, piece_type::rook, square("a1"), race::rooxx),
       piece(black, piece_type::king, square("e8"))
     };
-    if (is_protected) pieces.push_back(piece(white, piece_type::queen, square("b1"), race::rooxx));
+    if (is_protected)
+    {
+      pieces.emplace_back(white, piece_type::queen, square("b1"), race::rooxx);
+    }
     game g(pieces);
     get_piece_at(g, "a1").add_action(
       piece_action(white, piece_type::rook, piece_action_type::move, square("a1"), square("a2"))
@@ -1275,7 +1281,6 @@ void press_at(game_controller& c, const std::string& square_str)
 // Tests use literal values, assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_4_3()
 {
-#ifndef NDEBUG
   /// `F4.2.2` In Conquer Chess, if the option 'Selecting a piece means touching a piece'
   /// `F4.2.2`: Any other physical contact with a piece, except for clearly accidental contact, shall be considered to be...
   /// is 'Yes' (`R16.3`), selecting a piece is considered physical contact with a piece.
@@ -1323,7 +1328,6 @@ void test_rule_4_3()
     press_at(c, "d2");
     assert(is_selected(get_piece_at(c.get_game(), "d2"), c));
   }
-#endif // NDEBUG
 }
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 
@@ -1331,7 +1335,6 @@ void test_rule_4_3()
 // Tests use literal values, assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_rule_6()
 {
-#ifndef NDEBUG
   // A chess clock with 1 minute per player, where 1 chess move takes 1 second
   chess_clock_options options;
   options.set_use_clock(true);
@@ -1441,7 +1444,6 @@ void test_rule_6()
     c.set_chess_clock(chess_clock_options(), 1.0);
     assert(!c.get_chess_clock().has_value());
   }
-#endif // NDEBUG
 }
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 

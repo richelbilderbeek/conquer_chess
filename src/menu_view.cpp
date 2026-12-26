@@ -5,6 +5,7 @@
 #include "menu_view_layout.h"
 #include "program_state.h"
 #include "screen_rect.h"
+#include <optional>
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/Window/Event.hpp>
 #include <SFML/Window/Keyboard.hpp>
@@ -142,131 +143,85 @@ void draw_title_panel(menu_view& v)
   );
 }
 
+bool menu_view::activate(const menu_view_item item)
+{
+  switch (item)
+  {
+    case menu_view_item::start: set_next_state(program_state::lobby); break;
+    case menu_view_item::options: set_next_state(program_state::options); break;
+    case menu_view_item::about: set_next_state(program_state::about); break;
+    case menu_view_item::quit: return true;
+  }
+  return false;
+}
+
+std::optional<menu_view_item> menu_view::get_item_at(const screen_coordinate& pos) const
+{
+  for (const auto item: get_all_menu_view_items())
+  {
+    if (is_in(pos, m_layout.get_selectable_rect(item)))
+    {
+      return item;
+    }
+  }
+  return {};
+}
+
+bool menu_view::process_key_pressed(const sf::Keyboard::Key key_pressed)
+{
+  switch (key_pressed)
+  {
+    case sf::Keyboard::Key::Escape:
+    case sf::Keyboard::Key::F4:
+      return true; // Close the program
+    case sf::Keyboard::Key::Up: set_selected(get_up(m_selected)); break;
+    case sf::Keyboard::Key::Right: set_selected(get_right(m_selected)); break;
+    case sf::Keyboard::Key::Down: set_selected(get_down(m_selected)); break;
+    case sf::Keyboard::Key::Left: set_selected(get_left(m_selected)); break;
+    case sf::Keyboard::Key::Space:
+    case sf::Keyboard::Key::Enter: return activate(m_selected);
+    case sf::Keyboard::Key::A: return activate(menu_view_item::about);
+    case sf::Keyboard::Key::O: return activate(menu_view_item::options);
+    case sf::Keyboard::Key::S: return activate(menu_view_item::start);
+    case sf::Keyboard::Key::Q: return activate(menu_view_item::quit);
+    // Developer shortcuts
+    case sf::Keyboard::Key::F1: set_next_state(program_state::game); break;
+    case sf::Keyboard::Key::F2: set_next_state(program_state::replay); break;
+    case sf::Keyboard::Key::F7:
+      // Crash on purpose, to test what happens upon a crash
+      assert(1 == 2); // NOLINT(cert-dcl03-c,misc-static-assert,hicpp-static-assert)
+      break;
+    default: break;
+  }
+  return false;
+}
+
 bool menu_view::process_event_impl(sf::Event& event)
 {
   if (event.is<sf::Event::Closed>())
   {
     return true; // Close the program
   }
-  if (event.is<sf::Event::KeyPressed>())
+  if (const auto* const key{event.getIf<sf::Event::KeyPressed>()})
   {
-    const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
-    if (key_pressed == sf::Keyboard::Key::Escape)
+    return process_key_pressed(key->code);
+  }
+  if (const auto* const moved{event.getIf<sf::Event::MouseMoved>()})
+  {
+    const auto item{get_item_at(screen_coordinate(moved->position.x, moved->position.y))};
+    if (item.has_value())
     {
-      return true; // Close the program
-    }
-    if (key_pressed == sf::Keyboard::Key::F4)
-    {
-      return true; // Close the program
+      set_selected(item.value());
     }
   }
-
-  if (event.is<sf::Event::KeyPressed>())
+  else if (const auto* const pressed{event.getIf<sf::Event::MouseButtonPressed>()})
   {
-    const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
-    if (key_pressed == sf::Keyboard::Key::Up)
+    if (pressed->button == sf::Mouse::Button::Left)
     {
-      set_selected(get_up(m_selected));
-    }
-    else if (key_pressed == sf::Keyboard::Key::Right)
-    {
-      set_selected(get_right(m_selected));
-    }
-    else if (key_pressed == sf::Keyboard::Key::Down)
-    {
-      set_selected(get_down(m_selected));
-    }
-    else if (key_pressed == sf::Keyboard::Key::Left)
-    {
-      set_selected(get_left(m_selected));
-    }
-    else if (key_pressed == sf::Keyboard::Key::Space
-      || key_pressed == sf::Keyboard::Key::Enter
-    )
-    {
-      if (m_selected == menu_view_item::start)
+      const auto item{get_item_at(screen_coordinate(pressed->position.x, pressed->position.y))};
+      if (item.has_value())
       {
-        set_next_state(program_state::lobby);
-      }
-      else if (m_selected == menu_view_item::options)
-      {
-        set_next_state(program_state::options);
-      }
-      else if (m_selected == menu_view_item::about)
-      {
-        set_next_state(program_state::about);
-      }
-      else if (m_selected == menu_view_item::quit)
-      {
-        return true;
-      }
-    }
-    else if (key_pressed == sf::Keyboard::Key::A)
-    {
-      set_next_state(program_state::about);
-    }
-    else if (key_pressed == sf::Keyboard::Key::O)
-    {
-      set_next_state(program_state::options);
-    }
-    else if (key_pressed == sf::Keyboard::Key::S)
-    {
-      set_next_state(program_state::lobby);
-    }
-    else if (key_pressed == sf::Keyboard::Key::Q)
-    {
-      return true;
-    }
-    else if (key_pressed == sf::Keyboard::Key::F1)
-    {
-      // Developer shortcut
-      set_next_state(program_state::game);
-    }
-    else if (key_pressed == sf::Keyboard::Key::F2)
-    {
-      // Developer shortcut
-      set_next_state(program_state::replay);
-    }
-    else if (key_pressed == sf::Keyboard::Key::F7)
-    {
-      assert(1 == 2);
-    }
-  }
-  if (event.is<sf::Event::MouseMoved>())
-  {
-    const auto mouse_screen_pos{
-      screen_coordinate(event.getIf<sf::Event::MouseMoved>()->position.x, event.getIf<sf::Event::MouseMoved>()->position.y)
-    };
-    if (is_in(mouse_screen_pos, m_layout.get_start())) { set_selected(menu_view_item::start);
-    } else if (is_in(mouse_screen_pos, m_layout.get_options())) { set_selected(menu_view_item::options);
-    } else if (is_in(mouse_screen_pos, m_layout.get_about())) { set_selected(menu_view_item::about);
-    } else if (is_in(mouse_screen_pos, m_layout.get_quit()))
-    {
-      set_selected(menu_view_item::quit);
-    }
-  }
-  else if (event.is<sf::Event::MouseButtonPressed>())
-  {
-    if (event.getIf<sf::Event::MouseButtonPressed>()->button == sf::Mouse::Button::Left)
-    {
-      const auto mouse_screen_pos{
-        screen_coordinate(event.getIf<sf::Event::MouseButtonPressed>()->position.x, event.getIf<sf::Event::MouseButtonPressed>()->position.y)
-      };
-      if (is_in(mouse_screen_pos, m_layout.get_start()))
-      {
-        set_next_state(program_state::lobby);
-      }
-      else if (is_in(mouse_screen_pos, m_layout.get_options()))
-      {
-        set_next_state(program_state::options);
-      }
-      else if (is_in(mouse_screen_pos, m_layout.get_about()))
-      {
-        set_next_state(program_state::about);
-      }
-      else if (is_in(mouse_screen_pos, m_layout.get_quit()))
-      {
-        return true;
+        return activate(item.value());
       }
     }
   }
@@ -300,7 +255,7 @@ void menu_view::start_impl()
 {
   get_render_window().setTitle("Conquer Chess: Main Menu");
   game_resources::get().get_songs().get_bliss().setVolume(
-    get_music_volume_as_percentage(m_game_options)
+    static_cast<float>(get_music_volume_as_percentage(m_game_options))
   );
   game_resources::get().get_sound_effects().set_master_volume(
     m_game_options.get_sound_effects_volume()

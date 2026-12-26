@@ -59,17 +59,17 @@ private:
   ) const;
 
   /// Process the input from a mouse button press
-  user_inputs process_mouse_pressed(
+  static user_inputs process_mouse_pressed(
     const sf::Event& event,
     const side player_side
-  ) const;
+  );
 
   /// Process the input from a mouse movement
-  user_inputs process_mouse_moved(
+  static user_inputs process_mouse_moved(
     const sf::Event& event,
     const side player_side,
     const game_view_layout& layout
-  ) const;
+  );
 };
 
 /// Create a default keyboard controller,

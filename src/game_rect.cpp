@@ -6,7 +6,7 @@
 #include <sstream>
 
 game_rect::game_rect(
-  const game_coordinate& top_left,
+  const game_coordinate& top_left, // NOLINT(bugprone-easily-swappable-parameters)
   const game_coordinate& bottom_right
 ) : m_top_left{top_left},
     m_bottom_right{bottom_right}
@@ -24,11 +24,11 @@ game_coordinate get_center(const game_rect& r) noexcept
 
 int get_height(const game_rect& r) noexcept
 {
-  return r.get_br().get_y() - r.get_tl().get_y();
+  return static_cast<int>(r.get_br().get_y() - r.get_tl().get_y());
 }
 int get_width(const game_rect& r) noexcept
 {
-  return r.get_br().get_x() - r.get_tl().get_x();
+  return static_cast<int>(r.get_br().get_x() - r.get_tl().get_x());
 }
 
 bool is_in(const game_coordinate& pos, const game_rect& r) noexcept

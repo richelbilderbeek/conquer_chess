@@ -49,7 +49,7 @@ sf::Texture& physical_controller_textures::get_fancy(
 
 std::string physical_controller_textures::get_fancy_filename(
   const physical_controller_type t
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << "resources/textures/physical_controller/fancy_" << t << ".png";
@@ -58,7 +58,7 @@ std::string physical_controller_textures::get_fancy_filename(
 
 std::string physical_controller_textures::get_filename(
   const physical_controller_type t
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << "resources/textures/physical_controller/" << t << ".png";

@@ -65,7 +65,7 @@ sf::Texture& lobby_menu_textures::get_color(
 
 std::string lobby_menu_textures::get_color_filename(
   const chess_color c
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << c << "_chess_color.jpg";
@@ -74,7 +74,7 @@ std::string lobby_menu_textures::get_color_filename(
 
 std::string lobby_menu_textures::get_head_filename(
   const race r
-) const noexcept
+) noexcept
 {
   std::stringstream s;
   s << r << "_head.jpg";
@@ -90,7 +90,7 @@ sf::Texture& lobby_menu_textures::get_ready(
 
 std::string lobby_menu_textures::get_ready_filename(
   const bool is_ready
-) const noexcept
+) noexcept
 {
   if (is_ready)
   {

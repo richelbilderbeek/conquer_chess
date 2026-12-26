@@ -1,4 +1,6 @@
 #include "game_controller.h"
+#include "when_to_make_a_move_law.h"
+#include "chess_clock.h"
 
 #include "castling_type.h"
 #include "chess_color.h"
@@ -1089,7 +1091,10 @@ bool can_checkmate(const game_controller& c, const chess_color color)
   int n_minor_pieces{0};
   for (const auto& p: c.get_game().get_pieces())
   {
-    if (p.get_color() != color) continue;
+    if (p.get_color() != color)
+    {
+      continue;
+    }
     if (p.get_type() == piece_type::pawn || p.get_type() == piece_type::rook || p.get_type() == piece_type::queen)
     {
       return true;
@@ -1105,12 +1110,13 @@ bool can_checkmate(const game_controller& c, const chess_color color)
 /// The player whose flag has fallen, if only the flag of one player has fallen
 std::optional<chess_color> get_player_with_fallen_flag(const game_controller& c)
 {
-  if (!c.get_chess_clock().has_value())
+  const auto& clock{c.get_chess_clock()};
+  if (!clock.has_value())
   {
     return {};
   }
-  const bool white{has_flag_fallen(c.get_chess_clock().value(), chess_color::white)};
-  const bool black{has_flag_fallen(c.get_chess_clock().value(), chess_color::black)};
+  const bool white{has_flag_fallen(clock.value(), chess_color::white)};
+  const bool black{has_flag_fallen(clock.value(), chess_color::black)};
   if (white == black)
   {
     return {};
@@ -1182,13 +1188,14 @@ bool is_draw(const game_controller& c)
   {
     return true;
   }
-  if (!c.get_chess_clock().has_value() || c.get_game().get_winner().has_value())
+  const auto& clock{c.get_chess_clock()};
+  if (!clock.has_value() || c.get_game().get_winner().has_value())
   {
     return false;
   }
   // R20.7: when both flags fall at the same time, the game is a draw (F6.1.1)
-  const bool white{has_flag_fallen(c.get_chess_clock().value(), chess_color::white)};
-  const bool black{has_flag_fallen(c.get_chess_clock().value(), chess_color::black)};
+  const bool white{has_flag_fallen(clock.value(), chess_color::white)};
+  const bool black{has_flag_fallen(clock.value(), chess_color::black)};
   if (white && black)
   {
     return true;

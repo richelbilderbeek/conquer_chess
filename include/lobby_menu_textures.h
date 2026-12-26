@@ -19,23 +19,23 @@ public:
   /// Get an abstract chess color
   sf::Texture& get_color(const chess_color color) noexcept;
 
-  std::string get_color_filename(
+  static std::string get_color_filename(
     const chess_color c
-  ) const noexcept;
+  ) noexcept;
 
   /// Get the head of a representative of the race
   sf::Texture& get_head(const race r) noexcept;
 
-  std::string get_head_filename(
+  static std::string get_head_filename(
     const race race
-  ) const noexcept;
+  ) noexcept;
 
   /// Get a texture to state if the person is ready yes/no
   sf::Texture& get_ready(const bool b) noexcept;
 
-  std::string get_ready_filename(
+  static std::string get_ready_filename(
     const bool is_ready
-  ) const noexcept;
+  ) noexcept;
 
   int get_n_textures() const noexcept
   {
