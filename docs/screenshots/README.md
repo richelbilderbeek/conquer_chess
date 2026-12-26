@@ -12,7 +12,8 @@
 > The 'Error' screen, shown when the game has an error,
 > such as when an image cannot be found
 
-The code now passes the strict linter clang-tidy, which a CI script checks for every change
+The code now passes the strict linter clang-tidy,
+which a CI script checks for every change
 
 ## v0.18
 
