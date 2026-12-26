@@ -96,6 +96,19 @@ public:
   void set_selected_piece_id(const side s, const std::optional<piece_id>& selected_piece_id) noexcept;
 
   /// Make the game go forward
+  /// The player of this color resigns (F5.1.2)
+  void resign(chess_color color);
+
+  /// The player of this color offers a draw.
+  /// When both players have offered a draw, the game is a draw (F5.2.3)
+  void offer_draw(chess_color color);
+
+  /// Has the player of this color resigned?
+  bool has_resigned(chess_color color) const noexcept;
+
+  /// Has the player of this color offered a draw?
+  bool has_offered_draw(chess_color color) const noexcept;
+
   void tick(const delta_t& dt = delta_t(1.0));
 
 private:
@@ -302,6 +315,10 @@ const in_game_time& get_in_game_time(
 ///
 /// For example, action 1 typically un-/selects pieces, where
 /// action 4 is only used to promote to a knight.
+/// The result of the game, such as '1-0', '0-1' or '1/2-1/2',
+/// which is empty while the game is not over (F10.1, F10.2)
+std::string to_result_str(const game_controller& c);
+
 std::vector<piece_action_type> get_piece_actions(
   const game_controller& c,
   const side player_side

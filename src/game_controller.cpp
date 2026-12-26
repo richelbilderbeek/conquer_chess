@@ -2984,6 +2984,29 @@ void game_controller::set_chess_clock(const chess_clock_options& options, const 
   m_seconds_per_chess_move = seconds_per_chess_move;
 }
 
+void game_controller::resign(const chess_color /* color */)
+{
+}
+
+void game_controller::offer_draw(const chess_color /* color */)
+{
+}
+
+bool game_controller::has_resigned(const chess_color /* color */) const noexcept
+{
+  return false;
+}
+
+bool game_controller::has_offered_draw(const chess_color /* color */) const noexcept
+{
+  return false;
+}
+
+std::string to_result_str(const game_controller& /* c */)
+{
+  return "";
+}
+
 void game_controller::tick(const delta_t& dt)
 {
   check_selected_pieces_exist();
