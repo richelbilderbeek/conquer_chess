@@ -54,6 +54,31 @@ void test_message()
     assert(m.get_piece_type() == pt);
     assert(m.get_message_type() == mt);
   }
+  // `R20.6`: In the log of the 'Game' screen, a move that starts is shown in chess notation,
+  // after the time in chess moves
+  {
+    message m(message_type::start_move, chess_color::white, piece_type::pawn);
+    m.set_move(square("e2"), square("e4"), in_game_time(0.1));
+    assert(to_str(m) == "0.1 e4");
+    message n(message_type::start_move, chess_color::white, piece_type::knight);
+    n.set_move(square("g1"), square("f3"), in_game_time(1.2));
+    assert(to_str(n) == "1.2 Nf3");
+    message a(message_type::start_attack, chess_color::white, piece_type::pawn);
+    a.set_move(square("e4"), square("d5"), in_game_time(2.0));
+    assert(to_str(a) == "2.0 exd5");
+    message b(message_type::start_attack, chess_color::black, piece_type::bishop);
+    b.set_move(square("c5"), square("f2"), in_game_time(2.5));
+    assert(to_str(b) == "2.5 Bxf2");
+    message e(message_type::start_en_passant_attack, chess_color::white, piece_type::pawn);
+    e.set_move(square("e5"), square("d6"), in_game_time(3.0));
+    assert(to_str(e) == "3.0 exd6 e.p.");
+    message k(message_type::start_castling_kingside, chess_color::white, piece_type::king);
+    k.set_move(square("e1"), square("g1"), in_game_time(3.5));
+    assert(to_str(k) == "3.5 O-O");
+    message q(message_type::start_castling_queenside, chess_color::black, piece_type::king);
+    q.set_move(square("e8"), square("c8"), in_game_time(4.0));
+    assert(to_str(q) == "4.0 O-O-O");
+  }
   // to_str
   {
     assert(!to_str(message(message_type::cannot, chess_color::white, piece_type::king)).empty());

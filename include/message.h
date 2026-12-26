@@ -4,6 +4,8 @@
 #include "message_type.h"
 #include "chess_color.h"
 #include "piece_type.h"
+#include "square.h"
+#include "in_game_time.h"
 
 #include <iosfwd>
 #include <vector>
@@ -22,6 +24,9 @@ public:
   auto get_message_type() const noexcept { return m_message_type; }
   auto get_color() const noexcept { return m_chess_color; }
   auto get_piece_type() const noexcept { return m_piece_type; }
+
+  /// Set the squares and the time of the move this message is about (R20.6)
+  void set_move(const square& /* from */, const square& /* to */, const in_game_time& /* t */) { }
   private:
 
   message_type m_message_type;
