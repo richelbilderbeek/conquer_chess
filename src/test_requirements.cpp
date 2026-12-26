@@ -75,7 +75,7 @@ void test_requirements()
   /// who move their pieces on a square board called a 'chessboard'
   {
     assert(get_all_chess_colors().size() == 2);
-    assert(board_size == 8);
+    static_assert(board_size == 8);
   }
   /// Tests `F2.4`: The eight vertical columns of squares are called 'files'.
   /// The eight horizontal rows of squares are called 'ranks'
@@ -376,7 +376,7 @@ void test_requirements()
     const auto actions{collect_all_pawn_actions(g, get_piece_at(g, square("e7")))};
     for (const auto& a: actions)
     {
-      assert(!(a.get_action_type() == piece_action_type::move && a.get_to() == square("e8")));
+      assert(a.get_action_type() != piece_action_type::move || a.get_to() != square("e8"));
     }
     assert(std::any_of(std::begin(actions), std::end(actions),
       [](const auto& a) { return a.get_action_type() == piece_action_type::attack && a.get_to() == square("d8"); }
