@@ -322,6 +322,15 @@ bool is_checkmate(
   const check_checkmate_method method = get_default_check_checkmate_method()
 );
 
+/// Create the C++ code of a test that checks that the 'claude' algorithm
+/// gives the expected result for a position (R9.29),
+/// for when the 'claude' and 'disservin' algorithms disagree
+std::string create_checkmate_test_code(
+  const std::vector<piece>& pieces,
+  const chess_color player_in_checkmate,
+  const bool expected_is_checkmate
+);
+
 /// Determine if the player is mated, using a hand-coded algorithm (R9.21)
 bool is_checkmate_claude(
   const std::vector<piece>& pieces,

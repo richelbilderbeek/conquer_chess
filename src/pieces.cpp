@@ -1111,6 +1111,15 @@ bool has_king(
   return has_king;
 }
 
+std::string create_checkmate_test_code(
+  const std::vector<piece>& /* pieces */,
+  const chess_color /* player_in_checkmate */,
+  const bool /* expected_is_checkmate */
+)
+{
+  return "";
+}
+
 bool is_checkmate(
   const std::vector<piece>& pieces,
   const chess_color player_in_checkmate,
@@ -1442,6 +1451,19 @@ bool is_square_protected(
 void test_pieces()
 {
 #ifndef NDEBUG
+  // `R9.29`: In debug mode, when the algorithms disagree, a test with that position is written
+  {
+    const std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::king, square("e1")),
+      piece(chess_color::black, piece_type::king, square("e8"))
+    };
+    const std::string code{create_checkmate_test_code(pieces, chess_color::black, false)};
+    assert(code.find("piece(chess_color::white, piece_type::king, square(\"e1\"), race::classic)") != std::string::npos);
+    assert(code.find("piece(chess_color::black, piece_type::king, square(\"e8\"), race::classic)") != std::string::npos);
+    assert(code.find("assert(!is_checkmate_claude(pieces, chess_color::black));") != std::string::npos);
+    const std::string mate_code{create_checkmate_test_code(pieces, chess_color::white, true)};
+    assert(mate_code.find("assert(is_checkmate_claude(pieces, chess_color::white));") != std::string::npos);
+  }
   // would_leave_king_under_attack: not without a king
   {
     const std::vector<piece> pieces{
