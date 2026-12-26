@@ -855,6 +855,38 @@ void test_rule_3_7()
     // Not a piece that is not a pawn
     assert(!can_do_en_passant(g, get_piece_at(g, "e5"), square("f6"), chess_color::white));
   }
+  // `R9.26`: Only a pawn can capture en passant
+  {
+    game g(
+      {
+        piece(chess_color::white, piece_type::king, square("a1")),
+        piece(chess_color::black, piece_type::king, square("a8")),
+        piece(chess_color::white, piece_type::bishop, square("e5")),
+        piece(chess_color::black, piece_type::pawn, square("d7"))
+      }
+    );
+    get_piece_at(g, "d7").add_action(
+      piece_action(chess_color::black, piece_type::pawn, piece_action_type::move, square("d7"), square("d5"))
+    );
+    tick_until_idle(g);
+    g.tick(delta_t(0.1));
+    assert(!can_do_en_passant(g, get_piece_at(g, "e5"), square("d6"), chess_color::white));
+  }
+  // `R9.27`: Only a pawn can promote, and a pawn promotes only once
+  {
+    game_controller c{game(get_pieces_pawns_at_promotion())};
+    do_select(c, "a8", side::lhs);
+    move_cursor_to(c, "e4", side::lhs); // An empty square
+    // Press promote to queen twice, before the promotion is done
+    add_user_input(c, create_press_action_1(side::lhs));
+    c.apply_user_inputs_to_game();
+    assert(!can_promote(c, side::lhs));
+    add_user_input(c, create_press_action_1(side::lhs));
+    c.apply_user_inputs_to_game();
+    c.tick(delta_t(0.1));
+    c.tick(delta_t(0.1));
+    assert(get_piece_at(c.get_game(), "a8").get_type() == piece_type::queen);
+  }
 
   /// `F3.7.3.2` This capture is only legal on the move following
   ///  this advance and is called an ‘en passant' capture.

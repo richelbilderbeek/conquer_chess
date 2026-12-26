@@ -64,7 +64,13 @@ public:
   const screen_rect& get_ready(const side player_side) const noexcept;
   const auto& get_title() const noexcept { return m_title; }
 
+  /// The panel that describes what the players need to do (R19.3)
+  const screen_rect& get_instructions(const side player_side) const noexcept { return m_instructions.at(player_side); }
+
 private:
+
+  /// The panels that describe what the players need to do (R19.3)
+  std::map<side, screen_rect> m_instructions{{side::lhs, screen_rect()}, {side::rhs, screen_rect()}};
 
 
 

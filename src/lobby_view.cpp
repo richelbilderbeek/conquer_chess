@@ -211,6 +211,24 @@ void lobby_view::process_resize_event_impl(sf::Event& event)
   m_controls_bar.set_screen_rect(window_rect);
 }
 
+void draw_instructions(lobby_view& v, const side player_side)
+{
+  // R19.3: describe what the players need to do
+  const auto& r{v.get_layout().get_instructions(player_side)};
+  draw_texture(get_strip_texture(chess_color::white), r);
+  draw_normal_texts(
+    {
+      sf::String("1. Pick a color"),
+      sf::String("2. Pick a race"),
+      sf::String("3. Press 'Ready'"),
+      sf::String(""),
+      sf::String("The game starts when"),
+      sf::String("both players are ready")
+    },
+    r
+  );
+}
+
 void lobby_view::draw_impl()
 {
   draw_background(*this);
@@ -226,6 +244,8 @@ void lobby_view::draw_impl()
   draw_ready_panel(*this, side::rhs);
   draw_selected_panel(*this, side::lhs);
   draw_selected_panel(*this, side::rhs);
+  draw_instructions(*this, side::lhs);
+  draw_instructions(*this, side::rhs);
 
   m_controls_bar.draw();
 
