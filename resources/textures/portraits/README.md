@@ -1,21 +1,26 @@
 # Portraits
 
+The portraits of the Classic pieces are created by
+[`scripts/create_classic_portraits.py`](../../../scripts/create_classic_portraits.py),
+which adapts the original portraits below (now in the `obsolete` folder)
+to the style of the game.
+
 <!-- markdownlint-disable MD013 --><!-- Tables cannot be split up over lines, hence will break 80 characters per line -->
 
-| Image                                          | Image                               | Description                          | Adapted from picture at URL                                                                                         |
+| Original image                                 | Image                               | Description                          | Adapted from picture at URL                                                                                         |
 | ---------------------------------------------- | ----------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| ![Portrait](classic_black_bishop_portrait.jpg) | `classic_black_bishop_portrait.jpg` | Joris Vercammen                      | <https://commons.wikimedia.org/wiki/File:Abp.Joris_Vercammen_01.jpg>                                                |
-| ![Portrait](classic_black_knight_portrait.jpg) | `classic_black_knight_portrait.jpg` | Don Quichote                         | <https://commons.wikimedia.org/wiki/File:Bronze_statues_of_Don_Quixote_and_Sancho_Panza.jpg>                        |
-| ![Portrait](classic_black_king_portrait.jpg)   | `classic_black_king_portrait.jpg`   | Prins Claus                          | <https://commons.wikimedia.org/wiki/File:Prince_Claus_of_the_Netherlands_1986.jpg>                                  |
-| ![Portrait](classic_black_rook_portrait.jpg)   | `classic_black_rook_portrait.jpg`   | De Waag at night                     | <https://commons.wikimedia.org/wiki/File:De_Waag,_Amsterdam.jpg>                                                    |
-| ![Portrait](classic_black_pawn_portrait.jpg)   | `classic_black_pawn_portrait.jpg`   | Axel Törneman's 'Farmer in Brittany' | <https://commons.wikimedia.org/wiki/File:Farmer_in_Brittany_by_Axel_T%C3%B6rneman.jpg>                              |
-| ![Portrait](classic_black_queen_portrait.jpg)  | `classic_black_queen_portrait.jpg`  | Queen Beatrix                        | <https://commons.wikimedia.org/wiki/File:Queen_Beatrix_and_Wim_Pijbes.jpg>                                          |
-| ![Portrait](classic_white_bishop_portrait.jpg) | `classic_white_bishop_portrait.jpg` | Antje Jackeleen                      | <https://commons.wikimedia.org/wiki/File:Biskopsvigning_2014-12-14_001.jpg>                                         |
-| ![Portrait](classic_white_king_portrait.jpg)   | `classic_white_king_portrait.jpg`   | Carl XVI Gustaf                      | <https://commons.wikimedia.org/wiki/File:Carlos_Gustavo_da_Su%C3%A9cia_(meio_corpo).jpg>                            |
-| ![Portrait](classic_white_knight_portrait.jpg) | `classic_white_knight_portrait.jpg` | Streiff                              | <https://sv.wikipedia.org/wiki/Streiff#/media/Fil:Streiff_-_Livrustkammaren_-_32931.tif>                            |
-| ![Portrait](classic_white_pawn_portrait.jpg)   | `classic_white_pawn_portrait.jpg`   | Else Berg's 'Portrait of a farmer'   | <https://commons.wikimedia.org/wiki/File:Else_Berg_Portrait_of_a_farmer.jpg>                                        |
-| ![Portrait](classic_white_queen_portrait.jpg)  | `classic_white_queen_portrait.jpg`  | Silvia Renate Sommerlath             | <https://commons.wikimedia.org/wiki/Category:Queen_Silvia_of_Sweden#/media/File:Queen_Silvia_of_Sweden_in_2018.jpg> |
-| ![Portrait](classic_white_rook_portrait.jpg)   | `classic_white_rook_portrait.jpg`   | Uppsala Slott                        | <https://commons.wikimedia.org/wiki/Category:Uppsala_slott#/media/File:Schloss_Uppsala.jpg>                         |
+| ![Portrait](obsolete/classic_black_bishop_portrait.jpg) | `classic_black_bishop_portrait.jpg` | Joris Vercammen                      | <https://commons.wikimedia.org/wiki/File:Abp.Joris_Vercammen_01.jpg>                                                |
+| ![Portrait](obsolete/classic_black_knight_portrait.jpg) | `classic_black_knight_portrait.jpg` | Don Quichote                         | <https://commons.wikimedia.org/wiki/File:Bronze_statues_of_Don_Quixote_and_Sancho_Panza.jpg>                        |
+| ![Portrait](obsolete/classic_black_king_portrait.jpg)   | `classic_black_king_portrait.jpg`   | Prins Claus                          | <https://commons.wikimedia.org/wiki/File:Prince_Claus_of_the_Netherlands_1986.jpg>                                  |
+| ![Portrait](obsolete/classic_black_rook_portrait.jpg)   | `classic_black_rook_portrait.jpg`   | De Waag at night                     | <https://commons.wikimedia.org/wiki/File:De_Waag,_Amsterdam.jpg>                                                    |
+| ![Portrait](obsolete/classic_black_pawn_portrait.jpg)   | `classic_black_pawn_portrait.jpg`   | Axel Törneman's 'Farmer in Brittany' | <https://commons.wikimedia.org/wiki/File:Farmer_in_Brittany_by_Axel_T%C3%B6rneman.jpg>                              |
+| ![Portrait](obsolete/classic_black_queen_portrait.jpg)  | `classic_black_queen_portrait.jpg`  | Queen Beatrix                        | <https://commons.wikimedia.org/wiki/File:Queen_Beatrix_and_Wim_Pijbes.jpg>                                          |
+| ![Portrait](obsolete/classic_white_bishop_portrait.jpg) | `classic_white_bishop_portrait.jpg` | Antje Jackeleen                      | <https://commons.wikimedia.org/wiki/File:Biskopsvigning_2014-12-14_001.jpg>                                         |
+| ![Portrait](obsolete/classic_white_king_portrait.jpg)   | `classic_white_king_portrait.jpg`   | Carl XVI Gustaf                      | <https://commons.wikimedia.org/wiki/File:Carlos_Gustavo_da_Su%C3%A9cia_(meio_corpo).jpg>                            |
+| ![Portrait](obsolete/classic_white_knight_portrait.jpg) | `classic_white_knight_portrait.jpg` | Streiff                              | <https://sv.wikipedia.org/wiki/Streiff#/media/Fil:Streiff_-_Livrustkammaren_-_32931.tif>                            |
+| ![Portrait](obsolete/classic_white_pawn_portrait.jpg)   | `classic_white_pawn_portrait.jpg`   | Else Berg's 'Portrait of a farmer'   | <https://commons.wikimedia.org/wiki/File:Else_Berg_Portrait_of_a_farmer.jpg>                                        |
+| ![Portrait](obsolete/classic_white_queen_portrait.jpg)  | `classic_white_queen_portrait.jpg`  | Silvia Renate Sommerlath             | <https://commons.wikimedia.org/wiki/Category:Queen_Silvia_of_Sweden#/media/File:Queen_Silvia_of_Sweden_in_2018.jpg> |
+| ![Portrait](obsolete/classic_white_rook_portrait.jpg)   | `classic_white_rook_portrait.jpg`   | Uppsala Slott                        | <https://commons.wikimedia.org/wiki/Category:Uppsala_slott#/media/File:Schloss_Uppsala.jpg>                         |
 
 | Image                                          | Image                               | Terms used                                                                                                                              |
 |------------------------------------------------|-------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|

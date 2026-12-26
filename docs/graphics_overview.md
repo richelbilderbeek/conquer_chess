@@ -8,7 +8,8 @@ tags:
 # Graphics overview
 
 This page gives an overview of the graphics of Conquer Chess:
-[the pieces](#pieces) and [the screens](#screens).
+[the pieces](#pieces), [the screens](#screens)
+and [the graphics that are no longer used](#obsolete-graphics).
 
 ## Pieces
 
@@ -108,3 +109,24 @@ Click on a screenshot to enlarge it.
 ### Replay
 
 [![The 'Replay' screen](screenshots/screens/replay.jpg)](screenshots/screens/replay.jpg)
+
+## Obsolete graphics
+
+These graphics are no longer used in the game.
+
+### Classic portraits
+
+These were the portraits of the Classic pieces.
+They were chosen by a human and have a licence that allows their use,
+yet did not fit the style of the game.
+The current Classic portraits are adapted from these,
+by [`scripts/create_classic_portraits.py`](https://github.com/richelbilderbeek/conquer_chess/blob/main/scripts/create_classic_portraits.py).
+
+White portrait|Black portrait|Piece
+--------------|--------------|-----
+[![Obsolete Classic white king portrait](images/obsolete/classic_white_king_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_white_king_portrait.jpg)|[![Obsolete Classic black king portrait](images/obsolete/classic_black_king_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_black_king_portrait.jpg)|King
+[![Obsolete Classic white queen portrait](images/obsolete/classic_white_queen_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_white_queen_portrait.jpg)|[![Obsolete Classic black queen portrait](images/obsolete/classic_black_queen_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_black_queen_portrait.jpg)|Queen
+[![Obsolete Classic white rook portrait](images/obsolete/classic_white_rook_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_white_rook_portrait.jpg)|[![Obsolete Classic black rook portrait](images/obsolete/classic_black_rook_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_black_rook_portrait.jpg)|Rook
+[![Obsolete Classic white bishop portrait](images/obsolete/classic_white_bishop_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_white_bishop_portrait.jpg)|[![Obsolete Classic black bishop portrait](images/obsolete/classic_black_bishop_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_black_bishop_portrait.jpg)|Bishop
+[![Obsolete Classic white knight portrait](images/obsolete/classic_white_knight_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_white_knight_portrait.jpg)|[![Obsolete Classic black knight portrait](images/obsolete/classic_black_knight_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_black_knight_portrait.jpg)|Knight
+[![Obsolete Classic white pawn portrait](images/obsolete/classic_white_pawn_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_white_pawn_portrait.jpg)|[![Obsolete Classic black pawn portrait](images/obsolete/classic_black_pawn_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_black_pawn_portrait.jpg)|Pawn
