@@ -41,8 +41,6 @@ std::vector<setting> get_laws_settings();
 /// The settings in the 'Audio and video' screen (R18)
 std::vector<setting> get_audio_and_video_settings();
 
-/// The settings in the 'Controls' screen (R17)
-std::vector<setting> get_controls_settings();
 
 /// Get the labels of the settings
 std::vector<std::string> get_labels(const std::vector<setting>& settings);

@@ -12,7 +12,6 @@
 #include "game_resources.h"
 #include "layout.h"
 #include "menu_view_options_item.h"
-#include "program_state.h"
 #include "screen_coordinate.h"
 #include "screen_rect.h"
 #include "sfml_helper.h"
@@ -51,14 +50,7 @@ options_menu_view::options_menu_view()
 
 void options_menu_view::activate(const menu_view_options_item item)
 {
-  switch (item)
-  {
-    case menu_view_options_item::clock: set_next_state(program_state::option_clock); break; // R15.6
-    case menu_view_options_item::laws: set_next_state(program_state::option_laws); break;
-    case menu_view_options_item::controls: set_next_state(program_state::option_controls); break;
-    case menu_view_options_item::audio_and_video: set_next_state(program_state::option_video_and_audio); break;
-    case menu_view_options_item::go_back: set_next_state(program_state::main_menu); break;
-  }
+  set_next_state(to_program_state(item)); // R15.6, R17.7
 }
 
 void options_menu_view::draw_impl()

@@ -6,6 +6,7 @@
 #include "piece_action.h"
 #include "replay_view_layout.h"
 #include "controls_view_layout.h"
+#include "controls_view_item.h"
 #include "menu_view_options_item.h"
 #include "program_state.h"
 #include "screen_rect.h"
@@ -41,6 +42,7 @@
 
 #include <SFML/Window/Keyboard.hpp>
 #include <SFML/Window/Mouse.hpp>
+#include <utility>
 
 #include <algorithm>
 #include <cassert>
@@ -461,6 +463,12 @@ void test_requirements()
     assert(get_center(rhs.get_title()).get_x() > 800);
     assert(to_human_str(side::lhs) == "Left player");
     assert(to_human_str(side::rhs) == "Right player");
+  }
+  /// Tests R17.6: The 'Controls' screen does not display the game speed, music volume,
+  /// sound effects volume, nor starting position
+  {
+    // The controller type, 4 directions, 4 action keys, and 2 mouse buttons
+    assert(get_all_controls_view_items().size() == 11);
   }
   /// Tests R17.7: There is one 'Controls' screen for both players: on the 'Options' screen,
   /// activating 'Controls' takes the user to the 'Controls' screen directly

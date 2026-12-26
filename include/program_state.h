@@ -6,20 +6,18 @@
 
 enum class program_state {
   about,
+  controls,
   end_of_game,
   game,
-  left_controls,
   loading,
   lobby,
   main_menu,
-  option_controls,
   option_laws,
   option_video_and_audio,
   option_clock,
   options,
   replay,
-  replay_overview,
-  right_controls
+  replay_overview
 };
 
 /// Get all the program_state values

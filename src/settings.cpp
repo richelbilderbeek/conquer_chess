@@ -1,7 +1,6 @@
 #include "settings.h"
 
 #include "game_options.h"
-#include "program_state.h"
 #include "when_to_make_a_move_law.h"
 #include "volume.h"
 #include "starting_position_type.h"
@@ -75,15 +74,6 @@ std::vector<setting> get_audio_and_video_settings()
   };
 }
 
-std::vector<setting> get_controls_settings()
-{
-  // R17.1: the controls are set per player, in the 'Controls of a player' screen (R29)
-  return {
-    {"Controls of player 1", sf::Keyboard::Key::Num1, {}, {}, {}, program_state::left_controls},
-    {"Controls of player 2", sf::Keyboard::Key::Num2, {}, {}, {}, program_state::right_controls}
-  };
-}
-
 std::vector<std::string> get_labels(const std::vector<setting>& settings)
 {
   std::vector<std::string> labels;
@@ -136,15 +126,6 @@ void test_settings()
       s.decrease(options);
       assert(s.get_value(options) == before);
     }
-  }
-  /// Tests R17.6: The 'Controls' screen does not display the game speed, music volume,
-  /// sound effects volume, nor starting position
-  /// Tests R17.1: The 'Controls' screen shows for which player it is determining the controls
-  {
-    const std::vector<std::string> expected{"Controls of player 1", "Controls of player 2"};
-    assert(get_labels(get_controls_settings()) == expected);
-    assert(get_controls_settings()[0].next_state == program_state::left_controls);
-    assert(get_controls_settings()[1].next_state == program_state::right_controls);
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

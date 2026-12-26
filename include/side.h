@@ -28,6 +28,9 @@ void test_side();
 
 std::string to_str(const side& s) noexcept;
 
+/// The side as shown to the user, such as 'Left player' (R17.1)
+std::string to_human_str(const side s) noexcept;
+
 std::ostream& operator<<(std::ostream& os, const side s) noexcept;
 
 #endif // SIDE_H

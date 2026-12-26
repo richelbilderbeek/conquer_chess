@@ -3,7 +3,6 @@
 #include "controls_view_item.h"
 #include "controls_view_layout.h"
 #include "delta_t.h"
-#include "layout.h"
 #include "options_controls_item.h"
 #include "physical_controller_type.h"
 #include "program_state.h"
@@ -38,8 +37,8 @@ constexpr int symbol_size{64};
 
 } // namespace
 
-controls_view::controls_view(const side& player_side)
-  : m_player_side(player_side),
+controls_view::controls_view()
+  : m_selected_side{side::lhs},
     m_selected{controls_view_item::type}
 {
   m_controls_bar.set_draw_player_controls(false);
@@ -50,8 +49,8 @@ void controls_view::change_selected()
   switch (m_selected)
   {
     case controls_view_item::type:
-      m_pc.get_controller(m_player_side).set_type(
-        get_next(m_pc.get_controller(m_player_side).get_type())
+      m_pc.get_controller(m_selected_side).set_type(
+        get_next(m_pc.get_controller(m_selected_side).get_type())
       );
     break;
     default:
@@ -85,54 +84,82 @@ void controls_view::tick_impl(const delta_t /*dt*/)
   assert(is_active());
 }
 
-sf::Keyboard::Key get_key_for_action_1(const controls_view& v)
+sf::Keyboard::Key get_key_for_action_1(const controls_view& v, const side s)
 {
-  return v.get_physical_controllers().get_controller(v.get_player_side())
+  return v.get_physical_controllers().get_controller(s)
     .get_key_bindings().get_key_for_action(action_number(1))
   ;
 }
 
-sf::Keyboard::Key get_key_for_action_2(const controls_view& v)
+sf::Keyboard::Key get_key_for_action_2(const controls_view& v, const side s)
 {
-  return v.get_physical_controllers().get_controller(v.get_player_side()).get_key_bindings().get_key_for_action(action_number(2));
+  return v.get_physical_controllers().get_controller(s).get_key_bindings().get_key_for_action(action_number(2));
 }
 
-sf::Keyboard::Key get_key_for_action_3(const controls_view& v)
+sf::Keyboard::Key get_key_for_action_3(const controls_view& v, const side s)
 {
-  return v.get_physical_controllers().get_controller(v.get_player_side()).get_key_bindings().get_key_for_action(action_number(3));
+  return v.get_physical_controllers().get_controller(s).get_key_bindings().get_key_for_action(action_number(3));
 }
 
-sf::Keyboard::Key  get_key_for_action_4(const controls_view& v)
+sf::Keyboard::Key  get_key_for_action_4(const controls_view& v, const side s)
 {
-  return v.get_physical_controllers().get_controller(v.get_player_side()).get_key_bindings().get_key_for_action(action_number(4));
+  return v.get_physical_controllers().get_controller(s).get_key_bindings().get_key_for_action(action_number(4));
 }
 
-sf::Mouse::Button get_button_for_do(const controls_view& /* v */)
+sf::Mouse::Button get_button_for_do(const controls_view& /* v */, const side /* s */)
 {
   return sf::Mouse::Button::Left;
 }
 
-sf::Keyboard::Key get_key_for_move_down(const controls_view& v)
+sf::Keyboard::Key get_key_for_move_down(const controls_view& v, const side s)
 {
-  return v.get_physical_controllers().get_controller(v.get_player_side()).get_key_bindings().get_key_for_move_down();
+  return v.get_physical_controllers().get_controller(s).get_key_bindings().get_key_for_move_down();
 }
 
-sf::Keyboard::Key get_key_for_move_left(const controls_view& v)
+sf::Keyboard::Key get_key_for_move_left(const controls_view& v, const side s)
 {
-  return v.get_physical_controllers().get_controller(v.get_player_side()).get_key_bindings().get_key_for_move_left();
+  return v.get_physical_controllers().get_controller(s).get_key_bindings().get_key_for_move_left();
 }
-sf::Keyboard::Key get_key_for_move_right(const controls_view& v)
+sf::Keyboard::Key get_key_for_move_right(const controls_view& v, const side s)
 {
-  return v.get_physical_controllers().get_controller(v.get_player_side()).get_key_bindings().get_key_for_move_right();
+  return v.get_physical_controllers().get_controller(s).get_key_bindings().get_key_for_move_right();
 }
-sf::Keyboard::Key get_key_for_move_up(const controls_view& v)
+sf::Keyboard::Key get_key_for_move_up(const controls_view& v, const side s)
 {
-  return v.get_physical_controllers().get_controller(v.get_player_side()).get_key_bindings().get_key_for_move_up();
+  return v.get_physical_controllers().get_controller(s).get_key_bindings().get_key_for_move_up();
 }
 
-sf::Mouse::Button get_button_for_next(const controls_view& /* v */)
+sf::Mouse::Button get_button_for_next(const controls_view& /* v */, const side /* s */)
 {
   return sf::Mouse::Button::Right;
+}
+
+void controls_view::process_key(const sf::Keyboard::Key key_pressed)
+{
+  if (key_pressed == sf::Keyboard::Key::Escape || key_pressed == sf::Keyboard::Key::Q)
+  {
+    set_next_state(program_state::options);
+  }
+  else if (key_pressed == sf::Keyboard::Key::Up)
+  {
+    m_selected = get_previous(m_selected);
+    game_resources::get().get_sound_effects().play_hide();
+  }
+  else if (key_pressed == sf::Keyboard::Key::Down)
+  {
+    m_selected = get_next(m_selected);
+    game_resources::get().get_sound_effects().play_hide();
+  }
+  else if (key_pressed == sf::Keyboard::Key::Left || key_pressed == sf::Keyboard::Key::Right)
+  {
+    // R17.7: go to the controls of the other player
+    m_selected_side = key_pressed == sf::Keyboard::Key::Left ? side::lhs : side::rhs;
+    game_resources::get().get_sound_effects().play_hide();
+  }
+  else if (key_pressed == sf::Keyboard::Key::Space || key_pressed == sf::Keyboard::Key::Enter)
+  {
+    change_selected();
+  }
 }
 
 bool controls_view::process_event_impl(sf::Event& event)
@@ -144,55 +171,23 @@ bool controls_view::process_event_impl(sf::Event& event)
   }
   if (event.is<sf::Event::KeyPressed>())
   {
-    const sf::Keyboard::Key key_pressed = event.getIf<sf::Event::KeyPressed>()->code;
-    if (key_pressed == sf::Keyboard::Key::Escape)
-    {
-      set_next_state(program_state::main_menu);
-      return false;
-    }
-    if (key_pressed == sf::Keyboard::Key::Up || key_pressed == sf::Keyboard::Key::Left)
-    {
-      m_selected = get_previous(m_selected);
-      game_resources::get().get_sound_effects().play_hide();
-    }
-    else if (key_pressed == sf::Keyboard::Key::Down || key_pressed == sf::Keyboard::Key::Right)
-    {
-      m_selected = get_next(m_selected);
-      game_resources::get().get_sound_effects().play_hide();
-    }
-    else if (key_pressed == sf::Keyboard::Key::Space)
-    {
-      change_selected();
-    }
-    else if (key_pressed == sf::Keyboard::Key::Q)
-    {
-      set_next_state(program_state::main_menu);
-      return false;
-    }
+    process_key(event.getIf<sf::Event::KeyPressed>()->code);
   }
   else if (event.is<sf::Event::MouseMoved>())
   {
     const auto mouse_screen_pos{
       screen_coordinate(event.getIf<sf::Event::MouseMoved>()->position.x, event.getIf<sf::Event::MouseMoved>()->position.y)
     };
-    const std::vector<std::pair<screen_rect, controls_view_item>> areas{
-      {m_layout.get_action_1_value(), controls_view_item::action_1},
-      {m_layout.get_action_2_value(), controls_view_item::action_2},
-      {m_layout.get_action_3_value(), controls_view_item::action_3},
-      {m_layout.get_action_4_value(), controls_view_item::action_4},
-      {m_layout.get_controller_type_value(), controls_view_item::type},
-      {m_layout.get_do_value(), controls_view_item::do_action},
-      {m_layout.get_down_value(), controls_view_item::down},
-      {m_layout.get_left_value(), controls_view_item::left},
-      {m_layout.get_next_value(), controls_view_item::next_action},
-      {m_layout.get_right_value(), controls_view_item::right},
-      {m_layout.get_up_value(), controls_view_item::up}
-    };
-    for (const auto& [area, item]: areas)
+    for (const auto s: get_all_sides())
     {
-      if (is_in(mouse_screen_pos, area))
+      const auto& layout{get_layout(s)};
+      for (const auto item: get_all_controls_view_items())
       {
-        m_selected = item;
+        if (is_in(mouse_screen_pos, layout.get_selectable_rect(item)))
+        {
+          m_selected_side = s;
+          m_selected = item;
+        }
       }
     }
   }
@@ -210,10 +205,9 @@ void controls_view::process_resize_event_impl(sf::Event& event)
     screen_coordinate(0, 0),
     to_screen_coordinate(event.getIf<sf::Event::Resized>()->size)
   );
-  m_layout = controls_view_layout(
-    w,
-    get_default_margin_width()
-  );
+  m_background = w;
+  m_layout_lhs = create_controls_view_layout(w, side::lhs);
+  m_layout_rhs = create_controls_view_layout(w, side::rhs);
   m_controls_bar.set_screen_rect(w);
 }
 
@@ -228,26 +222,44 @@ void controls_view::set_text_style(sf::Text& text)
 void controls_view::draw_impl()
 {
   draw_background(*this);
-  draw_layout_panels(*this);
-  draw_type_panel(*this);
-  draw_keyboard_panel(*this);
-  draw_mouse_panel(*this);
+  for (const auto s: get_all_sides())
+  {
+    draw_layout_panels(*this, s);
+    draw_title_panel(*this, s);
+    draw_type_panel(*this, s);
+    draw_keyboard_panel(*this, s);
+    draw_mouse_panel(*this, s);
+  }
   draw_selected_panel(*this);
   m_controls_bar.draw();
 }
 
 void draw_background(controls_view& v)
 {
-  const auto& layout = v.get_layout();
   draw_texture(
     game_resources::get().get_options_controls_textures().get_texture(options_controls_item::left_controls),
-    layout.get_background()
+    v.get_background()
   );
 }
 
-void draw_keyboard_panel(controls_view& v)
+void draw_title_panel(controls_view& v, const side s)
 {
-  const auto& layout = v.get_layout();
+  const bool is_active{true};
+  draw_panel(v.get_layout(s).get_title(), to_human_str(s), chess_color::white, is_active);
+}
+
+const controls_view_layout& controls_view::get_layout(const side s) const noexcept
+{
+  if (s == side::lhs)
+  {
+    return m_layout_lhs;
+  }
+  return m_layout_rhs;
+}
+
+void draw_keyboard_panel(controls_view& v, const side s)
+{
+  const auto& layout = v.get_layout(s);
   const std::vector<std::pair<screen_rect, std::string>> labels =
   {
     std::make_pair(layout.get_up_label(), "Up"),
@@ -260,7 +272,7 @@ void draw_keyboard_panel(controls_view& v)
     std::make_pair(layout.get_action_4_label(), "4")
   };
   const bool is_active{
-    v.get_physical_controllers().get_controller(v.get_player_side()).get_type() == physical_controller_type::keyboard
+    v.get_physical_controllers().get_controller(s).get_type() == physical_controller_type::keyboard
   };
 
   chess_color color{chess_color::black};
@@ -272,14 +284,14 @@ void draw_keyboard_panel(controls_view& v)
 
   const std::vector<std::pair<screen_rect, sf::Keyboard::Key>> values =
   {
-    std::make_pair(layout.get_up_value(), get_key_for_move_up(v)),
-    std::make_pair(layout.get_right_value(), get_key_for_move_right(v)),
-    std::make_pair(layout.get_down_value(), get_key_for_move_down(v)),
-    std::make_pair(layout.get_left_value(), get_key_for_move_left(v)),
-    std::make_pair(layout.get_action_1_value(), get_key_for_action_1(v)),
-    std::make_pair(layout.get_action_2_value(), get_key_for_action_2(v)),
-    std::make_pair(layout.get_action_3_value(), get_key_for_action_3(v)),
-    std::make_pair(layout.get_action_4_value(), get_key_for_action_4(v))
+    std::make_pair(layout.get_up_value(), get_key_for_move_up(v, s)),
+    std::make_pair(layout.get_right_value(), get_key_for_move_right(v, s)),
+    std::make_pair(layout.get_down_value(), get_key_for_move_down(v, s)),
+    std::make_pair(layout.get_left_value(), get_key_for_move_left(v, s)),
+    std::make_pair(layout.get_action_1_value(), get_key_for_action_1(v, s)),
+    std::make_pair(layout.get_action_2_value(), get_key_for_action_2(v, s)),
+    std::make_pair(layout.get_action_3_value(), get_key_for_action_3(v, s)),
+    std::make_pair(layout.get_action_4_value(), get_key_for_action_4(v, s))
   };
   color = get_other_color(color);
   for (const auto& p: values)
@@ -293,16 +305,16 @@ void draw_keyboard_panel(controls_view& v)
   }
 }
 
-void draw_mouse_panel(controls_view& v)
+void draw_mouse_panel(controls_view& v, const side s)
 {
-  const auto& layout = v.get_layout();
+  const auto& layout = v.get_layout(s);
   const std::vector<std::pair<screen_rect, std::string>> labels =
   {
     std::make_pair(layout.get_do_label(), "do"),
     std::make_pair(layout.get_next_label(), "next")
   };
   const bool is_active{
-    v.get_physical_controllers().get_controller(v.get_player_side()).get_type() == physical_controller_type::mouse
+    v.get_physical_controllers().get_controller(s).get_type() == physical_controller_type::mouse
   };
   chess_color color{chess_color::black};
   for (const auto& p: labels)
@@ -313,8 +325,8 @@ void draw_mouse_panel(controls_view& v)
 
   const std::vector<std::pair<screen_rect, sf::Mouse::Button>> values =
   {
-    std::make_pair(layout.get_do_value(), get_button_for_do(v)),
-    std::make_pair(layout.get_next_value(), get_button_for_next(v)),
+    std::make_pair(layout.get_do_value(), get_button_for_do(v, s)),
+    std::make_pair(layout.get_next_value(), get_button_for_next(v, s)),
   };
   color = get_other_color(color);
   for (const auto& p: values)
@@ -329,9 +341,9 @@ void draw_mouse_panel(controls_view& v)
   }
 }
 
-void draw_layout_panels(controls_view& v)
+void draw_layout_panels(controls_view& v, const side s)
 {
-  for (const auto& screen_rect: get_panels(v.get_layout()))
+  for (const auto& screen_rect: get_panels(v.get_layout(s)))
   {
     sf::RectangleShape rectangle;
     set_rect(rectangle, screen_rect);
@@ -343,28 +355,28 @@ void draw_layout_panels(controls_view& v)
 void draw_selected_panel(controls_view& v)
 {
   const auto select_rect{
-    v.get_layout().get_selectable_rect(
+    v.get_layout(v.get_selected_side()).get_selectable_rect(
       v.get_selected()
     )
   };
   draw_outline(select_rect);
 }
 
-void draw_type_panel(controls_view& v)
+void draw_type_panel(controls_view& v, const side s)
 {
   const bool is_active{true};
   draw_panel(
-    v.get_layout().get_controller_type_label(),
+    v.get_layout(s).get_controller_type_label(),
     "Controller",
     chess_color::white,
     is_active
   );
   const auto type{
-    v.get_physical_controllers().get_controller(v.get_player_side()).get_type()
+    v.get_physical_controllers().get_controller(s).get_type()
   };
   draw_texture(
     game_resources::get().get_physical_controller_textures().get_symbol(type),
-    create_centered_rect(get_center(v.get_layout().get_controller_type_value()), symbol_size, symbol_size)
+    create_centered_rect(get_center(v.get_layout(s).get_controller_type_value()), symbol_size, symbol_size)
   );
 }
 

@@ -2,6 +2,9 @@
 #include "controls_view_item.h"
 #include "screen_rect.h"
 
+#include "side.h"
+
+#include <algorithm>
 #include <cassert>
 #include <cmath>
 #include <vector>
@@ -11,18 +14,28 @@ controls_view_layout::controls_view_layout(
   const int margin_width
 ) : m_background{r}
 {
-  const int panel_height{80};
+  // The height reserved for the Controls Bar at the bottom
+  constexpr int controls_bar_height{100};
+  // A title row, the controller type row, and the 8 rows of keys
+  constexpr int n_rows{10};
+  constexpr int max_panel_height{80};
+  const int panel_height{
+    std::min(max_panel_height, (get_height(r) - controls_bar_height - (4 * margin_width)) / n_rows)
+  };
   const int text_panel_width{200};
   const int symbol_panel_width{panel_height};
+  const int total_width{(2 * text_panel_width) + (2 * symbol_panel_width) + margin_width};
 
-  const int x1{128 + margin_width};
+  // Center the panels horizontally
+  const int x1{r.get_tl().get_x() + ((get_width(r) - total_width) / 2)};
   const int x2{x1 + text_panel_width};
   const int x3{x2 + symbol_panel_width};
   const int x4{x3 + margin_width};
   const int x5{x4 + text_panel_width};
   const int x6{x5 + symbol_panel_width};
 
-  const int y1{128 + margin_width};
+  const int y0{r.get_tl().get_y() + margin_width};
+  const int y1{y0 + panel_height + margin_width};
   const int y2{y1 + panel_height};
   const int y3{y2 + margin_width};
   const int y4{y3 + panel_height};
@@ -34,6 +47,10 @@ controls_view_layout::controls_view_layout(
   const int y10{y9 + panel_height};
   const int y11{y10 + panel_height};
 
+  m_title = screen_rect(
+    screen_coordinate(x1, y0),
+    screen_coordinate(x6, y0 + panel_height)
+  );
   m_controller_type_label = screen_rect(
     screen_coordinate(x1, y1),
     screen_coordinate(x2, y2)
@@ -125,6 +142,21 @@ controls_view_layout::controls_view_layout(
   m_next_value = screen_rect(
     screen_coordinate(x5, y4),
     screen_coordinate(x6, y5)
+  );
+}
+
+controls_view_layout create_controls_view_layout(const screen_rect& window, const side s)
+{
+  const int x_mid{get_center(window).get_x()};
+  if (s == side::lhs)
+  {
+    return controls_view_layout(
+      screen_rect(window.get_tl(), screen_coordinate(x_mid, window.get_br().get_y()))
+    );
+  }
+  assert(s == side::rhs);
+  return controls_view_layout(
+    screen_rect(screen_coordinate(x_mid, window.get_tl().get_y()), window.get_br())
   );
 }
 
