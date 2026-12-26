@@ -38,6 +38,7 @@
 #include "chess_move.h"
 #include "controls_view_item.h"
 #include "end_of_game.h"
+#include "replay_file.h"
 #include "controls_view_layout.h"
 #include "delta_t.h"
 #include "diagnostics_file.h"
@@ -187,6 +188,7 @@ void test()
   test_controller();
   test_controls_view_item();
   test_end_of_game();
+  test_replay_file();
   test_controls_view_layout();
   test_cli_options();
   test_delta_t();

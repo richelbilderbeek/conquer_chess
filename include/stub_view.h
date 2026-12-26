@@ -12,6 +12,7 @@
 #include <SFML/Window/Event.hpp>
 #include <SFML/Window/Keyboard.hpp>
 
+#include <functional>
 #include <map>
 #include <string>
 #include <vector>
@@ -35,12 +36,17 @@ public:
   /// Set the lines of text
   void set_lines(const std::vector<sf::String>& lines) { m_lines = lines; }
 
+  /// Set the actions to do, per key, such as saving a replay.
+  /// An action is done before going to the next screen, if any
+  void set_actions(const std::map<sf::Keyboard::Key, std::function<void()>>& actions) { m_actions = actions; }
+
   /// Set the screens to go to, per key
   void set_next_states(const std::map<sf::Keyboard::Key, program_state>& next_states) { m_next_states = next_states; }
 
 private:
   controls_bar m_controls_bar;
   std::vector<sf::String> m_lines;
+  std::map<sf::Keyboard::Key, std::function<void()>> m_actions;
   std::map<sf::Keyboard::Key, program_state> m_next_states;
   sf::String m_title;
 
