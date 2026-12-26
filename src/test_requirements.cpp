@@ -115,6 +115,12 @@ void test_requirements()
     m.set_move(square("e2"), square("e4"), in_game_time(1.0));
     assert(to_chess_notation(m) == "1.0 e4");
   }
+  /// Tests `FC.13.6`: `e.p.` = captures 'en passant'
+  {
+    message m(message_type::start_en_passant_attack, chess_color::white, piece_type::pawn);
+    m.set_move(square("e5"), square("d6"), in_game_time(3.0));
+    assert(to_chess_notation(m) == "3.0 exd6 e.p.");
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
