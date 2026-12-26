@@ -3,6 +3,11 @@
 #include "action_number.h"
 #include "chess_color.h"
 #include "game_speed.h"
+#include "starting_position_type.h"
+#include "side.h"
+#include "lobby_options.h"
+#include "game_options.h"
+#include "chess_clock.h"
 #include "game_view_layout.h"
 #include "game.h"
 #include "fen_string.h"
@@ -162,6 +167,53 @@ void test_requirements()
     message m(message_type::start_attack, chess_color::white, piece_type::pawn);
     m.set_move(square("e4"), square("d5"), in_game_time(2.0));
     assert(to_chess_notation(m) == "2.0 exd5");
+  }
+  /// Tests R19.1: In the lobby, the two players pick which side and which race they play with
+  {
+    lobby_options options;
+    options.set_color(chess_color::black, side::lhs);
+    options.set_race(race::rooxx, side::lhs);
+    assert(options.get_color(side::lhs) == chess_color::black);
+    assert(options.get_color(side::rhs) == chess_color::white);
+    assert(options.get_race(side::lhs) == race::rooxx);
+  }
+  /// Tests R15.1: In the 'Clock' screen, the player sets up the settings of the chess clock
+  {
+    chess_clock_options options;
+    options.set_use_clock(true);
+    options.set_time(clock_time::three_minutes);
+    options.set_increment(clock_increment::one_second);
+    assert(options.get_use_clock());
+    assert(options.get_time() == clock_time::three_minutes);
+    assert(options.get_increment() == clock_increment::one_second);
+  }
+  /// Tests R16.2: In the 'Laws' screen, the player can pick a starting position
+  {
+    assert(get_all_starting_position_types().size() > 1);
+    game_options options;
+    const auto before{options.get_starting_position()};
+    increase_starting_position(options);
+    assert(options.get_starting_position() != before);
+  }
+  /// Tests `F6.4`: when the time of a player is up, his/her flag falls
+  {
+    chess_clock_options options;
+    options.set_use_clock(true);
+    options.set_time(clock_time::one_minute);
+    chess_clock c(options);
+    c.tick(chess_color::white, 59.0);
+    assert(!has_flag_fallen(c, chess_color::white));
+    c.tick(chess_color::white, 2.0);
+    assert(has_flag_fallen(c, chess_color::white));
+    assert(!has_flag_fallen(c, chess_color::black));
+  }
+  /// Tests `F3.8.CC.2`: As per regular chess, castling is only possible
+  /// when the king is not in check
+  {
+    const auto can_castle{create_game_from_fen_string(fen_string("4k3/8/8/8/8/8/8/4K2R w K - 0 1"))};
+    assert(can_castle_kingside(get_piece_at(can_castle, square("e1")), can_castle));
+    const auto in_check{create_game_from_fen_string(fen_string("4r1k1/8/8/8/8/8/8/4K2R w K - 0 1"))};
+    assert(!can_castle_kingside(get_piece_at(in_check, square("e1")), in_check));
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
