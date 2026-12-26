@@ -211,6 +211,7 @@ bool game_view::process_event_impl(sf::Event& event)
     if (key_pressed == sf::Keyboard::Key::Escape)
     {
       // R27.3: an aborted game goes to the 'End of game' screen too
+      m_is_aborted = true;
       set_next_state(program_state::end_of_game);
       return false;
     }
@@ -806,6 +807,7 @@ void game_view::set_lobby_options(const lobby_options& lo) noexcept
 void game_view::start_impl()
 {
   reset();
+  m_is_aborted = false;
   assert(!is_active());
   set_is_active(true);
 

@@ -6,6 +6,7 @@
 #include "piece_action.h"
 #include "replay_view_layout.h"
 #include "controls_view_layout.h"
+#include "end_of_game.h"
 #include "controls_view_item.h"
 #include "physical_controller.h"
 #include "physical_controller_type.h"
@@ -494,6 +495,35 @@ void test_requirements()
       assert(is_in(layout.get_action_4_value(), half));
       assert(is_in(layout.get_next_value(), half));
     }
+  }
+  /// Tests R27.3: The 'End of game' screen must show who has won. If the game ended in a draw,
+  /// this must be displayed instead. If the game was aborted, this must be displayed instead
+  {
+    game_controller c;
+    assert(get_end_of_game_result_text(c, true) == "The game was aborted");
+    c.resign(chess_color::black);
+    assert(get_end_of_game_result_text(c, false) == "White has won (1-0)");
+    game_controller d;
+    d.resign(chess_color::white);
+    assert(get_end_of_game_result_text(d, false) == "Black has won (0-1)");
+    game_controller e;
+    e.offer_draw(chess_color::white);
+    e.offer_draw(chess_color::black);
+    assert(get_end_of_game_result_text(e, false) == "The game ended in a draw (1/2-1/2)");
+  }
+  /// Tests R27.7: The 'End of game' screen must allow a player to go back to the main menu
+  /// if the game has been aborted
+  {
+    const auto next_states{get_end_of_game_next_states(true)};
+    assert(next_states.at(sf::Keyboard::Key::Escape) == program_state::main_menu);
+    assert(next_states.count(sf::Keyboard::Key::Enter) == 0);
+  }
+  /// Tests R27.8: The 'End of game' screen must allow a player to go back to the Lobby
+  /// if the game has been finished properly
+  {
+    const auto next_states{get_end_of_game_next_states(false)};
+    assert(next_states.at(sf::Keyboard::Key::Enter) == program_state::lobby);
+    assert(next_states.count(sf::Keyboard::Key::Escape) == 0);
   }
   /// Tests R17.3: The 'Controls' screen allows a user that wants to use the keyboard to set all 8 buttons needed:
   /// the 4 arrow directions and the 4 action buttons

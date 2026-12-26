@@ -13,6 +13,7 @@
 #include <SFML/Window/Keyboard.hpp>
 
 #include <map>
+#include <string>
 #include <vector>
 
 /// A screen that is not finished yet, a so-called stub:
@@ -30,6 +31,12 @@ public:
 
   const auto& get_lines() const noexcept { return m_lines; }
   const auto& get_title() const noexcept { return m_title; }
+
+  /// Set the lines of text
+  void set_lines(const std::vector<sf::String>& lines) { m_lines = lines; }
+
+  /// Set the screens to go to, per key
+  void set_next_states(const std::map<sf::Keyboard::Key, program_state>& next_states) { m_next_states = next_states; }
 
 private:
   controls_bar m_controls_bar;
@@ -54,6 +61,10 @@ private:
 ///
 /// \image html end_of_game.jpg
 stub_view create_end_of_game_view();
+
+/// Set the result and the keys of the 'End of game' screen,
+/// after a game (R27.3, R27.6, R27.7, R27.8)
+void set_end_of_game(stub_view& v, const std::string& result_text, const bool is_aborted);
 
 /// The 'Replay overview' screen, as a stub (R28)
 ///
