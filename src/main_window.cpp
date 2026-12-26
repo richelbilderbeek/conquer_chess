@@ -202,66 +202,134 @@ void main_window::process_resize_event(sf::Event& event)
 
 }
 
+void main_window::collect_from_view()
+{
+  // Get the replay of a played game
+  if (m_program_state == program_state::game)
+  {
+    auto *const p{dynamic_cast<game_view*>(m_views[program_state::game].get())};
+    assert(p);
+    m_replay = p->get_replay();
+  }
+  // Get the lobby options
+  else if (m_program_state == program_state::lobby)
+  {
+    auto *const p{dynamic_cast<lobby_view*>(m_views[program_state::lobby].get())};
+    assert(p);
+    if (p->has_accepted())
+    {
+      m_lobby_options = p->get_lobby_options();
+    }
+    else
+    {
+
+    }
+  }
+  else if (m_program_state == program_state::option_controls)
+  {
+    auto *const p{dynamic_cast<options_controls_view*>(m_views[program_state::option_controls].get())};
+    assert(p);
+    if (p->has_accepted())
+    {
+        m_game_options = p->get_game_options();
+    }
+  }
+  else if (m_program_state == program_state::left_controls || m_program_state == program_state::right_controls)
+  {
+    // R22.7, R25.4: keep the controls the players set up
+    auto *const p{dynamic_cast<controls_view*>(m_views[m_program_state].get())};
+    assert(p);
+    m_physical_controllers = p->get_physical_controllers();
+  }
+  else if (m_program_state == program_state::option_clock)
+  {
+    // R15: the settings of the chess clock are used at once
+    auto *const p{dynamic_cast<clock_view*>(m_views[program_state::option_clock].get())};
+    assert(p);
+    m_game_options = p->get_game_options();
+  }
+  else if (m_program_state == program_state::option_laws)
+  {
+    auto *const p{dynamic_cast<options_laws_view*>(m_views[program_state::option_laws].get())};
+    assert(p);
+    if (p->has_accepted())
+    {
+        m_game_options = p->get_game_options();
+    }
+  }
+  else if (m_program_state == program_state::option_video_and_audio)
+  {
+    auto *const p{dynamic_cast<option_video_and_audio_view*>(m_views[program_state::option_video_and_audio].get())};
+    assert(p);
+    if (p->has_accepted())
+    {
+        m_game_options = p->get_game_options();
+    }
+  }
+}
+
+void main_window::pass_to_view(const program_state s)
+{
+  // Re-/set the game options
+  if (s == program_state::game)
+  {
+    auto *const p{dynamic_cast<game_view*>(m_views[program_state::game].get())};
+    assert(p);
+    p->set_game_options(m_game_options);
+    p->set_lobby_options(m_lobby_options);
+    p->set_cli_options(m_cli_options);
+    p->set_physical_controllers(m_physical_controllers);
+  }
+  else if (s == program_state::lobby)
+  {
+    auto *const p{dynamic_cast<lobby_view*>(m_views[program_state::lobby].get())};
+    assert(p);
+    p->set_physical_controllers(m_physical_controllers);
+  }
+  else if (s == program_state::left_controls || s == program_state::right_controls)
+  {
+    auto *const p{dynamic_cast<controls_view*>(m_views[s].get())};
+    assert(p);
+    p->set_physical_controllers(m_physical_controllers);
+  }
+  // Re-/set the game options
+  else if (s == program_state::option_controls)
+  {
+    auto *const p{dynamic_cast<options_controls_view*>(m_views[program_state::option_controls].get())};
+    assert(p);
+    p->set_game_options(m_game_options);
+  }
+  else if (s == program_state::option_clock)
+  {
+    auto *const p{dynamic_cast<clock_view*>(m_views[program_state::option_clock].get())};
+    assert(p);
+    p->set_game_options(m_game_options);
+  }
+  else if (s == program_state::option_laws)
+  {
+    auto *const p{dynamic_cast<options_laws_view*>(m_views[program_state::option_laws].get())};
+    assert(p);
+    p->set_game_options(m_game_options);
+  }
+  else if (s == program_state::option_video_and_audio)
+  {
+    auto *const p{dynamic_cast<option_video_and_audio_view*>(m_views[program_state::option_video_and_audio].get())};
+    assert(p);
+    p->set_game_options(m_game_options);
+  }
+  // Set the replay of the last game
+  else if (s == program_state::replay)
+  {
+    auto *const p{dynamic_cast<replay_view*>(m_views[program_state::replay].get())};
+    assert(p);
+    p->set_replay(m_replay);
+  }
+}
+
 void main_window::set_new_state(const program_state s)
 {
   // Respond to the old state closing
-  {
-    // Get the replay of a played game
-    if (m_program_state == program_state::game)
-    {
-      auto *const p{dynamic_cast<game_view*>(m_views[program_state::game].get())};
-      assert(p);
-      m_replay = p->get_replay();
-    }
-    // Get the lobby options
-    else if (m_program_state == program_state::lobby)
-    {
-      auto *const p{dynamic_cast<lobby_view*>(m_views[program_state::lobby].get())};
-      assert(p);
-      if (p->has_accepted())
-      {
-        m_lobby_options = p->get_lobby_options();
-      }
-      else
-      {
-
-      }
-    }
-    else if (m_program_state == program_state::option_controls)
-    {
-      auto *const p{dynamic_cast<options_controls_view*>(m_views[program_state::option_controls].get())};
-      assert(p);
-      if (p->has_accepted())
-      {
-          m_game_options = p->get_game_options();
-      }
-    }
-    else if (m_program_state == program_state::option_clock)
-    {
-      // R15: the settings of the chess clock are used at once
-      auto *const p{dynamic_cast<clock_view*>(m_views[program_state::option_clock].get())};
-      assert(p);
-      m_game_options = p->get_game_options();
-    }
-    else if (m_program_state == program_state::option_laws)
-    {
-      auto *const p{dynamic_cast<options_laws_view*>(m_views[program_state::option_laws].get())};
-      assert(p);
-      if (p->has_accepted())
-      {
-          m_game_options = p->get_game_options();
-      }
-    }
-    else if (m_program_state == program_state::option_video_and_audio)
-    {
-      auto *const p{dynamic_cast<option_video_and_audio_view*>(m_views[program_state::option_video_and_audio].get())};
-      assert(p);
-      if (p->has_accepted())
-      {
-          m_game_options = p->get_game_options();
-      }
-    }
-  }
+  collect_from_view();
 
   assert(m_program_state != s);
 
@@ -272,49 +340,7 @@ void main_window::set_new_state(const program_state s)
   assert(!m_views[m_program_state]->get_next_state().has_value());
 
   // Respond to the new state starting
-  {
-    // Re-/set the game options
-    if (s == program_state::game)
-    {
-      auto *const p{dynamic_cast<game_view*>(m_views[program_state::game].get())};
-      assert(p);
-      p->set_game_options(m_game_options);
-      p->set_lobby_options(m_lobby_options);
-      p->set_cli_options(m_cli_options);
-    }
-    // Re-/set the game options
-    else if (s == program_state::option_controls)
-    {
-      auto *const p{dynamic_cast<options_controls_view*>(m_views[program_state::option_controls].get())};
-      assert(p);
-      p->set_game_options(m_game_options);
-    }
-    else if (s == program_state::option_clock)
-    {
-      auto *const p{dynamic_cast<clock_view*>(m_views[program_state::option_clock].get())};
-      assert(p);
-      p->set_game_options(m_game_options);
-    }
-    else if (s == program_state::option_laws)
-    {
-      auto *const p{dynamic_cast<options_laws_view*>(m_views[program_state::option_laws].get())};
-      assert(p);
-      p->set_game_options(m_game_options);
-    }
-    else if (s == program_state::option_video_and_audio)
-    {
-      auto *const p{dynamic_cast<option_video_and_audio_view*>(m_views[program_state::option_video_and_audio].get())};
-      assert(p);
-      p->set_game_options(m_game_options);
-    }
-    // Set the replay of the last game
-    else if (s == program_state::replay)
-    {
-      auto *const p{dynamic_cast<replay_view*>(m_views[program_state::replay].get())};
-      assert(p);
-      p->set_replay(m_replay);
-    }
-  }
+  pass_to_view(s);
 
   // Start the new state
   m_program_state = s;

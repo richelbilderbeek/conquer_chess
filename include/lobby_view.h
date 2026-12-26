@@ -23,6 +23,9 @@
 class lobby_view : public view
 {
 public:
+
+  /// Set the controls of the players, used by the Controls Bar (R22.7, R25.4)
+  void set_physical_controllers(const physical_controllers& pc) { m_controls_bar.set_physical_controllers(pc); }
   lobby_view();
 
 

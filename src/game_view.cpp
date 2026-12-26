@@ -214,6 +214,17 @@ bool game_view::process_event_impl(sf::Event& event)
       set_next_state(program_state::end_of_game);
       return false;
     }
+    // F5.1.2: a player resigns, F5.2.3: a player offers a draw
+    const chess_color lhs_color{m_lobby_options.get_color(side::lhs)};
+    const chess_color rhs_color{m_lobby_options.get_color(side::rhs)};
+    switch (key_pressed)
+    {
+      case sf::Keyboard::Key::F9: m_game_controller.resign(lhs_color); return false;
+      case sf::Keyboard::Key::F10: m_game_controller.resign(rhs_color); return false;
+      case sf::Keyboard::Key::F11: m_game_controller.offer_draw(lhs_color); return false;
+      case sf::Keyboard::Key::F12: m_game_controller.offer_draw(rhs_color); return false;
+      default: break;
+    }
     if (key_pressed == sf::Keyboard::Key::F7)
     {
       // Use a lower resolution
@@ -332,7 +343,7 @@ void game_view::draw_impl()
   {
     constexpr int winner_font_size{200};
     draw_text(
-      "Winner: " + to_human_str(winner.value()),
+      "Winner: " + to_human_str(winner.value()) + "\n" + to_result_str(m_game_controller), // F10.1
       m_layout.get_background(),
       winner_font_size
     );
@@ -362,7 +373,7 @@ void game_view::draw_impl()
   if (!get_winner(m_game_controller).has_value() && is_draw(m_game_controller))
   {
     constexpr int draw_font_size{200};
-    draw_text("Draw", m_layout.get_background(), draw_font_size);
+    draw_text("Draw\n" + to_result_str(m_game_controller), m_layout.get_background(), draw_font_size); // F10.1
   }
   // R20.4: show that the game is paused
   if (m_is_paused)
