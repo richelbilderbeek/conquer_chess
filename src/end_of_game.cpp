@@ -47,6 +47,11 @@ std::string get_end_of_game_key_text(const sf::Keyboard::Key key, const program_
   return "Press '" + key_names.at(key) + "' to " + whats.at(state);
 }
 
+std::vector<std::string> get_end_of_game_statistics_lines(const game_controller& /* c */)
+{
+  return {};
+}
+
 void test_end_of_game()
 {
 #ifndef NDEBUG

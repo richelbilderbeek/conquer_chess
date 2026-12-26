@@ -584,6 +584,17 @@ void test_requirements()
     assert(load_replay(filename).get_action_history().get_value() == h);
     std::filesystem::remove_all(folder);
   }
+  /// Tests R27.4: The 'End of game' screen must show the statistics of the game,
+  /// so that the player can evaluate his/her performance
+  {
+    const game_controller c;
+    const std::vector<std::string> expected{
+      "Value: White 100%, Black 100%",
+      "Activity: White 0%, Black 0%",
+      "Protectedness: White 88%, Black 88%"
+    };
+    assert(get_end_of_game_statistics_lines(c) == expected);
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
