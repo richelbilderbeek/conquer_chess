@@ -31,7 +31,6 @@
 #include "lobby_view.h"
 #include "menu_view.h"
 //#include "options_view.h"
-#include "options_controls_view.h"
 #include "clock_view.h"
 #include "options_laws_view.h"
 #include "options_menu_view.h"
@@ -66,11 +65,10 @@ main_window::main_window(cc_cli_options  options)
 
   m_views[program_state::about] = std::make_unique<about_view>();
   m_views[program_state::game] = std::make_unique<game_view>();
-  m_views[program_state::left_controls] = std::make_unique<controls_view>(side::lhs);
+  m_views[program_state::controls] = std::make_unique<controls_view>();
   m_views[program_state::loading] = std::make_unique<loading_view>();
   m_views[program_state::lobby] = std::make_unique<lobby_view>();
   m_views[program_state::main_menu] = std::make_unique<menu_view>();
-  m_views[program_state::option_controls] = std::make_unique<options_controls_view>();
   m_views[program_state::option_laws] = std::make_unique<options_laws_view>();
   m_views[program_state::option_video_and_audio] = std::make_unique<option_video_and_audio_view>();
   m_views[program_state::options] = std::make_unique<options_menu_view>();
@@ -78,7 +76,6 @@ main_window::main_window(cc_cli_options  options)
   m_views[program_state::replay] = std::make_unique<replay_view>();
   m_views[program_state::replay_overview] = std::make_unique<stub_view>(create_replay_overview_view());
   m_views[program_state::end_of_game] = std::make_unique<stub_view>(create_end_of_game_view());
-  m_views[program_state::right_controls] = std::make_unique<controls_view>(side::rhs);
 
   #define REPLAY_SIMPLE_GAME
   #ifdef REPLAY_SIMPLE_GAME
@@ -225,16 +222,7 @@ void main_window::collect_from_view()
 
     }
   }
-  else if (m_program_state == program_state::option_controls)
-  {
-    auto *const p{dynamic_cast<options_controls_view*>(m_views[program_state::option_controls].get())};
-    assert(p);
-    if (p->has_accepted())
-    {
-        m_game_options = p->get_game_options();
-    }
-  }
-  else if (m_program_state == program_state::left_controls || m_program_state == program_state::right_controls)
+  else if (m_program_state == program_state::controls)
   {
     // R22.7, R25.4: keep the controls the players set up
     auto *const p{dynamic_cast<controls_view*>(m_views[m_program_state].get())};
@@ -286,18 +274,11 @@ void main_window::pass_to_view(const program_state s)
     assert(p);
     p->set_physical_controllers(m_physical_controllers);
   }
-  else if (s == program_state::left_controls || s == program_state::right_controls)
+  else if (s == program_state::controls)
   {
     auto *const p{dynamic_cast<controls_view*>(m_views[s].get())};
     assert(p);
     p->set_physical_controllers(m_physical_controllers);
-  }
-  // Re-/set the game options
-  else if (s == program_state::option_controls)
-  {
-    auto *const p{dynamic_cast<options_controls_view*>(m_views[program_state::option_controls].get())};
-    assert(p);
-    p->set_game_options(m_game_options);
   }
   else if (s == program_state::option_clock)
   {

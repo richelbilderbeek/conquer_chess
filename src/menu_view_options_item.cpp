@@ -1,5 +1,7 @@
 #include "menu_view_options_item.h"
 
+#include "program_state.h"
+
 #include <algorithm>
 #include <cassert>
 #include <iterator>
@@ -61,10 +63,32 @@ std::string to_human_str(const menu_view_options_item item) noexcept
   }
 }
 
+program_state to_program_state(const menu_view_options_item item) noexcept
+{
+  switch (item)
+  {
+    case menu_view_options_item::clock: return program_state::option_clock; // R15.6
+    case menu_view_options_item::laws: return program_state::option_laws;
+    case menu_view_options_item::controls: return program_state::controls; // R17.7
+    case menu_view_options_item::audio_and_video: return program_state::option_video_and_audio;
+    default:
+    case menu_view_options_item::go_back:
+      assert(item == menu_view_options_item::go_back);
+      return program_state::main_menu;
+  }
+}
+
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_menu_view_options_item()
 {
   #ifndef NDEBUG
+  // to_program_state
+  {
+    assert(to_program_state(menu_view_options_item::clock) == program_state::option_clock);
+    assert(to_program_state(menu_view_options_item::laws) == program_state::option_laws);
+    assert(to_program_state(menu_view_options_item::audio_and_video) == program_state::option_video_and_audio);
+    assert(to_program_state(menu_view_options_item::go_back) == program_state::main_menu);
+  }
   // The 'Options' screen has the buttons 'Clock', 'Laws', 'Controls', 'Audio and video' and 'Go back' (`R14.1`)
   // `R14.1`: The 'Options' screen has the following buttons: 'Clock', 'Laws', 'Controls', 'Audio and video' and 'Go back'
   {

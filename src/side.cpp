@@ -89,6 +89,16 @@ std::string to_str(const side& s) noexcept
   return "rhs";
 }
 
+std::string to_human_str(const side s) noexcept
+{
+  if (s == side::lhs)
+  {
+    return "Left player";
+  }
+  assert(s == side::rhs);
+  return "Right player";
+}
+
 std::ostream& operator<<(std::ostream& os, const side s) noexcept
 {
   os << to_str(s);

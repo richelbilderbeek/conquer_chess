@@ -4,6 +4,7 @@
 #include "controls_view_item.h"
 #include "screen_rect.h"
 #include "layout.h"
+#include "side.h"
 #include <vector>
 
 /// The layout of the Controls dialog.
@@ -75,6 +76,9 @@ public:
   const screen_rect& get_up_label() const noexcept { return m_up_label; }
   const screen_rect& get_up_value() const noexcept { return m_up_value; }
 
+  /// The title, such as 'Left player' (R17.1)
+  const screen_rect& get_title() const noexcept { return m_title; }
+
 private:
 
   screen_rect m_action_1_label;
@@ -100,9 +104,14 @@ private:
   screen_rect m_right_value;
   screen_rect m_up_label;
   screen_rect m_up_value;
+  screen_rect m_title;
 };
 
 /// Get the panels in the layout
+/// Create the layout of the controls of one player,
+/// in the left or right half of the window (R17.1)
+controls_view_layout create_controls_view_layout(const screen_rect& window, const side s);
+
 std::vector<screen_rect> get_panels(const controls_view_layout& layout);
 
 /// Test the controls_view_layout class

@@ -5,6 +5,11 @@
 #include "game_speed.h"
 #include "piece_action.h"
 #include "replay_view_layout.h"
+#include "controls_view_layout.h"
+#include "controls_view_item.h"
+#include "menu_view_options_item.h"
+#include "program_state.h"
+#include "screen_rect.h"
 #include "piece_action_type.h"
 #include "replay.h"
 #include "pgn_move_string.h"
@@ -37,6 +42,7 @@
 
 #include <SFML/Window/Keyboard.hpp>
 #include <SFML/Window/Mouse.hpp>
+#include <utility>
 
 #include <algorithm>
 #include <cassert>
@@ -445,6 +451,47 @@ void test_requirements()
     e.offer_draw(chess_color::white);
     e.offer_draw(chess_color::black);
     assert(to_result_str(e) == "1/2-1/2");
+  }
+  /// Tests R17.1: The 'Controls' screen shows the controls of both players:
+  /// the left player at the left half of the screen, the right player at the right half,
+  /// each labeled, such as 'Left player'
+  {
+    const screen_rect window(screen_coordinate(0, 0), screen_coordinate(1600, 900));
+    const auto lhs{create_controls_view_layout(window, side::lhs)};
+    const auto rhs{create_controls_view_layout(window, side::rhs)};
+    assert(get_center(lhs.get_title()).get_x() < 800);
+    assert(get_center(rhs.get_title()).get_x() > 800);
+    assert(to_human_str(side::lhs) == "Left player");
+    assert(to_human_str(side::rhs) == "Right player");
+  }
+  /// Tests R17.6: The 'Controls' screen does not display the game speed, music volume,
+  /// sound effects volume, nor starting position
+  {
+    // The controller type, 4 directions, 4 action keys, and 2 mouse buttons
+    assert(get_all_controls_view_items().size() == 11);
+  }
+  /// Tests R17.7: There is one 'Controls' screen for both players: on the 'Options' screen,
+  /// activating 'Controls' takes the user to the 'Controls' screen directly
+  {
+    assert(to_program_state(menu_view_options_item::controls) == program_state::controls);
+  }
+  /// Tests R17.8: The 'Controls' screen shows which controller each player uses,
+  /// a keyboard or a mouse, and which key or button does which action
+  {
+    const screen_rect window(screen_coordinate(0, 0), screen_coordinate(1600, 900));
+    const screen_rect left_half(screen_coordinate(0, 0), screen_coordinate(800, 900));
+    const screen_rect right_half(screen_coordinate(800, 0), screen_coordinate(1600, 900));
+    for (const auto& [s, half]: { std::make_pair(side::lhs, left_half), std::make_pair(side::rhs, right_half) })
+    {
+      const auto layout{create_controls_view_layout(window, s)};
+      for (const auto& r: get_panels(layout))
+      {
+        assert(is_in(r, half));
+      }
+      assert(is_in(layout.get_controller_type_value(), half));
+      assert(is_in(layout.get_action_4_value(), half));
+      assert(is_in(layout.get_next_value(), half));
+    }
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

@@ -15,29 +15,34 @@
 
 #include <optional>
 
-/// The Controls dialog.
+/// The 'Controls' screen (R17), where both players
+/// determine which controllers (e.g. keyboard
+/// or mouse) they use: the left player at the left half
+/// of the screen, the right player at the right half (R17.1, R17.7)
 ///
-/// The Controls dialog is where the user
-/// determines which controllers (e.g. keyboard
-/// or mouse) are used.
+/// \image html controls.jpg
 class controls_view : public view
 {
 public:
-  controls_view(const side& player_side);
+  controls_view();
 
   /// Show the menu on-screen
   void draw_impl() override;
 
 
-  const auto& get_layout() const noexcept { return m_layout; }
+  /// The layout of the controls of a player
+  const controls_view_layout& get_layout(const side s) const noexcept;
+
+  /// The whole window
+  const auto& get_background() const noexcept { return m_background; }
 
   const auto& get_physical_controllers() const noexcept { return m_pc; }
 
   /// Set the controls of the players
   void set_physical_controllers(const physical_controllers& pc) { m_pc = pc; }
 
-  /// The player we are setting up the controls of
-  side get_player_side() const { return m_player_side; }
+  /// The player whose controls are selected
+  side get_selected_side() const noexcept { return m_selected_side; }
 
   const auto& get_selected() const noexcept { return m_selected; }
 
@@ -61,17 +66,26 @@ private:
 
   controls_bar m_controls_bar;
 
-  /// The layout of this window
-  controls_view_layout m_layout;
+  /// The whole window
+  screen_rect m_background;
+
+  /// The layout of the controls of the left player
+  controls_view_layout m_layout_lhs;
+
+  /// The layout of the controls of the right player
+  controls_view_layout m_layout_rhs;
 
   /// The physical controllers being edited by this dialog
   physical_controllers m_pc;
 
-  /// The player we are setting up the controls of
-  side m_player_side;
+  /// The player whose controls are selected
+  side m_selected_side;
 
   /// The selected item
   controls_view_item m_selected;
+
+  /// Process a key press
+  void process_key(const sf::Keyboard::Key key_pressed);
 
   /// Change the selected item, from spacebar or LMB click
   void change_selected();
@@ -89,29 +103,32 @@ void draw_panel(
 );
 
 
-sf::Keyboard::Key get_key_for_action_1(const controls_view& v);
-sf::Keyboard::Key get_key_for_action_2(const controls_view& v);
-sf::Keyboard::Key get_key_for_action_3(const controls_view& v);
-sf::Keyboard::Key get_key_for_action_4(const controls_view& v);
-sf::Mouse::Button get_button_for_do(const controls_view& v);
-sf::Keyboard::Key get_key_for_move_down(const controls_view& v);
-sf::Keyboard::Key get_key_for_move_left(const controls_view& v);
-sf::Keyboard::Key get_key_for_move_right(const controls_view& v);
-sf::Keyboard::Key get_key_for_move_up(const controls_view& v);
-sf::Mouse::Button get_button_for_next(const controls_view& v);
+sf::Keyboard::Key get_key_for_action_1(const controls_view& v, const side s);
+sf::Keyboard::Key get_key_for_action_2(const controls_view& v, const side s);
+sf::Keyboard::Key get_key_for_action_3(const controls_view& v, const side s);
+sf::Keyboard::Key get_key_for_action_4(const controls_view& v, const side s);
+sf::Mouse::Button get_button_for_do(const controls_view& v, const side s);
+sf::Keyboard::Key get_key_for_move_down(const controls_view& v, const side s);
+sf::Keyboard::Key get_key_for_move_left(const controls_view& v, const side s);
+sf::Keyboard::Key get_key_for_move_right(const controls_view& v, const side s);
+sf::Keyboard::Key get_key_for_move_up(const controls_view& v, const side s);
+sf::Mouse::Button get_button_for_next(const controls_view& v, const side s);
 
 void draw_background(controls_view& v);
 
-void draw_keyboard_panel(controls_view& v);
+/// Draw the title of a player, such as 'Left player' (R17.1)
+void draw_title_panel(controls_view& v, const side s);
 
-void draw_mouse_panel(controls_view& v);
+void draw_keyboard_panel(controls_view& v, const side s);
+
+void draw_mouse_panel(controls_view& v, const side s);
 
 /// Show where the panels will be drawn
-void draw_layout_panels(controls_view& v);
+void draw_layout_panels(controls_view& v, const side s);
 
 void draw_selected_panel(controls_view& v);
 
-void draw_type_panel(controls_view& v);
+void draw_type_panel(controls_view& v, const side s);
 
 
 #endif // LOGIC_ONLY
