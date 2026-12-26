@@ -376,7 +376,7 @@ These requirements come from the 'Roadmap' page, and from the 'Help as a graphic
 | R24.5 | Conquer Chess has a computer opponent | To do | - |
 | R24.6 | Conquer Chess allows online 1 versus 1 games, with an online Elo rating system | To do | - |
 | R24.7 | Conquer Chess has Steam achievements | To do | - |
-| R24.8 | The textures, songs and sound effects, which are placeholders now, are replaced by final versions | To do | - |
+| R24.8 | The textures, songs and sound effects, which are placeholders now, are replaced by human-created ones when the status of the game is ready for it | To do | - |
 
 ### R25. Controls Bar
 
