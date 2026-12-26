@@ -41,3 +41,10 @@ FILTER_PATTERNS        = "*.cpp=python3 scripts/add_requirements_to_doxygen.py"
 FILTER_SOURCE_FILES    = NO
 # The screenshots of the screens, shown in the documentation of their classes (R26.5)
 IMAGE_PATH             = docs/screenshots/screens
+# Show the code: the source files, and the code of each function
+# in its documentation, such as of 'is_checkmate' (R26.6)
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = YES
+STRIP_CODE_COMMENTS    = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
