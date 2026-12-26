@@ -2,6 +2,7 @@
 
 #include <SFML/System/String.hpp>
 #include <cassert>
+#include <ctime>
 #include <string>
 #include <vector>
 std::wstring get_author_name() noexcept
@@ -21,17 +22,27 @@ std::string get_homepage_url() noexcept
 
 int get_current_year()
 {
-  return 0;
+  const std::time_t now{std::time(nullptr)};
+  std::tm local_time{};
+#ifdef _WIN32
+  localtime_s(&local_time, &now);
+#else
+  localtime_r(&now, &local_time);
+#endif
+  constexpr int first_year_of_tm{1900};
+  return local_time.tm_year + first_year_of_tm;
 }
 
-std::string get_development_years_str(const int /* current_year */)
+std::string get_development_years_str(const int current_year)
 {
-  return "";
+  // The year development started
+  constexpr int first_year{2022};
+  return std::to_string(first_year) + "-" + std::to_string(current_year);
 }
 
 std::string get_licence_name() noexcept
 {
-  return "";
+  return "GPL-3.0";
 }
 
 std::vector<sf::String> get_contributor_names() noexcept

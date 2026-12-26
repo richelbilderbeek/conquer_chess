@@ -1,4 +1,5 @@
 #include "about_view_layout.h"
+#include "about.h"
 #include "screen_rect.h"
 
 #include <cassert>
@@ -69,10 +70,24 @@ std::vector<screen_rect> get_panels(const about_view_layout& layout)
   };
 }
 
+std::string get_clicked_url(const about_view_layout& /* layout */, const screen_coordinate& /* pos */)
+{
+  return "";
+}
+
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_about_view_layout()
 {
   #ifndef NDEBUG
+  /// Tests R13.2: The 'About' screen shows the URL of the website as a clickable link
+  /// Tests R13.3: The 'About' screen shows the invite to the Discord server as a clickable link
+  {
+    const about_view_layout layout;
+    const auto& r{layout.get_url()};
+    assert(get_clicked_url(layout, get_center(get_upper_half(r))) == get_homepage_url());
+    assert(get_clicked_url(layout, get_center(get_lower_half(r))) == get_discord_url());
+    assert(get_clicked_url(layout, screen_coordinate(0, 0)).empty());
+  }
   // get_panels
   {
     const about_view_layout layout;
