@@ -29,6 +29,11 @@ Humans can find the same instructions in
 
 - Check if what you are asked conflicts with the requirements.
   If it does, say which requirements it breaks and stop
+- When you answer a suggestion that conflicts with the requirements,
+  for example in an issue, point this out in a friendly way,
+  with links to the requirements that are broken. Then add:
+  'Do you still think this is a good idea?
+  I will notify the repository owner, so he can take care of your reply' (R7.17)
 - Add a new feature as a requirement first, in `docs/requirements.md`,
   with the status 'To do', then make it come true
 - Use Test-Driven Development (R2.3):
