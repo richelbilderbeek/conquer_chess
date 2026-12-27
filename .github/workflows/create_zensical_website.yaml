@@ -23,6 +23,7 @@ on:
       - scripts/add_requirements_to_doxygen.py
       - scripts/create_runtime_speed_profile.sh
       - scripts/create_runtime_speed_profile_page.py
+      - scripts/create_file_sizes_page.py
       - game.pro
 
 permissions:
@@ -94,11 +95,43 @@ jobs:
             docs/runtime_speed_profiles.csv
             docs/runtime_speed_profiles.png
 
+  # R4.20 and R31: how much storage the project takes
+  file_sizes:
+    runs-on: ubuntu-latest
+    steps:
+      # The full history, to measure the size of the full repository (R31.4)
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+
+      # R31.5: keep the history of the file sizes, which is stored
+      # on the website. If it cannot be downloaded, the history starts anew
+      - name: Download the file sizes history of the website
+        run: |
+          mkdir -p build/file_sizes
+          curl --fail --silent --show-error --location \
+            https://richelbilderbeek.github.io/conquer_chess/file_sizes.csv \
+            --output build/file_sizes/file_sizes.csv \
+            || rm -f build/file_sizes/file_sizes.csv
+
+      - name: Create the 'File sizes' page
+        run: |
+          pip install matplotlib
+          python3 scripts/create_file_sizes_page.py
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: file_sizes
+          path: |
+            docs/file_sizes.md
+            docs/file_sizes.csv
+            docs/file_sizes.png
+
   # Building and deploying are separate jobs, as in GitHub's own Pages
   # workflows: deploying in the same job as the upload could fail to
   # find the uploaded site
   build:
-    needs: profile
+    needs: [profile, file_sizes]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
@@ -107,6 +140,11 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: runtime_speed_profile
+          path: docs
+      # R31: the newest file sizes
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: file_sizes
           path: docs
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
