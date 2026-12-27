@@ -26,6 +26,7 @@ nav = [
     { "FAQ" = "faq.md" },
     { "Roadmap" = "roadmap.md" },
     { "Run-time speed profile" = "runtime_speed_profile.md" },
+    { "Chess engines" = "chess_engines.md" },
     { "Requirements" = "requirements.md" },
     { "Videos" = "videos.md" },
   ]},

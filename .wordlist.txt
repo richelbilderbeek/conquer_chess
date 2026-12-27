@@ -233,3 +233,5 @@ printscreen
 qm
 unselect
 rooxx
+Almgren
+claude
