@@ -13,23 +13,31 @@ std::vector<std::string> create_error_screen_text(const std::string& error_messa
     "This error is also written to 'conquer_chess_error.txt'.",
     "Please report it at https://github.com/richelbilderbeek/conquer_chess/issues",
     "",
-    "Press any key to quit"
+    "Press 'C' or click the button to copy this message, press any other key to quit"
   };
 }
 
 std::string get_copy_button_text() noexcept
 {
-  return "";
+  return "Copy the message to the clipboard (C)";
 }
 
-std::string create_error_clipboard_text(const std::string& /* error_message */)
+std::string create_error_clipboard_text(const std::string& error_message)
 {
-  return "";
+  // R30.3: the full message, without the instructions how to use the screen
+  return "Conquer Chess has an error:\n"
+    + error_message + "\n"
+    + "Please report it at https://github.com/richelbilderbeek/conquer_chess/issues\n";
 }
 
 #ifndef LOGIC_ONLY
 
 #include <SFML/Graphics/Font.hpp>
+#include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Window/Clipboard.hpp>
+#include <SFML/Window/Keyboard.hpp>
+
+#include <cstdint>
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Graphics/Text.hpp>
 #include <SFML/Window/Event.hpp>
@@ -46,7 +54,7 @@ void show_error_screen(const std::string& error_message)
     return;
   }
   constexpr unsigned int width{1200};
-  constexpr unsigned int height{400};
+  constexpr unsigned int height{460};
   sf::RenderWindow window(sf::VideoMode({width, height}), "Conquer Chess: error");
   std::stringstream s;
   for (const auto& line: create_error_screen_text(error_message))
@@ -57,17 +65,41 @@ void show_error_screen(const std::string& error_message)
   sf::Text text(font, s.str(), font_size);
   constexpr float margin{20.0F};
   text.setPosition({margin, margin});
+  // R30.3: a button to copy the full message to the clipboard
+  constexpr float button_width{560.0F};
+  constexpr float button_height{50.0F};
+  sf::RectangleShape button({button_width, button_height});
+  button.setPosition({margin, static_cast<float>(height) - button_height - margin});
+  constexpr std::uint8_t button_grey{64};
+  constexpr float outline_thickness{2.0F};
+  constexpr float text_offset{margin / 2.0F}; // NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
+  button.setFillColor(sf::Color(button_grey, button_grey, button_grey));
+  button.setOutlineColor(sf::Color::White);
+  button.setOutlineThickness(outline_thickness);
+  sf::Text button_text(font, get_copy_button_text(), font_size);
+  button_text.setPosition(button.getPosition() + sf::Vector2f(text_offset, text_offset));
   while (window.isOpen())
   {
     while (const auto event{window.pollEvent()})
     {
-      if (event->is<sf::Event::Closed>() || event->is<sf::Event::KeyPressed>())
+      const auto* const key{event->getIf<sf::Event::KeyPressed>()};
+      const auto* const click{event->getIf<sf::Event::MouseButtonPressed>()};
+      if ((key != nullptr && key->code == sf::Keyboard::Key::C)
+        || (click != nullptr && button.getGlobalBounds().contains(sf::Vector2f(click->position)))
+      )
+      {
+        sf::Clipboard::setString(create_error_clipboard_text(error_message));
+        button_text.setString("The message has been copied to the clipboard");
+      }
+      else if (event->is<sf::Event::Closed>() || key != nullptr)
       {
         window.close();
       }
     }
     window.clear(sf::Color::Black);
     window.draw(text);
+    window.draw(button);
+    window.draw(button_text);
     window.display();
   }
 }
