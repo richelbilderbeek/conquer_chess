@@ -7,6 +7,7 @@
 #include "replay_view_layout.h"
 #include "controls_view_layout.h"
 #include "end_of_game.h"
+#include "error_screen.h"
 #include "replay_file.h"
 #include "replay_overview.h"
 #include "save_game.h"
@@ -947,6 +948,15 @@ void test_requirements()
     {
       assert(statistics.calc_relative(game_statistic_type::value) == 0.5);
     }
+  }
+  /// Tests R30.3: The 'Error' screen, when it appears, has a button to copy the full message to the clipboard
+  {
+    const std::string message{"Cannot find image file 'title.png'"};
+    assert(get_copy_button_text() == "Copy the message to the clipboard (C)");
+    // The full message
+    const std::string clipboard_text{create_error_clipboard_text(message)};
+    assert(clipboard_text.find(message) != std::string::npos);
+    assert(clipboard_text.find("https://github.com/richelbilderbeek/conquer_chess/issues") != std::string::npos);
   }
   /// Tests R21.4: The 'Replay' screen shows the names of the two players
   /// Tests R21.5: The 'Replay' screen shows the date and time the match was played
