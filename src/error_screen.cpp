@@ -17,6 +17,16 @@ std::vector<std::string> create_error_screen_text(const std::string& error_messa
   };
 }
 
+std::string get_copy_button_text() noexcept
+{
+  return "";
+}
+
+std::string create_error_clipboard_text(const std::string& /* error_message */)
+{
+  return "";
+}
+
 #ifndef LOGIC_ONLY
 
 #include <SFML/Graphics/Font.hpp>
