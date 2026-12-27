@@ -87,6 +87,8 @@ main_window::main_window(cc_cli_options  options)
 
   // R9.16: the example game is from the Lichess database
   m_replay = get_example_replay();
+  // R21.4, R21.5: the example game is from the Lichess database, of January 2013
+  m_replay_info_lines = get_replay_info_lines(save_game("Unknown", "Unknown", "2013-01, on Lichess", action_history()));
 
   // All programs states have a view
   for (const auto s: get_all_program_states())
@@ -218,14 +220,14 @@ void main_window::collect_from_view()
     m_last_game_statistics_lines = get_end_of_game_statistics_lines(p->get_game_controller());
     // R20.17: the game that has been played so far is always saved
     const auto& lobby{p->get_game_controller().get_lobby_options()};
-    m_last_replay_filename = save_replay(
-      save_game(
-        lobby.get_name(lobby.get_side(chess_color::white)), // R19.4
-        lobby.get_name(lobby.get_side(chess_color::black)),
-        p->get_start_date_time(),
-        m_replay.get_action_history().get_value()
-      )
+    const save_game g(
+      lobby.get_name(lobby.get_side(chess_color::white)), // R19.4
+      lobby.get_name(lobby.get_side(chess_color::black)),
+      p->get_start_date_time(),
+      m_replay.get_action_history().get_value()
     );
+    m_last_replay_filename = save_replay(g);
+    m_replay_info_lines = get_replay_info_lines(g); // R21.4, R21.5
   }
   // Get the lobby options
   else if (m_program_state == program_state::lobby)
@@ -319,7 +321,12 @@ void main_window::pass_to_view(const program_state s)
     {
       const auto key{static_cast<sf::Keyboard::Key>(static_cast<int>(sf::Keyboard::Key::Num0) + number)};
       const std::string filename{get_replay_overview_filename(filenames, number)};
-      actions[key] = [this, filename]() { m_replay = load_replay(filename); };
+      actions[key] = [this, filename]()
+      {
+        const save_game g{load_save_game(filename)};
+        m_replay = replay(g.get_action_history(), game_controller());
+        m_replay_info_lines = get_replay_info_lines(g); // R21.4, R21.5
+      };
       next_states[key] = program_state::replay;
     }
     p->set_actions(actions);
@@ -361,6 +368,7 @@ void main_window::pass_to_view(const program_state s)
     auto *const p{dynamic_cast<replay_view*>(m_views[program_state::replay].get())};
     assert(p);
     p->set_replay(m_replay);
+    p->set_info_lines(m_replay_info_lines); // R21.4, R21.5
   }
 }
 

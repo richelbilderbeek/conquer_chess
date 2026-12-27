@@ -43,6 +43,9 @@ public:
 
   const auto& get_statistics() const noexcept { return m_statistics; }
 
+  /// Who played and when (R21.4, R21.5)
+  const auto& get_info() const noexcept { return m_info; }
+
   const auto& get_statistics_widget() const noexcept { return m_statistics_widget; }
 
 private:
@@ -50,6 +53,9 @@ private:
   screen_rect m_background;
   board_layout m_board;
   screen_rect m_statistics;
+
+  /// Who played and when (R21.4, R21.5)
+  screen_rect m_info;
   game_statistics_widget_layout m_statistics_widget;
 };
 

@@ -68,6 +68,9 @@ private:
   /// The filename of the replay of the last game (R20.17)
   std::string m_last_replay_filename;
 
+  /// Who played the replay and when (R21.4, R21.5)
+  std::vector<std::string> m_replay_info_lines;
+
   /// Sleeps to achieve a frame rate of 50-60 frames per second
   sleep_scheduler m_sleep_scheduler;
 

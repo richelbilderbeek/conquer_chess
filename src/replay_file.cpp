@@ -117,10 +117,15 @@ std::vector<std::string> get_replay_filenames(const std::string& folder)
 replay load_replay(const std::string& filename)
 {
   // R28.2: load a replay, to display it at the 'Replay' screen
+  return replay(load_save_game(filename).get_action_history(), game_controller());
+}
+
+save_game load_save_game(const std::string& filename)
+{
   const std::ifstream f(filename);
   std::stringstream s;
   s << f.rdbuf();
-  return replay(create_save_game_from_ccr_str(s.str()).get_action_history(), game_controller());
+  return create_save_game_from_ccr_str(s.str());
 }
 
 std::vector<std::string> get_replay_overview_lines(const std::vector<std::string>& filenames)

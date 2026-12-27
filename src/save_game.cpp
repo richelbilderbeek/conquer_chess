@@ -3,7 +3,10 @@
 #include "action_history.h"
 #include "replay_file.h"
 
+#include <algorithm>
 #include <cassert>
+#include <iterator>
+#include <vector>
 #include <chrono>
 #include <ctime>
 #include <iomanip>
@@ -70,9 +73,16 @@ std::string get_current_date_time_str()
   return s.str();
 }
 
-std::vector<std::string> get_replay_info_lines(const save_game& /* g */)
+std::vector<std::string> get_replay_info_lines(const save_game& g)
 {
-  return {};
+  // R21.5: show the date and time with a space, such as '2026-12-27 19:30:00'
+  std::string when{g.get_start_date_time()};
+  std::replace(std::begin(when), std::end(when), 'T', ' ');
+  return {
+    "White: " + g.get_white_name(), // R21.4
+    "Black: " + g.get_black_name(),
+    "Played: " + when
+  };
 }
 
 std::string get_save_game_file_extension() noexcept
