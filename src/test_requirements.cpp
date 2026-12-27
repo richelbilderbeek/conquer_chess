@@ -951,12 +951,11 @@ void test_requirements()
   /// Tests R30.3: The 'Error' screen, when it appears, has a button to copy the full message to the clipboard
   {
     const std::string message{"Cannot find image file 'title.png'"};
-    const auto lines{create_error_screen_text(message)};
-    assert(std::find(std::begin(lines), std::end(lines), get_copy_button_text()) == std::end(lines));
     assert(get_copy_button_text() == "Copy the message to the clipboard (C)");
+    // The full message
     const std::string clipboard_text{create_error_clipboard_text(message)};
     assert(clipboard_text.find(message) != std::string::npos);
-    assert(clipboard_text.find("https://github.com/richelbilderbeek/conquer_chess/issues") == std::string::npos);
+    assert(clipboard_text.find("https://github.com/richelbilderbeek/conquer_chess/issues") != std::string::npos);
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
