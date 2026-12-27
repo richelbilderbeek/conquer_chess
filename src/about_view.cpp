@@ -18,6 +18,7 @@
 #ifndef LOGIC_ONLY
 
 #include "about.h"
+#include "open_url.h"
 #include "draw.h"
 #include "screen_coordinate.h"
 #include "game_resources.h"
@@ -40,24 +41,6 @@ void about_view::tick_impl(const delta_t /*dt*/)
 {
   assert(is_active());
 }
-
-namespace {
-
-/// Open a URL in the web browser of the user
-void open_url(const std::string& url)
-{
-#ifdef _WIN32
-  const std::string command{"start \"\" \"" + url + "\""};
-#elif __APPLE__
-  const std::string command{"open \"" + url + "\""};
-#else
-  const std::string command{"xdg-open \"" + url + "\" &"};
-#endif
-  // The URLs are fixed texts of the game, not input of the user
-  static_cast<void>(std::system(command.c_str())); // NOLINT(cert-env33-c,concurrency-mt-unsafe)
-}
-
-} // namespace
 
 bool about_view::process_event_impl(sf::Event& event)
 {
