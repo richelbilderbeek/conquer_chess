@@ -157,7 +157,9 @@ void piece::add_action(const piece_action& action)
       || action.get_action_type() == piece_action_type::promote_to_queen
     );
     assert(can_promote(get_color(), get_type(), m_current_square));
-    m_actions.push_back(action);
+    // F4.6.2: a pawn that is over halfway its move promotes immediately,
+    // after which it finishes its move
+    m_actions.insert(std::begin(m_actions), action);
     return;
   }
   m_actions.push_back(action);
@@ -1150,6 +1152,30 @@ void test_piece()
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
 
+namespace {
+
+/// Is the action that is done now already in the action history?
+/// This is the case if it is the last action, or if it is a move
+/// that continues after a promotion halfway the move (F4.6.2)
+bool is_recorded(const action_history& h, const piece_action& action)
+{
+  if (!has_actions(h))
+  {
+    return false;
+  }
+  if (get_last_action(h) == action)
+  {
+    return true;
+  }
+  const auto& actions{h.get()};
+  return actions.size() >= 2
+    && is_promotion(actions.back().second.get_action_type())
+    && actions[actions.size() - 2].second == action
+  ;
+}
+
+} // namespace
+
 void piece::tick(
   const delta_t& dt,
   game& g
@@ -1162,13 +1188,11 @@ void piece::tick(
     return;
   }
   const auto action_type{m_actions[0].get_action_type()};
-  if (!has_actions(m_action_history)
-    || get_last_action(m_action_history) != m_actions[0]
-  )
+  if (!is_recorded(m_action_history, m_actions[0]))
   {
     m_action_history.add_action(m_in_game_time, m_actions[0]);
   }
-  assert(get_last_action(m_action_history) == m_actions[0]);
+  assert(is_recorded(m_action_history, m_actions[0]));
 
   switch(action_type)
   {

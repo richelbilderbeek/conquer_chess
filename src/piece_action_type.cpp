@@ -35,9 +35,24 @@ std::string get_image_filename(const piece_action_type t) noexcept
 }
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+bool is_promotion(const piece_action_type t) noexcept
+{
+  return t == piece_action_type::promote_to_knight
+    || t == piece_action_type::promote_to_bishop
+    || t == piece_action_type::promote_to_rook
+    || t == piece_action_type::promote_to_queen
+  ;
+}
+
 void test_piece_action_type()
 {
 #ifndef NDEBUG
+  // is_promotion
+  {
+    assert(is_promotion(piece_action_type::promote_to_queen));
+    assert(is_promotion(piece_action_type::promote_to_knight));
+    assert(!is_promotion(piece_action_type::move));
+  }
   // get_image_filename: all images exist, and some are shared
   {
     for (const auto t: get_all_piece_action_types())
