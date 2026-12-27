@@ -70,6 +70,11 @@ std::string get_current_date_time_str()
   return s.str();
 }
 
+std::vector<std::string> get_replay_info_lines(const save_game& /* g */)
+{
+  return {};
+}
+
 std::string get_save_game_file_extension() noexcept
 {
   return ".ccr";

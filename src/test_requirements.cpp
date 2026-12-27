@@ -947,6 +947,17 @@ void test_requirements()
       assert(statistics.calc_relative(game_statistic_type::value) == 0.5);
     }
   }
+  /// Tests R21.4: The 'Replay' screen shows the names of the two players
+  /// Tests R21.5: The 'Replay' screen shows the date and time the match was played
+  {
+    const save_game g("Alice", "Bob", "2026-12-27T19:30:00", action_history());
+    const std::vector<std::string> expected{
+      "White: Alice",
+      "Black: Bob",
+      "Played: 2026-12-27 19:30:00"
+    };
+    assert(get_replay_info_lines(g) == expected);
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
