@@ -4,10 +4,15 @@
 #include "key_bindings.h"
 #include "mouse_bindings.h"
 #include "physical_controller.h"
+#include "physical_controller_type.h"
+#include "physical_controllers.h"
+#include "side.h"
 
 #include <SFML/Window/Keyboard.hpp>
 #include <SFML/Window/Mouse.hpp>
 #include <algorithm>
+#include <optional>
+#include <utility>
 #include <cassert>
 
 #include "magic_enum/magic_enum.hpp" // https://github.com/Neargye/magic_enum
@@ -98,9 +103,45 @@ void set_button(physical_controller& c, const controls_view_item item, const sf:
   c.set_mouse_bindings(m);
 }
 
+std::optional<std::pair<side, controls_navigation>> to_controls_navigation(
+  const physical_controllers& pc,
+  const sf::Keyboard::Key key
+)
+{
+  for (const auto s: get_all_sides())
+  {
+    const auto& c{pc.get_controller(s)};
+    if (c.get_type() != physical_controller_type::keyboard)
+    {
+      continue;
+    }
+    const auto& k{c.get_key_bindings()};
+    if (key == k.get_key_for_move_up())
+    {
+      return std::make_pair(s, controls_navigation::up);
+    }
+    if (key == k.get_key_for_move_down())
+    {
+      return std::make_pair(s, controls_navigation::down);
+    }
+    if (key == k.get_key_for_action(action_number(1)))
+    {
+      return std::make_pair(s, controls_navigation::select);
+    }
+  }
+  return {};
+}
+
 void test_controls_view_item()
 {
 #ifndef NDEBUG
+  // to_controls_navigation: a mouse player does not navigate with keys
+  {
+    auto pc{create_two_keyboard_controllers()};
+    const auto w{pc.get_controller(side::lhs).get_key_bindings().get_key_for_move_up()};
+    pc.get_controller(side::lhs).set_type(physical_controller_type::mouse);
+    assert(!to_controls_navigation(pc, w).has_value());
+  }
   // is_keyboard_item
   {
     assert(!is_keyboard_item(controls_view_item::type));

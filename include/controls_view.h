@@ -13,6 +13,7 @@
 
 #include <SFML/Graphics.hpp>
 
+#include <map>
 #include <optional>
 
 /// The 'Controls' screen (R17), where both players
@@ -44,7 +45,8 @@ public:
   /// The player whose controls are selected
   side get_selected_side() const noexcept { return m_selected_side; }
 
-  const auto& get_selected() const noexcept { return m_selected; }
+  /// The selected item of a player (R17.5)
+  controls_view_item get_selected(const side s) const { return m_selected.at(s); }
 
   /// Is the screen waiting for the user to press the new key or button? (R17.3, R17.4)
   bool is_waiting_for_input() const noexcept { return m_is_waiting_for_input; }
@@ -85,10 +87,13 @@ private:
   side m_selected_side;
 
   /// The selected item
-  controls_view_item m_selected;
+  std::map<side, controls_view_item> m_selected;
 
   /// Is the screen waiting for the user to press the new key or button? (R17.3, R17.4)
   bool m_is_waiting_for_input{false};
+
+  /// Process a player navigating with his/her own keys (R17.5)
+  void process_navigation(const side s, const controls_navigation n);
 
   /// Process a key press
   void process_key(const sf::Keyboard::Key key_pressed);

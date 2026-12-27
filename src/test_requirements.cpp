@@ -10,6 +10,7 @@
 #include "replay_file.h"
 #include "controls_view_item.h"
 #include "physical_controller.h"
+#include "physical_controllers.h"
 #include "physical_controller_type.h"
 #include "menu_view_options_item.h"
 #include "program_state.h"
@@ -594,6 +595,20 @@ void test_requirements()
       "Protectedness: White 88%, Black 88%"
     };
     assert(get_end_of_game_statistics_lines(c) == expected);
+  }
+  /// Tests R17.5: The 'Controls' screen allows both players to set their controls at the same time
+  {
+    // Each keyboard player navigates his/her own controls with his/her own keys
+    const auto pc{create_two_keyboard_controllers()};
+    const auto lhs_keys{pc.get_controller(side::lhs).get_key_bindings()};
+    const auto rhs_keys{pc.get_controller(side::rhs).get_key_bindings()};
+    assert(to_controls_navigation(pc, lhs_keys.get_key_for_move_up()).value() == std::make_pair(side::lhs, controls_navigation::up));
+    assert(to_controls_navigation(pc, lhs_keys.get_key_for_move_down()).value() == std::make_pair(side::lhs, controls_navigation::down));
+    assert(to_controls_navigation(pc, lhs_keys.get_key_for_action(action_number(1))).value() == std::make_pair(side::lhs, controls_navigation::select));
+    assert(to_controls_navigation(pc, rhs_keys.get_key_for_move_up()).value() == std::make_pair(side::rhs, controls_navigation::up));
+    assert(to_controls_navigation(pc, rhs_keys.get_key_for_move_down()).value() == std::make_pair(side::rhs, controls_navigation::down));
+    assert(to_controls_navigation(pc, rhs_keys.get_key_for_action(action_number(1))).value() == std::make_pair(side::rhs, controls_navigation::select));
+    assert(!to_controls_navigation(pc, sf::Keyboard::Key::F12).has_value());
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

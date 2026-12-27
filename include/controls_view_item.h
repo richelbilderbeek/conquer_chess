@@ -2,10 +2,14 @@
 #define CONTROLS_VIEW_ITEM_H
 
 #include "physical_controller.h"
+#include "physical_controllers.h"
+#include "side.h"
 
 #include <SFML/Window/Keyboard.hpp>
 #include <SFML/Window/Mouse.hpp>
 
+#include <optional>
+#include <utility>
 #include <vector>
 
 /// The items in the Controls dialog.
@@ -30,6 +34,16 @@ void set_key(physical_controller& c, const controls_view_item item, const sf::Ke
 
 /// Set the mouse button of an item, 'do_action' or 'next_action' (R17.4)
 void set_button(physical_controller& c, const controls_view_item item, const sf::Mouse::Button button);
+
+/// How a player navigates the 'Controls' screen with his/her own keys (R17.5)
+enum class controls_navigation { up, down, select };
+
+/// Convert a key to the player that navigates the 'Controls' screen and how,
+/// if any player uses that key to move up, down or select (action 1) (R17.5)
+std::optional<std::pair<side, controls_navigation>> to_controls_navigation(
+  const physical_controllers& pc,
+  const sf::Keyboard::Key key
+);
 
 void test_controls_view_item();
 
