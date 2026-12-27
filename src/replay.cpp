@@ -144,6 +144,11 @@ replay get_played_scholars_mate()
   return r;
 }
 
+replay get_example_replay()
+{
+  return get_played_scholars_mate();
+}
+
 replay get_played_kasparov_vs_topalov()
 {
   replay r(
