@@ -33,6 +33,9 @@
 #include "game_options.h"
 #include "chess_clock.h"
 #include "game_view_layout.h"
+#include "lobby_view_layout.h"
+#include "game_statistic_type.h"
+#include "game_statistics.h"
 #include "game_log.h"
 #include "layout.h"
 #include "game.h"
@@ -133,6 +136,44 @@ void test_game_screen_layout()
         assert(controls_height > get_height(layout.get_log(s)));
       }
     }
+  }
+#endif // NDEBUG
+}
+
+/// Tests the layout of the 'Lobby' screen (R19.7 to R19.10)
+void test_lobby_screen_layout()
+{
+#ifndef NDEBUG
+  constexpr int w{1600};
+  constexpr int h{900};
+  const lobby_view_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(w, h)));
+  constexpr int controls_bar_height{64};
+  /// Tests R19.7: The 'Lobby' screen, like most screens, shows the Controls Bar at the bottom
+  {
+    for (const auto& r: get_panels(layout))
+    {
+      assert(r.get_br().get_y() <= h - controls_bar_height);
+    }
+  }
+  /// Tests R19.8: Above the Controls Bar, there are three horizontal sections, from left to right:
+  /// (1) the left player's portrait, (2) the title and the Lobby menu, (3) the right player's portrait
+  {
+    assert(layout.get_king_portrait(side::lhs).get_br().get_x() <= layout.get_title().get_tl().get_x());
+    assert(layout.get_title().get_br().get_x() <= layout.get_king_portrait(side::rhs).get_tl().get_x());
+    assert(layout.get_king_portrait(side::lhs).get_br().get_x() <= layout.get_color(side::lhs).get_tl().get_x());
+    assert(layout.get_color(side::rhs).get_br().get_x() <= layout.get_king_portrait(side::rhs).get_tl().get_x());
+  }
+  /// Tests R19.9: Each vertical half of the Lobby menu shows vertically (1) a player's color,
+  /// (2) a player's race, (3) if the player is ready to play. Above these, the name of the player
+  /// Tests R19.10: The left vertical half of the Lobby menu is associated with the left player
+  {
+    for (const auto s: get_all_sides())
+    {
+      assert(layout.get_name(s).get_br().get_y() <= layout.get_color(s).get_tl().get_y());
+      assert(layout.get_color(s).get_br().get_y() <= layout.get_race(s).get_tl().get_y());
+      assert(layout.get_race(s).get_br().get_y() <= layout.get_ready(s).get_tl().get_y());
+    }
+    assert(layout.get_color(side::lhs).get_br().get_x() <= layout.get_color(side::rhs).get_tl().get_x());
   }
 #endif // NDEBUG
 }
@@ -802,6 +843,7 @@ void test_requirements()
     }
   }
   test_game_screen_layout(); // R20.10 to R20.15
+  test_lobby_screen_layout(); // R19.7 to R19.10
   /// Tests R20.16: The game log shows the last action a player has done
   {
     game_log log(10.0);
@@ -875,6 +917,35 @@ void test_requirements()
     // The names are stored in the save game file
     const save_game g(o.get_name(o.get_side(chess_color::white)), o.get_name(o.get_side(chess_color::black)), "", action_history());
     assert(to_ccr_str(g).find("White: Alice") != std::string::npos);
+  }
+  // The in-game statistics at the start of a game (R33)
+  {
+    const game_controller c;
+    const game_statistics statistics(c);
+    /// Tests R33.2: The in-game time is shown, in chess moves
+    {
+      assert(statistics.get(game_statistic_type::time, side::lhs) == 0.0);
+    }
+    /// Tests R33.3: The value of a player is the total value of his/her pieces,
+    /// as a fraction of the value at the start of the game
+    {
+      assert(statistics.get(game_statistic_type::value, side::lhs) == 1.0);
+      assert(statistics.get(game_statistic_type::value, side::rhs) == 1.0);
+    }
+    /// Tests R33.4: The activity of a player is the fraction of his/her pieces that are doing something
+    {
+      assert(statistics.get(game_statistic_type::activity, side::lhs) == 0.0);
+    }
+    /// Tests R33.5: The protectedness of a player is the fraction of his/her pieces
+    /// that are protected by another piece of the same player.
+    /// At the start, all pieces but the two rooks are protected: 14 of 16
+    {
+      assert(statistics.get(game_statistic_type::protectedness, side::lhs) == 14.0 / 16.0);
+    }
+    /// Tests R33.6: the top bar compares the two players: at the start, they are equal
+    {
+      assert(statistics.calc_relative(game_statistic_type::value) == 0.5);
+    }
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
