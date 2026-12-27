@@ -716,6 +716,17 @@ void test_requirements()
     const replay r{get_example_replay()};
     assert(r.get_action_history().get_value() == create_action_history_from_pgn(get_replay_1_as_pgn_str()));
   }
+  /// Tests R20.9: The log of the 'Game' screen is visible at a window height of 900 pixels:
+  /// it is at least 64 pixels high and is not covered by the Controls Bar
+  {
+    const game_view_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(1600, 900)));
+    constexpr int controls_bar_height{64};
+    for (const auto s: get_all_sides())
+    {
+      assert(get_height(layout.get_log(s)) >= 64);
+      assert(layout.get_log(s).get_br().get_y() <= 900 - controls_bar_height);
+    }
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
