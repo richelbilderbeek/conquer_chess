@@ -1573,6 +1573,33 @@ bool is_square_protected(
 void test_pieces()
 {
 #ifndef NDEBUG
+  // R9.29: the 'disservin' algorithm is assumed to be correct.
+  // Found when replaying the games of Hans Berliner (R2.12):
+  // a rook cannot move through a piece to block a check
+  {
+    const std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::rook, square("g1"), race::classic),
+      piece(chess_color::white, piece_type::knight, square("h5"), race::classic),
+      piece(chess_color::white, piece_type::king, square("h1"), race::classic),
+      piece(chess_color::white, piece_type::bishop, square("e4"), race::classic),
+      piece(chess_color::white, piece_type::rook, square("h6"), race::classic),
+      piece(chess_color::white, piece_type::pawn, square("a2"), race::classic),
+      piece(chess_color::white, piece_type::pawn, square("b2"), race::classic),
+      piece(chess_color::white, piece_type::pawn, square("f7"), race::classic),
+      piece(chess_color::white, piece_type::pawn, square("h2"), race::classic),
+      piece(chess_color::black, piece_type::rook, square("a7"), race::classic),
+      piece(chess_color::black, piece_type::knight, square("d5"), race::classic),
+      piece(chess_color::black, piece_type::bishop, square("e6"), race::classic),
+      piece(chess_color::black, piece_type::queen, square("d6"), race::classic),
+      piece(chess_color::black, piece_type::king, square("h8"), race::classic),
+      piece(chess_color::black, piece_type::rook, square("f8"), race::classic),
+      piece(chess_color::black, piece_type::pawn, square("a4"), race::classic),
+      piece(chess_color::black, piece_type::pawn, square("b5"), race::classic),
+      piece(chess_color::black, piece_type::pawn, square("d4"), race::classic),
+      piece(chess_color::black, piece_type::pawn, square("e3"), race::classic)
+    };
+    assert(is_checkmate_claude(pieces, chess_color::black));
+  }
   // `R9.29`: In debug mode, when the algorithms disagree, a test with that position is written
   {
     // When the algorithms agree, nothing is written
