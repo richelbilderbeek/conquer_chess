@@ -8,6 +8,7 @@
 #include "controls_view_layout.h"
 #include "end_of_game.h"
 #include "replay_file.h"
+#include "save_game.h"
 #include "controls_view_item.h"
 #include "physical_controller.h"
 #include "physical_controllers.h"
@@ -51,7 +52,9 @@
 #include <SFML/Window/Mouse.hpp>
 #include <utility>
 #include <algorithm>
+#include <cctype>
 #include <filesystem>
+#include <type_traits>
 #include <iterator>
 
 #include <cassert>
@@ -638,29 +641,21 @@ void test_requirements()
     assert(c.get_mouse_bindings().get_button_for_action(action_number(1)) == sf::Mouse::Button::Middle);
     assert(c.get_mouse_bindings().get_button_for_action(action_number(2)) == sf::Mouse::Button::Extra1);
   }
-  /// Tests R27.10: A replay is saved as a text file in the `replays` folder,
-  /// with one action per line, including its in-game time,
-  /// so that a replay plays back exactly as played
-  {
-    const auto h{get_played_scholars_mate().get_action_history().get_value()};
-    const std::string text{to_replay_file_str(h)};
-    assert(std::count(std::begin(text), std::end(text), '\n') == static_cast<int>(h.get().size()));
-    assert(create_action_history_from_replay_file_str(text) == h);
-    assert(get_replays_folder() == "replays");
-  }
+  /// Tests R27.10: A replay is saved as a save game file in the `replays` folder
   /// Tests R27.5: The 'End of game' screen must allow a player to save the replay
   /// Tests R28.1: The 'Replay overview' screen allows a player to see all his/her replays
   /// Tests R28.2: The 'Replay overview' screen allows the player to select a replay
   /// and display it at the 'Replay' screen
   {
+    assert(get_replays_folder() == "replays");
     const std::string folder{"test_replays_folder"};
     std::filesystem::remove_all(folder);
     assert(get_replay_filenames(folder).empty());
-    const auto h{get_played_scholars_mate().get_action_history().get_value()};
-    const std::string filename{save_replay(h, folder)};
+    const save_game g("Alice", "Bob", "2026-12-27T19:30:00", get_played_scholars_mate().get_action_history().get_value());
+    const std::string filename{save_replay(g, folder)};
     assert(std::filesystem::exists(filename));
     assert(get_replay_filenames(folder) == std::vector<std::string>{filename});
-    assert(load_replay(filename).get_action_history().get_value() == h);
+    assert(load_replay(filename).get_action_history().get_value() == g.get_action_history());
     std::filesystem::remove_all(folder);
   }
   /// Tests R27.4: The 'End of game' screen must show the statistics of the game,
@@ -814,6 +809,51 @@ void test_requirements()
     log.add_message(m);
     assert(log.get_last_messages(chess_color::white).find("e4") != std::string::npos);
     assert(log.get_last_messages(chess_color::black).empty());
+  }
+  // The save game file (R32)
+  {
+    const action_history h{get_played_scholars_mate().get_action_history().get_value()};
+    const save_game g("Alice", "Bob", "2026-12-27T19:30:00", h);
+    const std::string text{to_ccr_str(g)};
+    /// Tests R32.1: A Conquer Chess save game file is a file that contains the information about a game that has been played
+    /// Tests R32.3: The goal of a Conquer Chess save game is to be able to know who and when played which moves
+    /// Tests R32.4: A Conquer Chess save game file contains (1) the names of the players,
+    /// (2) the date and time of the start of the match, (3) the action history
+    {
+      assert(text.find("Alice") != std::string::npos);
+      assert(text.find("Bob") != std::string::npos);
+      assert(text.find("2026-12-27T19:30:00") != std::string::npos);
+      const save_game loaded{create_save_game_from_ccr_str(text)};
+      assert(loaded.get_white_name() == "Alice");
+      assert(loaded.get_black_name() == "Bob");
+      assert(loaded.get_start_date_time() == "2026-12-27T19:30:00");
+    }
+    /// Tests R32.2: A Conquer Chess save game file is a plain-text file and has the `.ccr`
+    /// (for 'Conquer Chess Replay') file extension
+    {
+      assert(get_save_game_file_extension() == ".ccr");
+      assert(std::all_of(std::begin(text), std::end(text), [](const char c) { return std::isprint(static_cast<unsigned char>(c)) || c == '\n'; }));
+    }
+    /// Tests R32.5: The action history is a collection of timed actions done by the players
+    /// Tests R32.6: The purpose of the action history is to be able to perfectly replay a game
+    {
+      assert(create_save_game_from_ccr_str(text).get_action_history() == h);
+    }
+    /// Tests R32.7: The action history does not store which keys the players used,
+    /// as this is unnecessary to replay a game
+    {
+      assert(text.find("Key") == std::string::npos);
+    }
+    /// Tests R32.8: The action history is stored in the `action_history` class
+    {
+      static_assert(std::is_same_v<std::decay_t<decltype(g.get_action_history())>, action_history>);
+    }
+    /// Tests R32.9: A Conquer Chess save game file does not yet protect against manipulation of its content
+    {
+      std::string manipulated{text};
+      manipulated.replace(manipulated.find("Alice"), 5, "Carol");
+      assert(create_save_game_from_ccr_str(manipulated).get_white_name() == "Carol");
+    }
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

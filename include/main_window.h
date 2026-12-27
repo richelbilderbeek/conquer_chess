@@ -65,6 +65,9 @@ private:
   /// The statistics of the last game (R27.4)
   std::vector<std::string> m_last_game_statistics_lines;
 
+  /// The filename of the replay of the last game (R20.17)
+  std::string m_last_replay_filename;
+
   /// Sleeps to achieve a frame rate of 50-60 frames per second
   sleep_scheduler m_sleep_scheduler;
 

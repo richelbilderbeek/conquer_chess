@@ -23,6 +23,8 @@
 #include "controls_view.h"
 #include "end_of_game.h"
 #include "replay_file.h"
+#include "save_game.h"
+#include "chess_color.h"
 
 #include <functional>
 #include <map>
@@ -214,6 +216,16 @@ void main_window::collect_from_view()
     m_last_game_result_text = get_end_of_game_result_text(p->get_game_controller(), m_is_last_game_aborted);
     // R27.4: remember the statistics, to show at the 'End of game' screen
     m_last_game_statistics_lines = get_end_of_game_statistics_lines(p->get_game_controller());
+    // R20.17: the game that has been played so far is always saved
+    const auto& lobby{p->get_game_controller().get_lobby_options()};
+    m_last_replay_filename = save_replay(
+      save_game(
+        to_human_str(lobby.get_side(chess_color::white)),
+        to_human_str(lobby.get_side(chess_color::black)),
+        p->get_start_date_time(),
+        m_replay.get_action_history().get_value()
+      )
+    );
   }
   // Get the lobby options
   else if (m_program_state == program_state::lobby)
@@ -280,26 +292,12 @@ void main_window::pass_to_view(const program_state s)
     auto *const p{dynamic_cast<stub_view*>(m_views[program_state::end_of_game].get())};
     assert(p);
     set_end_of_game(*p, m_last_game_result_text, m_is_last_game_aborted);
-    // R27.5: save the replay
     std::vector<sf::String> lines{p->get_lines()};
     // R27.4: show the statistics below the result
     lines.insert(std::next(std::begin(lines)), std::begin(m_last_game_statistics_lines), std::end(m_last_game_statistics_lines));
-    lines.emplace_back("Press 'S' to save the replay");
+    // R27.5, R20.17: the replay has been saved
+    lines.emplace_back("Saved as " + m_last_replay_filename);
     p->set_lines(lines);
-    p->set_actions(
-      {
-        {
-          sf::Keyboard::Key::S,
-          [this, p]()
-          {
-            const std::string filename{save_replay(m_replay.get_action_history().get_value())};
-            std::vector<sf::String> new_lines{p->get_lines()};
-            new_lines.back() = sf::String("Saved the replay as " + filename);
-            p->set_lines(new_lines);
-          }
-        }
-      }
-    );
   }
   else if (s == program_state::replay_overview)
   {

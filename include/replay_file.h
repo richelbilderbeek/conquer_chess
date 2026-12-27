@@ -3,6 +3,7 @@
 
 #include "action_history.h"
 #include "replay.h"
+#include "save_game.h"
 
 #include <string>
 #include <vector>
@@ -18,7 +19,7 @@ std::string to_replay_file_str(const action_history& h);
 action_history create_action_history_from_replay_file_str(const std::string& s);
 
 /// Save the replay in the folder, returns the filename (R27.5)
-std::string save_replay(const action_history& h, const std::string& folder = get_replays_folder());
+std::string save_replay(const save_game& g, const std::string& folder = get_replays_folder());
 
 /// Get the filenames of all replays in the folder,
 /// sorted alphabetically (R28.1).
