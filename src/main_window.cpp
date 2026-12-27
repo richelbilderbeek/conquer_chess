@@ -83,12 +83,8 @@ main_window::main_window(cc_cli_options  options)
   m_views[program_state::replay_overview] = std::make_unique<stub_view>(create_replay_overview_view());
   m_views[program_state::end_of_game] = std::make_unique<stub_view>(create_end_of_game_view());
 
-  #define REPLAY_SIMPLE_GAME
-  #ifdef REPLAY_SIMPLE_GAME
-  m_replay = get_played_scholars_mate();
-  #else
-  m_replay = get_played_kasparov_vs_topalov();
-  #endif
+  // R9.16: the example game is from the Lichess database
+  m_replay = get_example_replay();
 
   // All programs states have a view
   for (const auto s: get_all_program_states())

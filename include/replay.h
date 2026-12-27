@@ -83,6 +83,10 @@ int get_n_moves(const replay& r) noexcept;
 
 replay get_played_scholars_mate();
 
+/// The example replay, shown at the 'Replay' screen
+/// before any game has been played (R9.16)
+replay get_example_replay();
+
 replay get_played_kasparov_vs_topalov();
 
 
