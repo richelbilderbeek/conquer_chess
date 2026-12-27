@@ -30,6 +30,10 @@ std::string create_error_clipboard_text(const std::string& error_message)
     + "Please report it at https://github.com/richelbilderbeek/conquer_chess/issues\n";
 }
 
+std::string url_encode(const std::string& s) { return s; }
+std::string get_report_button_text() noexcept { return ""; }
+std::string create_error_report_url(const std::string&) { return ""; }
+
 #ifndef LOGIC_ONLY
 
 #include <SFML/Graphics/Font.hpp>
