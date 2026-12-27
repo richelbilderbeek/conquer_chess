@@ -108,6 +108,21 @@ action_history create_action_history_from_pgn(const pgn_game_string& s)
       }
     }
     c.tick();
+    // A promotion, such as 'c8=Q', is done after the pawn has moved (R2.12)
+    if (const auto promotion_type{m.get_promotion_type()}; promotion_type.has_value() && maybe_to.has_value())
+    {
+      const piece_action promotion(
+        piece_color,
+        promotion_type.value(),
+        to_promotion_action_type(promotion_type.value()),
+        maybe_to.value(),
+        maybe_to.value()
+      );
+      constexpr double three_quarters_of_a_move{0.75};
+      h.add_action(in_game_time(i + three_quarters_of_a_move), promotion);
+      get_piece_at(c.get_game(), maybe_to.value()).add_action(promotion);
+      c.tick(delta_t(0.0));
+    }
   }
   return h;
 }
@@ -301,7 +316,7 @@ void test_action_history()
     const action_history r(create_action_history_from_pgn(get_replay_1_as_pgn_str()));
     assert(get_n_piece_actions(r) > 8);
   }
-  // create_action_history_from_pgn handles move numbers without a space,
+  // `R9.30`: create_action_history_from_pgn handles move numbers without a space,
   // castling written with zeros (which moves the rook too) and annotations
   {
     const action_history r(create_action_history_from_pgn(pgn_game_string("1.e4 e5 2.Nf3 Nc6 3.Bc4!? Nf6 4.0-0")));

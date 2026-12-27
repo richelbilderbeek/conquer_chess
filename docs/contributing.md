@@ -116,6 +116,10 @@ When you work:
 
 - Check if what I ask conflicts with the requirements.
   If it does, tell me which requirements it breaks and stop
+- When you answer a suggestion that conflicts with the requirements,
+  point this out in a friendly way, with links to the requirements
+  that are broken. Then add: 'Do you still think this is a good idea?
+  I will notify the repository owner, so he can take care of your reply'
 - Add a new feature as a requirement first, in docs/requirements.md,
   with the status 'To do', then make it come true
 - Use Test-Driven Development (R2.3):

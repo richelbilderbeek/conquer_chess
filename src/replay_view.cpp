@@ -1,4 +1,6 @@
 #include "replay_view.h"
+
+#include "draw.h"
 #include "sfml_helper.h"
 #include "SFGraphing/PlotDataSet.h"
 #include "board_layout.h"
@@ -77,6 +79,14 @@ void replay_view::draw_impl()
 {
   draw_board(*this);
   draw_statistics(*this);
+  // R21.4, R21.5: who played and when
+  constexpr int info_character_size{24};
+  draw_texts(
+    std::vector<sf::String>(std::begin(m_info_lines), std::end(m_info_lines)),
+    m_layout.get_info(),
+    info_character_size,
+    sf::Color::White
+  );
   draw_game_statistics_widget(
     this->m_layout.get_statistics_widget(),
     this->m_replay.get_game_controller()

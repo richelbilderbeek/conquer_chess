@@ -36,145 +36,85 @@ game_view_layout::game_view_layout(
   assert(r.get_tl().get_x() == 0);
   assert(r.get_tl().get_y() == 0);
 
-  // Vertical
-  const int margin_height{get_default_margin_width()};
-  const int debug_top_bar_height{24}; // The F3 info oneliners
+  // R20.10 to R20.15: from bottom to top, the Controls Bar, the in-game statistics,
+  // then three horizontal parts: the left player side, the board and the right player side.
+  // A player side shows, from top to bottom, the unit info, the controls and the log
+  const int margin{get_default_margin_width()};
+  const int top_bar_height{24}; // The clock and the F3 info oneliners
+  const int controls_bar_height{64};
+  const int game_info_height{80};
+  const int unit_info_height{200};
+  // 2 rows for the ASDW, then 1 row per action key.
+  // R20.9: the rows are 48 pixels high, to make room for the log
+  constexpr int controls_row_height{48};
+  const int controls_height{(2 + 4) * controls_row_height};
+  const int panel_width{300};
+  const int w{get_width(r)};
   const int h{get_height(r)};
 
+  // Vertical
+  const int y_game_info_bottom{h - controls_bar_height - margin};
+  const int y_game_info_top{y_game_info_bottom - game_info_height};
+  const int y_top{top_bar_height + margin};
+  const int y_bottom{y_game_info_top - margin};
+  const int y_unit_info_bottom{y_top + unit_info_height};
+  const int y_controls_top{y_unit_info_bottom + margin};
+  const int y_controls_bottom{y_controls_top + controls_height};
+  const int y_log_top{y_controls_bottom + margin};
+  assert(y_log_top < y_bottom);
 
-  const int controls_height{(2 + 4) * 64}; // 2 for the ASDW, then 1 per action key
-  const int unit_info_height{300};
-  const int game_info_height{80};
-
-  const int log_panel_height{
-    (
-      h
-      - (5 * margin_height)
-      - unit_info_height
-      - controls_height
-      - game_info_height
-      - debug_top_bar_height
-    )
-    / 2
-  };
-  const int debug_panel_height{log_panel_height};
-
-  // Width
-  const int margin_width{get_default_margin_width()};
-  const int w{get_width(r)};
-
-  const int panel_width{300};
-  const int board_width_1{
-    w - (2 * panel_width) - (4 * margin_width)
-  };
-
-  // Height again
-  const int board_height_1{
-    h
-    - (5 * margin_height)
-    //- unit_info_height // Here is where it hangs out
-    //- controls_height // Here is where it hangs out
-    - game_info_height
-    - log_panel_height
-    - debug_panel_height
-    - debug_top_bar_height
-  };
-  const int board_width_too_big{std::min(board_width_1, board_height_1)};
-  assert(board_width_too_big > 0);
-  const int board_width{board_width_too_big - (board_width_too_big % 8)};
-  const int board_height{board_width};
-  assert(board_height > 0);
-  assert(board_width == board_height);
-  assert(board_width % 8 == 0 && "All squares must be of equal size");
-  assert(board_height % 8 == 0 && "All squares must be of equal size");
-
-  const int x1{margin_width};
+  // Horizontal
+  const int x1{margin};
   const int x2{x1 + panel_width};
-  const int x4{(w / 2) - (margin_width / 2)};
-  const int x5{(w / 2) + (margin_width / 2)};
-  const int x8{w - margin_width};
-  const int x7{x8 - panel_width};
+  const int x4{w - margin};
+  const int x3{x4 - panel_width};
 
-  const int x3{(w / 2) - (board_width / 2)};
+  // Board: square, as big as possible (R20.13)
+  const int board_size_too_big{std::min(x3 - x2 - (2 * margin), y_bottom - y_top)};
+  assert(board_size_too_big > 0);
+  const int board_width{board_size_too_big - (board_size_too_big % 8)};
+  assert(board_width % 8 == 0 && "All squares must be of equal size");
+  const int x_board{(w / 2) - (board_width / 2)};
 
-  // const int x6{(w / 2) + (board_width / 2)}; // Unused
-
-
-
-
-  const int y1{debug_top_bar_height + margin_height};
-  const int y2{y1 + unit_info_height};
-  const int y3{y2 + controls_height};
-  const int y4{y3 + margin_height};
-  const int y5{y4 + game_info_height};
-  const int y6{y5 + margin_width};
-  const int y7{y6 + log_panel_height};
-  const int y8{y7 + margin_width};
-  const int y9{y8 + debug_panel_height};
-
-  // Unit info and controls
+  // Player sides
   for (const side s: get_all_sides())
   {
-    int x_left{0};
-    int x_right{0};
-    switch (s)
-    {
-      case side::lhs: x_left = x1; x_right = x2; break;
-      case side::rhs: x_left = x7; x_right = x8; break;
-    }
+    const int x_left{s == side::lhs ? x1 : x3};
+    const int x_right{s == side::lhs ? x2 : x4};
     m_unit_info[s] = screen_rect(
-      screen_coordinate(x_left, y1),
-      screen_coordinate(x_right, y2)
-      );
-    assert(x_left < x_right);
-    assert(y2 < y4);
+      screen_coordinate(x_left, y_top),
+      screen_coordinate(x_right, y_unit_info_bottom)
+    );
     m_controls[s] = in_game_controls_layout(
       screen_rect(
-        screen_coordinate(x_left, y2),
-        screen_coordinate(x_right, y3)
+        screen_coordinate(x_left, y_controls_top),
+        screen_coordinate(x_right, y_controls_bottom)
       )
     );
-  }
-
-  // Log and debug
-  for (const side s: get_all_sides())
-  {
-    int x_left{0};
-    int x_right{0};
-    switch (s)
-    {
-      case side::lhs: x_left = x1; x_right = x4; break;
-      case side::rhs: x_left = x5; x_right = x8; break;
-    }
     m_log[s] = screen_rect(
-      screen_coordinate(x_left, y6),
-      screen_coordinate(x_right, y7)
-      );
-    m_debug[s] = screen_rect(
-      screen_coordinate(x_left, y8),
-      screen_coordinate(x_right, y9)
+      screen_coordinate(x_left, y_log_top),
+      screen_coordinate(x_right, y_bottom)
     );
+    // The debug info, shown with F3, replaces the log
+    m_debug[s] = m_log[s];
   }
 
-  // Board
-  assert(board_width % 8 == 0 && "All squares must be of equal size");
-  assert(board_height % 8 == 0 && "All squares must be of equal size");
   // R20.3: the chess clock at the top-center, above the board
   m_clock = screen_rect(
-    screen_coordinate(x3, 0),
-    screen_coordinate(x3 + board_width, debug_top_bar_height)
+    screen_coordinate(x_board, 0),
+    screen_coordinate(x_board + board_width, top_bar_height)
   );
   m_board = board_layout(
     screen_rect(
-      screen_coordinate(x3, y1),
-      screen_coordinate(x3 + board_width, y1 + board_height)
+      screen_coordinate(x_board, y_top),
+      screen_coordinate(x_board + board_width, y_top + board_width)
     )
   );
 
-  // Game info
+  // R20.11: the in-game statistics, for the full width of the screen
   m_game_statistics = screen_rect(
-    screen_coordinate(x1, y4),
-    screen_coordinate(x8, y5)
+    screen_coordinate(x1, y_game_info_top),
+    screen_coordinate(x4, y_game_info_bottom)
   );
 
   // Must be square

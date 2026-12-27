@@ -11,18 +11,19 @@ in_game_controls_layout::in_game_controls_layout(const screen_rect& r)
   : m_background{r}
 {
   assert(r == m_background);
-  const int symbol_height{64};
-  const int symbol_width{64};
+  // 2 rows for the navigation controls, then 1 row per action key (R20.9)
+  const int symbol_height{get_height(r) / 6};
+  const int symbol_width{symbol_height};
   assert(get_width(r) > symbol_width + 2);
   assert(get_height(r) >= symbol_height);
 
   // Navigation controls
   {
     const int x_mid{(r.get_tl().get_x() + r.get_br().get_x()) / 2};
-    const int x1{x_mid - ((3 * 64) / 2)};
-    const int x2{x1 + (3 * 64)};
+    const int x1{x_mid - ((3 * symbol_width) / 2)};
+    const int x2{x1 + (3 * symbol_width)};
     const int y1{r.get_tl().get_y()};
-    const int y2{y1 + (2 * 64)};
+    const int y2{y1 + (2 * symbol_height)};
     assert(x1 < x2);
     m_navigation_controls = navigation_controls_layout(
       screen_rect(
@@ -42,7 +43,7 @@ in_game_controls_layout::in_game_controls_layout(const screen_rect& r)
       assert(x1 < x2);
       assert(x2 < x3);
 
-      const int y1{r.get_tl().get_y() + ((1 + n.get_number()) * 64)};
+      const int y1{r.get_tl().get_y() + ((1 + n.get_number()) * symbol_height)};
       const int y2{y1 + symbol_height};
       assert(y1 < y2);
 

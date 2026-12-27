@@ -7,7 +7,11 @@
 #include "replay_view_layout.h"
 #include "controls_view_layout.h"
 #include "end_of_game.h"
+#include "error_screen.h"
 #include "replay_file.h"
+#include "replay_overview.h"
+#include "save_game.h"
+#include "lobby_view_item.h"
 #include "controls_view_item.h"
 #include "physical_controller.h"
 #include "physical_controllers.h"
@@ -31,6 +35,11 @@
 #include "game_options.h"
 #include "chess_clock.h"
 #include "game_view_layout.h"
+#include "lobby_view_layout.h"
+#include "game_statistic_type.h"
+#include "game_statistics.h"
+#include "game_log.h"
+#include "layout.h"
 #include "game.h"
 #include "fen_string.h"
 #include "delta_t.h"
@@ -48,15 +57,131 @@
 #include <SFML/Window/Keyboard.hpp>
 #include <SFML/Window/Mouse.hpp>
 #include <utility>
-#include <filesystem>
-
 #include <algorithm>
-#include <cassert>
+#include <cctype>
+#include <filesystem>
+#include <type_traits>
 #include <iterator>
+
+#include <cassert>
 #include <string>
 #include <vector>
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+namespace {
+
+/// Tests the layout of the 'Game' screen (R20.10 to R20.15)
+void test_game_screen_layout()
+{
+#ifndef NDEBUG
+  // The layout of the 'Game' screen, at 1600x900 pixels (R20.10 to R20.15)
+  {
+    constexpr int w{1600};
+    constexpr int h{900};
+    const game_view_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(w, h)));
+    constexpr int controls_bar_height{64};
+    const auto& stats{layout.get_game_info().get_background()};
+    const auto& board{layout.get_board().get_board()};
+    /// Tests R20.10: The 'Game' screen, like most screens, shows the Controls Bar at the bottom
+    {
+      for (const auto& r: collect_screen_rects(layout))
+      {
+        if (r == layout.get_background())
+        {
+          continue;
+        }
+        assert(r.get_br().get_y() <= h - controls_bar_height);
+      }
+    }
+    /// Tests R20.11: The 'Game' screen displays the in-game statistics above the Controls Bar,
+    /// for the full width of the screen
+    {
+      assert(stats.get_br().get_y() <= h - controls_bar_height);
+      assert(get_width(stats) >= w - (4 * get_default_margin_width()));
+    }
+    /// Tests R20.12: The 'Game' screen above the in-game statistics has three horizontal parts,
+    /// from left to right: (1) the left player side, (2) the board, (3) the right player side
+    {
+      assert(layout.get_controls(side::lhs).get_background().get_br().get_x() <= board.get_tl().get_x());
+      assert(board.get_br().get_x() <= layout.get_controls(side::rhs).get_background().get_tl().get_x());
+      assert(board.get_br().get_y() <= stats.get_tl().get_y());
+      for (const auto s: get_all_sides())
+      {
+        assert(layout.get_log(s).get_br().get_y() <= stats.get_tl().get_y());
+      }
+    }
+    /// Tests R20.13: The board is square. It is the most important graphical element of this screen
+    {
+      assert(get_width(board) == get_height(board));
+      for (const auto s: get_all_sides())
+      {
+        assert(get_width(board) > get_width(layout.get_controls(s).get_background()));
+      }
+    }
+    /// Tests R20.14: The left player side shows vertically, from top to bottom: (1) the portrait of the selected piece,
+    /// (2) the player-specific controls of that player, (3) the player log. The right player side does the same
+    {
+      for (const auto s: get_all_sides())
+      {
+        assert(layout.get_unit_info(s).get_br().get_y() <= layout.get_controls(s).get_background().get_tl().get_y());
+        assert(layout.get_controls(s).get_background().get_br().get_y() <= layout.get_log(s).get_tl().get_y());
+        assert(layout.get_log(s).get_tl().get_x() == layout.get_controls(s).get_background().get_tl().get_x());
+      }
+    }
+    /// Tests R20.15: The player-specific controls of each player must show which action a player can do.
+    /// This screen element is the most important of the three vertical elements
+    {
+      for (const auto s: get_all_sides())
+      {
+        const int controls_height{get_height(layout.get_controls(s).get_background())};
+        assert(controls_height > get_height(layout.get_unit_info(s)));
+        assert(controls_height > get_height(layout.get_log(s)));
+      }
+    }
+  }
+#endif // NDEBUG
+}
+
+/// Tests the layout of the 'Lobby' screen (R19.7 to R19.10)
+void test_lobby_screen_layout()
+{
+#ifndef NDEBUG
+  constexpr int w{1600};
+  constexpr int h{900};
+  const lobby_view_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(w, h)));
+  constexpr int controls_bar_height{64};
+  /// Tests R19.7: The 'Lobby' screen, like most screens, shows the Controls Bar at the bottom
+  {
+    for (const auto& r: get_panels(layout))
+    {
+      assert(r.get_br().get_y() <= h - controls_bar_height);
+    }
+  }
+  /// Tests R19.8: Above the Controls Bar, there are three horizontal sections, from left to right:
+  /// (1) the left player's portrait, (2) the title and the Lobby menu, (3) the right player's portrait
+  {
+    assert(layout.get_king_portrait(side::lhs).get_br().get_x() <= layout.get_title().get_tl().get_x());
+    assert(layout.get_title().get_br().get_x() <= layout.get_king_portrait(side::rhs).get_tl().get_x());
+    assert(layout.get_king_portrait(side::lhs).get_br().get_x() <= layout.get_color(side::lhs).get_tl().get_x());
+    assert(layout.get_color(side::rhs).get_br().get_x() <= layout.get_king_portrait(side::rhs).get_tl().get_x());
+  }
+  /// Tests R19.9: Each vertical half of the Lobby menu shows vertically (1) a player's color,
+  /// (2) a player's race, (3) if the player is ready to play. Above these, the name of the player
+  /// Tests R19.10: The left vertical half of the Lobby menu is associated with the left player
+  {
+    for (const auto s: get_all_sides())
+    {
+      assert(layout.get_name(s).get_br().get_y() <= layout.get_color(s).get_tl().get_y());
+      assert(layout.get_color(s).get_br().get_y() <= layout.get_race(s).get_tl().get_y());
+      assert(layout.get_race(s).get_br().get_y() <= layout.get_ready(s).get_tl().get_y());
+    }
+    assert(layout.get_color(side::lhs).get_br().get_x() <= layout.get_color(side::rhs).get_tl().get_x());
+  }
+#endif // NDEBUG
+}
+
+} // namespace
+
 void test_requirements()
 {
 #ifndef NDEBUG
@@ -560,29 +685,21 @@ void test_requirements()
     assert(c.get_mouse_bindings().get_button_for_action(action_number(1)) == sf::Mouse::Button::Middle);
     assert(c.get_mouse_bindings().get_button_for_action(action_number(2)) == sf::Mouse::Button::Extra1);
   }
-  /// Tests R27.10: A replay is saved as a text file in the `replays` folder,
-  /// with one action per line, including its in-game time,
-  /// so that a replay plays back exactly as played
-  {
-    const auto h{get_played_scholars_mate().get_action_history().get_value()};
-    const std::string text{to_replay_file_str(h)};
-    assert(std::count(std::begin(text), std::end(text), '\n') == static_cast<int>(h.get().size()));
-    assert(create_action_history_from_replay_file_str(text) == h);
-    assert(get_replays_folder() == "replays");
-  }
+  /// Tests R27.10: A replay is saved as a save game file in the `replays` folder
   /// Tests R27.5: The 'End of game' screen must allow a player to save the replay
   /// Tests R28.1: The 'Replay overview' screen allows a player to see all his/her replays
   /// Tests R28.2: The 'Replay overview' screen allows the player to select a replay
   /// and display it at the 'Replay' screen
   {
+    assert(get_replays_folder() == "replays");
     const std::string folder{"test_replays_folder"};
     std::filesystem::remove_all(folder);
     assert(get_replay_filenames(folder).empty());
-    const auto h{get_played_scholars_mate().get_action_history().get_value()};
-    const std::string filename{save_replay(h, folder)};
+    const save_game g("Alice", "Bob", "2026-12-27T19:30:00", get_played_scholars_mate().get_action_history().get_value());
+    const std::string filename{save_replay(g, folder)};
     assert(std::filesystem::exists(filename));
     assert(get_replay_filenames(folder) == std::vector<std::string>{filename});
-    assert(load_replay(filename).get_action_history().get_value() == h);
+    assert(load_replay(filename).get_action_history().get_value() == g.get_action_history());
     std::filesystem::remove_all(folder);
   }
   /// Tests R27.4: The 'End of game' screen must show the statistics of the game,
@@ -646,6 +763,239 @@ void test_requirements()
   {
     const message m(message_type::offer_draw, chess_color::white, piece_type::king);
     assert(to_str(m) == "white offers a draw (=)");
+  }
+  /// Tests `F4.6.2`: removing the pawn and putting the new piece on the square of promotion may occur in any order.
+  /// In Conquer Chess, it is possible to promote the pawn already after the pawn has traveled halfway
+  {
+    game g(create_pieces_from_fen_string(fen_string("k7/4P3/8/8/8/8/8/4K3 w - - 0 1")));
+    get_piece_at(g, square("e7")).add_action(
+      piece_action(chess_color::white, piece_type::pawn, piece_action_type::move, square("e7"), square("e8"))
+    );
+    for (int i{0}; i != 6; ++i)
+    {
+      g.tick(delta_t(0.1));
+    }
+    // The pawn is over halfway: it occupies the square of promotion, yet still moves
+    assert(is_piece_at(g, square("e8")));
+    assert(!get_piece_at(g, square("e8")).get_actions().empty());
+    get_piece_at(g, square("e8")).add_action(
+      piece_action(chess_color::white, piece_type::queen, piece_action_type::promote_to_queen, square("e8"), square("e8"))
+    );
+    g.tick(delta_t(0.01));
+    assert(get_piece_at(g, square("e8")).get_type() == piece_type::queen);
+    // The move is not finished yet
+    assert(!get_piece_at(g, square("e8")).get_actions().empty());
+    // The action history has the move once, then the promotion
+    assert(get_piece_at(g, square("e8")).get_action_history().get().size() == 2);
+    // The move finishes
+    for (int i{0}; i != 10; ++i)
+    {
+      g.tick(delta_t(0.1));
+    }
+    assert(get_piece_at(g, square("e8")).get_actions().empty());
+    assert(get_piece_at(g, square("e8")).get_action_history().get().size() == 2);
+  }
+  /// Tests R22.5: When there are more actions than action keys or buttons,
+  /// the actions that do not fit cannot be chosen.
+  /// For example, a mouse player with a selected king that can castle both ways cannot castle queenside
+  {
+    game_controller c(create_game_from_fen_string(fen_string("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1")));
+    do_select(c, "e1", side::lhs);
+    const auto actions{get_piece_actions(c, side::lhs)};
+    assert(actions.size() == 3); // Unselect, castle kingside, castle queenside
+    const auto keyboard_actions{get_choosable_actions(actions, physical_controller_type::keyboard)};
+    assert(std::find(std::begin(keyboard_actions), std::end(keyboard_actions), piece_action_type::castle_queenside) != std::end(keyboard_actions));
+    const auto mouse_actions{get_choosable_actions(actions, physical_controller_type::mouse)};
+    assert(mouse_actions.size() == 2);
+    assert(std::find(std::begin(mouse_actions), std::end(mouse_actions), piece_action_type::castle_queenside) == std::end(mouse_actions));
+  }
+  /// Tests R2.12: The tests replay a few of the public games in the PGN files
+  /// in the `tests/pgn` folder, such as the games of Hans Berliner
+  {
+    const auto games{read_pgn_games("tests/pgn/Berliner.pgn")};
+    assert(games.size() == 64);
+    // The first game, a game with castling queenside,
+    // and a game with a promotion
+    for (const int i: {0, 5, 31})
+    {
+      replay r(create_action_history_from_pgn(games[i]), game_controller());
+      const int n_moves{get_n_moves(r)};
+      for (int j{0}; j != n_moves; ++j)
+      {
+        r.do_move();
+      }
+    }
+  }
+  /// Tests R9.16: The example games are taken from the Lichess database:
+  /// the earliest games, played in January 2013
+  {
+    // The example replay is the game from the Lichess database
+    const replay r{get_example_replay()};
+    assert(r.get_action_history().get_value() == create_action_history_from_pgn(get_replay_1_as_pgn_str()));
+  }
+  /// Tests R20.9: The log of the 'Game' screen is visible at a window height of 900 pixels:
+  /// it is at least 64 pixels high and is not covered by the Controls Bar
+  {
+    const game_view_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(1600, 900)));
+    constexpr int controls_bar_height{64};
+    for (const auto s: get_all_sides())
+    {
+      assert(get_height(layout.get_log(s)) >= 64);
+      assert(layout.get_log(s).get_br().get_y() <= 900 - controls_bar_height);
+    }
+  }
+  test_game_screen_layout(); // R20.10 to R20.15
+  test_lobby_screen_layout(); // R19.7 to R19.10
+  /// Tests R20.16: The game log shows the last action a player has done
+  {
+    game_log log(10.0);
+    message m(message_type::start_move, chess_color::white, piece_type::pawn);
+    m.set_move(square("e2"), square("e4"), in_game_time(0.1));
+    log.add_message(m);
+    assert(log.get_last_messages(chess_color::white).find("e4") != std::string::npos);
+    assert(log.get_last_messages(chess_color::black).empty());
+  }
+  // The save game file (R32)
+  {
+    const action_history h{get_played_scholars_mate().get_action_history().get_value()};
+    const save_game g("Alice", "Bob", "2026-12-27T19:30:00", h);
+    const std::string text{to_ccr_str(g)};
+    /// Tests R32.1: A Conquer Chess save game file is a file that contains the information about a game that has been played
+    /// Tests R32.3: The goal of a Conquer Chess save game is to be able to know who and when played which moves
+    /// Tests R32.4: A Conquer Chess save game file contains (1) the names of the players,
+    /// (2) the date and time of the start of the match, (3) the action history
+    {
+      assert(text.find("Alice") != std::string::npos);
+      assert(text.find("Bob") != std::string::npos);
+      assert(text.find("2026-12-27T19:30:00") != std::string::npos);
+      const save_game loaded{create_save_game_from_ccr_str(text)};
+      assert(loaded.get_white_name() == "Alice");
+      assert(loaded.get_black_name() == "Bob");
+      assert(loaded.get_start_date_time() == "2026-12-27T19:30:00");
+    }
+    /// Tests R32.2: A Conquer Chess save game file is a plain-text file and has the `.ccr`
+    /// (for 'Conquer Chess Replay') file extension
+    {
+      assert(get_save_game_file_extension() == ".ccr");
+      assert(std::all_of(std::begin(text), std::end(text), [](const char c) { return std::isprint(static_cast<unsigned char>(c)) || c == '\n'; }));
+    }
+    /// Tests R32.5: The action history is a collection of timed actions done by the players
+    /// Tests R32.6: The purpose of the action history is to be able to perfectly replay a game
+    {
+      assert(create_save_game_from_ccr_str(text).get_action_history() == h);
+    }
+    /// Tests R32.7: The action history does not store which keys the players used,
+    /// as this is unnecessary to replay a game
+    {
+      assert(text.find("Key") == std::string::npos);
+    }
+    /// Tests R32.8: The action history is stored in the `action_history` class
+    {
+      static_assert(std::is_same_v<std::decay_t<decltype(g.get_action_history())>, action_history>);
+    }
+    /// Tests R32.9: A Conquer Chess save game file does not yet protect against manipulation of its content
+    {
+      std::string manipulated{text};
+      manipulated.replace(manipulated.find("Alice"), 5, "Carol");
+      assert(create_save_game_from_ccr_str(manipulated).get_white_name() == "Carol");
+    }
+  }
+  /// Tests R19.4: In the lobby, each player can enter his/her name, which is stored in the save game file
+  {
+    lobby_options o;
+    assert(o.get_name(side::lhs) == "Left player");
+    assert(o.get_name(side::rhs) == "Right player");
+    o.set_name("Alice", side::lhs);
+    assert(o.get_name(side::lhs) == "Alice");
+    // Typing a name, character by character
+    assert(edit_name("Bo", U'b') == "Bob");
+    assert(edit_name("Bob", U'\b') == "Bo"); // Backspace
+    assert(edit_name("", U'\b').empty());
+    assert(edit_name("Bob", U'\n') == "Bob"); // Not printable
+    assert(edit_name(std::string(get_max_name_length(), 'a'), U'b').size() == get_max_name_length());
+    // The lobby has an item to enter the name
+    const auto items{get_all_lobby_view_items()};
+    assert(std::find(std::begin(items), std::end(items), lobby_view_item::name) != std::end(items));
+    // The names are stored in the save game file
+    const save_game g(o.get_name(o.get_side(chess_color::white)), o.get_name(o.get_side(chess_color::black)), "", action_history());
+    assert(to_ccr_str(g).find("White: Alice") != std::string::npos);
+  }
+  // The in-game statistics at the start of a game (R33)
+  {
+    const game_controller c;
+    const game_statistics statistics(c);
+    /// Tests R33.2: The in-game time is shown, in chess moves
+    {
+      assert(statistics.get(game_statistic_type::time, side::lhs) == 0.0);
+    }
+    /// Tests R33.3: The value of a player is the total value of his/her pieces,
+    /// as a fraction of the value at the start of the game
+    {
+      assert(statistics.get(game_statistic_type::value, side::lhs) == 1.0);
+      assert(statistics.get(game_statistic_type::value, side::rhs) == 1.0);
+    }
+    /// Tests R33.4: The activity of a player is the fraction of his/her pieces that are doing something
+    {
+      assert(statistics.get(game_statistic_type::activity, side::lhs) == 0.0);
+    }
+    /// Tests R33.5: The protectedness of a player is the fraction of his/her pieces
+    /// that are protected by another piece of the same player.
+    /// At the start, all pieces but the two rooks are protected: 14 of 16
+    {
+      assert(statistics.get(game_statistic_type::protectedness, side::lhs) == 14.0 / 16.0);
+    }
+    /// Tests R33.6: the top bar compares the two players: at the start, they are equal
+    {
+      assert(statistics.calc_relative(game_statistic_type::value) == 0.5);
+    }
+  }
+  /// Tests R30.3: The 'Error' screen, when it appears, has a button to copy the full message to the clipboard
+  {
+    const std::string message{"Cannot find image file 'title.png'"};
+    assert(get_copy_button_text() == "Copy the message to the clipboard (C)");
+    // The full message
+    const std::string clipboard_text{create_error_clipboard_text(message)};
+    assert(clipboard_text.find(message) != std::string::npos);
+    assert(clipboard_text.find("https://github.com/richelbilderbeek/conquer_chess/issues") != std::string::npos);
+  }
+  /// Tests R21.4: The 'Replay' screen shows the names of the two players
+  /// Tests R21.5: The 'Replay' screen shows the date and time the match was played
+  {
+    const save_game g("Alice", "Bob", "2026-12-27T19:30:00", action_history());
+    const std::vector<std::string> expected{
+      "White: Alice",
+      "Black: Bob",
+      "Played: 2026-12-27 19:30:00"
+    };
+    assert(get_replay_info_lines(g) == expected);
+  }
+  /// Tests R28.4: The goal of the 'Replay overview' screen is to (1) see all replays, (2) select a replay file to be replayed
+  /// Tests R28.5: The 'Replay overview' screen shows a list of all replay files present on the local computer
+  /// Tests R28.6: When a player has selected a replay, there is an option to view the replay in the 'Replay' screen
+  {
+    std::vector<std::string> filenames;
+    for (int i{0}; i != 12; ++i)
+    {
+      filenames.push_back("replays/2026122" + std::to_string(i / 10) + "_" + std::to_string(i % 10) + ".ccr");
+    }
+    replay_overview o(filenames);
+    // All replays, the newest first
+    assert(o.get_filenames().size() == 12);
+    assert(o.get_selected_filename().value() == filenames.back());
+    // Select the next replay
+    o.select_next();
+    assert(o.get_selected_filename().value() == filenames[10]);
+    o.select_previous();
+    o.select_previous(); // Wraps around to the oldest
+    assert(o.get_selected_filename().value() == filenames.front());
+    // The lines shown, with the selected one marked
+    const auto lines{o.get_lines(5)};
+    assert(lines.size() == 5);
+    assert(std::count_if(std::begin(lines), std::end(lines), [](const std::string& line) { return line.substr(0, 2) == "> "; }) == 1);
+    // Without replays
+    const replay_overview empty({});
+    assert(!empty.get_selected_filename().has_value());
+    assert(empty.get_lines(5).size() == 1);
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

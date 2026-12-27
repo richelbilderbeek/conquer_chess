@@ -1222,6 +1222,18 @@ std::vector<square> get_pawn_targets(
   return targets;
 }
 
+/// Is there a piece between two squares on the same line?
+bool is_piece_between(const std::vector<piece>& pieces, const square& from, const square& to)
+{
+  const auto squares{get_intermediate_squares(from, to)};
+  // The first and last squares are 'from' and 'to'
+  return squares.size() > 2 && std::any_of(
+    std::next(std::begin(squares)),
+    std::prev(std::end(squares)),
+    [&pieces](const square& s) { return is_piece_at(pieces, s); }
+  );
+}
+
 /// The squares a piece can go to, ignoring if this leaves the king in check
 std::vector<square> get_targets(
   const std::vector<piece>& pieces,
@@ -1235,11 +1247,19 @@ std::vector<square> get_targets(
   std::vector<square> targets;
   for (const auto& s: get_possible_moves(pieces, p))
   {
-    // Cannot move to a square occupied by a piece of the same colour (F3.1)
-    if (!is_piece_at(pieces, s) || get_piece_at(pieces, s).get_color() != p.get_color())
+    // The possible moves already exclude the squares of the own pieces (F3.1)
+    // and a king steps only once.
+    // Only one move: a knight jumps once (R9.29)
+    if (p.get_type() == piece_type::knight && !are_adjacent_for_knight(p.get_current_square(), s))
     {
-      targets.push_back(s);
+      continue;
     }
+    // A queen, rook or bishop cannot move over any piece (F3.5, R9.29)
+    if (p.get_type() != piece_type::knight && is_piece_between(pieces, p.get_current_square(), s))
+    {
+      continue;
+    }
+    targets.push_back(s);
   }
   return targets;
 }
@@ -1573,6 +1593,33 @@ bool is_square_protected(
 void test_pieces()
 {
 #ifndef NDEBUG
+  // R9.29: the 'disservin' algorithm is assumed to be correct.
+  // Found when replaying the games of Hans Berliner (R2.12):
+  // a rook cannot move through a piece to block a check
+  {
+    const std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::rook, square("g1"), race::classic),
+      piece(chess_color::white, piece_type::knight, square("h5"), race::classic),
+      piece(chess_color::white, piece_type::king, square("h1"), race::classic),
+      piece(chess_color::white, piece_type::bishop, square("e4"), race::classic),
+      piece(chess_color::white, piece_type::rook, square("h6"), race::classic),
+      piece(chess_color::white, piece_type::pawn, square("a2"), race::classic),
+      piece(chess_color::white, piece_type::pawn, square("b2"), race::classic),
+      piece(chess_color::white, piece_type::pawn, square("f7"), race::classic),
+      piece(chess_color::white, piece_type::pawn, square("h2"), race::classic),
+      piece(chess_color::black, piece_type::rook, square("a7"), race::classic),
+      piece(chess_color::black, piece_type::knight, square("d5"), race::classic),
+      piece(chess_color::black, piece_type::bishop, square("e6"), race::classic),
+      piece(chess_color::black, piece_type::queen, square("d6"), race::classic),
+      piece(chess_color::black, piece_type::king, square("h8"), race::classic),
+      piece(chess_color::black, piece_type::rook, square("f8"), race::classic),
+      piece(chess_color::black, piece_type::pawn, square("a4"), race::classic),
+      piece(chess_color::black, piece_type::pawn, square("b5"), race::classic),
+      piece(chess_color::black, piece_type::pawn, square("d4"), race::classic),
+      piece(chess_color::black, piece_type::pawn, square("e3"), race::classic)
+    };
+    assert(is_checkmate_claude(pieces, chess_color::black));
+  }
   // `R9.29`: In debug mode, when the algorithms disagree, a test with that position is written
   {
     // When the algorithms agree, nothing is written

@@ -488,6 +488,17 @@ void set_cursor_pos(
 ) noexcept;
 
 /// Test this class and its free functions
+/// The number of actions a controller can choose from:
+/// 4 action keys for a keyboard, 2 buttons for a mouse (R22.5)
+std::size_t get_n_action_inputs(const physical_controller_type t) noexcept;
+
+/// The actions that can be chosen with a controller:
+/// the actions that do not fit on the keys or buttons cannot be chosen (R22.5)
+std::vector<piece_action_type> get_choosable_actions(
+  const std::vector<piece_action_type>& actions,
+  const physical_controller_type t
+);
+
 void test_game_controller();
 
 std::string to_board_str(

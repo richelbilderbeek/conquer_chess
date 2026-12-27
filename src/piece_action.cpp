@@ -103,6 +103,13 @@ bool is_atomic(const piece_action& a) noexcept
 void test_piece_action()
 {
 #ifndef NDEBUG
+  // operator!=
+  {
+    const piece_action a(chess_color::white, piece_type::pawn, piece_action_type::move, square("e2"), square("e4"));
+    const piece_action b(chess_color::white, piece_type::pawn, piece_action_type::move, square("e2"), square("e3"));
+    assert(a != b);
+    assert(!(a != a));
+  }
   // is_atomic and to_atomic: an action that stays on its square
   {
     const piece_action a(chess_color::white, piece_type::king, piece_action_type::move, square("e1"), square("e1"));

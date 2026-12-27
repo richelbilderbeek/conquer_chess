@@ -1,5 +1,7 @@
 #include "piece_action_type.h"
 
+#include "piece_type.h"
+
 #include <algorithm>
 #include <cassert>
 #include <filesystem>
@@ -35,9 +37,45 @@ std::string get_image_filename(const piece_action_type t) noexcept
 }
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+piece_action_type to_promotion_action_type(const piece_type t)
+{
+  switch (t)
+  {
+    case piece_type::knight: return piece_action_type::promote_to_knight;
+    case piece_type::bishop: return piece_action_type::promote_to_bishop;
+    case piece_type::rook: return piece_action_type::promote_to_rook;
+    default:
+    case piece_type::queen:
+      assert(t == piece_type::queen);
+      return piece_action_type::promote_to_queen;
+  }
+}
+
+bool is_promotion(const piece_action_type t) noexcept
+{
+  return t == piece_action_type::promote_to_knight
+    || t == piece_action_type::promote_to_bishop
+    || t == piece_action_type::promote_to_rook
+    || t == piece_action_type::promote_to_queen
+  ;
+}
+
 void test_piece_action_type()
 {
 #ifndef NDEBUG
+  // is_promotion
+  {
+    assert(is_promotion(piece_action_type::promote_to_queen));
+    assert(is_promotion(piece_action_type::promote_to_knight));
+    assert(!is_promotion(piece_action_type::move));
+  }
+  // to_promotion_action_type
+  {
+    assert(to_promotion_action_type(piece_type::knight) == piece_action_type::promote_to_knight);
+    assert(to_promotion_action_type(piece_type::bishop) == piece_action_type::promote_to_bishop);
+    assert(to_promotion_action_type(piece_type::rook) == piece_action_type::promote_to_rook);
+    assert(to_promotion_action_type(piece_type::queen) == piece_action_type::promote_to_queen);
+  }
   // get_image_filename: all images exist, and some are shared
   {
     for (const auto t: get_all_piece_action_types())

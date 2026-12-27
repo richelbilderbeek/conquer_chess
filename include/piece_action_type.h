@@ -3,6 +3,8 @@
 
 #include <iosfwd>
 #include <vector>
+#include "piece_type.h"
+
 #include <string>
 
 /// The type of actions a piece can do.
@@ -29,6 +31,12 @@ std::vector<piece_action_type> get_all_piece_action_types() noexcept;
 /// Piece action types that look the same share an image,
 /// so that no image is stored twice (R4.9)
 std::string get_image_filename(const piece_action_type t) noexcept;
+
+/// The action to promote to a piece type, such as 'promote_to_queen' for a queen
+piece_action_type to_promotion_action_type(const piece_type t);
+
+/// Is the action a promotion, such as 'promote_to_queen'?
+bool is_promotion(const piece_action_type t) noexcept;
 
 void test_piece_action_type();
 

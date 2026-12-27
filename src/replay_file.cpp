@@ -1,5 +1,7 @@
 #include "replay_file.h"
 
+#include "save_game.h"
+
 #include "action_history.h"
 #include "chess_color.h"
 #include "game_controller.h"
@@ -79,16 +81,16 @@ action_history create_action_history_from_replay_file_str(const std::string& s)
   return h;
 }
 
-std::string save_replay(const action_history& h, const std::string& folder)
+std::string save_replay(const save_game& g, const std::string& folder)
 {
-  // R27.5: save the replay, with the date and time in the filename
+  // R27.10: save the replay as a save game file, with the date and time in the filename
   std::filesystem::create_directories(folder);
   const std::time_t now{std::chrono::system_clock::to_time_t(std::chrono::system_clock::now())};
   std::stringstream name;
-  name << folder << '/' << std::put_time(std::localtime(&now), "%Y%m%d_%H%M%S") << ".txt"; // NOLINT(concurrency-mt-unsafe)
+  name << folder << '/' << std::put_time(std::localtime(&now), "%Y%m%d_%H%M%S") << get_save_game_file_extension(); // NOLINT(concurrency-mt-unsafe)
   const std::string filename{name.str()};
   std::ofstream f(filename);
-  f << to_replay_file_str(h);
+  f << to_ccr_str(g);
   return filename;
 }
 
@@ -102,7 +104,11 @@ std::vector<std::string> get_replay_filenames(const std::string& folder)
   }
   for (const auto& entry: std::filesystem::directory_iterator(folder))
   {
-    v.push_back(entry.path().string());
+    // Only the save game files (R27.10)
+    if (entry.path().extension() == get_save_game_file_extension())
+    {
+      v.push_back(entry.path().string());
+    }
   }
   std::sort(std::begin(v), std::end(v));
   return v;
@@ -111,34 +117,15 @@ std::vector<std::string> get_replay_filenames(const std::string& folder)
 replay load_replay(const std::string& filename)
 {
   // R28.2: load a replay, to display it at the 'Replay' screen
+  return replay(load_save_game(filename).get_action_history(), game_controller());
+}
+
+save_game load_save_game(const std::string& filename)
+{
   const std::ifstream f(filename);
   std::stringstream s;
   s << f.rdbuf();
-  return replay(create_action_history_from_replay_file_str(s.str()), game_controller());
-}
-
-std::vector<std::string> get_replay_overview_lines(const std::vector<std::string>& filenames)
-{
-  if (filenames.empty())
-  {
-    return {"There are no replays yet"};
-  }
-  constexpr int max_n_replays{9};
-  const int n{std::min(max_n_replays, static_cast<int>(filenames.size()))};
-  std::vector<std::string> lines;
-  for (int number{1}; number <= n; ++number)
-  {
-    lines.push_back("Press '" + std::to_string(number) + "' to view " + get_replay_overview_filename(filenames, number));
-  }
-  return lines;
-}
-
-std::string get_replay_overview_filename(const std::vector<std::string>& filenames, const int number)
-{
-  assert(number >= 1);
-  assert(number <= static_cast<int>(filenames.size()));
-  // The filenames are sorted by date, so the newest is last
-  return filenames[filenames.size() - number];
+  return create_save_game_from_ccr_str(s.str());
 }
 
 void test_replay_file()
@@ -148,16 +135,6 @@ void test_replay_file()
   {
     assert(to_replay_file_str(action_history()).empty());
     assert(create_action_history_from_replay_file_str("") == action_history());
-  }
-  // get_replay_overview_lines
-  {
-    assert(get_replay_overview_lines({}).size() == 1);
-    const std::vector<std::string> filenames{"a", "b", "c", "d", "e", "f", "g", "h", "i", "j"};
-    const auto lines{get_replay_overview_lines(filenames)};
-    assert(lines.size() == 9);
-    assert(lines[0] == "Press '1' to view j");
-    assert(get_replay_overview_filename(filenames, 1) == "j");
-    assert(get_replay_overview_filename(filenames, 10) == "a");
   }
 #endif // NDEBUG
 }
