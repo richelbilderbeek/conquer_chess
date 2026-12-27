@@ -146,7 +146,8 @@ replay get_played_scholars_mate()
 
 replay get_example_replay()
 {
-  return get_played_scholars_mate();
+  // R9.16: a game from the Lichess database
+  return replay(create_action_history_from_pgn(get_replay_1_as_pgn_str()), game_controller());
 }
 
 replay get_played_kasparov_vs_topalov()
