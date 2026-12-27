@@ -292,7 +292,7 @@ void main_window::pass_to_view(const program_state s)
           sf::Keyboard::Key::S,
           [this, p]()
           {
-            const std::string filename{save_replay(m_replay.get_action_history().get_value())};
+            const std::string filename{save_replay(save_game("", "", "", m_replay.get_action_history().get_value()))};
             std::vector<sf::String> new_lines{p->get_lines()};
             new_lines.back() = sf::String("Saved the replay as " + filename);
             p->set_lines(new_lines);

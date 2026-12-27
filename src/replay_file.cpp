@@ -79,7 +79,7 @@ action_history create_action_history_from_replay_file_str(const std::string& s)
   return h;
 }
 
-std::string save_replay(const action_history& h, const std::string& folder)
+std::string save_replay(const save_game& g, const std::string& folder)
 {
   // R27.5: save the replay, with the date and time in the filename
   std::filesystem::create_directories(folder);
@@ -88,7 +88,7 @@ std::string save_replay(const action_history& h, const std::string& folder)
   name << folder << '/' << std::put_time(std::localtime(&now), "%Y%m%d_%H%M%S") << ".txt"; // NOLINT(concurrency-mt-unsafe)
   const std::string filename{name.str()};
   std::ofstream f(filename);
-  f << to_replay_file_str(h);
+  f << to_replay_file_str(g.get_action_history());
   return filename;
 }
 
