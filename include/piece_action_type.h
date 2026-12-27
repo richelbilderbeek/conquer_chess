@@ -30,6 +30,9 @@ std::vector<piece_action_type> get_all_piece_action_types() noexcept;
 /// so that no image is stored twice (R4.9)
 std::string get_image_filename(const piece_action_type t) noexcept;
 
+/// Is the action a promotion, such as 'promote_to_queen'?
+bool is_promotion(const piece_action_type t) noexcept;
+
 void test_piece_action_type();
 
 /// Convert to short, human-readable, string

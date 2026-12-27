@@ -647,6 +647,37 @@ void test_requirements()
     const message m(message_type::offer_draw, chess_color::white, piece_type::king);
     assert(to_str(m) == "white offers a draw (=)");
   }
+  /// Tests `F4.6.2`: removing the pawn and putting the new piece on the square of promotion may occur in any order.
+  /// In Conquer Chess, it is possible to promote the pawn already after the pawn has traveled halfway
+  {
+    game g(create_pieces_from_fen_string(fen_string("k7/4P3/8/8/8/8/8/4K3 w - - 0 1")));
+    get_piece_at(g, square("e7")).add_action(
+      piece_action(chess_color::white, piece_type::pawn, piece_action_type::move, square("e7"), square("e8"))
+    );
+    for (int i{0}; i != 6; ++i)
+    {
+      g.tick(delta_t(0.1));
+    }
+    // The pawn is over halfway: it occupies the square of promotion, yet still moves
+    assert(is_piece_at(g, square("e8")));
+    assert(!get_piece_at(g, square("e8")).get_actions().empty());
+    get_piece_at(g, square("e8")).add_action(
+      piece_action(chess_color::white, piece_type::queen, piece_action_type::promote_to_queen, square("e8"), square("e8"))
+    );
+    g.tick(delta_t(0.01));
+    assert(get_piece_at(g, square("e8")).get_type() == piece_type::queen);
+    // The move is not finished yet
+    assert(!get_piece_at(g, square("e8")).get_actions().empty());
+    // The action history has the move once, then the promotion
+    assert(get_piece_at(g, square("e8")).get_action_history().get().size() == 2);
+    // The move finishes
+    for (int i{0}; i != 10; ++i)
+    {
+      g.tick(delta_t(0.1));
+    }
+    assert(get_piece_at(g, square("e8")).get_actions().empty());
+    assert(get_piece_at(g, square("e8")).get_action_history().get().size() == 2);
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
