@@ -9,6 +9,8 @@
 #include "when_to_make_a_move_law.h"
 #include "game_coordinate.h"
 #include "game_log.h"
+#include "message.h"
+#include "message_type.h"
 #include "physical_controller_type.h"
 #include "piece.h"
 #include "piece_type.h"
