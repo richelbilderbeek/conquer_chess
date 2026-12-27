@@ -1110,6 +1110,19 @@ void test_requirements()
     const std::string cmake_lists{std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>()};
     assert(cmake_lists.find(std::string("VERSION ") + get_game_version()) != std::string::npos);
   }
+  /// Tests R12.8: If at the main menu screen, the F1 key is pressed, the game starts a game with
+  /// (1) a left player with the name Richèl, color white and race Kingdom,
+  /// (2) a right player with the name AI, color black and race Spawn
+  {
+    const lobby_options o{create_playtest_lobby_options()};
+    assert(o.get_name(side::lhs) == "Richèl");
+    assert(o.get_color(side::lhs) == chess_color::white);
+    assert(o.get_race(side::lhs) == race::kingdom);
+    assert(o.get_name(side::rhs) == "AI");
+    assert(o.get_color(side::rhs) == chess_color::black);
+    assert(o.get_race(side::rhs) == race::spawn);
+    assert(is_ai(o, side::rhs));
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

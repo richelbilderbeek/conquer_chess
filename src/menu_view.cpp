@@ -189,7 +189,11 @@ bool menu_view::process_key_pressed(const sf::Keyboard::Key key_pressed)
     case sf::Keyboard::Key::S: return activate(menu_view_item::start);
     case sf::Keyboard::Key::Q: return activate(menu_view_item::quit);
     // Developer shortcuts
-    case sf::Keyboard::Key::F1: set_next_state(program_state::game); break;
+    case sf::Keyboard::Key::F1:
+      // R12.8: a game to playtest quicker
+      m_is_playtest = true;
+      set_next_state(program_state::game);
+      break;
     case sf::Keyboard::Key::F2: set_next_state(program_state::replay); break;
     case sf::Keyboard::Key::F7:
       // Crash on purpose, to test what happens upon a crash
@@ -257,6 +261,7 @@ void menu_view::set_selected(const menu_view_item i)
 
 void menu_view::start_impl()
 {
+  m_is_playtest = false;
   get_render_window().setTitle("Conquer Chess: Main Menu");
   game_resources::get().get_songs().get_bliss().setVolume(
     static_cast<float>(get_music_volume_as_percentage(m_game_options))

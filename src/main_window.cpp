@@ -244,6 +244,16 @@ void main_window::collect_from_view()
 
     }
   }
+  else if (m_program_state == program_state::main_menu)
+  {
+    // R12.8: F1 starts a game to playtest quicker
+    const auto *const p{dynamic_cast<menu_view*>(m_views[program_state::main_menu].get())};
+    assert(p);
+    if (p->is_playtest())
+    {
+      m_lobby_options = create_playtest_lobby_options();
+    }
+  }
   else if (m_program_state == program_state::controls)
   {
     // R22.7, R25.4: keep the controls the players set up

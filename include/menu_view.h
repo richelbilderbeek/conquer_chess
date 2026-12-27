@@ -38,6 +38,9 @@ public:
 
   const auto& get_selected() const noexcept { return m_selected; }
 
+  /// Is a playtest game started, by pressing F1? (R12.8)
+  bool is_playtest() const noexcept { return m_is_playtest; }
+
   /// Process an event
   /// @return true if the user wants to quit the program
   bool process_event_impl(sf::Event& event) override;
@@ -72,6 +75,9 @@ private:
   int m_background_image_index;
 
   controls_bar m_controls_bar;
+
+  /// Is a playtest game started, by pressing F1? (R12.8)
+  bool m_is_playtest{false};
 
   game_options m_game_options;
 

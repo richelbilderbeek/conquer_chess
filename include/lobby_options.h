@@ -76,4 +76,7 @@ void test_lobby_options();
 
 std::ostream& operator<<(std::ostream& os, const lobby_options& options) noexcept;
 
+/// The lobby options to playtest quicker, used when pressing F1 at the main menu (R12.8)
+lobby_options create_playtest_lobby_options();
+
 #endif // LOBBY_OPTIONS_H
