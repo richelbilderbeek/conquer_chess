@@ -1366,6 +1366,19 @@ void game_controller::set_selected_piece_id(
 }
 
 // Tests use literal values, assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+std::size_t get_n_action_inputs(const physical_controller_type /* t */) noexcept
+{
+  return 0;
+}
+
+std::vector<piece_action_type> get_choosable_actions(
+  const std::vector<piece_action_type>& /* actions */,
+  const physical_controller_type /* t */
+)
+{
+  return {};
+}
+
 void test_game_controller() //!OCLINT tests may be many
 {
 
