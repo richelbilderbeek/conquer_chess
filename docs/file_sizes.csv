@@ -1,2 +1,26 @@
-Commit,Date,Full repository (MB),Shallow copy (MB),Build files (MB),Commit message
-f8ccfd85aeeb66ad800755a18c84bf1bb1d72292,2026-12-27,579.84,375.12,120.92,Merge pull request #314 from richelbilderbeek/chess_engines
+Commit,Date,Release,Full repository (MB),Shallow copy (MB),Build files (MB),Commit message
+bfb12595f93527a21af76d850a4c9a144ec21e72,2022-07-14T23:16:18+02:00,v0.1,17.23,17.18,4.48,Show GHA logo
+431c214e94b6e05056f07f90369e1cb8ffea705b,2022-07-24T18:55:58+02:00,v0.2,26.35,26.17,5.36,Increase codecov
+c6bbaab1582cdc2ddb384a660d427070edc7cf14,2022-07-31T13:25:45+02:00,v0.3,31.06,30.78,5.50,Add video
+2f546c204471af0f4f0b9238d8da43ad8348f267,2023-01-04T15:36:34+01:00,v0.4,72.82,72.16,10.87,Add loading screen
+c6da05c8aed4f2233d4163ffae3e6d3c99e00c9f,2023-01-08T20:42:29+01:00,v0.5,267.78,265.43,98.95,"Split resources over folders, fix #94"
+10e59638e163198f7fb012605be3ab6cac5af92b,2023-01-09T13:28:58+01:00,v0.6,280.91,278.54,98.97,Added video
+99b4a82e89d5decff84e1feb223766f0caef1faf,2025-06-15T09:47:24+02:00,v0.7,477.31,359.51,99.76,Stub of using a main window class
+49e3653064d59f834071da0061ea2a551ab79555,2025-06-19T14:47:40+02:00,v0.8,491.05,373.05,103.81,Cleanup
+4ef26a8a886746179a72438099be012efade293d,2025-06-27T11:05:22+02:00,v0.9,499.08,380.86,103.91,Simplify
+81fa92afb904bd6a7c78b1777aa1bfd2ea511705,2025-08-11T07:08:07+02:00,v0.10,537.47,416.37,117.57,Create standalone executable
+7a1775cdf93e3615fcff6dc41a9c622debe8b82f,2025-08-12T14:09:58+02:00,v0.11,542.25,420.96,119.89,Use Markdown
+4308eb4c252c4afb72c08fc5036b5dd4cf00e079,2025-08-12T20:32:46+02:00,v0.12,598.73,448.69,119.91,Update documentation
+6209f53541e168b06d20f1e681d83e1d8bc31471,2025-09-10T19:48:07+02:00,v0.13,617.84,465.03,120.04,Merge pull request #154 from sairaatta/main
+c2295f64c5914d1ba299031f68faf7ab4fe2bd08,2025-09-16T12:05:02+02:00,v0.13.1,618.36,465.49,120.02,AppVeyor uses conquer-chess
+9a89eb9d91cf083e58b7f95ba52d4667d1b63dbc,2026-12-25T15:18:44+01:00,v0.13.2,557.80,356.60,119.98,Remove a link to a website that is gone
+7303b38008aa32dd98473c90ad1f96601dc5b59a,2026-12-25T17:19:17+01:00,v0.14,559.27,357.94,120.00,"Add screenshots of v0.14, set version to 0.14.0"
+bfad349dd52bff42ae0fde5ba42bddc1feb133b7,2026-12-25T21:30:25+01:00,v0.15,560.60,359.15,120.08,Merge pull request #186 from richelbilderbeek/screenshots_v0_15
+6308c7b4c7c93b066363ec71e652ae75f7b0a2b4,2026-12-26T01:05:09+01:00,v0.16,565.56,363.86,120.10,Merge pull request #198 from richelbilderbeek/claude_checkmate
+9306a59a1006558b902d46416692d82249ff8c1d,2026-12-26T12:18:26+01:00,v0.17,567.66,365.56,120.18,Merge pull request #208 from richelbilderbeek/clang_tidy_2
+4af8a725b2889a7c7829ec7114d5ff34157a155d,2026-12-26T15:24:54+01:00,v0.18,570.20,367.92,120.92,Merge pull request #217 from richelbilderbeek/release_v0_18
+d1cc473d4a098f2a9559ce601b22930514b90a9f,2026-12-26T17:24:24+01:00,v0.19,570.52,368.19,120.92,Merge pull request #233 from richelbilderbeek/release_v0_19
+fac2675a4cb789b799395502f4b67817627d4dc8,2026-12-26T21:53:52+01:00,v0.20,574.86,371.87,120.86,Merge pull request #290 from richelbilderbeek/release_v0_20
+49ba3391564027880bc28f3d79531083dd49b115,2026-12-26T23:35:35+01:00,v0.21,576.33,372.95,120.88,Merge pull request #294 from richelbilderbeek/release_v0_21
+6e2966d87a6a7c7035964f8c41a27f581d07d9fb,2026-12-27T09:07:16+01:00,v0.22,578.58,374.80,120.91,Merge pull request #305 from richelbilderbeek/release_v0_22
+57a8dd066937c5557a16bab0513eebe3690b22d3,2026-12-27T16:51:18+01:00,,579.10,375.25,120.92,Merge pull request #315 from richelbilderbeek/file_sizes
