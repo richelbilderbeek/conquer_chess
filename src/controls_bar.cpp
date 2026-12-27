@@ -47,8 +47,8 @@ void controls_bar::draw()
   const sf::Color semi_transparent(128, 128, 128, 128);
 
   // The width of a symbol and of a spacer
-  constexpr int symbol_width{64};
-  constexpr int spacer_width{16};
+  static constexpr int symbol_width{64};
+  static constexpr int spacer_width{16};
 
   // x coordinate of the last element
   int x{controls_bar_rect.get_tl().get_x()};
