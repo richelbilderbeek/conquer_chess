@@ -1,5 +1,35 @@
 # Screenshots
 
+## v0.22
+
+[![The 'End of game' screen](v0_22/end_of_game.jpg)](v0_22/end_of_game.jpg)
+
+> The 'End of game' screen shows the statistics of the game
+
+[![Saving a replay](v0_22/save_replay.jpg)](v0_22/save_replay.jpg)
+
+> At the 'End of game' screen, 'S' saves the replay
+
+[![The 'Replay overview' screen](v0_22/replay_overview.jpg)](v0_22/replay_overview.jpg)
+
+> The 'Replay overview' screen lists the saved replays:
+> press a number to view one
+
+[![The 'Loading' screen](v0_22/loading.jpg)](v0_22/loading.jpg)
+
+> The 'Loading' screen shows the Controls Bar
+
+[![The 'Controls' screen](v0_22/controls.jpg)](v0_22/controls.jpg)
+
+> Both players can set their controls at the same time,
+> each with their own keys
+
+Also new:
+
+- The game log writes castling as 0-0 and 0-0-0, check as +, checkmate as #,
+  and a draw offer as (=)
+- Pushing a version tag creates a release with builds for Linux, Windows and macOS
+
 ## v0.21
 
 [![The 'Controls' screen](v0_21/controls.jpg)](v0_21/controls.jpg)
