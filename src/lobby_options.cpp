@@ -213,3 +213,8 @@ std::ostream& operator<<(std::ostream& os, const lobby_options& options) noexcep
   ;
   return os;
 }
+
+lobby_options create_playtest_lobby_options()
+{
+  return lobby_options();
+}
