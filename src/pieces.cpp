@@ -1222,6 +1222,18 @@ std::vector<square> get_pawn_targets(
   return targets;
 }
 
+/// Is there a piece between two squares on the same line?
+bool is_piece_between(const std::vector<piece>& pieces, const square& from, const square& to)
+{
+  const auto squares{get_intermediate_squares(from, to)};
+  // The first and last squares are 'from' and 'to'
+  return squares.size() > 2 && std::any_of(
+    std::next(std::begin(squares)),
+    std::prev(std::end(squares)),
+    [&pieces](const square& s) { return is_piece_at(pieces, s); }
+  );
+}
+
 /// The squares a piece can go to, ignoring if this leaves the king in check
 std::vector<square> get_targets(
   const std::vector<piece>& pieces,
@@ -1236,10 +1248,25 @@ std::vector<square> get_targets(
   for (const auto& s: get_possible_moves(pieces, p))
   {
     // Cannot move to a square occupied by a piece of the same colour (F3.1)
-    if (!is_piece_at(pieces, s) || get_piece_at(pieces, s).get_color() != p.get_color())
+    if (is_piece_at(pieces, s) && get_piece_at(pieces, s).get_color() == p.get_color())
     {
-      targets.push_back(s);
+      continue;
     }
+    // Only one move: a knight jumps once, a king steps once (R9.29)
+    if (p.get_type() == piece_type::knight && !are_adjacent_for_knight(p.get_current_square(), s))
+    {
+      continue;
+    }
+    if (p.get_type() == piece_type::king && !are_adjacent(p.get_current_square(), s))
+    {
+      continue;
+    }
+    // A queen, rook or bishop cannot move over any piece (F3.5, R9.29)
+    if (p.get_type() != piece_type::knight && is_piece_between(pieces, p.get_current_square(), s))
+    {
+      continue;
+    }
+    targets.push_back(s);
   }
   return targets;
 }

@@ -66,10 +66,8 @@ std::vector<pgn_game_string> read_pgn_games(const std::string& filename)
   };
   while (std::getline(f, line))
   {
-    if (!line.empty() && line.back() == '\r')
-    {
-      line.pop_back();
-    }
+    // Files may have Windows line endings
+    line.erase(std::remove(std::begin(line), std::end(line), '\r'), std::end(line));
     if (!line.empty() && line.front() == '[')
     {
       add_game();
