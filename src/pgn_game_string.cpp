@@ -4,6 +4,8 @@
 
 #include <algorithm>
 #include <cassert>
+#include <fstream>
+#include <sstream>
 #include <iterator>
 #include <string>
 #include <utility>
@@ -33,6 +35,50 @@ pgn_game_string get_scholars_mate_as_pgn_str() noexcept
 }
 
 
+
+std::vector<pgn_game_string> read_pgn_games(const std::string& filename)
+{
+  // R2.12: read the games, keep only the moves
+  std::ifstream f(filename);
+  assert(f.is_open());
+  std::vector<pgn_game_string> games;
+  std::string moves;
+  std::string line;
+  const auto add_game{
+    [&games, &moves]()
+    {
+      std::stringstream words(moves);
+      std::string word;
+      std::string game;
+      while (words >> word)
+      {
+        if (word == "1-0" || word == "0-1" || word == "1/2-1/2" || word == "*")
+        {
+          continue;
+        }
+        game += (game.empty() ? "" : " ") + word;
+      }
+      if (!game.empty())
+      {
+        games.emplace_back(game);
+      }
+      moves.clear();
+    }
+  };
+  while (std::getline(f, line))
+  {
+    // Files may have Windows line endings
+    line.erase(std::remove(std::begin(line), std::end(line), '\r'), std::end(line));
+    if (!line.empty() && line.front() == '[')
+    {
+      add_game();
+      continue;
+    }
+    moves += line + ' ';
+  }
+  add_game();
+  return games;
+}
 
 std::vector<std::string> split_pgn_str(const pgn_game_string& pgn_str)
 {

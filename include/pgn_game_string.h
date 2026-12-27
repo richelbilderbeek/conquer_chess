@@ -43,6 +43,10 @@ pgn_game_string get_replay_1_as_pgn_str() noexcept;
 /// \link{fen_string get_fen_string_scholars_mate_1}, etc.
 pgn_game_string get_scholars_mate_as_pgn_str() noexcept;
 
+/// Read all games from a PGN file, such as 'tests/pgn/Berliner.pgn' (R2.12).
+/// Each game has only its moves: the tags and the result are removed
+std::vector<pgn_game_string> read_pgn_games(const std::string& filename);
+
 /// Split the PGN string into its moves
 /// E.g. '1. e4 e5 2. Nc3' will be split into {'e4', 'e5', 'Nc3'}
 std::vector<std::string> split_pgn_str(const pgn_game_string& pgn_str);
