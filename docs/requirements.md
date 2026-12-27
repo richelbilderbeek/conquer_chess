@@ -83,6 +83,7 @@ Requirements about the code of the game.
 | R4.19 | The 'Gameplay' page describes the in-game statistics shown at the 'Game' screen | Done | [1](gameplay.md#in-game-statistics), [2](screenshots/in_game_statistics.jpg) |
 | R4.20 | A page called 'File sizes', with the requirements specified at [that section](#r31-file-sizes) | Done | [1](file_sizes.md), [2](https://github.com/richelbilderbeek/conquer_chess/blob/ce85569cf932ae57157e9098c6a293060ba17c93/.github/workflows/create_zensical_website.yaml#L98) |
 | R4.21 | A page called 'Chess engines' describes both chess engines, `claude` and `disservin` (see [R9.18](#r9-game)), and documents each corner case where these disagreed, so that a human can check it: with a picture of the position, the outcome of both engines, and a link to the code where this position is tested | Done | [1](chess_engines.md), [2](chess_engines/rook_through_piece_position.png), [3](chess_engines/rook_through_piece_claude_before.png) |
+| R4.22 | The website has a section called 'Misc', that is visible in the main menu. Its subsections are ordered alphabetically ([issue #337](https://github.com/richelbilderbeek/conquer_chess/issues/337)) | To do | - |
 
 ### R5. Runtime speed profile
 
@@ -399,6 +400,7 @@ These are the starting positions:
 | R20.16 | The game log shows the last action a player has done ([issue #320](https://github.com/richelbilderbeek/conquer_chess/issues/320)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/ce85569cf932ae57157e9098c6a293060ba17c93/src/test_requirements.cpp#L849), [2](https://github.com/richelbilderbeek/conquer_chess/blob/ce85569cf932ae57157e9098c6a293060ba17c93/src/game_log.cpp#L42), [3](screenshots/screens/game_log.jpg) |
 | R20.17 | When the player(s) leave the 'Game' screen, the game that has been played so far is always saved, so that it can be replayed ([issue #322](https://github.com/richelbilderbeek/conquer_chess/issues/322)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/ce85569cf932ae57157e9098c6a293060ba17c93/src/main_window.cpp#L222), [2](screenshots/screens/end_of_game_saved.jpg) |
 | R20.18 | All squares of the board have the same width and height ([issue #152](https://github.com/richelbilderbeek/conquer_chess/issues/152)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/ce85569cf932ae57157e9098c6a293060ba17c93/src/board_layout.cpp#L119) |
+| R20.19 | The 'Game' screen's background image has the theme of the race of the white player ([issue #339](https://github.com/richelbilderbeek/conquer_chess/issues/339)) | To do | - |
 
 ### R21. Replay screen
 
@@ -561,6 +563,19 @@ These requirements are based on [the description of the in-game statistics](game
 | R33.6 | Each statistic has three bars: the top bar compares the two players (the lighter part is the share of white, the darker part the share of black), the middle bar shows the value for white, from 0 to 1, and the bottom bar shows the value for black, from 0 to 1 | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/ce85569cf932ae57157e9098c6a293060ba17c93/src/test_requirements.cpp#L947), [2](screenshots/in_game_statistics.jpg) |
 | R33.7 | The statistics are updated continuously during the game | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/ce85569cf932ae57157e9098c6a293060ba17c93/src/game_view.cpp#L145) |
 | R33.8 | The 'Replay' screen shows how these statistics changed over time | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/ce85569cf932ae57157e9098c6a293060ba17c93/src/replay_view.cpp#L81), [2](screenshots/screens/replay.jpg) |
+
+### R34. Board
+
+These requirements are from [issue #336](https://github.com/richelbilderbeek/conquer_chess/issues/336).
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R34.1 | The goal of the Board is to display all pieces, their statuses and their actions, as well as let the player interact with the pieces | To do | - |
+| R34.2 | The Board is the central element of the 'Game' screen | To do | - |
+| R34.3 | The piece and its added features combined fit in a square | To do | - |
+| R34.4 | A piece always shows its health above it, indicated by a horizontal bar | To do | - |
+| R34.5 | A piece shows its active status effects as a small icon at its bottom-right corner | To do | - |
+| R34.6 | The only active status effect for now is if a piece is protected, i.e. if there is another friendly piece looking at it | To do | - |
 
 ## FIDE requirements
 
