@@ -33,6 +33,11 @@ pgn_game_string get_scholars_mate_as_pgn_str() noexcept
 
 
 
+std::vector<pgn_game_string> read_pgn_games(const std::string& /* filename */)
+{
+  return {};
+}
+
 std::vector<std::string> split_pgn_str(const pgn_game_string& pgn_str)
 {
   std::vector<std::string> strings{

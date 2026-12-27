@@ -692,6 +692,21 @@ void test_requirements()
     assert(mouse_actions.size() == 2);
     assert(std::find(std::begin(mouse_actions), std::end(mouse_actions), piece_action_type::castle_queenside) == std::end(mouse_actions));
   }
+  /// Tests R2.12: The tests replay all public games in the PGN files in the `tests/pgn` folder,
+  /// such as the games of Hans Berliner
+  {
+    const auto games{read_pgn_games("tests/pgn/Berliner.pgn")};
+    assert(games.size() == 64);
+    for (const auto& g: games)
+    {
+      replay r(create_action_history_from_pgn(g), game_controller());
+      const int n_moves{get_n_moves(r)};
+      for (int i{0}; i != n_moves; ++i)
+      {
+        r.do_move();
+      }
+    }
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
