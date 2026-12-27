@@ -59,6 +59,82 @@
 #include <vector>
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+namespace {
+
+/// Tests the layout of the 'Game' screen (R20.10 to R20.15)
+void test_game_screen_layout()
+{
+#ifndef NDEBUG
+  // The layout of the 'Game' screen, at 1600x900 pixels (R20.10 to R20.15)
+  {
+    constexpr int w{1600};
+    constexpr int h{900};
+    const game_view_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(w, h)));
+    constexpr int controls_bar_height{64};
+    const auto& stats{layout.get_game_info().get_background()};
+    const auto& board{layout.get_board().get_board()};
+    /// Tests R20.10: The 'Game' screen, like most screens, shows the Controls Bar at the bottom
+    {
+      for (const auto& r: collect_screen_rects(layout))
+      {
+        if (r == layout.get_background())
+        {
+          continue;
+        }
+        assert(r.get_br().get_y() <= h - controls_bar_height);
+      }
+    }
+    /// Tests R20.11: The 'Game' screen displays the in-game statistics above the Controls Bar,
+    /// for the full width of the screen
+    {
+      assert(stats.get_br().get_y() <= h - controls_bar_height);
+      assert(get_width(stats) >= w - (4 * get_default_margin_width()));
+    }
+    /// Tests R20.12: The 'Game' screen above the in-game statistics has three horizontal parts,
+    /// from left to right: (1) the left player side, (2) the board, (3) the right player side
+    {
+      assert(layout.get_controls(side::lhs).get_background().get_br().get_x() <= board.get_tl().get_x());
+      assert(board.get_br().get_x() <= layout.get_controls(side::rhs).get_background().get_tl().get_x());
+      assert(board.get_br().get_y() <= stats.get_tl().get_y());
+      for (const auto s: get_all_sides())
+      {
+        assert(layout.get_log(s).get_br().get_y() <= stats.get_tl().get_y());
+      }
+    }
+    /// Tests R20.13: The board is square. It is the most important graphical element of this screen
+    {
+      assert(get_width(board) == get_height(board));
+      for (const auto s: get_all_sides())
+      {
+        assert(get_width(board) > get_width(layout.get_controls(s).get_background()));
+      }
+    }
+    /// Tests R20.14: The left player side shows vertically, from top to bottom: (1) the portrait of the selected piece,
+    /// (2) the player-specific controls of that player, (3) the player log. The right player side does the same
+    {
+      for (const auto s: get_all_sides())
+      {
+        assert(layout.get_unit_info(s).get_br().get_y() <= layout.get_controls(s).get_background().get_tl().get_y());
+        assert(layout.get_controls(s).get_background().get_br().get_y() <= layout.get_log(s).get_tl().get_y());
+        assert(layout.get_log(s).get_tl().get_x() == layout.get_controls(s).get_background().get_tl().get_x());
+      }
+    }
+    /// Tests R20.15: The player-specific controls of each player must show which action a player can do.
+    /// This screen element is the most important of the three vertical elements
+    {
+      for (const auto s: get_all_sides())
+      {
+        const int controls_height{get_height(layout.get_controls(s).get_background())};
+        assert(controls_height > get_height(layout.get_unit_info(s)));
+        assert(controls_height > get_height(layout.get_log(s)));
+      }
+    }
+  }
+#endif // NDEBUG
+}
+
+} // namespace
+
 void test_requirements()
 {
 #ifndef NDEBUG
@@ -729,68 +805,7 @@ void test_requirements()
       assert(layout.get_log(s).get_br().get_y() <= 900 - controls_bar_height);
     }
   }
-  // The layout of the 'Game' screen, at 1600x900 pixels (R20.10 to R20.15)
-  {
-    constexpr int w{1600};
-    constexpr int h{900};
-    const game_view_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(w, h)));
-    constexpr int controls_bar_height{64};
-    const auto& stats{layout.get_game_info().get_background()};
-    const auto& board{layout.get_board().get_board()};
-    /// Tests R20.10: The 'Game' screen, like most screens, shows the Controls Bar at the bottom
-    {
-      for (const auto& r: collect_screen_rects(layout))
-      {
-        if (r == layout.get_background()) continue;
-        assert(r.get_br().get_y() <= h - controls_bar_height);
-      }
-    }
-    /// Tests R20.11: The 'Game' screen displays the in-game statistics above the Controls Bar,
-    /// for the full width of the screen
-    {
-      assert(stats.get_br().get_y() <= h - controls_bar_height);
-      assert(get_width(stats) >= w - (4 * get_default_margin_width()));
-    }
-    /// Tests R20.12: The 'Game' screen above the in-game statistics has three horizontal parts,
-    /// from left to right: (1) the left player side, (2) the board, (3) the right player side
-    {
-      assert(layout.get_controls(side::lhs).get_background().get_br().get_x() <= board.get_tl().get_x());
-      assert(board.get_br().get_x() <= layout.get_controls(side::rhs).get_background().get_tl().get_x());
-      assert(board.get_br().get_y() <= stats.get_tl().get_y());
-      for (const auto s: get_all_sides())
-      {
-        assert(layout.get_log(s).get_br().get_y() <= stats.get_tl().get_y());
-      }
-    }
-    /// Tests R20.13: The board is square. It is the most important graphical element of this screen
-    {
-      assert(get_width(board) == get_height(board));
-      for (const auto s: get_all_sides())
-      {
-        assert(get_width(board) > get_width(layout.get_controls(s).get_background()));
-      }
-    }
-    /// Tests R20.14: The left player side shows vertically, from top to bottom: (1) the portrait of the selected piece,
-    /// (2) the player-specific controls of that player, (3) the player log. The right player side does the same
-    {
-      for (const auto s: get_all_sides())
-      {
-        assert(layout.get_unit_info(s).get_br().get_y() <= layout.get_controls(s).get_background().get_tl().get_y());
-        assert(layout.get_controls(s).get_background().get_br().get_y() <= layout.get_log(s).get_tl().get_y());
-        assert(layout.get_log(s).get_tl().get_x() == layout.get_controls(s).get_background().get_tl().get_x());
-      }
-    }
-    /// Tests R20.15: The player-specific controls of each player must show which action a player can do.
-    /// This screen element is the most important of the three vertical elements
-    {
-      for (const auto s: get_all_sides())
-      {
-        const int controls_height{get_height(layout.get_controls(s).get_background())};
-        assert(controls_height > get_height(layout.get_unit_info(s)));
-        assert(controls_height > get_height(layout.get_log(s)));
-      }
-    }
-  }
+  test_game_screen_layout(); // R20.10 to R20.15
   /// Tests R20.16: The game log shows the last action a player has done
   {
     game_log log(10.0);
