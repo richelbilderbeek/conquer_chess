@@ -216,5 +216,13 @@ std::ostream& operator<<(std::ostream& os, const lobby_options& options) noexcep
 
 lobby_options create_playtest_lobby_options()
 {
-  return lobby_options();
+  // R12.8: a human player as white with Kingdom, against an AI as black with Spawn
+  lobby_options o;
+  o.set_name("Richèl", side::lhs);
+  o.set_color(chess_color::white, side::lhs);
+  o.set_race(race::kingdom, side::lhs);
+  o.set_name("AI", side::rhs);
+  o.set_color(chess_color::black, side::rhs);
+  o.set_race(race::spawn, side::rhs);
+  return o;
 }
