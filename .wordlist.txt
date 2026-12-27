@@ -225,3 +225,11 @@ PGN
 licence
 cyclomatic
 protectedness
+capslock
+ctrl
+numlock
+numpad
+printscreen
+qm
+unselect
+rooxx
