@@ -1,0 +1,155 @@
+name: Release
+
+# R6.1: a new release is created when a version tag is pushed,
+# with the game built for Linux, Windows and macOS.
+# On a pull request that changes this file, the game is only built
+on:
+  push:
+    tags:
+      - "v*"
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - scripts/check_version.sh
+
+# The token of the repository can only read (R8.17),
+# except in the job that creates the release
+permissions:
+  contents: read
+
+jobs:
+  # R6.2: the version in the build files matches the version tag
+  check_version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Check the version
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            ./scripts/check_version.sh "${GITHUB_REF_NAME}"
+          else
+            ./scripts/check_version.sh
+          fi
+
+  build_linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libx11-dev libxrandr-dev libxi-dev libudev-dev libxcursor-dev \
+            libgl1-mesa-dev libopenal-dev libvorbis-dev libflac-dev \
+            libfreetype6-dev libjpeg-dev libsndfile1-dev patchelf
+
+      - name: Build and install SFML 3
+        run: |
+          ./scripts/download_dependencies.sh sfml /tmp/SFML
+          cmake -S /tmp/SFML -B /tmp/SFML/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DCMAKE_INSTALL_PREFIX=/usr/local
+          cmake --build /tmp/SFML/build -j"$(nproc)"
+          sudo cmake --install /tmp/SFML/build
+
+      - name: Build Conquer Chess
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSFML_DIR=/usr/local/lib/cmake/SFML
+          cmake --build build -j"$(nproc)"
+
+      - name: Package
+        run: |
+          mkdir -p package/conquer_chess
+          cp build/conquer_chess package/conquer_chess/
+          cp -r resources package/conquer_chess/
+          cp /usr/local/lib/libsfml-* package/conquer_chess/
+          patchelf --set-rpath '$ORIGIN' package/conquer_chess/conquer_chess
+          tar -czf conquer_chess_linux.tar.gz -C package conquer_chess
+
+      - name: Upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: conquer_chess_linux
+          path: conquer_chess_linux.tar.gz
+
+  build_windows_and_macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows
+          - os: macos-latest
+            name: macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      # vcpkg at the commit of the 'builtin-baseline' in vcpkg.json (R2.9)
+      - name: Install vcpkg
+        shell: bash
+        run: |
+          git clone https://github.com/microsoft/vcpkg "${RUNNER_TEMP}/vcpkg"
+          baseline=$(grep -oE '"builtin-baseline": "[0-9a-f]+"' vcpkg.json | grep -oE '[0-9a-f]{40}')
+          git -C "${RUNNER_TEMP}/vcpkg" checkout "${baseline}"
+          if [ "${RUNNER_OS}" == "Windows" ]; then
+            "${RUNNER_TEMP}/vcpkg/bootstrap-vcpkg.bat"
+          else
+            "${RUNNER_TEMP}/vcpkg/bootstrap-vcpkg.sh"
+          fi
+
+      - name: Build Conquer Chess
+        shell: bash
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE="${RUNNER_TEMP}/vcpkg/scripts/buildsystems/vcpkg.cmake"
+          cmake --build build --config Release -j 4
+
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p package/conquer_chess
+          if [ "${RUNNER_OS}" == "Windows" ]; then
+            cp build/Release/*.exe build/Release/*.dll package/conquer_chess/ || cp build/Release/*.exe package/conquer_chess/
+          else
+            cp build/conquer_chess package/conquer_chess/
+          fi
+          cp -r resources package/conquer_chess/
+          cd package
+          if [ "${RUNNER_OS}" == "Windows" ]; then
+            7z a ../conquer_chess_${{ matrix.name }}.zip conquer_chess
+          else
+            zip -r ../conquer_chess_${{ matrix.name }}.zip conquer_chess
+          fi
+
+      - name: Upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: conquer_chess_${{ matrix.name }}
+          path: conquer_chess_${{ matrix.name }}.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [check_version, build_linux, build_windows_and_macos]
+    runs-on: ubuntu-latest
+    # Only this job can write, to create the release (R6.1)
+    permissions:
+      contents: write
+    steps:
+      - name: Download the builds
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: builds
+          merge-multiple: true
+
+      - name: Create the release and attach the builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # The release may have been created by hand already
+          gh release view "${GITHUB_REF_NAME}" > /dev/null 2>&1 \
+            || gh release create "${GITHUB_REF_NAME}" --verify-tag --title "${GITHUB_REF_NAME}" --generate-notes
+          gh release upload "${GITHUB_REF_NAME}" builds/* --clobber
