@@ -642,6 +642,11 @@ void test_requirements()
     m.set_check_type(check_type::checkmate);
     assert(to_chess_notation(m) == "5.0 Qxf7#");
   }
+  /// Tests `FC.12`: The offer of a draw shall be marked as (=)
+  {
+    const message m(message_type::offer_draw, chess_color::white, piece_type::king);
+    assert(to_str(m) == "white offers a draw (=)");
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

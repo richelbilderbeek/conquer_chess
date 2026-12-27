@@ -85,6 +85,10 @@ public:
 
 private:
 
+  /// A player offers a draw (F5.2.3), shown in the log (FC.12)
+  void offer_draw(const chess_color color);
+
+
   /// Was the game aborted by pressing Escape? (R27.3, R27.7)
   bool m_is_aborted{false};
 

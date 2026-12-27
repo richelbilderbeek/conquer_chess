@@ -170,6 +170,7 @@ std::string to_chess_notation(const message& m)
     case message_type::start_castling_queenside: s << "0-0-0"; break; // FC.13.2
     case message_type::cannot:
     case message_type::done:
+    case message_type::offer_draw:
     case message_type::select:
     case message_type::unselect:
       return "";
@@ -201,6 +202,10 @@ std::string to_str(const message& m) noexcept
       break;
     case message_type::done:
       s << m.get_color() << " " << m.get_piece_type() << " is done";
+      break;
+    case message_type::offer_draw:
+      // FC.12: the offer of a draw is marked as (=)
+      s << m.get_color() << " offers a draw (=)";
       break;
     case message_type::select:
       s << m.get_color() << " " << m.get_piece_type() << " selected";

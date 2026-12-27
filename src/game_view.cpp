@@ -222,8 +222,8 @@ bool game_view::process_event_impl(sf::Event& event)
     {
       case sf::Keyboard::Key::F9: m_game_controller.resign(lhs_color); return false;
       case sf::Keyboard::Key::F10: m_game_controller.resign(rhs_color); return false;
-      case sf::Keyboard::Key::F11: m_game_controller.offer_draw(lhs_color); return false;
-      case sf::Keyboard::Key::F12: m_game_controller.offer_draw(rhs_color); return false;
+      case sf::Keyboard::Key::F11: offer_draw(lhs_color); return false;
+      case sf::Keyboard::Key::F12: offer_draw(rhs_color); return false;
       default: break;
     }
     if (key_pressed == sf::Keyboard::Key::F7)
@@ -295,6 +295,13 @@ void process_event(
       add_user_input(c, a);
     }
   }
+}
+
+void game_view::offer_draw(const chess_color color)
+{
+  m_game_controller.offer_draw(color);
+  // FC.12: the offer of a draw is shown in the log, marked as (=)
+  m_log.add_message(message(message_type::offer_draw, color, piece_type::king));
 }
 
 void game_view::process_piece_messages()
