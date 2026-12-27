@@ -89,3 +89,27 @@ do
     cp "${from}" "${to}"
   fi
 done
+
+# The other graphics, for the 'Graphics overview' page (R4.18)
+mkdir -p docs/images/artwork
+cp resources/textures/artwork/*.png resources/textures/artwork/*.jpg docs/images/artwork/ 2>/dev/null || true
+mkdir -p docs/images/maps
+cp resources/textures/maps/*.png resources/textures/maps/*.jpg docs/images/maps/ 2>/dev/null || true
+mkdir -p docs/images/lobby_menu
+cp resources/textures/lobby_menu/*.png resources/textures/lobby_menu/*.jpg docs/images/lobby_menu/ 2>/dev/null || true
+mkdir -p docs/images/options_menu
+cp resources/textures/options_menu/*.png resources/textures/options_menu/*.jpg docs/images/options_menu/ 2>/dev/null || true
+mkdir -p docs/images/board_game
+cp resources/textures/board_game/*.png resources/textures/board_game/*.jpg docs/images/board_game/ 2>/dev/null || true
+mkdir -p docs/images/piece_actions
+cp resources/textures/piece_actions/*.png resources/textures/piece_actions/*.jpg docs/images/piece_actions/ 2>/dev/null || true
+mkdir -p docs/images/physical_controller
+cp resources/textures/physical_controller/*.png resources/textures/physical_controller/*.jpg docs/images/physical_controller/ 2>/dev/null || true
+mkdir -p docs/images/race_logos
+cp resources/textures/race_logos/*.png resources/textures/race_logos/*.jpg docs/images/race_logos/ 2>/dev/null || true
+mkdir -p docs/images/textures
+cp resources/textures/*.png docs/images/textures/
+mkdir -p docs/images/misc
+cp resources/textures/misc/*.png resources/textures/misc/*.jpg docs/images/misc/ 2>/dev/null || true
+mkdir -p docs/images/input_prompts
+cp resources/textures/input_prompts/*.png resources/textures/input_prompts/*.jpg docs/images/input_prompts/ 2>/dev/null || true
