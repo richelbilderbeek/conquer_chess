@@ -63,6 +63,7 @@
 #include <cctype>
 #include <filesystem>
 #include <type_traits>
+#include <fstream>
 #include <iterator>
 
 #include <cassert>
@@ -1050,6 +1051,10 @@ void test_requirements()
     assert(url.find(url_encode(get_game_version())) != std::string::npos);
     // Safe to give to the shell: no quotes, spaces or other special characters
     assert(url.find_first_of(" \"'`$;|<>") == std::string::npos);
+    // The version is the same as in CMakeLists.txt
+    std::ifstream f("CMakeLists.txt");
+    const std::string cmake_lists{std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>()};
+    assert(cmake_lists.find(std::string("VERSION ") + get_game_version()) != std::string::npos);
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
