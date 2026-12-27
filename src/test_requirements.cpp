@@ -8,6 +8,7 @@
 #include "controls_view_layout.h"
 #include "end_of_game.h"
 #include "error_screen.h"
+#include "version.h"
 #include "replay_file.h"
 #include "replay_overview.h"
 #include "save_game.h"
@@ -64,6 +65,7 @@
 #include <random>
 #include <filesystem>
 #include <type_traits>
+#include <fstream>
 #include <iterator>
 
 #include <cassert>
@@ -1090,6 +1092,23 @@ void test_requirements()
     const auto& pieces{c.get_game().get_pieces()};
     assert(std::none_of(std::begin(pieces), std::end(pieces), [human_color](const piece& p) { return p.get_color() == human_color && p.has_moved(); }));
     assert(std::any_of(std::begin(pieces), std::end(pieces), [ai_color](const piece& p) { return p.get_color() == ai_color && p.has_moved(); }));
+  }
+  /// Tests R30.4: The 'Error' screen has a button to report the error. It opens a 'new issue' page
+  /// of the GitHub repository, with the title and the description already filled in
+  /// with the error message and the version of the game
+  {
+    assert(url_encode("a b&c") == "a%20b%26c");
+    assert(get_report_button_text() == "Report the error on GitHub (R)");
+    const std::string url{create_error_report_url("Cannot find 'x.png'")};
+    assert(url.find("https://github.com/richelbilderbeek/conquer_chess/issues/new?title=") == 0);
+    assert(url.find(url_encode("Cannot find 'x.png'")) != std::string::npos);
+    assert(url.find(url_encode(get_game_version())) != std::string::npos);
+    // Safe to give to the shell: no quotes, spaces or other special characters
+    assert(url.find_first_of(" \"'`$;|<>") == std::string::npos);
+    // The version is the same as in CMakeLists.txt
+    std::ifstream f("CMakeLists.txt");
+    const std::string cmake_lists{std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>()};
+    assert(cmake_lists.find(std::string("VERSION ") + get_game_version()) != std::string::npos);
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

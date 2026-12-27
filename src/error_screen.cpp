@@ -1,5 +1,8 @@
 #include "error_screen.h"
 
+#include "open_url.h"
+#include "version.h"
+
 #include <cassert>
 #include <string>
 #include <vector>
@@ -13,7 +16,7 @@ std::vector<std::string> create_error_screen_text(const std::string& error_messa
     "This error is also written to 'conquer_chess_error.txt'.",
     "Please report it at https://github.com/richelbilderbeek/conquer_chess/issues",
     "",
-    "Press 'C' or click the button to copy this message, press any other key to quit"
+    "Press 'C' or 'R' or click a button, press any other key to quit"
   };
 }
 
@@ -28,6 +31,46 @@ std::string create_error_clipboard_text(const std::string& error_message)
   return "Conquer Chess has an error:\n"
     + error_message + "\n"
     + "Please report it at https://github.com/richelbilderbeek/conquer_chess/issues\n";
+}
+
+std::string url_encode(const std::string& s)
+{
+  // Only these characters are kept, all others are percent-encoded
+  const std::string unreserved{"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.~"};
+  const std::string hex{"0123456789ABCDEF"};
+  std::string t;
+  for (const char c: s)
+  {
+    if (unreserved.find(c) != std::string::npos)
+    {
+      t += c;
+      continue;
+    }
+    const auto byte{static_cast<unsigned char>(c)};
+    t += '%';
+    t += hex[byte / 16U]; // NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
+    t += hex[byte % 16U]; // NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
+  }
+  return t;
+}
+
+std::string get_report_button_text() noexcept
+{
+  return "Report the error on GitHub (R)";
+}
+
+std::string create_error_report_url(const std::string& error_message)
+{
+  // R30.4: the title and the description are filled in
+  const std::string title{"Error: " + error_message};
+  const std::string body{
+    "Conquer Chess has an error:\n\n"
+    + error_message + "\n\n"
+    + "Version: " + get_game_version() + "\n\n"
+    + "What did you do before the error happened?\n"
+  };
+  return "https://github.com/richelbilderbeek/conquer_chess/issues/new?title="
+    + url_encode(title) + "&body=" + url_encode(body);
 }
 
 #ifndef LOGIC_ONLY
@@ -78,6 +121,11 @@ void show_error_screen(const std::string& error_message)
   button.setOutlineThickness(outline_thickness);
   sf::Text button_text(font, get_copy_button_text(), font_size);
   button_text.setPosition(button.getPosition() + sf::Vector2f(text_offset, text_offset));
+  // R30.4: a button to report the error on GitHub
+  sf::RectangleShape report_button{button};
+  report_button.move({button_width + margin, 0.0F});
+  sf::Text report_button_text(font, get_report_button_text(), font_size);
+  report_button_text.setPosition(report_button.getPosition() + sf::Vector2f(text_offset, text_offset));
   while (window.isOpen())
   {
     while (const auto event{window.pollEvent()})
@@ -91,6 +139,13 @@ void show_error_screen(const std::string& error_message)
         sf::Clipboard::setString(create_error_clipboard_text(error_message));
         button_text.setString("The message has been copied to the clipboard");
       }
+      else if ((key != nullptr && key->code == sf::Keyboard::Key::R)
+        || (click != nullptr && report_button.getGlobalBounds().contains(sf::Vector2f(click->position)))
+      )
+      {
+        open_url(create_error_report_url(error_message));
+        report_button_text.setString("Opened in the web browser");
+      }
       else if (event->is<sf::Event::Closed>() || key != nullptr)
       {
         window.close();
@@ -100,6 +155,8 @@ void show_error_screen(const std::string& error_message)
     window.draw(text);
     window.draw(button);
     window.draw(button_text);
+    window.draw(report_button);
+    window.draw(report_button_text);
     window.display();
   }
 }
