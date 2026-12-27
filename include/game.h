@@ -240,6 +240,9 @@ std::vector<piece_action> collect_all_rook_actions(
 );
 
 /// Get all the sound effects to be processed
+/// Does moving the piece at `from` to `to` give check or checkmate? (FC.13.4, FC.13.5)
+check_type get_check_type(const std::vector<piece>& pieces, const square& from, const square& to);
+
 std::vector<message> collect_messages(const game& g) noexcept;
 
 /// See if there are messages

@@ -1369,27 +1369,18 @@ bool is_king_under_attack(
   return is_square_attacked(pieces, king_square, opponent_color);
 }
 
-bool would_give_check(const std::vector<piece>&, const square&, const square&) { return false; }
-bool would_give_checkmate(const std::vector<piece>&, const square&, const square&) { return false; }
+namespace {
 
-bool would_leave_king_under_attack(
+/// The pieces after moving the piece at `from` to `to`,
+/// where the enemy piece at the capture square, if any, is captured
+std::vector<piece> simulate_move(
   const std::vector<piece>& pieces,
   const square& from,
   const square& to,
-  const std::optional<square>& captured_square
+  const square& capture_square
 )
 {
-  assert(is_piece_at(pieces, from));
   const chess_color player_color{get_piece_at(pieces, from).get_color()};
-  if (!has_king(pieces, player_color))
-  {
-    return false;
-  }
-
-  // The square of the piece that would be captured, if any
-  const square capture_square{captured_square.value_or(to)};
-
-  // Simulate the resulting position
   std::vector<piece> after;
   after.reserve(pieces.size());
   for (const auto& p: pieces)
@@ -1406,7 +1397,51 @@ bool would_leave_king_under_attack(
       after.back().set_current_square(to);
     }
   }
-  return is_king_under_attack(after, player_color);
+  return after;
+}
+
+} // namespace
+
+bool would_give_check(
+  const std::vector<piece>& pieces,
+  const square& from,
+  const square& to
+)
+{
+  assert(is_piece_at(pieces, from));
+  const chess_color enemy_color{get_other_color(get_piece_at(pieces, from).get_color())};
+  const auto after{simulate_move(pieces, from, to, to)};
+  return has_king(after, enemy_color) && is_king_under_attack(after, enemy_color);
+}
+
+bool would_give_checkmate(
+  const std::vector<piece>& pieces,
+  const square& from,
+  const square& to
+)
+{
+  assert(is_piece_at(pieces, from));
+  const chess_color enemy_color{get_other_color(get_piece_at(pieces, from).get_color())};
+  const auto after{simulate_move(pieces, from, to, to)};
+  return has_king(after, enemy_color) && is_checkmate(after, enemy_color);
+}
+
+bool would_leave_king_under_attack(
+  const std::vector<piece>& pieces,
+  const square& from,
+  const square& to,
+  const std::optional<square>& captured_square
+)
+{
+  assert(is_piece_at(pieces, from));
+  const chess_color player_color{get_piece_at(pieces, from).get_color()};
+  if (!has_king(pieces, player_color))
+  {
+    return false;
+  }
+  // The square of the piece that would be captured, if any
+  const square capture_square{captured_square.value_or(to)};
+  return is_king_under_attack(simulate_move(pieces, from, to, capture_square), player_color);
 }
 
 bool is_piece_at(

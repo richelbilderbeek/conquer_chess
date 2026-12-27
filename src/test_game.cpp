@@ -1,5 +1,8 @@
 #include "test_game.h"
 
+#include "fen_string.h"
+#include "message.h"
+
 #include "chess_color.h"
 #include "delta_t.h"
 #include "game.h"
@@ -28,6 +31,14 @@
 void test_game() //!OCLINT tests may be many
 {
 #ifndef NDEBUG // no tests in release
+  // get_check_type
+  {
+    const auto mate{create_pieces_from_fen_string(fen_string("r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1"))};
+    assert(get_check_type(mate, square("h5"), square("f7")) == check_type::checkmate);
+    const auto check{create_pieces_from_fen_string(fen_string("4k3/8/8/8/8/8/8/3QK3 w - - 0 1"))};
+    assert(get_check_type(check, square("d1"), square("e2")) == check_type::check);
+    assert(get_check_type(check, square("d1"), square("d2")) == check_type::none);
+  }
   test_game_class();
   test_game_functions();
   test_game_scenarios();
