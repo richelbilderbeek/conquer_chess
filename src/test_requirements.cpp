@@ -1074,6 +1074,23 @@ void test_requirements()
       assert(std::any_of(std::begin(pieces), std::end(pieces), [color](const piece& p) { return p.get_color() == color && has_actions(p.get_action_history()); }));
     }
   }
+  // R35.1: against 1 AI opponent, only the pieces of the AI move
+  {
+    lobby_options o;
+    o.set_name("AI", side::rhs);
+    game_controller c(game(), o);
+    std::default_random_engine rng(42);
+    for (int i{0}; i != 20; ++i)
+    {
+      tick_ai(c, rng);
+      c.tick(delta_t(0.25));
+    }
+    const chess_color human_color{o.get_color(side::lhs)};
+    const chess_color ai_color{o.get_color(side::rhs)};
+    const auto& pieces{c.get_game().get_pieces()};
+    assert(std::none_of(std::begin(pieces), std::end(pieces), [human_color](const piece& p) { return p.get_color() == human_color && p.has_moved(); }));
+    assert(std::any_of(std::begin(pieces), std::end(pieces), [ai_color](const piece& p) { return p.get_color() == ai_color && p.has_moved(); }));
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
