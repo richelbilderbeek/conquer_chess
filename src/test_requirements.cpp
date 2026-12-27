@@ -48,11 +48,11 @@
 #include <SFML/Window/Keyboard.hpp>
 #include <SFML/Window/Mouse.hpp>
 #include <utility>
-#include <filesystem>
-
 #include <algorithm>
-#include <cassert>
+#include <filesystem>
 #include <iterator>
+
+#include <cassert>
 #include <string>
 #include <vector>
 
@@ -677,6 +677,20 @@ void test_requirements()
     }
     assert(get_piece_at(g, square("e8")).get_actions().empty());
     assert(get_piece_at(g, square("e8")).get_action_history().get().size() == 2);
+  }
+  /// Tests R22.5: When there are more actions than action keys or buttons,
+  /// the actions that do not fit cannot be chosen.
+  /// For example, a mouse player with a selected king that can castle both ways cannot castle queenside
+  {
+    game_controller c(create_game_from_fen_string(fen_string("r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1")));
+    do_select(c, "e1", side::lhs);
+    const auto actions{get_piece_actions(c, side::lhs)};
+    assert(actions.size() == 3); // Unselect, castle kingside, castle queenside
+    const auto keyboard_actions{get_choosable_actions(actions, physical_controller_type::keyboard)};
+    assert(std::find(std::begin(keyboard_actions), std::end(keyboard_actions), piece_action_type::castle_queenside) != std::end(keyboard_actions));
+    const auto mouse_actions{get_choosable_actions(actions, physical_controller_type::mouse)};
+    assert(mouse_actions.size() == 2);
+    assert(std::find(std::begin(mouse_actions), std::end(mouse_actions), piece_action_type::castle_queenside) == std::end(mouse_actions));
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

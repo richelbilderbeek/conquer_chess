@@ -1366,6 +1366,24 @@ void game_controller::set_selected_piece_id(
 }
 
 // Tests use literal values, assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+std::size_t get_n_action_inputs(const physical_controller_type t) noexcept
+{
+  // R22.5: a keyboard has 4 action keys, a mouse 2 buttons
+  constexpr std::size_t n_action_keys{4};
+  constexpr std::size_t n_mouse_buttons{2};
+  return t == physical_controller_type::keyboard ? n_action_keys : n_mouse_buttons;
+}
+
+std::vector<piece_action_type> get_choosable_actions(
+  const std::vector<piece_action_type>& actions,
+  const physical_controller_type t
+)
+{
+  // R22.5: the actions that do not fit cannot be chosen
+  const auto n{std::min(actions.size(), get_n_action_inputs(t))};
+  return {std::begin(actions), std::begin(actions) + static_cast<std::ptrdiff_t>(n)};
+}
+
 void test_game_controller() //!OCLINT tests may be many
 {
 
