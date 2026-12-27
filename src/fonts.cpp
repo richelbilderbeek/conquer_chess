@@ -48,7 +48,7 @@ void test_fonts()
     assert(!f.get_code_squared_font().getInfo().family.empty());
     assert(!f.get_futuristic_font().getInfo().family.empty());
   }
-  // Cannot load a font that is absent
+  // `R30.2`: Cannot load a font that is absent: this results in an error
   {
     sf::Font font;
     bool has_thrown{false};
