@@ -129,7 +129,7 @@ void test_lobby_options()
     options.set_race(race::spawn, side::rhs);
     assert(options.get_race(side::rhs) == race::spawn);
   }
-  // 76: set_color ensures the other player has the other color
+  // `R19.5`: set_color ensures the other player has the other color (issue #76)
   {
     lobby_options options;
     options.set_color(chess_color::white, side::lhs);

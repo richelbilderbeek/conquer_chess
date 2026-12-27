@@ -194,6 +194,7 @@ These requirements come from the 'FAQ' and 'Gameplay' pages.
 | R9.27 | Only a pawn can promote, and a pawn promotes only once ([`F3.7.3.3`](#f3-the-moves-of-the-pieces), [issue #158](https://github.com/richelbilderbeek/conquer_chess/issues/158)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/test_rules.cpp#L901), [2](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/piece.cpp#L283) |
 | R9.28 | The portraits of the Classic pieces resemble the original portraits, which were chosen by a human and have a licence that allows their use, yet fit the style of the game | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/scripts/create_classic_portraits.py#L38), [2](graphics_overview.md#classic) |
 | R9.29 | In debug mode, when the `claude` and `disservin` algorithms disagree, the `disservin` algorithm is assumed to be correct, as it has been tested more extensively. The game then writes a test with that position to the error log, so that it can be added to the tests, after which it stops | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/pieces.cpp#L1142), [2](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/pieces.cpp#L1623) |
+| R9.30 | When reading a game written in PGN, move numbers without a space (such as `1.e4`), castling written with zeros (such as `0-0`) and annotations (such as `!?`) are handled | Done | - |
 
 ### R10. Screens
 
@@ -362,6 +363,7 @@ These are the starting positions:
 | R19.2 | When both players are ready, there is a countdown, after which the game starts | Done | [1](screenshots/screens/lobby.jpg) |
 | R19.3 | The 'Lobby' screen describes what the players need to do: pick a color, pick a race and press 'Ready', after which the game starts when both players are ready ([issue #155](https://github.com/richelbilderbeek/conquer_chess/issues/155)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/lobby_view.cpp#L216), [2](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/lobby_view_layout.cpp#L157) |
 | R19.4 | In the lobby, each player can enter his/her name, which is stored in the save game file (see [R32](#r32-save-game-file)) | To do | - |
+| R19.5 | In the lobby, when a player picks a color, the other player gets the other color | Done | - |
 
 ### R20. Game screen
 
@@ -386,6 +388,7 @@ These are the starting positions:
 | R20.15 | The player-specific controls of each player must show which action a player can do at the current state of the game. This screen element is the most important of the three vertical elements ([issue #320](https://github.com/richelbilderbeek/conquer_chess/issues/320)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/test_requirements.cpp#L125), [2](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/game_view_layout.cpp#L50), [3](screenshots/screens/game_layout.jpg) |
 | R20.16 | The game log shows the last action a player has done ([issue #320](https://github.com/richelbilderbeek/conquer_chess/issues/320)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/test_requirements.cpp#L804), [2](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/game_log.cpp#L42), [3](screenshots/screens/game_log.jpg) |
 | R20.17 | When the player(s) leave the 'Game' screen, the game that has been played so far is always saved, so that it can be replayed ([issue #322](https://github.com/richelbilderbeek/conquer_chess/issues/322)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/main_window.cpp#L219), [2](screenshots/screens/end_of_game_saved.jpg) |
+| R20.18 | All squares of the board have the same width and height ([issue #152](https://github.com/richelbilderbeek/conquer_chess/issues/152)) | Done | - |
 
 ### R21. Replay screen
 
@@ -410,6 +413,7 @@ These requirements come from the 'FAQ' page.
 | R22.5 | When there are more actions than action keys or buttons, the actions that do not fit cannot be chosen. For example, a keyboard player with a selected pawn that is ready to promote cannot promote to a knight, and a mouse player with a selected king that can castle both ways cannot castle queenside | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/test_requirements.cpp#L754), [2](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/game_controller.cpp#L1382), [3](screenshots/20250703_1.jpg), [4](screenshots/20250703_2.jpg) |
 | R22.6 | All menu screens have a bar, the so-called 'Controls Bar' (class `controls_bar`), at the bottom that shows which interactions with the screen are possible | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/include/controls_bar.h#L16), [2](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/include/options_menu_view.h#L38), [3](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/include/clock_view.h#L34) |
 | R22.7 | The Controls Bar is updated when the player controls are changed in the 'Controls' screen | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/main_window.cpp#L246), [2](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/include/game_view.h#L64) |
+| R22.8 | A key that is not one of the keys of a player does nothing | Done | - |
 
 ### R23. Platforms and distribution
 
@@ -497,6 +501,7 @@ These are the requirements for the documentation of the code, generated by Doxyg
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R30.1 | When the game has an error, the 'Error' screen shows the error, that it is written to `conquer_chess_error.txt`, and where to report it (see [R23.8](#r23-platforms-and-distribution)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/999c145877a483bc84e19fb9eacc634248a4b60c/src/error_screen.cpp#L13), [2](screenshots/screens/error.jpg) |
+| R30.2 | When a resource, such as a font, cannot be loaded, this results in an error, so that the 'Error' screen can show it | Done | - |
 
 ### R31. File sizes
 

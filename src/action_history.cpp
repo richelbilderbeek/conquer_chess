@@ -316,7 +316,7 @@ void test_action_history()
     const action_history r(create_action_history_from_pgn(get_replay_1_as_pgn_str()));
     assert(get_n_piece_actions(r) > 8);
   }
-  // create_action_history_from_pgn handles move numbers without a space,
+  // `R9.30`: create_action_history_from_pgn handles move numbers without a space,
   // castling written with zeros (which moves the rook too) and annotations
   {
     const action_history r(create_action_history_from_pgn(pgn_game_string("1.e4 e5 2.Nf3 Nc6 3.Bc4!? Nf6 4.0-0")));

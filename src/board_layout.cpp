@@ -116,7 +116,7 @@ void test_board_layout()
     assert(get_width(layout.get_board()) == 64);
     assert(get_height(layout.get_board()) == 64);
   }
-  // All squares have the same width and height, #152
+  // `R20.18`: All squares have the same width and height, #152
   {
     const screen_coordinate tl(618, 40);
     // This invalid bottom-right caused the problem
