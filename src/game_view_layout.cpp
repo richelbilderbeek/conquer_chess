@@ -42,7 +42,10 @@ game_view_layout::game_view_layout(
   const int h{get_height(r)};
 
 
-  const int controls_height{(2 + 4) * 64}; // 2 for the ASDW, then 1 per action key
+  // 2 rows for the ASDW, then 1 row per action key.
+  // R20.9: the rows are 48 pixels high, to make room for the log
+  constexpr int controls_row_height{48};
+  const int controls_height{(2 + 4) * controls_row_height};
   const int unit_info_height{300};
   const int game_info_height{80};
 
