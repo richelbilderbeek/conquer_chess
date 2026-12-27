@@ -12,6 +12,7 @@
 #include "replay_file.h"
 #include "replay_overview.h"
 #include "save_game.h"
+#include "ai.h"
 #include "square_layout.h"
 #include "lobby_view_item.h"
 #include "controls_view_item.h"
@@ -61,6 +62,7 @@
 #include <utility>
 #include <algorithm>
 #include <cctype>
+#include <random>
 #include <filesystem>
 #include <type_traits>
 #include <fstream>
@@ -1038,6 +1040,58 @@ void test_requirements()
     const auto pieces{get_standard_starting_pieces()};
     assert(is_square_protected(pieces, square("b2"), chess_color::white)); // Protected by the bishop on c1
     assert(!is_square_protected(pieces, square("a1"), chess_color::white)); // The rook is not protected
+  }
+  /// Tests R19.15: If a player uses the name 'AI', this means that in the game that player is controlled by an AI opponent
+  {
+    lobby_options o;
+    assert(!is_ai(o, side::lhs));
+    o.set_name("AI", side::lhs);
+    assert(is_ai(o, side::lhs));
+    assert(!is_ai(o, side::rhs));
+  }
+  /// Tests R35.2: The current AI plays random moves, which is good enough for now
+  {
+    game_controller c;
+    std::default_random_engine rng(42);
+    assert(do_random_ai_action(c, chess_color::white, rng));
+    const auto& pieces{c.get_game().get_pieces()};
+    assert(std::any_of(std::begin(pieces), std::end(pieces), [](const piece& p) { return p.get_color() == chess_color::white && !p.get_actions().empty(); }));
+    assert(std::none_of(std::begin(pieces), std::end(pieces), [](const piece& p) { return p.get_color() == chess_color::black && !p.get_actions().empty(); }));
+  }
+  /// Tests R35.1: The game allows to play against 1 AI opponent, or to let 2 AI opponents play against each other
+  {
+    lobby_options o;
+    o.set_name("AI", side::lhs);
+    o.set_name("AI", side::rhs);
+    game_controller c(game(), o);
+    std::default_random_engine rng(42);
+    for (int i{0}; i != 20; ++i)
+    {
+      tick_ai(c, rng);
+      c.tick(delta_t(0.25));
+    }
+    const auto& pieces{c.get_game().get_pieces()};
+    for (const auto color: get_all_chess_colors())
+    {
+      assert(std::any_of(std::begin(pieces), std::end(pieces), [color](const piece& p) { return p.get_color() == color && has_actions(p.get_action_history()); }));
+    }
+  }
+  // R35.1: against 1 AI opponent, only the pieces of the AI move
+  {
+    lobby_options o;
+    o.set_name("AI", side::rhs);
+    game_controller c(game(), o);
+    std::default_random_engine rng(42);
+    for (int i{0}; i != 20; ++i)
+    {
+      tick_ai(c, rng);
+      c.tick(delta_t(0.25));
+    }
+    const chess_color human_color{o.get_color(side::lhs)};
+    const chess_color ai_color{o.get_color(side::rhs)};
+    const auto& pieces{c.get_game().get_pieces()};
+    assert(std::none_of(std::begin(pieces), std::end(pieces), [human_color](const piece& p) { return p.get_color() == human_color && p.has_moved(); }));
+    assert(std::any_of(std::begin(pieces), std::end(pieces), [ai_color](const piece& p) { return p.get_color() == ai_color && p.has_moved(); }));
   }
   /// Tests R30.4: The 'Error' screen has a button to report the error. It opens a 'new issue' page
   /// of the GitHub repository, with the title and the description already filled in

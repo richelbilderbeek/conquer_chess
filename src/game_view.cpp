@@ -12,6 +12,7 @@
 #include "message.h"
 #include "message_type.h"
 #include "save_game.h"
+#include "ai.h"
 #include "physical_controller_type.h"
 #include "piece.h"
 #include "piece_type.h"
@@ -92,6 +93,9 @@ void game_view::tick_impl(delta_t dt)
   // R20.5: a draw ends the game
   if (!get_winner(m_game_controller).has_value() && !is_draw(m_game_controller))
   {
+
+    // R35.1: the AI opponents, if any, do their moves
+    tick_ai(m_game_controller, m_rng);
 
     // Do a tick, so that one delta_t equals one second under normal game speed
     m_game_controller.tick(dt);

@@ -1,0 +1,100 @@
+#include "ai.h"
+
+#include "chess_color.h"
+#include "game.h"
+#include "game_controller.h"
+#include "lobby_options.h"
+#include "piece.h"
+#include "piece_action.h"
+#include "side.h"
+#include "when_to_make_a_move_law.h"
+
+#include <algorithm>
+#include <cassert>
+#include <cstddef>
+#include <iterator>
+#include <random>
+#include <vector>
+
+bool is_ai(const lobby_options& o, const side s)
+{
+  // R19.15: the name 'AI' means an AI opponent
+  return o.get_name(s) == "AI";
+}
+
+bool do_random_ai_action(game_controller& c, const chess_color color, std::default_random_engine& rng)
+{
+  // R35.2: a random move, by a piece that is not busy
+  if (!can_move_now(c, color))
+  {
+    return false;
+  }
+  const auto all_actions{collect_all_piece_actions(c.get_game(), color)};
+  std::vector<piece_action> actions;
+  std::copy_if(
+    std::begin(all_actions),
+    std::end(all_actions),
+    std::back_inserter(actions),
+    [&c](const piece_action& a) { return get_piece_at(c.get_game(), a.get_from()).get_actions().empty(); }
+  );
+  if (actions.empty())
+  {
+    return false;
+  }
+  std::uniform_int_distribution<std::size_t> distribution(0, actions.size() - 1);
+  const piece_action& action{actions[distribution(rng)]};
+  get_piece_at(c.get_game(), action.get_from()).add_action(action);
+  return true;
+}
+
+void tick_ai(game_controller& c, std::default_random_engine& rng)
+{
+  // R35.1: each AI opponent moves when none of its pieces is busy
+  for (const auto s: get_all_sides())
+  {
+    if (!is_ai(c.get_lobby_options(), s))
+    {
+      continue;
+    }
+    const chess_color color{c.get_lobby_options().get_color(s)};
+    const auto& pieces{c.get_game().get_pieces()};
+    const bool is_busy{
+      std::any_of(
+        std::begin(pieces),
+        std::end(pieces),
+        [color](const piece& p) { return p.get_color() == color && !p.get_actions().empty(); }
+      )
+    };
+    if (!is_busy)
+    {
+      do_random_ai_action(c, color, rng);
+    }
+  }
+}
+
+// Tests use literal values, and fixed seeds to be reproducible: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,cert-msc32-c,cert-msc51-cpp)
+void test_ai()
+{
+#ifndef NDEBUG
+  // Under the 'classic' law, black cannot move at the start
+  {
+    game_controller c;
+    c.set_when_to_make_a_move_law(when_to_make_a_move_law::classic);
+    std::default_random_engine rng(42);
+    assert(!do_random_ai_action(c, chess_color::black, rng));
+  }
+  // When all pieces that can move are busy, the AI does nothing
+  {
+    game_controller c;
+    std::default_random_engine rng(42);
+    int n_actions{0};
+    while (do_random_ai_action(c, chess_color::white, rng))
+    {
+      ++n_actions;
+      assert(n_actions < 100);
+    }
+    assert(n_actions > 0);
+  }
+#endif // NDEBUG
+}
+// NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,cert-msc32-c,cert-msc51-cpp)
