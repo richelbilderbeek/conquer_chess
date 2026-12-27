@@ -11,6 +11,7 @@
 #include "lobby_options.h"
 #include "physical_controllers.h"
 #include "replay.h"
+#include "replay_overview.h"
 #include "view.h"
 
 #include <SFML/Graphics.hpp>
@@ -70,6 +71,9 @@ private:
 
   /// Who played the replay and when (R21.4, R21.5)
   std::vector<std::string> m_replay_info_lines;
+
+  /// The replays at the 'Replay overview' screen (R28)
+  replay_overview m_replay_overview{std::vector<std::string>()};
 
   /// Sleeps to achieve a frame rate of 50-60 frames per second
   sleep_scheduler m_sleep_scheduler;

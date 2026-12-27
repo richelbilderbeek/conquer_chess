@@ -23,6 +23,7 @@
 #include "controls_view.h"
 #include "end_of_game.h"
 #include "replay_file.h"
+#include "replay_overview.h"
 #include "save_game.h"
 #include "chess_color.h"
 
@@ -303,31 +304,38 @@ void main_window::pass_to_view(const program_state s)
   }
   else if (s == program_state::replay_overview)
   {
-    // R28.1: show the replays, R28.2: view one
+    // R28.1, R28.5: show all replays, R28.2, R28.6: select one and view it
     auto *const p{dynamic_cast<stub_view*>(m_views[program_state::replay_overview].get())};
     assert(p);
-    const auto filenames{get_replay_filenames()};
-    std::vector<sf::String> lines;
-    for (const auto& line: get_replay_overview_lines(filenames))
-    {
-      lines.emplace_back(line);
-    }
-    lines.emplace_back("Press 'Escape' to go back to the main menu");
-    p->set_lines(lines);
-    std::map<sf::Keyboard::Key, std::function<void()>> actions;
-    std::map<sf::Keyboard::Key, program_state> next_states{{sf::Keyboard::Key::Escape, program_state::main_menu}};
-    const int n_replays{static_cast<int>(get_replay_overview_lines(filenames).size())};
-    for (int number{1}; !filenames.empty() && number <= n_replays; ++number)
-    {
-      const auto key{static_cast<sf::Keyboard::Key>(static_cast<int>(sf::Keyboard::Key::Num0) + number)};
-      const std::string filename{get_replay_overview_filename(filenames, number)};
-      actions[key] = [this, filename]()
+    m_replay_overview = replay_overview(get_replay_filenames());
+    const auto update_lines{
+      [this, p]()
       {
-        const save_game g{load_save_game(filename)};
+        constexpr int max_n_lines{9};
+        std::vector<sf::String> lines;
+        for (const auto& line: m_replay_overview.get_lines(max_n_lines))
+        {
+          lines.emplace_back(line);
+        }
+        lines.emplace_back("");
+        lines.emplace_back("Up/Down: select, Enter: view, Esc: back");
+        p->set_lines(lines);
+      }
+    };
+    update_lines();
+    std::map<sf::Keyboard::Key, std::function<void()>> actions;
+    actions[sf::Keyboard::Key::Up] = [this, update_lines]() { m_replay_overview.select_previous(); update_lines(); };
+    actions[sf::Keyboard::Key::Down] = [this, update_lines]() { m_replay_overview.select_next(); update_lines(); };
+    std::map<sf::Keyboard::Key, program_state> next_states{{sf::Keyboard::Key::Escape, program_state::main_menu}};
+    if (m_replay_overview.get_selected_filename().has_value())
+    {
+      actions[sf::Keyboard::Key::Enter] = [this]()
+      {
+        const save_game g{load_save_game(m_replay_overview.get_selected_filename().value())};
         m_replay = replay(g.get_action_history(), game_controller());
         m_replay_info_lines = get_replay_info_lines(g); // R21.4, R21.5
       };
-      next_states[key] = program_state::replay;
+      next_states[sf::Keyboard::Key::Enter] = program_state::replay;
     }
     p->set_actions(actions);
     p->set_next_states(next_states);

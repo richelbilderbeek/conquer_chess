@@ -32,13 +32,7 @@ replay load_replay(const std::string& filename);
 /// Load a save game from a file (R21.4, R21.5)
 save_game load_save_game(const std::string& filename);
 
-/// The lines of the 'Replay overview' screen:
-/// the newest replays first, at most 9, numbered from 1 (R28.1)
-std::vector<std::string> get_replay_overview_lines(const std::vector<std::string>& filenames);
 
-/// The filename of the replay with a number at the 'Replay overview' screen,
-/// where 1 is the newest replay (R28.2)
-std::string get_replay_overview_filename(const std::vector<std::string>& filenames, const int number);
 
 /// Test the functions in this file
 void test_replay_file();
