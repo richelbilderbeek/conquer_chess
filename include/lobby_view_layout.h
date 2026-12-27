@@ -61,6 +61,9 @@ public:
   const screen_rect& get_color(const side player_side) const noexcept;
   const screen_rect& get_king_portrait(const side player_side) const noexcept;
   const screen_rect& get_race(const side player_side) const noexcept;
+
+  /// The panel with the name of a player (R19.4)
+  const screen_rect& get_name(const side player_side) const noexcept { return m_name.at(player_side); }
   const screen_rect& get_ready(const side player_side) const noexcept;
   const auto& get_title() const noexcept { return m_title; }
 
@@ -81,6 +84,9 @@ private:
   std::map<side, screen_rect> m_race;
   std::map<side, screen_rect> m_ready;
   screen_rect m_title;
+
+  /// The panels with the names of the players (R19.4)
+  std::map<side, screen_rect> m_name;
 
   std::map<side, screen_rect> m_cursor;
 };

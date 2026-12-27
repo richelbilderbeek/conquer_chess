@@ -220,8 +220,8 @@ void main_window::collect_from_view()
     const auto& lobby{p->get_game_controller().get_lobby_options()};
     m_last_replay_filename = save_replay(
       save_game(
-        to_human_str(lobby.get_side(chess_color::white)),
-        to_human_str(lobby.get_side(chess_color::black)),
+        lobby.get_name(lobby.get_side(chess_color::white)), // R19.4
+        lobby.get_name(lobby.get_side(chess_color::black)),
         p->get_start_date_time(),
         m_replay.get_action_history().get_value()
       )

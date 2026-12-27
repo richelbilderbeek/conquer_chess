@@ -51,9 +51,10 @@ void test_lobby_view_item()
   #ifndef NDEBUG
   // Get next
   {
+    assert(get_next(lobby_view_item::name) == lobby_view_item::color);
     assert(get_next(lobby_view_item::color) == lobby_view_item::race);
     assert(get_next(lobby_view_item::race) == lobby_view_item::start);
-    assert(get_next(lobby_view_item::start) == lobby_view_item::color);
+    assert(get_next(lobby_view_item::start) == lobby_view_item::name);
   }
   // Get previous
   {

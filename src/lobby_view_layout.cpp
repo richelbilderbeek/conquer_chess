@@ -16,12 +16,14 @@ lobby_view_layout::lobby_view_layout(
   const int h{get_height(r)};
 
   // Central panel
-  const int n_vertical_units{5};
+  const int n_vertical_units{6};
   const int n_vertical_margins{n_vertical_units + 1}; // margins are above, below and between panels
+  // The Controls Bar is at the bottom (R25)
+  constexpr int controls_bar_height{64};
   const int panel_height{
     static_cast<int>(
       static_cast<double>(
-        h - (n_vertical_margins * margin_width))
+        h - controls_bar_height - (n_vertical_margins * margin_width))
         / static_cast<double>(n_vertical_units)
     )
   };
@@ -46,35 +48,23 @@ lobby_view_layout::lobby_view_layout(
   const int y6{y5 + panel_height};
   const int y7{y6 + margin_width};
   const int y8{y7 + panel_height};
+  const int y9{y8 + margin_width};
+  const int y10{y9 + panel_height};
 
   m_title = screen_rect(
     screen_coordinate(x3, y1),
     screen_coordinate(x6, y2)
   );
-  m_color[side::lhs] = screen_rect(
-    screen_coordinate(x3, y3),
-    screen_coordinate(x4, y4)
-  );
-  m_race[side::lhs] = screen_rect(
-    screen_coordinate(x3, y5),
-    screen_coordinate(x4, y6)
-  );
-  m_ready[side::lhs] = screen_rect(
-    screen_coordinate(x3, y7),
-    screen_coordinate(x4, y8)
-  );
-  m_color[side::rhs] = screen_rect(
-    screen_coordinate(x5, y3),
-    screen_coordinate(x6, y4)
-  );
-  m_race[side::rhs] = screen_rect(
-    screen_coordinate(x5, y5),
-    screen_coordinate(x6, y6)
-  );
-  m_ready[side::rhs] = screen_rect(
-    screen_coordinate(x5, y7),
-    screen_coordinate(x6, y8)
-  );
+  for (const auto s: get_all_sides())
+  {
+    const int x_left{s == side::lhs ? x3 : x5};
+    const int x_right{s == side::lhs ? x4 : x6};
+    // R19.4: the name of the player
+    m_name[s] = screen_rect(screen_coordinate(x_left, y3), screen_coordinate(x_right, y4));
+    m_color[s] = screen_rect(screen_coordinate(x_left, y5), screen_coordinate(x_right, y6));
+    m_race[s] = screen_rect(screen_coordinate(x_left, y7), screen_coordinate(x_right, y8));
+    m_ready[s] = screen_rect(screen_coordinate(x_left, y9), screen_coordinate(x_right, y10));
+  }
 
   // Portraits
   const int portrait_height{y1 + 400};
@@ -114,9 +104,11 @@ std::vector<screen_rect> get_panels(const lobby_view_layout& layout)
   return
   {
     // layout.get_title(), // Needs to show the background
+    layout.get_name(side::lhs),
     layout.get_color(side::lhs),
     layout.get_race(side::lhs),
     layout.get_ready(side::lhs),
+    layout.get_name(side::rhs),
     layout.get_color(side::rhs),
     layout.get_race(side::rhs),
     layout.get_ready(side::rhs),
@@ -141,6 +133,7 @@ const screen_rect& get_cursor_rect(
 {
   switch (item)
   {
+    case lobby_view_item::name: return layout.get_name(player_side);
     case lobby_view_item::color: return layout.get_color(player_side);
     case lobby_view_item::race: return layout.get_race(player_side);
     default:
@@ -181,6 +174,7 @@ void test_lobby_view_layout()
     assert(r1 != r4);
     assert(r1 != r5);
     assert(r1 != r6);
+    assert(get_cursor_rect(layout, lobby_view_item::name, side::lhs) == layout.get_name(side::lhs));
   }
   // get_color
   {
