@@ -1,5 +1,7 @@
 #include "replay_file.h"
 
+#include "save_game.h"
+
 #include "action_history.h"
 #include "chess_color.h"
 #include "game_controller.h"
@@ -81,14 +83,14 @@ action_history create_action_history_from_replay_file_str(const std::string& s)
 
 std::string save_replay(const save_game& g, const std::string& folder)
 {
-  // R27.5: save the replay, with the date and time in the filename
+  // R27.10: save the replay as a save game file, with the date and time in the filename
   std::filesystem::create_directories(folder);
   const std::time_t now{std::chrono::system_clock::to_time_t(std::chrono::system_clock::now())};
   std::stringstream name;
-  name << folder << '/' << std::put_time(std::localtime(&now), "%Y%m%d_%H%M%S") << ".txt"; // NOLINT(concurrency-mt-unsafe)
+  name << folder << '/' << std::put_time(std::localtime(&now), "%Y%m%d_%H%M%S") << get_save_game_file_extension(); // NOLINT(concurrency-mt-unsafe)
   const std::string filename{name.str()};
   std::ofstream f(filename);
-  f << to_replay_file_str(g.get_action_history());
+  f << to_ccr_str(g);
   return filename;
 }
 
@@ -102,7 +104,11 @@ std::vector<std::string> get_replay_filenames(const std::string& folder)
   }
   for (const auto& entry: std::filesystem::directory_iterator(folder))
   {
-    v.push_back(entry.path().string());
+    // Only the save game files (R27.10)
+    if (entry.path().extension() == get_save_game_file_extension())
+    {
+      v.push_back(entry.path().string());
+    }
   }
   std::sort(std::begin(v), std::end(v));
   return v;
@@ -114,7 +120,7 @@ replay load_replay(const std::string& filename)
   const std::ifstream f(filename);
   std::stringstream s;
   s << f.rdbuf();
-  return replay(create_action_history_from_replay_file_str(s.str()), game_controller());
+  return replay(create_save_game_from_ccr_str(s.str()).get_action_history(), game_controller());
 }
 
 std::vector<std::string> get_replay_overview_lines(const std::vector<std::string>& filenames)

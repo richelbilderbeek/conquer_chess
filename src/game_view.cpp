@@ -11,6 +11,7 @@
 #include "game_log.h"
 #include "message.h"
 #include "message_type.h"
+#include "save_game.h"
 #include "physical_controller_type.h"
 #include "piece.h"
 #include "piece_type.h"
@@ -817,6 +818,7 @@ void game_view::start_impl()
 {
   reset();
   m_is_aborted = false;
+  m_start_date_time = get_current_date_time_str(); // R32.4
   assert(!is_active());
   set_is_active(true);
 

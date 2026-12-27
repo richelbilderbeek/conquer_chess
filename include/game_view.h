@@ -49,6 +49,9 @@ public:
   /// Was the game aborted by pressing Escape? (R27.3, R27.7)
   bool is_aborted() const noexcept { return m_is_aborted; }
 
+  /// The date and time of the start of the game, such as '2026-12-27T19:30:00' (R32.4)
+  const std::string& get_start_date_time() const noexcept { return m_start_date_time; }
+
   const auto& get_game_options() const noexcept { return m_game_options; }
 
   const auto& get_layout() const noexcept { return m_layout; }
@@ -91,6 +94,9 @@ private:
 
   /// Was the game aborted by pressing Escape? (R27.3, R27.7)
   bool m_is_aborted{false};
+
+  /// The date and time of the start of the game (R32.4)
+  std::string m_start_date_time;
 
 
   /// The game clock, to measure the elapsed time

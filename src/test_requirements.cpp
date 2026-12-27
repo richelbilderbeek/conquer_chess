@@ -52,10 +52,8 @@
 #include <SFML/Window/Mouse.hpp>
 #include <utility>
 #include <algorithm>
-#include <algorithm>
 #include <cctype>
 #include <filesystem>
-#include <iterator>
 #include <type_traits>
 #include <iterator>
 
