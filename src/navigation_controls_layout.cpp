@@ -6,10 +6,9 @@
 navigation_controls_layout::navigation_controls_layout(const screen_rect& r)
   : m_background{r}
 {
-  const int symbol_width{64};
-  const int symbol_height{64};
-  assert(get_height(r) == 2 * symbol_height);
-  assert(get_width(r) == 3 * symbol_width);
+  // The symbols fit in 3 columns and 2 rows (R20.9)
+  const int symbol_width{get_width(r) / 3};
+  const int symbol_height{get_height(r) / 2};
 
   const int x1{r.get_tl().get_x()};
   const int x2{x1 + symbol_width};
@@ -24,7 +23,7 @@ navigation_controls_layout::navigation_controls_layout(const screen_rect& r)
   m_right = screen_rect(screen_coordinate(x3, y2), screen_coordinate(x4, y3));
 
 
-  constexpr int mouse_symbol_size{64};
+  const int mouse_symbol_size{symbol_height};
   m_mouse = create_centered_rect(get_center(m_background), mouse_symbol_size, mouse_symbol_size);
 }
 
