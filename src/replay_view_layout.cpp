@@ -30,8 +30,14 @@ replay_view_layout::replay_view_layout(
     screen_coordinate(x2, y2)
   );
 
-  m_statistics = screen_rect(
+  // R21.4, R21.5: who played and when, above the statistics
+  const int info_height{100};
+  m_info = screen_rect(
     screen_coordinate(x3, y1),
+    screen_coordinate(x4, y1 + info_height)
+  );
+  m_statistics = screen_rect(
+    screen_coordinate(x3, y1 + info_height),
     screen_coordinate(x4, y2)
   );
 

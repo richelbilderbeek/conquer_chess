@@ -32,6 +32,12 @@ public:
 
   void set_replay(const replay& r);
 
+  /// Set who played and when, as shown above the statistics (R21.4, R21.5)
+  void set_info_lines(const std::vector<std::string>& lines) { m_info_lines = lines; }
+
+  /// Who played and when (R21.4, R21.5)
+  const auto& get_info_lines() const noexcept { return m_info_lines; }
+
   /// Prepare this window for being shown
   void start_impl() override;
 
@@ -56,6 +62,9 @@ private:
 
   /// The played game
   replay m_replay;
+
+  /// Who played and when (R21.4, R21.5)
+  std::vector<std::string> m_info_lines;
 
   /// Costly to extract from replayer
   game_statistics_in_time m_statistics;

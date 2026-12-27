@@ -4,6 +4,7 @@
 #include "action_history.h"
 
 #include <string>
+#include <vector>
 
 /// A Conquer Chess save game (R32):
 /// who played, when the match started, and the action history
@@ -47,6 +48,10 @@ std::string get_save_game_file_extension() noexcept;
 
 /// Convert a save game to the text of a save game file (R32)
 std::string to_ccr_str(const save_game& g);
+
+/// The lines that the 'Replay' screen shows about the game:
+/// the names of the players and when it was played (R21.4, R21.5)
+std::vector<std::string> get_replay_info_lines(const save_game& g);
 
 /// Test the functions in this file
 void test_save_game();

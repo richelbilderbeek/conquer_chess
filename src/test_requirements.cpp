@@ -8,6 +8,7 @@
 #include "controls_view_layout.h"
 #include "end_of_game.h"
 #include "replay_file.h"
+#include "replay_overview.h"
 #include "save_game.h"
 #include "lobby_view_item.h"
 #include "controls_view_item.h"
@@ -946,6 +947,45 @@ void test_requirements()
     {
       assert(statistics.calc_relative(game_statistic_type::value) == 0.5);
     }
+  }
+  /// Tests R21.4: The 'Replay' screen shows the names of the two players
+  /// Tests R21.5: The 'Replay' screen shows the date and time the match was played
+  {
+    const save_game g("Alice", "Bob", "2026-12-27T19:30:00", action_history());
+    const std::vector<std::string> expected{
+      "White: Alice",
+      "Black: Bob",
+      "Played: 2026-12-27 19:30:00"
+    };
+    assert(get_replay_info_lines(g) == expected);
+  }
+  /// Tests R28.4: The goal of the 'Replay overview' screen is to (1) see all replays, (2) select a replay file to be replayed
+  /// Tests R28.5: The 'Replay overview' screen shows a list of all replay files present on the local computer
+  /// Tests R28.6: When a player has selected a replay, there is an option to view the replay in the 'Replay' screen
+  {
+    std::vector<std::string> filenames;
+    for (int i{0}; i != 12; ++i)
+    {
+      filenames.push_back("replays/2026122" + std::to_string(i / 10) + "_" + std::to_string(i % 10) + ".ccr");
+    }
+    replay_overview o(filenames);
+    // All replays, the newest first
+    assert(o.get_filenames().size() == 12);
+    assert(o.get_selected_filename().value() == filenames.back());
+    // Select the next replay
+    o.select_next();
+    assert(o.get_selected_filename().value() == filenames[10]);
+    o.select_previous();
+    o.select_previous(); // Wraps around to the oldest
+    assert(o.get_selected_filename().value() == filenames.front());
+    // The lines shown, with the selected one marked
+    const auto lines{o.get_lines(5)};
+    assert(lines.size() == 5);
+    assert(std::count_if(std::begin(lines), std::end(lines), [](const std::string& line) { return line.substr(0, 2) == "> "; }) == 1);
+    // Without replays
+    const replay_overview empty({});
+    assert(!empty.get_selected_filename().has_value());
+    assert(empty.get_lines(5).size() == 1);
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
