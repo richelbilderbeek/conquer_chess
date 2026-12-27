@@ -1003,10 +1003,10 @@ void test_requirements()
     constexpr int h{900};
     constexpr int controls_bar_height{64};
     const replay_view_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(1600, h)));
-    assert(layout.get_board().get_br().get_y() <= h - controls_bar_height);
+    assert(layout.get_board().get_board().get_br().get_y() <= h - controls_bar_height);
     assert(layout.get_statistics().get_br().get_y() <= h - controls_bar_height);
     assert(layout.get_statistics_widget().get_background().get_br().get_y() <= h - controls_bar_height);
-    assert(get_width(layout.get_board()) == get_height(layout.get_board()));
+    assert(get_width(layout.get_board().get_board()) == get_height(layout.get_board().get_board()));
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
