@@ -11,6 +11,7 @@
 #include "replay_file.h"
 #include "replay_overview.h"
 #include "save_game.h"
+#include "square_layout.h"
 #include "lobby_view_item.h"
 #include "controls_view_item.h"
 #include "physical_controller.h"
@@ -1007,6 +1008,34 @@ void test_requirements()
     assert(layout.get_statistics().get_br().get_y() <= h - controls_bar_height);
     assert(layout.get_statistics_widget().get_background().get_br().get_y() <= h - controls_bar_height);
     assert(get_width(layout.get_board().get_board()) == get_height(layout.get_board().get_board()));
+  }
+  // The Board (R34)
+  {
+    const square_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(100, 100)));
+    /// Tests R34.3: The piece and its added features combined fit in a square
+    {
+      assert(is_in(layout.get_piece(), layout.get_square()));
+      assert(is_in(layout.get_health_bar_outline(), layout.get_square()));
+      assert(is_in(layout.get_is_protected(), layout.get_square()));
+    }
+    /// Tests R34.4: A piece always shows its health above it, indicated by a horizontal bar
+    {
+      assert(layout.get_health_bar_outline().get_br().get_y() <= layout.get_piece().get_tl().get_y());
+      assert(get_width(layout.get_health_bar_outline()) > get_height(layout.get_health_bar_outline()));
+    }
+    /// Tests R34.5: A piece shows its active status effects as a small icon at its bottom-right corner
+    {
+      assert(get_width(layout.get_is_protected()) < get_width(layout.get_piece()) / 2);
+      assert(get_center(layout.get_is_protected()).get_x() > get_center(layout.get_piece()).get_x());
+      assert(get_center(layout.get_is_protected()).get_y() > get_center(layout.get_piece()).get_y());
+    }
+  }
+  /// Tests R34.6: The only active status effect for now is if a piece is protected,
+  /// i.e. if there is another friendly piece looking at it
+  {
+    const auto pieces{get_standard_starting_pieces()};
+    assert(is_square_protected(pieces, square("b2"), chess_color::white)); // Protected by the bishop on c1
+    assert(!is_square_protected(pieces, square("a1"), chess_color::white)); // The rook is not protected
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
