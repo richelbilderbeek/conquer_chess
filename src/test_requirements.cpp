@@ -797,8 +797,8 @@ void test_requirements()
     message m(message_type::start_move, chess_color::white, piece_type::pawn);
     m.set_move(square("e2"), square("e4"), in_game_time(0.1));
     log.add_message(m);
-    assert(get_last_messages(log, chess_color::white).find("e4") != std::string::npos);
-    assert(get_last_messages(log, chess_color::black).empty());
+    assert(log.get_last_messages(chess_color::white).find("e4") != std::string::npos);
+    assert(log.get_last_messages(chess_color::black).empty());
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
