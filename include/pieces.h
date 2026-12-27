@@ -395,6 +395,24 @@ bool would_leave_king_under_attack(
   const std::optional<square>& captured_square = {}
 );
 
+/// Determine if moving the piece at `from` to `to`
+/// would give check to the king of the opponent (FC.13.4).
+/// If there is an enemy piece at `to`, it is assumed to be captured
+bool would_give_check(
+  const std::vector<piece>& pieces,
+  const square& from,
+  const square& to
+);
+
+/// Determine if moving the piece at `from` to `to`
+/// would checkmate the king of the opponent (FC.13.5).
+/// If there is an enemy piece at `to`, it is assumed to be captured
+bool would_give_checkmate(
+  const std::vector<piece>& pieces,
+  const square& from,
+  const square& to
+);
+
 /// Determine if there is a piece at the coordinat
 bool is_piece_at(
   const std::vector<piece>& pieces,

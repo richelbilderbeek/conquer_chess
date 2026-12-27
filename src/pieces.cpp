@@ -1369,6 +1369,9 @@ bool is_king_under_attack(
   return is_square_attacked(pieces, king_square, opponent_color);
 }
 
+bool would_give_check(const std::vector<piece>&, const square&, const square&) { return false; }
+bool would_give_checkmate(const std::vector<piece>&, const square&, const square&) { return false; }
+
 bool would_leave_king_under_attack(
   const std::vector<piece>& pieces,
   const square& from,

@@ -14,6 +14,9 @@
 /// A message.
 ///
 /// A message, such as 'a white pawn has been captured'.
+/// Does a move give check or checkmate, as shown in the game log (FC.13.4, FC.13.5)
+enum class check_type { none, check, checkmate };
+
 class message
 {
 public:
@@ -37,6 +40,12 @@ public:
 
   /// The time the move starts, if known
   const auto& get_time() const noexcept { return m_time; }
+
+  /// Does the move give check or checkmate? (FC.13.4, FC.13.5)
+  auto get_check_type() const noexcept { return m_check_type; }
+
+  /// Set if the move gives check or checkmate (FC.13.4, FC.13.5)
+  void set_check_type(const check_type t) noexcept { m_check_type = t; }
   private:
 
   message_type m_message_type;
@@ -45,6 +54,7 @@ public:
   std::optional<square> m_from;
   std::optional<square> m_to;
   std::optional<in_game_time> m_time;
+  check_type m_check_type{check_type::none};
 };
 
 /// Create all possible messages
