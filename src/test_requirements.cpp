@@ -669,8 +669,7 @@ void test_requirements()
     // The move is not finished yet
     assert(!get_piece_at(g, square("e8")).get_actions().empty());
     // The action history has the move once, then the promotion
-    const auto& h{get_piece_at(g, square("e8")).get_action_history().get()};
-    assert(h.size() == 2);
+    assert(get_piece_at(g, square("e8")).get_action_history().get().size() == 2);
     // The move finishes
     for (int i{0}; i != 10; ++i)
     {
