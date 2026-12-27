@@ -1137,11 +1137,9 @@ std::vector<message> collect_messages(const game& g) noexcept
           const auto& action{piece.get_actions().front()};
           m.set_move(action.get_from(), action.get_to(), g.get_in_game_time());
           // FC.13.4, FC.13.5: show if the move will give check or checkmate
-          if ((type == message_type::start_move || type == message_type::start_attack)
-            && is_piece_at(g.get_pieces(), action.get_from())
-          )
+          if (type == message_type::start_move || type == message_type::start_attack)
           {
-            m.set_check_type(get_check_type(g.get_pieces(), action.get_from(), action.get_to()));
+            m.set_check_type(get_check_type(g.get_pieces(), piece.get_current_square(), action.get_to()));
           }
         }
         return m;
