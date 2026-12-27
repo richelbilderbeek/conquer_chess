@@ -610,6 +610,43 @@ void test_requirements()
     assert(to_controls_navigation(pc, rhs_keys.get_key_for_action(action_number(1))).value() == std::make_pair(side::rhs, controls_navigation::select));
     assert(!to_controls_navigation(pc, sf::Keyboard::Key::F12).has_value());
   }
+  /// Tests `FC.13.1`: `0-0` = castling with rook h1 or rook h8 (kingside castling), in the game log
+  /// Tests `FC.13.2`: `0-0-0` = castling with rook a1 or rook a8 (queenside castling), in the game log
+  {
+    message k(message_type::start_castling_kingside, chess_color::white, piece_type::king);
+    k.set_move(square("e1"), square("g1"), in_game_time(3.5));
+    assert(to_chess_notation(k) == "3.5 0-0");
+    message q(message_type::start_castling_queenside, chess_color::black, piece_type::king);
+    q.set_move(square("e8"), square("c8"), in_game_time(4.0));
+    assert(to_chess_notation(q) == "4.0 0-0-0");
+  }
+  /// Tests `FC.13.4`: `+` = check, in the game log
+  {
+    // The queen moving to e2 will give check to the black king at e8
+    const std::vector<piece> pieces{create_pieces_from_fen_string(fen_string("4k3/8/8/8/8/8/8/3QK3 w - - 0 1"))};
+    assert(would_give_check(pieces, square("d1"), square("e2")));
+    assert(!would_give_check(pieces, square("d1"), square("d2")));
+    message m(message_type::start_move, chess_color::white, piece_type::queen);
+    m.set_move(square("d1"), square("e2"), in_game_time(1.0));
+    m.set_check_type(check_type::check);
+    assert(to_chess_notation(m) == "1.0 Qe2+");
+  }
+  /// Tests `FC.13.5`: `++` or `#` = checkmate, in the game log
+  {
+    // Qxf7# in the scholar's mate
+    const std::vector<piece> pieces{create_pieces_from_fen_string(fen_string("r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1"))};
+    assert(would_give_checkmate(pieces, square("h5"), square("f7")));
+    assert(!would_give_checkmate(pieces, square("h5"), square("h7")));
+    message m(message_type::start_attack, chess_color::white, piece_type::queen);
+    m.set_move(square("h5"), square("f7"), in_game_time(5.0));
+    m.set_check_type(check_type::checkmate);
+    assert(to_chess_notation(m) == "5.0 Qxf7#");
+  }
+  /// Tests `FC.12`: The offer of a draw shall be marked as (=)
+  {
+    const message m(message_type::offer_draw, chess_color::white, piece_type::king);
+    assert(to_str(m) == "white offers a draw (=)");
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

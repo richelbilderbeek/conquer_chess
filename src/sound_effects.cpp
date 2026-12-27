@@ -86,6 +86,9 @@ void sound_effects::play(const message& effect)
   const auto piece_type{effect.get_piece_type()};
   switch (effect.get_message_type())
   {
+    case message_type::offer_draw:
+      // No sound effect
+      break;
     case message_type::cannot:
     {
       switch (piece_type)

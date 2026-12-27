@@ -77,10 +77,10 @@ void test_message()
     assert(to_str(e) == "3.0 exd6 e.p.");
     message k(message_type::start_castling_kingside, chess_color::white, piece_type::king);
     k.set_move(square("e1"), square("g1"), in_game_time(3.5));
-    assert(to_str(k) == "3.5 O-O");
+    assert(to_str(k) == "3.5 0-0");
     message q(message_type::start_castling_queenside, chess_color::black, piece_type::king);
     q.set_move(square("e8"), square("c8"), in_game_time(4.0));
-    assert(to_str(q) == "4.0 O-O-O");
+    assert(to_str(q) == "4.0 0-0-0");
     message queen(message_type::start_move, chess_color::white, piece_type::queen);
     queen.set_move(square("d1"), square("h5"), in_game_time(0.5));
     assert(to_str(queen) == "0.5 Qh5");
@@ -166,13 +166,23 @@ std::string to_chess_notation(const message& m)
       s << (m.get_piece_type() == piece_type::pawn ? from.substr(0, 1) : piece) << 'x' << to;
       break;
     case message_type::start_en_passant_attack: s << from.substr(0, 1) << 'x' << to << " e.p."; break;
-    case message_type::start_castling_kingside: s << "O-O"; break;
-    case message_type::start_castling_queenside: s << "O-O-O"; break;
+    case message_type::start_castling_kingside: s << "0-0"; break; // FC.13.1
+    case message_type::start_castling_queenside: s << "0-0-0"; break; // FC.13.2
     case message_type::cannot:
     case message_type::done:
+    case message_type::offer_draw:
     case message_type::select:
     case message_type::unselect:
       return "";
+  }
+  // FC.13.4: '+' for check, FC.13.5: '#' for checkmate
+  if (m.get_check_type() == check_type::check)
+  {
+    s << '+';
+  }
+  else if (m.get_check_type() == check_type::checkmate)
+  {
+    s << '#';
   }
   return s.str();
 }
@@ -192,6 +202,10 @@ std::string to_str(const message& m) noexcept
       break;
     case message_type::done:
       s << m.get_color() << " " << m.get_piece_type() << " is done";
+      break;
+    case message_type::offer_draw:
+      // FC.12: the offer of a draw is marked as (=)
+      s << m.get_color() << " offers a draw (=)";
       break;
     case message_type::select:
       s << m.get_color() << " " << m.get_piece_type() << " selected";

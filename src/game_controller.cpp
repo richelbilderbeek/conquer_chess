@@ -2343,6 +2343,17 @@ void test_game_controller() //!OCLINT tests may be many
     assert(!is_piece_at(c, square("g4"))); // White pawn is captured
     assert(is_piece_at(c, square("g3"))); // Black pawn has moved here
   }
+  // FC.13.4: a move that will give check is marked as such in the log
+  {
+    game_controller c(create_game_from_fen_string(fen_string("4k3/8/8/8/8/8/8/3QK3 w - - 0 1")));
+    do_select(c, "d1", side::lhs);
+    move_cursor_to(c, "e2", side::lhs);
+    add_user_input(c, create_press_action_1(side::lhs));
+    c.apply_user_inputs_to_game();
+    const auto messages{collect_messages(c.get_game())};
+    assert(messages.back().get_message_type() == message_type::start_move);
+    assert(messages.back().get_check_type() == check_type::check);
+  }
   // castling kingside works when allowed (`F3.8.2`)
   // `F3.8.2`: There are two different ways of moving the king: by 'castling'
   {

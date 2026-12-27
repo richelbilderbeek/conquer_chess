@@ -1100,6 +1100,19 @@ piece& get_piece_with_id(game& g, const piece_id& id)
   throw std::logic_error(msg.str());
 }
 
+check_type get_check_type(const std::vector<piece>& pieces, const square& from, const square& to)
+{
+  if (would_give_checkmate(pieces, from, to))
+  {
+    return check_type::checkmate;
+  }
+  if (would_give_check(pieces, from, to))
+  {
+    return check_type::check;
+  }
+  return check_type::none;
+}
+
 std::vector<message> collect_messages(const game& g) noexcept
 {
   const auto& pieces{g.get_pieces()};
@@ -1123,6 +1136,11 @@ std::vector<message> collect_messages(const game& g) noexcept
         {
           const auto& action{piece.get_actions().front()};
           m.set_move(action.get_from(), action.get_to(), g.get_in_game_time());
+          // FC.13.4, FC.13.5: show if the move will give check or checkmate
+          if (type == message_type::start_move || type == message_type::start_attack)
+          {
+            m.set_check_type(get_check_type(g.get_pieces(), piece.get_current_square(), action.get_to()));
+          }
         }
         return m;
       }

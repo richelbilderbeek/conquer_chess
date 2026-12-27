@@ -10,6 +10,7 @@ enum class message_type
 {
   cannot,
   done,
+  offer_draw,
   select,
   start_attack,
   start_en_passant_attack,
