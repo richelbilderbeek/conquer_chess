@@ -8,7 +8,7 @@
 /// The thing that are set in the Lobby dialog.
 enum class lobby_view_item
 {
-  color, race, start
+  name, color, race, start
 };
 
 std::vector<lobby_view_item> get_all_lobby_view_items() noexcept;

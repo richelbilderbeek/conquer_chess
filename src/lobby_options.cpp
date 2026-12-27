@@ -61,6 +61,20 @@ void lobby_options::set_race(const race r, const side player_side) noexcept
 }
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+const std::string& lobby_options::get_name(const side player_side) const
+{
+  return m_names.at(player_side);
+}
+
+void lobby_options::set_name(const std::string& /* name */, const side /* player_side */)
+{
+}
+
+std::string edit_name(const std::string& name, const char32_t /* c */)
+{
+  return name;
+}
+
 void test_lobby_options()
 {
   #ifndef NDEBUG
