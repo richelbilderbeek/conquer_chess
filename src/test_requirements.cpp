@@ -709,6 +709,13 @@ void test_requirements()
       }
     }
   }
+  /// Tests R9.16: The example games are taken from the Lichess database:
+  /// the earliest games, played in January 2013
+  {
+    // The example replay is the game from the Lichess database
+    const replay r{get_example_replay()};
+    assert(r.get_action_history().get_value() == create_action_history_from_pgn(get_replay_1_as_pgn_str()));
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

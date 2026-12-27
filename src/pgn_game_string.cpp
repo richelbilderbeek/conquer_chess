@@ -25,6 +25,7 @@ pgn_game_string get_kasparov_vs_topalov_as_pgn_str() noexcept
 
 pgn_game_string get_replay_1_as_pgn_str() noexcept
 {
+  // R9.16: a game from the Lichess database
   return {"1. e4 e6 2. d4 b6 3. a3 Bb7 4. Nc3 Nh6 5. Bxh6 gxh6 6. Be2 Qg5 7. Bg4 h5 8. Nf3 Qg6 9. Nh4 Qg5 10. Bxh5 Qxh4 11. Qf3 Kd8 12. Qxf7 Nc6 13. Qe8# 1-0"};
 }
 
