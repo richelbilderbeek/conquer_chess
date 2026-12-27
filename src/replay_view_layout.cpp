@@ -3,6 +3,7 @@
 #include "game_statistics_widget_layout.h"
 #include "screen_rect.h"
 
+#include <algorithm>
 #include <cassert>
 #include <cmath>
 
@@ -10,20 +11,25 @@ replay_view_layout::replay_view_layout(
   const screen_rect& r
 ) : m_background{r}
 {
-  const int board_width{800};
-  const int board_height{board_width};
-  const int statistics_width{board_width};
+  // R21.6: everything fits above the Controls Bar
+  const int w{get_width(r)};
+  const int h{get_height(r)};
+  const int margin{16};
+  const int top_height{24};
+  const int controls_bar_height{64};
   const int widget_height{80};
-  //const int statistics_height{statistics_width};
   const int x1{32};
+  const int x4{w - 32};
+  const int y1{top_height};
+  const int y4{h - controls_bar_height - margin};
+  const int y3{y4 - widget_height};
+  // The board is square, as big as fits, and has squares of equal size
+  const int board_size_too_big{std::min(y3 - margin - y1, (x4 - x1) / 2)};
+  const int board_width{board_size_too_big - (board_size_too_big % 8)};
+  const int board_height{board_width};
   const int x2{x1 + board_width};
   const int x3{x2 + 32};
-  const int x4{x3 + statistics_width};
-
-  const int y1{24};
   const int y2{y1 + board_height};
-  const int y3{y2 + 16};
-  const int y4{y3 + widget_height};
 
   m_board = screen_rect(
     screen_coordinate(x1, y1),
