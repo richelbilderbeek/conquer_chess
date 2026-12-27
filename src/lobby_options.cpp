@@ -6,6 +6,7 @@
 #include <cassert>
 #include <iostream>
 #include <sstream>
+#include <string>
 
 lobby_options::lobby_options(
   const chess_color lhs_color,
@@ -17,6 +18,9 @@ lobby_options::lobby_options(
   m_color[side::rhs] = get_other_color(lhs_color);
   m_race[side::lhs] = lhs_race;
   m_race[side::rhs] = rhs_race;
+  // R19.4: the default names
+  m_names[side::lhs] = to_human_str(side::lhs);
+  m_names[side::rhs] = to_human_str(side::rhs);
 }
 
 chess_color lobby_options::get_color(const side player_side) const noexcept
@@ -61,6 +65,33 @@ void lobby_options::set_race(const race r, const side player_side) noexcept
 }
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
+const std::string& lobby_options::get_name(const side player_side) const
+{
+  return m_names.at(player_side);
+}
+
+void lobby_options::set_name(const std::string& name, const side player_side)
+{
+  m_names[player_side] = name;
+}
+
+std::string edit_name(const std::string& name, const char32_t c)
+{
+  constexpr char32_t backspace{U'\b'};
+  if (c == backspace)
+  {
+    return name.empty() ? name : name.substr(0, name.size() - 1);
+  }
+  // Only printable ASCII characters, up to the maximum length
+  constexpr char32_t first_printable{U' '};
+  constexpr char32_t last_printable{U'~'};
+  if (c < first_printable || c > last_printable || name.size() >= get_max_name_length())
+  {
+    return name;
+  }
+  return name + static_cast<char>(c);
+}
+
 void test_lobby_options()
 {
   #ifndef NDEBUG
