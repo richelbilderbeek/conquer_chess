@@ -1247,17 +1247,10 @@ std::vector<square> get_targets(
   std::vector<square> targets;
   for (const auto& s: get_possible_moves(pieces, p))
   {
-    // Cannot move to a square occupied by a piece of the same colour (F3.1)
-    if (is_piece_at(pieces, s) && get_piece_at(pieces, s).get_color() == p.get_color())
-    {
-      continue;
-    }
-    // Only one move: a knight jumps once, a king steps once (R9.29)
+    // The possible moves already exclude the squares of the own pieces (F3.1)
+    // and a king steps only once.
+    // Only one move: a knight jumps once (R9.29)
     if (p.get_type() == piece_type::knight && !are_adjacent_for_knight(p.get_current_square(), s))
-    {
-      continue;
-    }
-    if (p.get_type() == piece_type::king && !are_adjacent(p.get_current_square(), s))
     {
       continue;
     }
