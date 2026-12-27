@@ -9,6 +9,7 @@
 #include "end_of_game.h"
 #include "replay_file.h"
 #include "save_game.h"
+#include "lobby_view_item.h"
 #include "controls_view_item.h"
 #include "physical_controller.h"
 #include "physical_controllers.h"
@@ -854,6 +855,26 @@ void test_requirements()
       manipulated.replace(manipulated.find("Alice"), 5, "Carol");
       assert(create_save_game_from_ccr_str(manipulated).get_white_name() == "Carol");
     }
+  }
+  /// Tests R19.4: In the lobby, each player can enter his/her name, which is stored in the save game file
+  {
+    lobby_options o;
+    assert(o.get_name(side::lhs) == "Left player");
+    assert(o.get_name(side::rhs) == "Right player");
+    o.set_name("Alice", side::lhs);
+    assert(o.get_name(side::lhs) == "Alice");
+    // Typing a name, character by character
+    assert(edit_name("Bo", U'b') == "Bob");
+    assert(edit_name("Bob", U'\b') == "Bo"); // Backspace
+    assert(edit_name("", U'\b').empty());
+    assert(edit_name("Bob", U'\n') == "Bob"); // Not printable
+    assert(edit_name(std::string(get_max_name_length(), 'a'), U'b').size() == get_max_name_length());
+    // The lobby has an item to enter the name
+    const auto items{get_all_lobby_view_items()};
+    assert(std::find(std::begin(items), std::end(items), lobby_view_item::name) != std::end(items));
+    // The names are stored in the save game file
+    const save_game g(o.get_name(o.get_side(chess_color::white)), o.get_name(o.get_side(chess_color::black)), "", action_history());
+    assert(to_ccr_str(g).find("White: Alice") != std::string::npos);
   }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

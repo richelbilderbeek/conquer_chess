@@ -47,6 +47,9 @@ public:
 
   bool has_accepted() const noexcept { return m_has_accepted; }
 
+  /// The player that types his/her name, if any (R19.4)
+  const auto& get_editing_name() const noexcept { return m_editing_name; }
+
   /// Process all events
   /// @return if the user wants to quit
   bool process_event_impl(sf::Event& event) override;
@@ -68,6 +71,15 @@ private:
 
   /// The player at the given side selects the item under his/her cursor
   void select(const side player_side);
+
+  /// Process an event while a player types his/her name (R19.4)
+  void process_name_event(const sf::Event& event);
+
+  /// The player that types his/her name, if any (R19.4)
+  std::optional<side> m_editing_name;
+
+  /// Ignore the character of the key that started typing the name (R19.4)
+  bool m_ignore_next_text{false};
 
   /// Will be empty when players are chosing.
   /// When both are ready, the countdown will start
@@ -109,6 +121,9 @@ private:
 void draw_background(lobby_view& v);
 
 /// Show the side/color the players have picked
+/// Draw the name of a player (R19.4)
+void draw_name_panel(lobby_view& v, const side player_side);
+
 void draw_color_panel(lobby_view& v, const side player_side);
 
 /// Show the countdown

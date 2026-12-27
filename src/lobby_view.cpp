@@ -28,6 +28,7 @@
 
 #include <cassert>
 #include <cmath>
+#include <optional>
 
 namespace {
 
@@ -98,6 +99,16 @@ void lobby_view::select(const side player_side)
   const lobby_view_item cursor{player_side == side::lhs ? m_lhs_cursor : m_rhs_cursor};
   switch (cursor)
   {
+    case lobby_view_item::name:
+      // R19.4: start or stop typing the name
+      m_editing_name = m_editing_name.has_value() ? std::optional<side>() : std::optional<side>(player_side);
+      if (m_editing_name.has_value())
+      {
+        // Start with an empty name, and ignore the character of the key that started the typing
+        m_lobby_options.set_name("", player_side);
+        m_ignore_next_text = true;
+      }
+      break;
     case lobby_view_item::color:
       m_lobby_options.set_color(
         get_next(m_lobby_options.get_color(player_side)),
@@ -128,11 +139,44 @@ void lobby_view::select(const side player_side)
   game_resources::get().get_sound_effects().play_hide();
 }
 
+void lobby_view::process_name_event(const sf::Event& event)
+{
+  assert(m_editing_name.has_value());
+  const side s{m_editing_name.value()};
+  if (const auto* const key{event.getIf<sf::Event::KeyPressed>()};
+    key != nullptr && (key->code == sf::Keyboard::Key::Enter || key->code == sf::Keyboard::Key::Escape)
+  )
+  {
+    m_editing_name.reset();
+    // An empty name is not a name
+    if (m_lobby_options.get_name(s).empty())
+    {
+      m_lobby_options.set_name(to_human_str(s), s);
+    }
+    return;
+  }
+  if (const auto* const text{event.getIf<sf::Event::TextEntered>()}; text != nullptr)
+  {
+    if (m_ignore_next_text)
+    {
+      m_ignore_next_text = false;
+      return;
+    }
+    m_lobby_options.set_name(edit_name(m_lobby_options.get_name(s), text->unicode), s);
+  }
+}
+
 bool lobby_view::process_event_impl(sf::Event& event)
 {
   if (event.is<sf::Event::Closed>())
   {
     set_next_state(program_state::main_menu);
+    return false;
+  }
+  // R19.4: while a player types his/her name, the keys are letters
+  if (m_editing_name.has_value())
+  {
+    process_name_event(event);
     return false;
   }
   if (event.is<sf::Event::KeyPressed>())
@@ -234,6 +278,8 @@ void lobby_view::draw_impl()
   draw_background(*this);
   draw_layout_panels(*this);
   draw_lobby_title(*this);
+  draw_name_panel(*this, side::lhs);
+  draw_name_panel(*this, side::rhs);
   draw_color_panel(*this, side::lhs);
   draw_king_portrait(*this, side::lhs);
   draw_race_panel(*this, side::lhs);
@@ -260,6 +306,15 @@ void lobby_view::draw_impl()
     draw_countdown(*this, n_left);
   }
 
+}
+
+void draw_name_panel(lobby_view& v, const side player_side)
+{
+  // R19.4: the name of the player, with a cursor while typing it
+  const auto& r{v.get_layout().get_name(player_side)};
+  const bool is_editing{v.get_editing_name() == player_side};
+  const std::string name{v.get_lobby_options().get_name(player_side) + (is_editing ? "_" : "")};
+  draw_fancy_text(name, r, fancy_outer_character_size, fancy_inner_character_size);
 }
 
 void draw_color_panel(lobby_view& v, const side player_side)
