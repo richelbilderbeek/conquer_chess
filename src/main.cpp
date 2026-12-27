@@ -41,6 +41,7 @@
 #include "replay_file.h"
 #include "save_game.h"
 #include "replay_overview.h"
+#include "ai.h"
 #include "controls_view_layout.h"
 #include "delta_t.h"
 #include "diagnostics_file.h"
@@ -193,6 +194,7 @@ void test()
   test_replay_file();
   test_save_game();
   test_replay_overview();
+  test_ai();
   test_controls_view_layout();
   test_cli_options();
   test_delta_t();

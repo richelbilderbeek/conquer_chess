@@ -60,9 +60,7 @@
 #include <SFML/Window/Mouse.hpp>
 #include <utility>
 #include <algorithm>
-#include <algorithm>
 #include <cctype>
-#include <iterator>
 #include <random>
 #include <filesystem>
 #include <type_traits>

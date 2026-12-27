@@ -18,6 +18,8 @@
 #include <SFML/Graphics.hpp>
 
 #include <optional>
+#include <random>
+#include <string>
 
 /// The Game dialog.
 ///
@@ -87,6 +89,10 @@ public:
   void stop_impl() override;
 
 private:
+
+  /// The random number generator of the AI opponents (R35.2)
+  std::default_random_engine m_rng{std::random_device{}()};
+
 
   /// A player offers a draw (F5.2.3), shown in the log (FC.12)
   void offer_draw(const chess_color color);
