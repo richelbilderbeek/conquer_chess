@@ -317,6 +317,10 @@ bool has_king(
   const chess_color c
 );
 
+/// Count the number of pieces that check the king of the player (R9.31).
+/// In regular chess, this is at most 2
+int count_checks(const std::vector<piece>& pieces, chess_color player_color);
+
 /// Determine if the player is mated,
 /// using the algorithm as set by the internal option `check_checkmate_method` (R9.18)
 bool is_checkmate(

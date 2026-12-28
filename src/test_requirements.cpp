@@ -9,6 +9,7 @@
 #include "end_of_game.h"
 #include "error_screen.h"
 #include "version.h"
+#include "check_checkmate_method.h"
 #include "replay_file.h"
 #include "replay_overview.h"
 #include "save_game.h"
@@ -181,6 +182,73 @@ void test_lobby_screen_layout()
       assert(layout.get_race(s).get_br().get_y() <= layout.get_ready(s).get_tl().get_y());
     }
     assert(layout.get_color(side::lhs).get_br().get_x() <= layout.get_color(side::rhs).get_tl().get_x());
+  }
+#endif // NDEBUG
+}
+
+void test_replay_with_captures()
+{
+#ifndef NDEBUG
+  /// Tests R21.7: A replay contains all actions of the game, including the actions of pieces
+  /// that are captured later, so that viewing any replay does not crash the game
+  {
+    game g;
+    get_piece_at(g, square("e2")).add_action(piece_action(chess_color::white, piece_type::pawn, piece_action_type::move, square("e2"), square("e4")));
+    get_piece_at(g, square("d7")).add_action(piece_action(chess_color::black, piece_type::pawn, piece_action_type::move, square("d7"), square("d5")));
+    for (int i{0}; i != 30; ++i) { g.tick(delta_t(0.1)); }
+    get_piece_at(g, square("e4")).add_action(piece_action(chess_color::white, piece_type::pawn, piece_action_type::attack, square("e4"), square("d5")));
+    for (int i{0}; i != 300 && is_piece_at(g, square("d5")) && get_piece_at(g, square("d5")).get_color() == chess_color::black; ++i) { g.tick(delta_t(0.1)); }
+    // The black pawn is captured
+    assert(get_piece_at(g, square("d5")).get_color() == chess_color::white);
+    const action_history h{collect_action_history(g)};
+    const auto& actions{h.get()};
+    // The move of the captured black pawn is part of the history
+    assert(std::any_of(std::begin(actions), std::end(actions), [](const auto& p) { return p.second.get_from() == square("d7"); }));
+    // Also when creating the history to save the game
+    assert(create_action_history_from_game(g).get().size() == actions.size());
+    // Replaying the history does not crash and gives the same end position
+    replay r(h, game_controller());
+    while (!r.is_done()) { r.do_move(delta_t(0.1)); }
+    for (int i{0}; i != 100; ++i) { r.do_move(delta_t(0.1)); }
+    assert(get_piece_at(r.get_game(), square("d5")).get_color() == chess_color::white);
+  }
+  // R21.7: a replay may differ a bit from the original game, as these use different time steps.
+  // Actions that do not fit the replay, such as an action by a piece that is not there, are skipped
+  {
+    action_history h;
+    h.add_action(in_game_time(0.0), piece_action(chess_color::white, piece_type::knight, piece_action_type::move, square("e4"), square("f6")));
+    h.add_action(in_game_time(0.1), piece_action(chess_color::white, piece_type::rook, piece_action_type::move, square("b1"), square("b3")));
+    h.add_action(in_game_time(0.2), piece_action(chess_color::black, piece_type::knight, piece_action_type::move, square("g1"), square("f3")));
+    h.add_action(in_game_time(0.3), piece_action(chess_color::white, piece_type::pawn, piece_action_type::move, square("d2"), square("d4")));
+    replay r(h, game_controller());
+    while (!r.is_done()) { r.do_move(delta_t(0.1)); }
+    for (int i{0}; i != 20; ++i) { r.do_move(delta_t(0.1)); }
+    // Only the last action fits the game
+    assert(is_piece_at(r.get_game(), square("d4")));
+    assert(get_piece_at(r.get_game(), square("b1")).get_type() == piece_type::knight);
+    assert(get_piece_at(r.get_game(), square("g1")).get_color() == chess_color::white);
+  }
+#endif // NDEBUG
+}
+
+void test_checkmate_with_three_checks()
+{
+#ifndef NDEBUG
+  /// Tests R9.31: In debug mode, the in-game check of R9.22 is skipped for positions that cannot occur
+  /// in regular chess and that the disservin algorithm cannot handle: a king that is in check by more than 2 pieces
+  {
+    const std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::king, "h1"),
+      piece(chess_color::white, piece_type::rook, "e1"),
+      piece(chess_color::white, piece_type::rook, "a8"),
+      piece(chess_color::white, piece_type::bishop, "b5"),
+      piece(chess_color::black, piece_type::king, "e8")
+    };
+    assert(count_checks(pieces, chess_color::black) == 3);
+    assert(count_checks(pieces, chess_color::white) == 0);
+    assert(count_checks(std::vector<piece>(), chess_color::white) == 0);
+    // Does not crash in debug mode. It is no checkmate, as the king can go to f7
+    assert(!is_checkmate(pieces, chess_color::black, check_checkmate_method::claude));
   }
 #endif // NDEBUG
 }
@@ -1123,6 +1191,8 @@ void test_requirements()
     assert(o.get_race(side::rhs) == race::spawn);
     assert(is_ai(o, side::rhs));
   }
+  test_replay_with_captures();
+  test_checkmate_with_three_checks();
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }

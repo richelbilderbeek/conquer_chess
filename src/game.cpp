@@ -425,7 +425,13 @@ void clear_piece_messages(game& g) noexcept
 
 action_history collect_action_history(const game& g)
 {
-  return collect_action_history(g.get_pieces());
+  // R21.7: also the actions of the pieces that have been captured
+  return merge_action_histories(
+    {
+      collect_action_history(g.get_pieces()),
+      g.get_captured_pieces_action_history()
+    }
+  );
 }
 
 std::vector<piece_action> collect_all_piece_actions(const game& g)
@@ -1352,6 +1358,17 @@ void game::tick_impl(const delta_t& dt)
   // Pieces may have been killed in tick
   // Here, the attacker(s) are moved onto the square of the captured piece
   do_captures();
+
+  // R21.7: keep the actions of the dead pieces, for the replay
+  for (const auto& p: m_pieces)
+  {
+    if (is_dead(p))
+    {
+      m_captured_pieces_action_history = merge_action_histories(
+        { m_captured_pieces_action_history, p.get_action_history() }
+      );
+    }
+  }
 
   // Remove dead pieces
   m_pieces.erase(
