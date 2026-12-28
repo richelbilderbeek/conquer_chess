@@ -384,7 +384,7 @@ void test_online_version()
 #ifndef NDEBUG
   /// Tests R39.3: The online version uses the same game logic as the downloadable game
   {
-    web_game g;
+    const web_game g;
     assert(g.get_game_controller().get_game().get_pieces().size() == 32);
   }
   /// Tests R39.4: In the online version, the player plays white against the AI opponent:
@@ -426,6 +426,19 @@ void test_online_version()
     // A very long time step is cut into smaller ones
     g.tick(10.0);
     // The AI plays: after some time, black has moved
+    for (int i{0}; i != 100; ++i) { g.tick(0.1); }
+    const auto& pieces{g.get_game_controller().get_game().get_pieces()};
+    assert(std::any_of(std::begin(pieces), std::end(pieces), [](const piece& p) { return p.get_color() == chess_color::black && p.has_moved(); }));
+  }
+  /// Tests R39.5: the winner is shown
+  {
+    web_game g(create_game_with_starting_position(starting_position_type::before_scholars_mate), 42);
+    assert(g.do_action("h5", "f7")); // Scholar's mate
+    for (int i{0}; i != 100; ++i) { g.tick(0.1); }
+    assert(g.get_state().find("\"winner\":\"white\"") != std::string::npos);
+  }
+  {
+    web_game g;
     for (int i{0}; i != 100; ++i) { g.tick(0.1); }
     const auto& pieces{g.get_game_controller().get_game().get_pieces()};
     assert(std::any_of(std::begin(pieces), std::end(pieces), [](const piece& p) { return p.get_color() == chess_color::black && p.has_moved(); }));

@@ -12,7 +12,9 @@
 class web_game
 {
 public:
-  web_game();
+  /// @param g the game to start with, the standard starting position by default
+  /// @param seed the seed of the AI opponent, random by default
+  explicit web_game(const game& g = game(), unsigned int seed = std::random_device{}());
 
   /// Do an action of the player, such as a move or an attack (R39.4).
   /// @return true if the action is valid and started

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conquer Chess: play online</title>
+  <style>
+    body { background: #1e1e24; color: #eee; font-family: sans-serif; margin: 0; padding: 16px; text-align: center; }
+    h1 { font-size: 1.6em; margin: 8px 0; }
+    #board { max-width: 96vmin; width: 640px; height: auto; touch-action: none; cursor: pointer; border: 2px solid #555; }
+    #status { font-size: 1.2em; margin: 10px; min-height: 1.4em; }
+    button { font-size: 1em; padding: 6px 16px; margin: 4px; }
+    a { color: #9cf; }
+    p { max-width: 640px; margin: 8px auto; }
+  </style>
+</head>
+<body>
+  <h1>Conquer Chess</h1>
+  <p>
+    You play white, against the AI opponent, in real time: there are no turns.
+    Click one of your pieces, then click the square to move or attack it to.
+  </p>
+  <canvas id="board" width="640" height="640"></canvas>
+  <div id="status">Loading ...</div>
+  <button id="new_game">New game</button>
+  <p>
+    This is the online version (R39), made with WebAssembly.
+    Download the full game at
+    <a href="https://github.com/richelbilderbeek/conquer_chess/releases">the releases</a>,
+    or go back to <a href="../">the website</a>.
+  </p>
+  <!-- conquer_chess_web.js and conquer_chess_web.wasm are built by a CI script (R39.2) -->
+  <script src="conquer_chess_web.js"></script>
+  <script src="play.js"></script>
+</body>
+</html>

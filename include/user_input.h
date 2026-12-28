@@ -7,7 +7,6 @@
 #include "game_coordinate.h"
 #include "side.h"
 #include "physical_controller_type.h"
-#include <SFML/Window/Event.hpp>
 
 #include <iosfwd>
 #include <random>
