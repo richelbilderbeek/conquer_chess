@@ -246,6 +246,7 @@ void test_checkmate_with_three_checks()
     };
     assert(count_checks(pieces, chess_color::black) == 3);
     assert(count_checks(pieces, chess_color::white) == 0);
+    assert(count_checks(std::vector<piece>(), chess_color::white) == 0);
     // Does not crash in debug mode. It is no checkmate, as the king can go to f7
     assert(!is_checkmate(pieces, chess_color::black, check_checkmate_method::claude));
   }
