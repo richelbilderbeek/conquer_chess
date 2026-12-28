@@ -16,6 +16,7 @@
 #include "loading_screen_textures.h"
 #include "misc_textures.h"
 #include "map_textures.h"
+#include "race_logo_textures.h"
 #include "message.h"
 #include "physical_controller_textures.h"
 #include "piece_portrait_textures.h"
@@ -93,6 +94,9 @@ public:
 
   map_textures& get_map_textures();
 
+  /// The logos of the races (R19.16)
+  race_logo_textures& get_race_logo_textures();
+
   misc_textures& get_misc_textures();
 
   options_controls_textures& get_options_controls_textures();
@@ -129,6 +133,7 @@ private:
   std::optional<loading_screen_textures> m_loading_screen_textures;
   std::optional<lobby_menu_textures> m_lobby_menu_textures;
   std::optional<map_textures> m_map_textures;
+  std::optional<race_logo_textures> m_race_logo_textures;
   std::optional<misc_textures> m_misc_textures;
   std::optional<options_controls_textures> m_options_controls_textures;
   std::optional<options_laws_textures> m_options_laws_textures;

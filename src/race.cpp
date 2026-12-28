@@ -256,6 +256,12 @@ std::string to_human_str(const race c) noexcept
   return s;
 }
 
+std::string get_race_logo_filename(const race r)
+{
+  // R19.16: the logo of the race
+  return "resources/textures/race_logos/" + to_str(r) + "_logo_128_x_128.jpg";
+}
+
 std::string to_str(const race c) noexcept
 {
   return std::string(magic_enum::enum_name(c));

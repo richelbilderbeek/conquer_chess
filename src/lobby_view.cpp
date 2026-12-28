@@ -23,9 +23,11 @@
 #include "draw.h"
 #include "game_options.h"
 #include "game_resources.h"
+#include "race_logo_textures.h"
 #include "lobby_options.h"
 #include "sfml_helper.h"
 
+#include <algorithm>
 #include <cassert>
 #include <cmath>
 #include <optional>
@@ -342,22 +344,30 @@ void draw_countdown(lobby_view& v, const int n_left_secs)
 
 void draw_race_panel(lobby_view& v, const side player_side)
 {
+  // R19.16: the logo of the race, with its name in big letters in the lower third
   const auto screen_rect{v.get_layout().get_race(player_side)};
-  sf::RectangleShape rectangle;
-  set_rect(rectangle, screen_rect);
-  rectangle.setTexture(
-    &game_resources::get().get_lobby_menu_textures().get_head(
-      v.get_lobby_options().get_race(player_side)
-    )
-  );
-  get_render_window().draw(rectangle);
+  const race player_race{v.get_lobby_options().get_race(player_side)};
+  sf::RectangleShape background;
+  set_rect(background, screen_rect);
+  background.setFillColor(sf::Color::Black);
+  get_render_window().draw(background);
 
-  // Text
-  const auto text_rect{
-    get_lower_half(screen_rect)
-  };
-  const std::string s{to_human_str(v.get_lobby_options().get_race(player_side))};
-  draw_fancy_text(s, text_rect, fancy_outer_character_size, fancy_inner_character_size);
+  // The logo is square, in the middle of the panel
+  const int width{screen_rect.get_br().get_x() - screen_rect.get_tl().get_x()};
+  const int height{screen_rect.get_br().get_y() - screen_rect.get_tl().get_y()};
+  const int size{std::min(width, height)};
+  const int left{screen_rect.get_tl().get_x() + ((width - size) / 2)};
+  const int top{screen_rect.get_tl().get_y() + ((height - size) / 2)};
+  draw_texture(
+    game_resources::get().get_race_logo_textures().get_logo(player_race),
+    ::screen_rect(screen_coordinate(left, top), screen_coordinate(left + size, top + size))
+  );
+
+  // As big as fits in the lower third
+  const auto text_rect{get_lower_third(screen_rect)};
+  const int outer_size{text_rect.get_br().get_y() - text_rect.get_tl().get_y()};
+  const int inner_size{outer_size - 4};
+  draw_fancy_text(to_human_str(player_race), text_rect, outer_size, inner_size);
 }
 
 void draw_background(lobby_view& v)

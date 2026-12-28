@@ -9,6 +9,7 @@
 #include "loading_screen_textures.h"
 #include "lobby_menu_textures.h"
 #include "map_textures.h"
+#include "race_logo_textures.h"
 #include "message.h"
 #include "misc_textures.h"
 #include "options_controls_item.h"
@@ -219,6 +220,16 @@ sf::Texture& get_map_texture(
 {
   return game_resources::get().get_map_textures().get_map(r);
 }
+race_logo_textures& game_resources::get_race_logo_textures()
+{
+  if (!m_race_logo_textures)
+  {
+    m_race_logo_textures = race_logo_textures();
+  }
+  assert(m_race_logo_textures);
+  return m_race_logo_textures.value();
+}
+
 map_textures& game_resources::get_map_textures()
 {
   if (!m_map_textures)

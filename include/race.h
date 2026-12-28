@@ -63,6 +63,9 @@ std::string to_human_str(const race c) noexcept;
 
 std::string to_str(const race c) noexcept;
 
+/// The filename of the logo of a race, as used in the 'Lobby' screen (R19.16)
+std::string get_race_logo_filename(const race r);
+
 std::ostream& operator<<(std::ostream& os, const race c) noexcept;
 
 #endif // RACE_H

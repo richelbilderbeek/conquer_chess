@@ -115,6 +115,9 @@ screen_rect get_lower_fourth(const screen_rect& r);
 /// Get the lower half (i.e. 50% of the rect)
 screen_rect get_lower_half(const screen_rect& r);
 
+/// Get the lower third of a rectangle (R19.16)
+screen_rect get_lower_third(const screen_rect& r);
+
 /// Get the right-hand side half (i.e. 50% of the rect)
 screen_rect get_rhs_half(const screen_rect& r);
 
