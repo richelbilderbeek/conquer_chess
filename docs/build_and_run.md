@@ -65,13 +65,13 @@ cd conquer_chess
 To build Conquer Chess, do, in the root of this repository:
 
 ```console
-qmake game.pro
-make release
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
 ```
 
 You can now run the game with:
 
 ```console
-./conquer_chess
+./build/conquer_chess
 ```
 

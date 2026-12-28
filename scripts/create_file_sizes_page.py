@@ -43,7 +43,8 @@ PLOT = pathlib.Path('docs/file_sizes.png')
 WEBSITE_HISTORY = pathlib.Path('build/file_sizes/file_sizes.csv')
 SIZE_COLUMNS = ['Full repository (MB)', 'Shallow copy (MB)', 'Build files (MB)']
 HISTORY_COLUMNS = ['Commit', 'Date', 'Release'] + SIZE_COLUMNS + ['Commit message']
-# The files and folders needed to build the executable
+# The files and folders needed to build the executable.
+# game.pro and game.pri were used until qmake was replaced by CMake (R2.13)
 BUILD_FILES = [
     'src', 'include', 'resources', 'game.pro', 'game.pri', 'CMakeLists.txt', 'vcpkg.json'
 ]

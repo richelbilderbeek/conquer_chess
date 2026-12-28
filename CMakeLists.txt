@@ -18,6 +18,9 @@ option(CONQUER_CHESS_COVERAGE "Measure the code coverage" OFF)
 # R2.6: no compiler warnings
 option(CONQUER_CHESS_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 
+# R5: measure the run-time speed profile with gprof, for GCC
+option(CONQUER_CHESS_PROFILE "Measure the run-time speed profile with gprof" OFF)
+
 # -------------------------------------------------------------------
 # Dependencies via FetchContent
 # -------------------------------------------------------------------
@@ -110,6 +113,10 @@ if(NOT MSVC)
     if(CONQUER_CHESS_COVERAGE)
         target_compile_options(conquer_chess PRIVATE --coverage)
         target_link_options(conquer_chess PRIVATE --coverage)
+    endif()
+    if(CONQUER_CHESS_PROFILE)
+        target_compile_options(conquer_chess PRIVATE -pg)
+        target_link_options(conquer_chess PRIVATE -pg)
     endif()
 endif()
 

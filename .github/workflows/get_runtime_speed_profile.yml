@@ -50,28 +50,17 @@ jobs:
           sudo cmake --install /tmp/SFML/build
           sudo ldconfig
 
-      - name: Install Codecov
-        run: sudo pip install codecov
-
-      # The libraries are downloaded at fixed commits (R2.9)
-      - name: Download the libraries
-        run: ./scripts/download_dependencies.sh
-
-      # Until richelbilderbeek/SFGraphing has the SFML 3 port
-      - name: Port SFGraphing to SFML 3, if needed
-        run: ./patches/sfgraphing/apply_patch.sh ../SFGraphing
-
-      - name: qmake
-        run: qmake "DEFINES+=LOGIC_ONLY" game.pro
-
-      - name: Run make
-        run: make --silent release
+      # R2.13: a release build without a window, measured with gprof
+      - name: Build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCONQUER_CHESS_LOGIC_ONLY=ON -DCONQUER_CHESS_PROFILE=ON
+          cmake --build build -j$(nproc)
 
       - name: Run the program
-        run: ./conquer_chess --profile
+        run: ./build/conquer_chess --profile
 
       - name: Produce the gprof log
-        run: gprof conquer_chess > gprof.log
+        run: gprof build/conquer_chess > gprof.log
 
       - name: Read the 100 top lines
         run: head gprof.log -n 100
