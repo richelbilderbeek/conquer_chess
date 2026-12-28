@@ -280,6 +280,7 @@ void controls_view::draw_impl()
     draw_mouse_panel(*this, s);
   }
   draw_selected_panel(*this);
+  draw_overlapping_controls_warning(*this);
   m_controls_bar.draw();
 }
 
@@ -399,6 +400,33 @@ void draw_layout_panels(controls_view& v, const side s)
     rectangle.setFillColor(dark_grey);
     get_render_window().draw(rectangle);
   }
+}
+
+void draw_overlapping_controls_warning(controls_view& v)
+{
+  // R17.10: warn when controls overlap
+  std::string text{get_overlapping_controls_warning(v.get_physical_controllers())};
+  if (text.empty())
+  {
+    return;
+  }
+  // Put it over multiple lines, to fit between the players' panels
+  for (const std::string& part: { std::string("Warning: "), std::string("both players use ") })
+  {
+    const auto pos{text.find(part)};
+    if (pos != std::string::npos)
+    {
+      text.replace(pos, part.size(), part.substr(0, part.size() - 1) + "\n");
+    }
+  }
+  const auto& lhs{v.get_layout(side::lhs)};
+  const auto& rhs{v.get_layout(side::rhs)};
+  const int margin{16};
+  const screen_rect r(
+    screen_coordinate(lhs.get_do_label().get_tl().get_x(), lhs.get_down_label().get_tl().get_y()),
+    screen_coordinate(rhs.get_title().get_tl().get_x() - margin, lhs.get_action_2_label().get_br().get_y())
+  );
+  draw_panel(r, text, chess_color::white, true);
 }
 
 void draw_selected_panel(controls_view& v)

@@ -62,6 +62,8 @@
 #include <SFML/Window/Mouse.hpp>
 #include <utility>
 #include <algorithm>
+#include <SFML/Window/Event.hpp>
+
 #include <cctype>
 #include <random>
 #include <filesystem>
