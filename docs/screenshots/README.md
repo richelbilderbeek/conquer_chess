@@ -1,5 +1,17 @@
 # Screenshots
 
+## v0.29
+
+[![Chess960](v0_29/chess960.jpg)](v0_29/chess960.jpg)
+
+> A game of Chess960: the pieces on the back rank are shuffled
+
+Also new:
+
+- Chess960 can be picked as the starting position, in Options, Laws
+- Each release is also uploaded to Steam
+- The desktop versions are uploaded to itch.io again, instead of the online version
+
 ## v0.28
 
 [![Transparent pieces](v0_28/transparent_pieces.jpg)](v0_28/transparent_pieces.jpg)
