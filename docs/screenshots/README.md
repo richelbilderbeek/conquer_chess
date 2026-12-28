@@ -1,5 +1,43 @@
 # Screenshots
 
+## v0.23
+
+[![Two AI opponents](v0_23/ai_vs_ai.jpg)](v0_23/ai_vs_ai.jpg)
+
+> A player named 'AI' is played by the computer:
+> play against 1 AI, or let 2 AIs play against each other
+
+[![A playtest game](v0_23/playtest.jpg)](v0_23/playtest.jpg)
+
+> At the main menu, F1 starts a game of Kingdom against an AI with Spawn
+
+[![The 'Game' screen](v0_23/game_layout.jpg)](v0_23/game_layout.jpg)
+
+> The 'Game' screen has a new layout, with the controls and the log at each side
+
+[![The 'Lobby' screen](v0_23/lobby.jpg)](v0_23/lobby.jpg)
+
+> In the lobby, the players can enter their names
+
+[![The 'End of game' screen](v0_23/end_of_game_saved.jpg)](v0_23/end_of_game_saved.jpg)
+
+> Each game is saved as a replay
+
+[![The 'Replays' screen](v0_23/replay_overview.jpg)](v0_23/replay_overview.jpg)
+
+> The 'Replays' screen lists the saved replays, newest first
+
+[![The 'Replay' screen](v0_23/replay_info.jpg)](v0_23/replay_info.jpg)
+
+> The 'Replay' screen shows who played and when
+
+Also new:
+
+- The 'Error' screen has buttons to copy the error message
+  and to report the error on GitHub
+- Pieces show a small icon when they are protected
+- The 'claude' checkmate engine is fixed, tested with 64 public games
+
 ## v0.22
 
 [![The 'End of game' screen](v0_22/end_of_game.jpg)](v0_22/end_of_game.jpg)
