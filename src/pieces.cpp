@@ -1040,7 +1040,7 @@ std::vector<piece> get_chess960_pieces(const int index, const race white_race, c
 {
   // R40.3: the Scharnagl numbering
   assert(index >= 0 && index < 960); // NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
-  std::vector<piece_type> rank(8, piece_type::pawn); // pawn: an empty square
+  std::vector<piece_type> rank(8, piece_type::pawn); // pawn: an empty square. NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
   int n{index};
   // The bishop on a light square, on b, d, f or h
   rank[static_cast<std::size_t>(((n % 4) * 2) + 1)] = piece_type::bishop;
