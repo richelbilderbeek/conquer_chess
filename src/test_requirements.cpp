@@ -1123,6 +1123,27 @@ void test_requirements()
     assert(o.get_race(side::rhs) == race::spawn);
     assert(is_ai(o, side::rhs));
   }
+  /// Tests R21.7: A replay contains all actions of the game, including the actions of pieces
+  /// that are captured later, so that viewing any replay does not crash the game
+  {
+    game g;
+    get_piece_at(g, square("e2")).add_action(piece_action(chess_color::white, piece_type::pawn, piece_action_type::move, square("e2"), square("e4")));
+    get_piece_at(g, square("d7")).add_action(piece_action(chess_color::black, piece_type::pawn, piece_action_type::move, square("d7"), square("d5")));
+    for (int i{0}; i != 30; ++i) { g.tick(delta_t(0.1)); }
+    get_piece_at(g, square("e4")).add_action(piece_action(chess_color::white, piece_type::pawn, piece_action_type::attack, square("e4"), square("d5")));
+    for (int i{0}; i != 300 && is_piece_at(g, square("d5")) && get_piece_at(g, square("d5")).get_color() == chess_color::black; ++i) { g.tick(delta_t(0.1)); }
+    // The black pawn is captured
+    assert(get_piece_at(g, square("d5")).get_color() == chess_color::white);
+    const action_history h{collect_action_history(g)};
+    const auto& actions{h.get()};
+    // The move of the captured black pawn is part of the history
+    assert(std::any_of(std::begin(actions), std::end(actions), [](const auto& p) { return p.second.get_from() == square("d7"); }));
+    // Replaying the history does not crash and gives the same end position
+    replay r(h, game_controller());
+    while (!r.is_done()) { r.do_move(delta_t(0.1)); }
+    for (int i{0}; i != 100; ++i) { r.do_move(delta_t(0.1)); }
+    assert(get_piece_at(r.get_game(), square("d5")).get_color() == chess_color::white);
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
