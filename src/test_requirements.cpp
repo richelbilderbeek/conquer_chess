@@ -9,6 +9,7 @@
 #include "end_of_game.h"
 #include "error_screen.h"
 #include "version.h"
+#include "crash_report.h"
 #include "map_filenames.h"
 #include "screen_coordinate.h"
 #include "sfml_helper.h"
@@ -68,6 +69,8 @@
 #include <SFML/Window/Event.hpp>
 
 #include <cctype>
+#include <csignal>
+#include <cstdio>
 #include <cstddef>
 #include <random>
 #include <filesystem>
@@ -341,6 +344,36 @@ void test_maps()
       ++n_picked[static_cast<std::size_t>(index)];
     }
     assert(n_picked[0] > 0 && n_picked[1] > 0);
+  }
+#endif // NDEBUG
+}
+
+void test_crash_reports()
+{
+#ifndef NDEBUG
+  /// Tests R30.5: When the game crashes, such as by a segmentation fault or a failed assert,
+  /// it writes a crash report to conquer_chess_crash.txt, with the kind of crash and the version of the game
+  {
+    assert(get_crash_report_filename() == "conquer_chess_crash.txt");
+    const std::string text{create_crash_report_text(SIGSEGV)};
+    assert(text.find("segmentation fault") != std::string::npos);
+    assert(text.find(get_game_version()) != std::string::npos);
+    assert(create_crash_report_text(SIGABRT).find("failed assert") != std::string::npos);
+    assert(create_crash_report_text(SIGFPE).find("arithmetic") != std::string::npos);
+    assert(create_crash_report_text(SIGILL).find("illegal instruction") != std::string::npos);
+    assert(create_crash_report_text(SIGTERM).find("signal") != std::string::npos);
+  }
+  /// Tests R30.6: When the game starts and finds a crash report, it shows the crash report
+  /// at the 'Error' screen, after which the crash report is removed
+  {
+    static_cast<void>(std::remove(get_crash_report_filename().c_str()));
+    assert(!read_and_remove_crash_report().has_value());
+    write_crash_report(SIGSEGV);
+    const auto report{read_and_remove_crash_report()};
+    assert(report.has_value());
+    assert(report.value() == create_crash_report_text(SIGSEGV));
+    // Removed after reading
+    assert(!read_and_remove_crash_report().has_value());
   }
 #endif // NDEBUG
 }
@@ -1284,6 +1317,7 @@ void test_requirements()
     assert(is_ai(o, side::rhs));
   }
   test_replay_with_captures();
+  test_crash_reports();
   test_maps();
   test_race_logo_in_lobby();
   test_overlapping_controls();
