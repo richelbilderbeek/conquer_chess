@@ -137,6 +137,9 @@ void draw_mouse_panel(controls_view& v, const side s);
 /// Show where the panels will be drawn
 void draw_layout_panels(controls_view& v, const side s);
 
+/// Draw a warning if the controls of the players overlap (R17.10)
+void draw_overlapping_controls_warning(controls_view& v);
+
 void draw_selected_panel(controls_view& v);
 
 void draw_type_panel(controls_view& v, const side s);

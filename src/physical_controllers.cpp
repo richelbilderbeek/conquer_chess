@@ -2,10 +2,17 @@
 #include "physical_controller.h"
 #include "physical_controller_type.h"
 #include "side.h"
+#include "sfml_helper.h"
+#include "action_number.h"
+#include "key_bindings.h"
+
+#include <SFML/Window/Keyboard.hpp>
 
 #include <algorithm>
 #include <cassert>
+#include <cstddef>
 #include <iterator>
+#include <string>
 #include <vector>
 
 physical_controllers::physical_controllers(
@@ -41,6 +48,67 @@ int count_mouse_controllers(const physical_controllers& controllers) noexcept
       return p.second.get_type() == physical_controller_type::mouse;
     }
   ));
+}
+
+namespace {
+
+/// The keys used by a keyboard controller, in the order of the 'Controls' screen
+std::vector<sf::Keyboard::Key> get_keys(const physical_controller& c)
+{
+  const key_bindings& b{c.get_key_bindings()};
+  return {
+    b.get_key_for_move_up(),
+    b.get_key_for_move_right(),
+    b.get_key_for_move_down(),
+    b.get_key_for_move_left(),
+    b.get_key_for_action(action_number(1)),
+    b.get_key_for_action(action_number(2)),
+    b.get_key_for_action(action_number(3)),
+    b.get_key_for_action(action_number(4))
+  };
+}
+
+/// Join texts as 'a, b and c'
+std::string join_with_and(const std::vector<std::string>& texts)
+{
+  assert(!texts.empty());
+  std::string s{texts.front()};
+  for (std::size_t i{1}; i != texts.size(); ++i)
+  {
+    s += (i + 1 == texts.size() ? " and " : ", ") + texts[i];
+  }
+  return s;
+}
+
+} // namespace
+
+std::string get_overlapping_controls_warning(const physical_controllers& controllers)
+{
+  // R17.9: overlapping controls are allowed, R17.10: but give a warning
+  const physical_controller& lhs{controllers.get_controller(side::lhs)};
+  const physical_controller& rhs{controllers.get_controller(side::rhs)};
+  if (lhs.get_type() != rhs.get_type())
+  {
+    return "";
+  }
+  if (lhs.get_type() == physical_controller_type::mouse)
+  {
+    return "Warning: both players use the mouse";
+  }
+  const auto rhs_keys{get_keys(rhs)};
+  std::vector<std::string> shared;
+  for (const auto key: get_keys(lhs))
+  {
+    if (std::find(std::begin(rhs_keys), std::end(rhs_keys), key) != std::end(rhs_keys))
+    {
+      shared.push_back(to_one_char_str(key));
+    }
+  }
+  if (shared.empty())
+  {
+    return "";
+  }
+  return "Warning: both players use " + join_with_and(shared);
 }
 
 int count_n_controllers(const physical_controllers& controllers) noexcept
