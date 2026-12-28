@@ -136,6 +136,7 @@ jobs:
           path: |
             docs/play/conquer_chess_web.js
             docs/play/conquer_chess_web.wasm
+            docs/play/images
 
   # Building and deploying are separate jobs, as in GitHub's own Pages
   # workflows: deploying in the same job as the upload could fail to
