@@ -66,6 +66,9 @@ public:
   /// Set the controls of the players, also used by the Controls Bar (R22.7, R25.4)
   void set_physical_controllers(const physical_controllers& pc) { m_pc = pc; m_controls_bar.set_physical_controllers(pc); }
 
+  /// The index of the map used as background (R36.6)
+  int get_map_index() const noexcept { return m_map_index; }
+
   [[nodiscard]] replay get_replay() const;
 
   /// Process all events
@@ -92,6 +95,9 @@ private:
 
   /// The random number generator of the AI opponents (R35.2)
   std::default_random_engine m_rng{std::random_device{}()};
+
+  /// The index of the map used as background (R36.6)
+  int m_map_index{0};
 
 
   /// A player offers a draw (F5.2.3), shown in the log (FC.12)

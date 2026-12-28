@@ -1,4 +1,6 @@
 #include "game_view.h"
+
+#include "map_filenames.h"
 #include "chess_clock.h"
 #include "game_speed.h"
 #include "action_history.h"
@@ -579,7 +581,7 @@ void draw_background(game_view& view)
 {
   const auto& layout{view.get_layout()};
   draw_texture(
-    get_map_texture(view.get_game_controller().get_lobby_options().get_race(chess_color::white)),
+    get_map_texture(view.get_game_controller().get_lobby_options().get_race(chess_color::white), view.get_map_index()),
     screen_rect(layout.get_background())
   );
 }
@@ -823,6 +825,8 @@ void game_view::start_impl()
   reset();
   m_is_aborted = false;
   m_start_date_time = get_current_date_time_str(); // R32.4
+  // R36.6: one of the maps of the race of the white player, at random
+  m_map_index = pick_map_index(m_game_controller.get_lobby_options().get_race(chess_color::white), m_rng);
   assert(!is_active());
   set_is_active(true);
 

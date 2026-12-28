@@ -68,6 +68,7 @@
 #include <SFML/Window/Event.hpp>
 
 #include <cctype>
+#include <cstddef>
 #include <random>
 #include <filesystem>
 #include <type_traits>

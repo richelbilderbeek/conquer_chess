@@ -5,19 +5,17 @@
 
 #include "race.h"
 
-#include <SFML/Graphics.hpp>
+#include <SFML/Graphics/Texture.hpp>
 
 #include <map>
+#include <utility>
 
 /// The textures for the game maps.
+/// Each race has two maps (R36.4)
 class map_textures
 {
 public:
   map_textures();
-
-  static std::string get_filename(
-    const race race
-  ) noexcept;
 
   int get_n_textures() const noexcept
   {
@@ -25,16 +23,17 @@ public:
     return static_cast<int>(m_textures.size());
   }
 
-  /// Get texture of a piece
+  /// Get a map of a race, by its index (R36.4)
   sf::Texture& get_map(
-    const race race
+    const race r,
+    const int index = 0
   );
 
 private:
 
-  std::map<race, sf::Texture> m_textures;
+  std::map<std::pair<race, int>, sf::Texture> m_textures;
 };
 
 #endif // LOGIC_ONLY
 
-#endif // TEXTURES_H
+#endif // MAP_TEXTURES_H

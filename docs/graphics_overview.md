@@ -144,9 +144,13 @@ Click on an image to see its file in the repository.
 ### Maps
 
 [![classic map](images/maps/classic_map.jpg){ width="200" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/maps/classic_map.jpg)
+[![classic map 2](images/maps/classic_map_2.jpg){ width="200" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/maps/classic_map_2.jpg)
 [![kingdom map](images/maps/kingdom_map.jpg){ width="200" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/maps/kingdom_map.jpg)
+[![kingdom map 2](images/maps/kingdom_map_2.jpg){ width="200" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/maps/kingdom_map_2.jpg)
 [![rooxx map](images/maps/rooxx_map.jpg){ width="200" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/maps/rooxx_map.jpg)
+[![rooxx map 2](images/maps/rooxx_map_2.jpg){ width="200" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/maps/rooxx_map_2.jpg)
 [![spawn map](images/maps/spawn_map.jpg){ width="200" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/maps/spawn_map.jpg)
+[![spawn map 2](images/maps/spawn_map_2.jpg){ width="200" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/maps/spawn_map_2.jpg)
 
 ### Lobby menu
 
@@ -511,10 +515,12 @@ White portrait|Black portrait|Piece
 [![Obsolete Classic white knight portrait](images/obsolete/classic_white_knight_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_white_knight_portrait.jpg)|[![Obsolete Classic black knight portrait](images/obsolete/classic_black_knight_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_black_knight_portrait.jpg)|Knight
 [![Obsolete Classic white pawn portrait](images/obsolete/classic_white_pawn_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_white_pawn_portrait.jpg)|[![Obsolete Classic black pawn portrait](images/obsolete/classic_black_pawn_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_black_pawn_portrait.jpg)|Pawn
 
-### Kingdom white rook
+### Kingdom rooks
 
-This was the Kingdom white rook. It showed two pieces,
-of which neither looked like a rook
+These were the Kingdom rooks.
+The white rook showed two pieces, of which neither looked like a rook
 ([issue #353](https://github.com/richelbilderbeek/conquer_chess/issues/353)).
+The black rook did not look like the new white rook (R37.3).
 
 [![Obsolete Kingdom white rook](obsolete/kingdom_white_rook.jpg){ width="64" height="64" }](obsolete/kingdom_white_rook.jpg)
+[![Obsolete Kingdom black rook](obsolete/kingdom_black_rook.jpg){ width="64" height="64" }](obsolete/kingdom_black_rook.jpg)
