@@ -650,6 +650,11 @@ std::string to_one_char_str(const sf::Keyboard::Key k)
   }
 }
 
+sf::Color get_selector_color(const side) noexcept
+{
+  return sf::Color::Black;
+}
+
 sf::Color to_sfml_color(const chess_color color) noexcept
 {
   if (color == chess_color::white)
