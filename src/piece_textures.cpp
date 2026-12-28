@@ -13,7 +13,6 @@
 
 #include <cassert>
 #include <filesystem>
-#include <sstream>
 
 piece_textures::piece_textures()
 {

@@ -71,6 +71,7 @@
 #include <SFML/Window/Event.hpp>
 
 #include <cctype>
+#include <ios>
 #include <csignal>
 #include <cstdio>
 #include <cstddef>
