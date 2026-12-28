@@ -16,6 +16,21 @@ Chess variant.
 
 - [Go to the 'Conquer Chess' site](https://richelbilderbeek.github.io/conquer_chess/)
 
+## Buildin Conquer Chess
+
+To build Conquer Chess, do, in the root of this repository:
+
+```console
+qmake game.pro
+make release
+```
+
+You can now run the game with:
+
+```console
+./conquer_chess
+```
+
 ## Files used by continuous integration scripts
 
 <!-- markdownlint-disable MD013 --><!-- Tables cannot be split up over lines, hence will break 80 characters per line -->
