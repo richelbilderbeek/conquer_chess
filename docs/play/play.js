@@ -18,7 +18,8 @@ function get_piece_image(race, color, type) {
   const name = race === 'classic' ? `${race}_${color}_${type}_with_contour.png` : `${race}_${color}_${type}.png`;
   if (!(name in piece_images)) {
     const image = new Image();
-    image.src = `../images/pieces/${name}`;
+    // R23.10: the images are next to the page, so that it needs no other files
+    image.src = `images/${name}`;
     piece_images[name] = image;
   }
   return piece_images[name];

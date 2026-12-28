@@ -122,3 +122,4 @@ jobs:
             docs/play/play.js
             docs/play/conquer_chess_web.js
             docs/play/conquer_chess_web.wasm
+            docs/play/images

@@ -1,8 +1,8 @@
 #!/bin/bash
 #
 # Builds the online version of Conquer Chess (R39) with Emscripten,
-# and puts conquer_chess_web.js and conquer_chess_web.wasm in docs/play,
-# next to the web page that uses these.
+# and puts conquer_chess_web.js, conquer_chess_web.wasm and the images
+# of the pieces in docs/play, next to the web page that uses these.
 #
 # The repository holds no WebAssembly code (R39.2):
 # this script is run by the CI scripts that need it.
@@ -34,4 +34,13 @@ fi
 emcmake cmake -S web -B build/web -DCMAKE_BUILD_TYPE=Release
 cmake --build build/web -j "$(nproc)"
 cp build/web/conquer_chess_web.js build/web/conquer_chess_web.wasm docs/play/
+
+# R23.10: the images of the pieces, next to the page,
+# so that the online version needs no other files, such as on itch.io
+mkdir -p docs/play/images
+cp resources/textures/pieces/classic_*_with_contour.png \
+  resources/textures/pieces/kingdom_*.png \
+  resources/textures/pieces/rooxx_*.png \
+  resources/textures/pieces/spawn_*.png \
+  docs/play/images/
 echo "Done: the online version is in docs/play"
