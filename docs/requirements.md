@@ -646,6 +646,7 @@ These requirements are from [issue #316](https://github.com/richelbilderbeek/con
 | R39.3 | The online version uses the same game logic as the downloadable game, so that the rules are the same | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/414a00b93c9a548741f22dce86336db3fd7088ae/src/test_requirements.cpp#L385), [2](https://github.com/richelbilderbeek/conquer_chess/blob/414a00b93c9a548741f22dce86336db3fd7088ae/web/CMakeLists.txt#L33) |
 | R39.4 | In the online version, the player plays white against the AI opponent (see [R35](#r35-ai-opponent)): the player clicks a piece, then the square to move or attack it to | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/414a00b93c9a548741f22dce86336db3fd7088ae/src/test_requirements.cpp#L390), [2](https://github.com/richelbilderbeek/conquer_chess/blob/414a00b93c9a548741f22dce86336db3fd7088ae/src/web_game.cpp#L96) |
 | R39.5 | The online version shows the board, the pieces with their health, the moves in progress, and the winner | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/414a00b93c9a548741f22dce86336db3fd7088ae/src/test_requirements.cpp#L410), [2](https://github.com/richelbilderbeek/conquer_chess/blob/414a00b93c9a548741f22dce86336db3fd7088ae/docs/play/play.js#L58) |
+| R39.6 | The online version is a demo of the game: it only has the 'Game' screen, against the AI opponent. The full game, with all its screens, is the one to download, or to play on Steam | To do | - |
 
 ## FIDE requirements
 
