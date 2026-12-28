@@ -1158,8 +1158,6 @@ bool is_checkmate_agreed(
   return false;
 }
 
-int count_checks(const std::vector<piece>&, const chess_color) { return 0; }
-
 bool is_checkmate(
   const std::vector<piece>& pieces,
   const chess_color player_in_checkmate,
@@ -1174,9 +1172,11 @@ bool is_checkmate(
   };
   // In debug mode, check in-game that both ways give the same answer,
   // whichever way is used (R9.22).
-  // If not, assume 'disservin' is correct and write a test for it (R9.29)
+  // If not, assume 'disservin' is correct and write a test for it (R9.29).
+  // R9.31: 'disservin' cannot handle a king in check by more than 2 pieces
   assert(
-    is_checkmate_agreed(
+    count_checks(pieces, player_in_checkmate) > 2
+    || is_checkmate_agreed(
       pieces,
       player_in_checkmate,
       is_checkmate_claude(pieces, player_in_checkmate),
@@ -1568,6 +1568,30 @@ bool is_square_attacked(
         && p.get_current_square() != s
         && is_piece_looking_at_square(pieces, p.get_current_square(), s);
     }
+  );
+}
+
+int count_checks(
+  const std::vector<piece>& pieces,
+  const chess_color player_color
+)
+{
+  if (!has_king(pieces, player_color))
+  {
+    return 0;
+  }
+  const square king_square{get_current_king_square(pieces, player_color)};
+  const chess_color attacker_color{get_other_color(player_color)};
+  return static_cast<int>(
+    std::count_if(
+      std::begin(pieces),
+      std::end(pieces),
+      [&pieces, &king_square, attacker_color](const auto& p)
+      {
+        return p.get_color() == attacker_color
+          && is_piece_looking_at_square(pieces, p.get_current_square(), king_square);
+      }
+    )
   );
 }
 

@@ -9,6 +9,7 @@
 #include "end_of_game.h"
 #include "error_screen.h"
 #include "version.h"
+#include "check_checkmate_method.h"
 #include "replay_file.h"
 #include "replay_overview.h"
 #include "save_game.h"
@@ -209,6 +210,22 @@ void test_replay_with_captures()
     for (int i{0}; i != 100; ++i) { r.do_move(delta_t(0.1)); }
     assert(get_piece_at(r.get_game(), square("d5")).get_color() == chess_color::white);
   }
+  // R21.7: a replay may differ a bit from the original game, as these use different time steps.
+  // Actions that do not fit the replay, such as an action by a piece that is not there, are skipped
+  {
+    action_history h;
+    h.add_action(in_game_time(0.0), piece_action(chess_color::white, piece_type::knight, piece_action_type::move, square("e4"), square("f6")));
+    h.add_action(in_game_time(0.1), piece_action(chess_color::white, piece_type::knight, piece_action_type::move, square("e2"), square("e4")));
+    h.add_action(in_game_time(0.2), piece_action(chess_color::black, piece_type::knight, piece_action_type::move, square("g1"), square("f3")));
+    h.add_action(in_game_time(0.3), piece_action(chess_color::white, piece_type::pawn, piece_action_type::move, square("d2"), square("d4")));
+    replay r(h, game_controller());
+    while (!r.is_done()) { r.do_move(delta_t(0.1)); }
+    for (int i{0}; i != 20; ++i) { r.do_move(delta_t(0.1)); }
+    // Only the last action fits the game
+    assert(is_piece_at(r.get_game(), square("d4")));
+    assert(is_piece_at(r.get_game(), square("e2")));
+    assert(is_piece_at(r.get_game(), square("g1")));
+  }
 #endif // NDEBUG
 }
 
@@ -227,8 +244,8 @@ void test_checkmate_with_three_checks()
     };
     assert(count_checks(pieces, chess_color::black) == 3);
     assert(count_checks(pieces, chess_color::white) == 0);
-    // Does not crash in debug mode
-    assert(is_checkmate(pieces, chess_color::black, check_checkmate_method::claude));
+    // Does not crash in debug mode. It is no checkmate, as the king can go to f7
+    assert(!is_checkmate(pieces, chess_color::black, check_checkmate_method::claude));
   }
 #endif // NDEBUG
 }
