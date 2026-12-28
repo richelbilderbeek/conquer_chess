@@ -204,6 +204,8 @@ void test_replay_with_captures()
     const auto& actions{h.get()};
     // The move of the captured black pawn is part of the history
     assert(std::any_of(std::begin(actions), std::end(actions), [](const auto& p) { return p.second.get_from() == square("d7"); }));
+    // Also when creating the history to save the game
+    assert(create_action_history_from_game(g).get().size() == actions.size());
     // Replaying the history does not crash and gives the same end position
     replay r(h, game_controller());
     while (!r.is_done()) { r.do_move(delta_t(0.1)); }
@@ -215,7 +217,7 @@ void test_replay_with_captures()
   {
     action_history h;
     h.add_action(in_game_time(0.0), piece_action(chess_color::white, piece_type::knight, piece_action_type::move, square("e4"), square("f6")));
-    h.add_action(in_game_time(0.1), piece_action(chess_color::white, piece_type::knight, piece_action_type::move, square("e2"), square("e4")));
+    h.add_action(in_game_time(0.1), piece_action(chess_color::white, piece_type::rook, piece_action_type::move, square("b1"), square("b3")));
     h.add_action(in_game_time(0.2), piece_action(chess_color::black, piece_type::knight, piece_action_type::move, square("g1"), square("f3")));
     h.add_action(in_game_time(0.3), piece_action(chess_color::white, piece_type::pawn, piece_action_type::move, square("d2"), square("d4")));
     replay r(h, game_controller());
@@ -223,8 +225,22 @@ void test_replay_with_captures()
     for (int i{0}; i != 20; ++i) { r.do_move(delta_t(0.1)); }
     // Only the last action fits the game
     assert(is_piece_at(r.get_game(), square("d4")));
-    assert(is_piece_at(r.get_game(), square("e2")));
-    assert(is_piece_at(r.get_game(), square("g1")));
+    assert(get_piece_at(r.get_game(), square("b1")).get_type() == piece_type::knight);
+    assert(get_piece_at(r.get_game(), square("g1")).get_color() == chess_color::white);
+  }
+  // R21.7: a replay with actions that are not in chronological order does not crash
+  {
+    const action_history h(
+      {
+        { in_game_time(0.5), piece_action(chess_color::white, piece_type::pawn, piece_action_type::move, square("e2"), square("e4")) },
+        { in_game_time(0.2), piece_action(chess_color::white, piece_type::pawn, piece_action_type::move, square("d2"), square("d4")) }
+      }
+    );
+    replay r(h, game_controller());
+    while (!r.is_done()) { r.do_move(delta_t(0.1)); }
+    for (int i{0}; i != 20; ++i) { r.do_move(delta_t(0.1)); }
+    assert(is_piece_at(r.get_game(), square("e4")));
+    assert(is_piece_at(r.get_game(), square("d4")));
   }
 #endif // NDEBUG
 }

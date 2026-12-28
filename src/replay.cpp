@@ -1,5 +1,8 @@
 #include "replay.h"
 
+#include "piece.h"
+#include "piece_type.h"
+
 #include "action_history.h"
 #include "chess_color.h"
 #include "delta_t.h"
@@ -28,6 +31,22 @@ replay::replay(
 {
 
 }
+
+namespace {
+
+/// Can the action be done by a piece in the game? (R21.7)
+bool is_action_possible(const game& g, const piece_action& a)
+{
+  if (!is_piece_at(g, a.get_from()))
+  {
+    return false;
+  }
+  const piece& p{get_piece_at(g, a.get_from())};
+  return p.get_color() == a.get_color()
+    && (p.get_type() == a.get_piece_type() || p.get_type() == piece_type::pawn);
+}
+
+} // namespace
 
 void replay::do_move(const delta_t& dt)
 {
@@ -67,7 +86,11 @@ void replay::do_move(const delta_t& dt)
 
     // Make the piece do the action retrieved from history
     const piece_action& next_action{m_action_history.get_value().get().at(m_index).second};
-    get_piece_at(m_game_controller, next_action.get_from()).add_action(next_action);
+    // R21.7: a replay may differ a bit from the original game, so skip actions that do not fit
+    if (is_action_possible(m_game_controller.get_game(), next_action))
+    {
+      get_piece_at(m_game_controller, next_action.get_from()).add_action(next_action);
+    }
 
     ++m_index;
 
