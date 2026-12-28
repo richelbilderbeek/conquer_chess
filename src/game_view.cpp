@@ -702,7 +702,7 @@ void draw_cursor(
   const auto old_outline_color = s.getOutlineColor();
   const auto old_thickness = s.getOutlineThickness();
   const auto player_color{view.get_game_controller().get_lobby_options().get_color(player)};
-  s.setOutlineColor(to_sfml_color(player_color));
+  s.setOutlineColor(get_selector_color(player)); // R38.3
   s.setFillColor(sf::Color::Transparent);
   const bool valid{would_be_valid(view, player_color)};
   if (valid)

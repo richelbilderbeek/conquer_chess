@@ -3,6 +3,7 @@
 
 /// @file SFML helper functions
 
+#include "side.h"
 #include "ccfwd.h"
 #include "chess_color.h"
 #include "screen_rect.h"
@@ -84,6 +85,9 @@ std::string to_one_char_str(const sf::Keyboard::Key);
 
 /// Convert chess_color to sf::Color
 sf::Color to_sfml_color(const chess_color color) noexcept;
+
+/// The color of the Selector of a player (R38.3)
+sf::Color get_selector_color(const side player_side) noexcept;
 
 /// Convert chess_color to sf::Color
 sf::Color to_sfml_color(

@@ -9,6 +9,7 @@
 #include "end_of_game.h"
 #include "error_screen.h"
 #include "version.h"
+#include "sfml_helper.h"
 #include "check_checkmate_method.h"
 #include "replay_file.h"
 #include "replay_overview.h"
@@ -1193,6 +1194,12 @@ void test_requirements()
   }
   test_replay_with_captures();
   test_checkmate_with_three_checks();
+  /// Tests R38.3: The color of the Selector of the left-side player is red,
+  /// the color of the Selector of the right-side player is blue
+  {
+    assert(get_selector_color(side::lhs) == sf::Color::Red);
+    assert(get_selector_color(side::rhs) == sf::Color::Blue);
+  }
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 }
