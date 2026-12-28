@@ -5,7 +5,7 @@ tags:
   - screenshots
 ---
 
-# Graphics overview
+# Graphics
 
 This page gives an overview of the graphics of Conquer Chess:
 [the pieces](#pieces), [the screens](#screens),
