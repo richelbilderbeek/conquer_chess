@@ -263,6 +263,20 @@ void test_checkmate_with_three_checks()
     // Does not crash in debug mode. It is no checkmate, as the king can go to f7
     assert(!is_checkmate(pieces, chess_color::black, check_checkmate_method::claude));
   }
+  /// Tests R9.32: In debug mode, the in-game check of R9.22 is also skipped
+  /// when the two kings are next to each other
+  {
+    const std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::king, "d5"),
+      piece(chess_color::white, piece_type::queen, "e8"),
+      piece(chess_color::black, piece_type::king, "d6"),
+      piece(chess_color::black, piece_type::queen, "h4")
+    };
+    assert(are_kings_adjacent(pieces));
+    assert(!are_kings_adjacent(get_standard_starting_pieces()));
+    // Does not crash in debug mode
+    static_cast<void>(is_checkmate(pieces, chess_color::white, check_checkmate_method::claude));
+  }
 #endif // NDEBUG
 }
 

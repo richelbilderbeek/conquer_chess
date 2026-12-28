@@ -326,6 +326,10 @@ bool has_king(
   const chess_color c
 );
 
+/// Are the two kings next to each other? (R9.32).
+/// This can happen in real-time chess, but not in regular chess
+bool are_kings_adjacent(const std::vector<piece>& pieces);
+
 /// Count the number of pieces that check the king of the player (R9.31).
 /// In regular chess, this is at most 2
 int count_checks(const std::vector<piece>& pieces, chess_color player_color);
