@@ -263,9 +263,11 @@ void test_checkmate_with_three_checks()
     // Does not crash in debug mode. It is no checkmate, as the king can go to f7
     assert(!is_checkmate(pieces, chess_color::black, check_checkmate_method::claude));
   }
-  /// Tests R9.22: the 'disservin' algorithm gets a position without castling rights,
-  /// as castling is never possible when in check. Before, it got 'KQkq',
-  /// which made it find a move in this checkmate, found in a game of Chess960
+  /// Tests R9.33: In debug mode, the in-game check of R9.22 is also skipped when the king is in check
+  /// by two pieces along diagonals, or by two pieces along files or ranks:
+  /// the disservin algorithm counts these as one check.
+  /// This checkmate was found in a game of Chess960:
+  /// the black king is in check by the bishop on d3 and the queen on g6
   {
     const std::vector<piece> pieces{
       piece(chess_color::white, piece_type::pawn, "a2"), piece(chess_color::black, piece_type::pawn, "a7"),
@@ -280,8 +282,27 @@ void test_checkmate_with_three_checks()
       piece(chess_color::black, piece_type::pawn, "g5"), piece(chess_color::white, piece_type::rook, "g1"),
       piece(chess_color::white, piece_type::pawn, "h4"), piece(chess_color::black, piece_type::rook, "h7")
     };
+    assert(has_two_checks_along_the_same_kind_of_line(pieces, chess_color::black));
+    assert(!has_two_checks_along_the_same_kind_of_line(pieces, chess_color::white));
     assert(is_checkmate_claude(pieces, chess_color::black));
-    assert(is_checkmate_disservin(pieces, chess_color::black));
+    // Does not crash in debug mode
+    assert(is_checkmate(pieces, chess_color::black, check_checkmate_method::claude));
+    // Two rooks along a file and a rank
+    const std::vector<piece> rooks{
+      piece(chess_color::white, piece_type::king, "a1"),
+      piece(chess_color::white, piece_type::rook, "e1"),
+      piece(chess_color::white, piece_type::rook, "a5"),
+      piece(chess_color::black, piece_type::king, "e5")
+    };
+    assert(has_two_checks_along_the_same_kind_of_line(rooks, chess_color::black));
+    // A rook and a bishop are along different kinds of lines
+    const std::vector<piece> rook_and_bishop{
+      piece(chess_color::white, piece_type::king, "a1"),
+      piece(chess_color::white, piece_type::rook, "e1"),
+      piece(chess_color::white, piece_type::bishop, "b2"),
+      piece(chess_color::black, piece_type::king, "e5")
+    };
+    assert(!has_two_checks_along_the_same_kind_of_line(rook_and_bishop, chess_color::black));
   }
   /// Tests R9.32: In debug mode, the in-game check of R9.22 is also skipped
   /// when the two kings are next to each other

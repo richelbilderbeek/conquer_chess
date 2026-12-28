@@ -1652,6 +1652,8 @@ bool are_kings_adjacent(const std::vector<piece>& pieces)
   return std::abs(w.get_x() - b.get_x()) <= 1 && std::abs(w.get_y() - b.get_y()) <= 1;
 }
 
+bool has_two_checks_along_the_same_kind_of_line(const std::vector<piece>&, const chess_color) { return false; }
+
 int count_checks(
   const std::vector<piece>& pieces,
   const chess_color player_color
