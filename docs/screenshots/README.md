@@ -1,5 +1,17 @@
 # Screenshots
 
+## v0.26
+
+[![A crash report](v0_26/crash_report.jpg)](v0_26/crash_report.jpg)
+
+> After a crash, the next start shows a crash report,
+> that can be reported on GitHub with one click
+
+Also new:
+
+- The 'Error' screen is shown in the middle of the screen
+- The game logic and its tests can be built with CMake
+
 ## v0.25
 
 [![The 'Lobby' screen](v0_25/lobby.jpg)](v0_25/lobby.jpg)
