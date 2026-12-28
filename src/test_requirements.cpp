@@ -253,6 +253,42 @@ void test_checkmate_with_three_checks()
 #endif // NDEBUG
 }
 
+void test_overlapping_controls()
+{
+#ifndef NDEBUG
+  /// Tests R17.9: The controls are allowed to overlap, i.e. if both players use the same key,
+  /// this is considered a feature and not a bug. This is even true for using a mouse
+  {
+    const game_view_layout layout;
+    const physical_controller k{create_left_keyboard_controller()};
+    const physical_controllers keyboards({k, k});
+    const sf::Event key_event{create_key_pressed_event(sf::Keyboard::Key::W)};
+    assert(!is_empty(keyboards.get_controller(side::lhs).process_input(key_event, side::lhs, layout)));
+    assert(!is_empty(keyboards.get_controller(side::rhs).process_input(key_event, side::rhs, layout)));
+    const physical_controller m{create_default_mouse_controller()};
+    const physical_controllers mice({m, m});
+    const sf::Event mouse_event{create_mouse_button_pressed_event(screen_coordinate(), sf::Mouse::Button::Left)};
+    assert(!is_empty(mice.get_controller(side::lhs).process_input(mouse_event, side::lhs, layout)));
+    assert(!is_empty(mice.get_controller(side::rhs).process_input(mouse_event, side::rhs, layout)));
+  }
+  /// Tests R17.10: When controls overlap, the 'Controls' screen shows a warning,
+  /// which shows which control is used by both players
+  {
+    assert(get_overlapping_controls_warning(create_two_keyboard_controllers()).empty());
+    assert(get_overlapping_controls_warning(create_keyboard_mouse_controllers()).empty());
+    const physical_controller k{create_left_keyboard_controller()};
+    assert(get_overlapping_controls_warning(physical_controllers({k, k})) == "Warning: both players use W, D, S, A, Q, E, Z and C");
+    physical_controller r{create_right_keyboard_controller()};
+    key_bindings b{r.get_key_bindings()};
+    b.set_key_for_move_up(sf::Keyboard::Key::W);
+    r.set_key_bindings(b);
+    assert(get_overlapping_controls_warning(physical_controllers({k, r})) == "Warning: both players use W");
+    const physical_controller m{create_default_mouse_controller()};
+    assert(get_overlapping_controls_warning(physical_controllers({m, m})) == "Warning: both players use the mouse");
+  }
+#endif // NDEBUG
+}
+
 } // namespace
 
 void test_requirements()
@@ -1192,6 +1228,7 @@ void test_requirements()
     assert(is_ai(o, side::rhs));
   }
   test_replay_with_captures();
+  test_overlapping_controls();
   test_checkmate_with_three_checks();
 #endif // NDEBUG
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)

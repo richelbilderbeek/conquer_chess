@@ -43,6 +43,11 @@ int count_mouse_controllers(const physical_controllers& controllers) noexcept
   ));
 }
 
+std::string get_overlapping_controls_warning(const physical_controllers&)
+{
+  return "";
+}
+
 int count_n_controllers(const physical_controllers& controllers) noexcept
 {
   return static_cast<int>(controllers.get_controllers().size());

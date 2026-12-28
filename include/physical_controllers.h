@@ -6,6 +6,7 @@
 
 #include <vector>
 #include <map>
+#include <string>
 
 /// The physical controllers used by all players.
 class physical_controllers
@@ -40,6 +41,10 @@ private:
 
 /// Count the number of controllers that use the keyboard
 [[nodiscard]] int count_mouse_controllers(const physical_controllers& controllers) noexcept;
+
+/// A warning that tells which controls are used by both players, if any (R17.10).
+/// Returns an empty string if the controls do not overlap
+[[nodiscard]] std::string get_overlapping_controls_warning(const physical_controllers& controllers);
 
 /// Count the number of controllers
 [[nodiscard]] int count_n_controllers(const physical_controllers& controllers) noexcept;
