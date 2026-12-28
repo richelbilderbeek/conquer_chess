@@ -16,7 +16,7 @@ Chess variant.
 
 - [Go to the 'Conquer Chess' site](https://richelbilderbeek.github.io/conquer_chess/)
 
-## Buildin Conquer Chess
+## Building Conquer Chess
 
 To build Conquer Chess, do, in the root of this repository:
 
