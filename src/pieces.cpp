@@ -1158,6 +1158,8 @@ bool is_checkmate_agreed(
   return false;
 }
 
+int count_checks(const std::vector<piece>&, const chess_color) { return 0; }
+
 bool is_checkmate(
   const std::vector<piece>& pieces,
   const chess_color player_in_checkmate,

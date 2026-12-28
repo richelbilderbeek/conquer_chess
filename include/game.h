@@ -41,6 +41,9 @@ public:
 
   const auto& get_winner() const noexcept { return m_winner; }
 
+  /// The actions done by the pieces that have been captured (R21.7)
+  const auto& get_captured_pieces_action_history() const noexcept { return m_captured_pieces_action_history; }
+
   /// Go to the next frame.
   ///
   /// The maximum timestep is 0.25 chess moves.
@@ -52,6 +55,9 @@ private:
 
   /// All pieces in the game
   std::vector<piece> m_pieces;
+
+  /// The actions done by the pieces that have been captured (R21.7)
+  action_history m_captured_pieces_action_history;
 
   /// The central game time
   in_game_time m_in_game_time;
