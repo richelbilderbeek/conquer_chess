@@ -200,6 +200,7 @@ printscreen
 protectedness
 py
 qm
+qmake
 queenside
 quickplay
 readline
