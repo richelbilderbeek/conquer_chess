@@ -6,6 +6,19 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # -------------------------------------------------------------------
+# Options
+# -------------------------------------------------------------------
+# R2.14: build the game logic and the tests only,
+# without a window and without Qt, as qmake does with 'DEFINES+=LOGIC_ONLY'
+option(CONQUER_CHESS_LOGIC_ONLY "Build the game logic and its tests only" OFF)
+
+# Measure the code coverage (R2.4), for GCC and Clang
+option(CONQUER_CHESS_COVERAGE "Measure the code coverage" OFF)
+
+# R2.6: no compiler warnings
+option(CONQUER_CHESS_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
+
+# -------------------------------------------------------------------
 # Dependencies via FetchContent
 # -------------------------------------------------------------------
 include(FetchContent)
@@ -82,8 +95,23 @@ target_compile_definitions(conquer_chess PRIVATE
 # Tell CMake to use SFML from vcpkg
 # Version can be found at https://vcpkg.link/ports/sfml/versions
 find_package(SFML 3 COMPONENTS Graphics Audio Network Window System REQUIRED)
-
 target_link_libraries(conquer_chess PRIVATE SFML::System SFML::Window SFML::Graphics SFML::Audio SFML::Network)
+if(CONQUER_CHESS_LOGIC_ONLY)
+    # R2.14: no window, as qmake does with 'DEFINES+=LOGIC_ONLY'
+    target_compile_definitions(conquer_chess PRIVATE LOGIC_ONLY)
+endif()
+
+if(NOT MSVC)
+    # R2.6: high warning levels, as in game.pro
+    target_compile_options(conquer_chess PRIVATE -Wall -Wextra -Wshadow -Wnon-virtual-dtor -pedantic)
+    if(CONQUER_CHESS_WARNINGS_AS_ERRORS)
+        target_compile_options(conquer_chess PRIVATE -Werror)
+    endif()
+    if(CONQUER_CHESS_COVERAGE)
+        target_compile_options(conquer_chess PRIVATE --coverage)
+        target_link_options(conquer_chess PRIVATE --coverage)
+    endif()
+endif()
 
 # Link SFGraphing as well
 target_link_libraries(conquer_chess PRIVATE SFGraphing)

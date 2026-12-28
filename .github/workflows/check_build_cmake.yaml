@@ -1,0 +1,77 @@
+# Check that the game logic and its tests can be built with CMake,
+# without a window and without Qt (R2.14),
+# and that the tests pass with a code coverage of 100%.
+#
+# This does the same as check_build.yaml, which uses qmake.
+# When R2.13 is done, check_build.yaml will be removed.
+name: Check build with CMake
+
+on:
+  push:
+    paths:
+      - .github/workflows/check_build_cmake.yaml
+      - CMakeLists.txt
+      - "**.cpp"
+      - "**.h"
+      - "resources/**"
+      - "patches/**"
+  pull_request:
+    paths:
+      - .github/workflows/check_build_cmake.yaml
+      - CMakeLists.txt
+      - "**.cpp"
+      - "**.h"
+      - "resources/**"
+      - "patches/**"
+
+# The token of the repository can only read (R8.17)
+permissions:
+  contents: read
+
+jobs:
+  check_build_cmake:
+    # ubuntu-24.04, as newer GCC versions report some multi-line calls as uncovered
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install SFML 3 dependencies
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxrandr-dev libxcursor-dev libxi-dev libudev-dev libgl1-mesa-dev libfreetype-dev libflac-dev libvorbis-dev
+
+      - name: Build and install SFML 3
+        run: |
+          ./scripts/download_dependencies.sh sfml /tmp/SFML
+          cmake -S /tmp/SFML -B /tmp/SFML/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON
+          cmake --build /tmp/SFML/build -j$(nproc)
+          sudo cmake --install /tmp/SFML/build
+          sudo ldconfig
+
+      # R2.14: the game logic and its tests, without a window and without Qt
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCONQUER_CHESS_LOGIC_ONLY=ON -DCONQUER_CHESS_COVERAGE=ON -DCONQUER_CHESS_WARNINGS_AS_ERRORS=ON
+
+      - name: Build
+        run: cmake --build build -j$(nproc)
+
+      - name: Test
+        run: ./build/conquer_chess --test
+
+      - name: Show help
+        run: ./build/conquer_chess --help
+
+      - name: Profile
+        run: ./build/conquer_chess --profile --no_test
+
+      - name: Assert to log
+        run: ./build/conquer_chess --assert_to_log --no_test
+
+      - name: Play a standard random game
+        run: ./build/conquer_chess --play_standard_random_game --no_test
+
+      - name: Code coverage must be 100%
+        run: |
+          pip install gcovr
+          gcovr --root . --object-directory build --filter 'src/' --filter 'include/' --exclude-noncode-lines --merge-lines --txt - --fail-under-line 100 | grep -v ' 100%$'
