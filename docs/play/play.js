@@ -15,7 +15,7 @@ let targets = []; // The squares the selected piece can go to
 
 // The image of a piece, the same as on the 'Graphics' page
 function get_piece_image(race, color, type) {
-  const name = race === 'classic' ? `${race}_${color}_${type}_with_contour.png` : `${race}_${color}_${type}.jpg`;
+  const name = race === 'classic' ? `${race}_${color}_${type}_with_contour.png` : `${race}_${color}_${type}.png`;
   if (!(name in piece_images)) {
     const image = new Image();
     image.src = `../images/pieces/${name}`;

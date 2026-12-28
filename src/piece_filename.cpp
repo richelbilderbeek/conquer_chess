@@ -11,13 +11,14 @@ std::string get_piece_filename(const race r, const chess_color color, const piec
 {
   std::stringstream s;
   s << "resources/textures/pieces/" << r << "_" << color << "_" << type;
+  // R37.4: a PNG with a transparent background
   if (r == race::classic)
   {
     s << "_with_contour.png";
   }
   else
   {
-    s << ".jpg";
+    s << ".png";
   }
   return s.str();
 }

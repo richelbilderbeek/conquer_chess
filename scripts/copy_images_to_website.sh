@@ -47,12 +47,13 @@ do
   do
     for type in king queen rook bishop knight pawn
     do
-      # The same file as the game uses, see piece_textures::get_filename
+      # The same file as the game uses, see get_piece_filename:
+      # a PNG with a transparent background (R37.4)
       if [ "${race}" = "classic" ]
       then
         name="${race}_${color}_${type}_with_contour.png"
       else
-        name="${race}_${color}_${type}.jpg"
+        name="${race}_${color}_${type}.png"
       fi
       from="resources/textures/pieces/${name}"
       to="docs/images/pieces/${name}"
