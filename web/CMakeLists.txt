@@ -115,6 +115,6 @@ if(EMSCRIPTEN)
     "-sMODULARIZE=1"
     "-sEXPORT_NAME=createConquerChess"
     "-sALLOW_MEMORY_GROWTH=1"
-    "-sENVIRONMENT=web"
+    "-sENVIRONMENT=web,node"
   )
 endif()

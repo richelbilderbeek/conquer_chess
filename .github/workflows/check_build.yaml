@@ -13,6 +13,7 @@ on:
       - "resources/**"
       - "patches/**"
       - "web/**"
+      - "docs/play/**"
       - scripts/build_web.sh
       - scripts/get_code_cov.sh
   pull_request:
@@ -24,6 +25,7 @@ on:
       - "resources/**"
       - "patches/**"
       - "web/**"
+      - "docs/play/**"
       - scripts/build_web.sh
       - scripts/get_code_cov.sh
 
@@ -106,6 +108,11 @@ jobs:
 
       - name: Build the online version
         run: ./scripts/build_web.sh
+
+      - name: Test the online version
+        run: |
+          node --check docs/play/play.js
+          node web/test_web_api.js
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
