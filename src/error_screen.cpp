@@ -99,6 +99,14 @@ void show_error_screen(const std::string& error_message)
   constexpr unsigned int width{1200};
   constexpr unsigned int height{460};
   sf::RenderWindow window(sf::VideoMode({width, height}), "Conquer Chess: error");
+  // Put the window in the middle of the screen, so that it is fully visible
+  const auto desktop{sf::VideoMode::getDesktopMode().size};
+  window.setPosition(
+    {
+      (static_cast<int>(desktop.x) - static_cast<int>(width)) / 2,
+      (static_cast<int>(desktop.y) - static_cast<int>(height)) / 2
+    }
+  );
   std::stringstream s;
   for (const auto& line: create_error_screen_text(error_message))
   {
