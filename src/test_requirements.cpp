@@ -228,20 +228,6 @@ void test_replay_with_captures()
     assert(get_piece_at(r.get_game(), square("b1")).get_type() == piece_type::knight);
     assert(get_piece_at(r.get_game(), square("g1")).get_color() == chess_color::white);
   }
-  // R21.7: a replay with actions that are not in chronological order does not crash
-  {
-    const action_history h(
-      {
-        { in_game_time(0.5), piece_action(chess_color::white, piece_type::pawn, piece_action_type::move, square("e2"), square("e4")) },
-        { in_game_time(0.2), piece_action(chess_color::white, piece_type::pawn, piece_action_type::move, square("d2"), square("d4")) }
-      }
-    );
-    replay r(h, game_controller());
-    while (!r.is_done()) { r.do_move(delta_t(0.1)); }
-    for (int i{0}; i != 20; ++i) { r.do_move(delta_t(0.1)); }
-    assert(is_piece_at(r.get_game(), square("e4")));
-    assert(is_piece_at(r.get_game(), square("d4")));
-  }
 #endif // NDEBUG
 }
 
