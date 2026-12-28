@@ -303,6 +303,17 @@ void test_checkmate_with_three_checks()
       piece(chess_color::black, piece_type::king, "e5")
     };
     assert(!has_two_checks_along_the_same_kind_of_line(rook_and_bishop, chess_color::black));
+    // A knight checks along no line
+    const std::vector<piece> knight_and_bishop{
+      piece(chess_color::white, piece_type::king, "a1"),
+      piece(chess_color::white, piece_type::knight, "f3"),
+      piece(chess_color::white, piece_type::bishop, "b2"),
+      piece(chess_color::black, piece_type::king, "e5")
+    };
+    assert(!has_two_checks_along_the_same_kind_of_line(knight_and_bishop, chess_color::black));
+    // Without kings
+    assert(!has_two_checks_along_the_same_kind_of_line(std::vector<piece>(), chess_color::black));
+    assert(!are_kings_adjacent(std::vector<piece>()));
   }
   /// Tests R9.32: In debug mode, the in-game check of R9.22 is also skipped
   /// when the two kings are next to each other

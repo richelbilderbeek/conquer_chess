@@ -1241,10 +1241,12 @@ bool is_checkmate(
   // whichever way is used (R9.22).
   // If not, assume 'disservin' is correct and write a test for it (R9.29).
   // R9.31: 'disservin' cannot handle a king in check by more than 2 pieces.
-  // R9.32: nor two kings next to each other
+  // R9.32: nor two kings next to each other.
+  // R9.33: nor two checks along diagonals, or along files or ranks
   assert(
     count_checks(pieces, player_in_checkmate) > 2
     || are_kings_adjacent(pieces)
+    || has_two_checks_along_the_same_kind_of_line(pieces, player_in_checkmate)
     || is_checkmate_agreed(
       pieces,
       player_in_checkmate,
@@ -1652,7 +1654,47 @@ bool are_kings_adjacent(const std::vector<piece>& pieces)
   return std::abs(w.get_x() - b.get_x()) <= 1 && std::abs(w.get_y() - b.get_y()) <= 1;
 }
 
-bool has_two_checks_along_the_same_kind_of_line(const std::vector<piece>&, const chess_color) { return false; }
+bool has_two_checks_along_the_same_kind_of_line(
+  const std::vector<piece>& pieces,
+  const chess_color player_color
+)
+{
+  // R9.33: two checks along diagonals, or two along files or ranks
+  if (!has_king(pieces, player_color))
+  {
+    return false;
+  }
+  const square king_square{get_current_king_square(pieces, player_color)};
+  int n_diagonal{0};
+  int n_straight{0};
+  for (const auto& p: pieces)
+  {
+    if (p.get_color() == player_color
+      || !is_piece_looking_at_square(pieces, p.get_current_square(), king_square)
+    )
+    {
+      continue;
+    }
+    const piece_type t{p.get_type()};
+    if (t != piece_type::bishop && t != piece_type::rook && t != piece_type::queen)
+    {
+      continue;
+    }
+    const bool is_straight{
+      p.get_current_square().get_x() == king_square.get_x()
+      || p.get_current_square().get_y() == king_square.get_y()
+    };
+    if (is_straight)
+    {
+      ++n_straight;
+    }
+    else
+    {
+      ++n_diagonal;
+    }
+  }
+  return n_diagonal >= 2 || n_straight >= 2;
+}
 
 int count_checks(
   const std::vector<piece>& pieces,
