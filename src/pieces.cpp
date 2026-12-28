@@ -36,6 +36,7 @@
 #include <algorithm>
 #include <cassert>
 #include <cstddef>
+#include <cstdlib>
 #include <numeric>
 #include <iostream>
 #include <ostream>
@@ -1239,9 +1240,11 @@ bool is_checkmate(
   // In debug mode, check in-game that both ways give the same answer,
   // whichever way is used (R9.22).
   // If not, assume 'disservin' is correct and write a test for it (R9.29).
-  // R9.31: 'disservin' cannot handle a king in check by more than 2 pieces
+  // R9.31: 'disservin' cannot handle a king in check by more than 2 pieces.
+  // R9.32: nor two kings next to each other
   assert(
     count_checks(pieces, player_in_checkmate) > 2
+    || are_kings_adjacent(pieces)
     || is_checkmate_agreed(
       pieces,
       player_in_checkmate,
@@ -1637,7 +1640,17 @@ bool is_square_attacked(
   );
 }
 
-bool are_kings_adjacent(const std::vector<piece>&) { return false; }
+bool are_kings_adjacent(const std::vector<piece>& pieces)
+{
+  // R9.32: possible in real-time chess, not in regular chess
+  if (!has_king(pieces, chess_color::white) || !has_king(pieces, chess_color::black))
+  {
+    return false;
+  }
+  const square w{get_current_king_square(pieces, chess_color::white)};
+  const square b{get_current_king_square(pieces, chess_color::black)};
+  return std::abs(w.get_x() - b.get_x()) <= 1 && std::abs(w.get_y() - b.get_y()) <= 1;
+}
 
 int count_checks(
   const std::vector<piece>& pieces,
