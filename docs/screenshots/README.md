@@ -1,5 +1,23 @@
 # Screenshots
 
+## v0.25
+
+[![The 'Lobby' screen](v0_25/lobby.jpg)](v0_25/lobby.jpg)
+
+> The lobby shows the logo of the race of each player
+
+[![The new maps](v0_25/new_maps.jpg)](v0_25/new_maps.jpg)
+
+> Each race has a second map: a game picks one of the two at random
+
+[![A game on the second Kingdom map](v0_25/second_map.jpg)](v0_25/second_map.jpg)
+
+> A game on the second Kingdom map
+
+[![The new Kingdom rooks](v0_25/kingdom_rooks.jpg)](v0_25/kingdom_rooks.jpg)
+
+> The Kingdom rooks are redone: they now look like rooks, and like each other
+
 ## v0.24
 
 [![Red and blue selectors](v0_24/selector.jpg)](v0_24/selector.jpg)
