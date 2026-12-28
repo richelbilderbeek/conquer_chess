@@ -1034,6 +1034,11 @@ std::vector<piece> get_starting_pieces(
 }
 */
 
+std::vector<piece> get_chess960_pieces(const int, const race white_race, const race black_race)
+{
+  return get_standard_starting_pieces(white_race, black_race);
+}
+
 std::vector<piece> get_starting_pieces(
   const starting_position_type t,
   const race white_race,
@@ -1048,6 +1053,8 @@ std::vector<piece> get_starting_pieces(
       return get_pieces_before_scholars_mate(white_race, black_race);
     case starting_position_type::bishop_and_knight_end_game:
       return get_pieces_bishop_and_knight_end_game(white_race, black_race);
+    case starting_position_type::chess960:
+      return get_standard_starting_pieces(white_race, black_race);
     case starting_position_type::kasparov_vs_topalov:
       return get_pieces_kasparov_vs_topalov(white_race, black_race);
     case starting_position_type::kings_only:

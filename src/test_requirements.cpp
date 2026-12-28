@@ -71,6 +71,7 @@
 #include <SFML/Window/Event.hpp>
 
 #include <cctype>
+#include <set>
 #include <ios>
 #include <csignal>
 #include <cstdio>
@@ -472,6 +473,88 @@ void test_transparent_pieces()
         }
       }
     }
+  }
+#endif // NDEBUG
+}
+
+/// The back rank of white, as text, such as 'RNBQKBNR'
+std::string get_white_back_rank(const std::vector<piece>& pieces)
+{
+  std::string s;
+  for (const char file: std::string("abcdefgh"))
+  {
+    const square sq(std::string(1, file) + "1");
+    const auto p{std::find_if(std::begin(pieces), std::end(pieces), [&sq](const piece& q) { return q.get_current_square() == sq; })};
+    assert(p != std::end(pieces));
+    assert(p->get_color() == chess_color::white);
+    s += static_cast<char>(std::toupper(to_fen_char(*p)));
+  }
+  return s;
+}
+
+void test_chess960()
+{
+#ifndef NDEBUG
+  /// Tests R40.1: Chess960 can be chosen as the starting position, like the other starting positions
+  {
+    const auto types{get_all_starting_position_types()};
+    assert(std::find(std::begin(types), std::end(types), starting_position_type::chess960) != std::end(types));
+    assert(to_human_str(starting_position_type::chess960) == "Chess960");
+    assert(get_starting_pieces(starting_position_type::chess960).size() == 32);
+  }
+  /// Tests R40.3: The 960 starting positions are numbered from 0 to 959 as in the Scharnagl numbering,
+  /// in which number 518 is the starting position of regular chess
+  {
+    assert(get_white_back_rank(get_chess960_pieces(518)) == "RNBQKBNR");
+    assert(get_white_back_rank(get_chess960_pieces(0)) == "BBQNNRKR");
+    assert(get_white_back_rank(get_chess960_pieces(959)) == "RKRNNQBB");
+  }
+  /// Tests `FII.2`: the starting position of Chess960:
+  /// `FII.2.1`: the king is placed somewhere between the two rooks,
+  /// `FII.2.2`: the bishops are placed on opposite-coloured squares,
+  /// `FII.2.3`: the black pieces are placed opposite the white pieces.
+  /// White pawns are placed on the second rank as in regular chess
+  {
+    std::set<std::string> back_ranks;
+    for (int i{0}; i != 960; ++i)
+    {
+      const auto pieces{get_chess960_pieces(i)};
+      assert(pieces.size() == 32);
+      const std::string r{get_white_back_rank(pieces)};
+      back_ranks.insert(r);
+      // FII.2.1
+      const auto k{r.find('K')};
+      assert(r.find('R') < k && r.rfind('R') > k);
+      // FII.2.2
+      const auto b1{r.find('B')};
+      const auto b2{r.rfind('B')};
+      assert(b1 != b2 && (b1 % 2) != (b2 % 2));
+      // FII.2.3 and the pawns
+      for (const auto& p: pieces)
+      {
+        const int x{p.get_current_square().get_x()};
+        const int y{p.get_current_square().get_y()};
+        if (p.get_type() == piece_type::pawn)
+        {
+          assert(x == (p.get_color() == chess_color::white ? 1 : 6));
+          continue;
+        }
+        assert(x == (p.get_color() == chess_color::white ? 0 : 7));
+        assert(static_cast<char>(std::toupper(to_fen_char(p))) == r[static_cast<std::size_t>(y)]);
+      }
+    }
+    // All 960 are different
+    assert(back_ranks.size() == 960);
+  }
+  /// Tests R40.2 and `FII.1`: in a game of Chess960, the starting position is one of the 960 starting positions,
+  /// picked at random
+  {
+    std::set<std::string> back_ranks;
+    for (int i{0}; i != 10; ++i)
+    {
+      back_ranks.insert(get_white_back_rank(get_starting_pieces(starting_position_type::chess960)));
+    }
+    assert(back_ranks.size() > 1);
   }
 #endif // NDEBUG
 }
@@ -1415,6 +1498,7 @@ void test_requirements()
     assert(is_ai(o, side::rhs));
   }
   test_replay_with_captures();
+  test_chess960();
   test_transparent_pieces();
   test_online_version();
   test_crash_reports();

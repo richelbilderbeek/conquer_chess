@@ -296,6 +296,15 @@ std::vector<piece> get_pieces_ready_to_not_castle(
   const race black_race = race::classic
 ) noexcept;
 
+/// Get the pieces of one of the 960 starting positions of Chess960 (R40.3),
+/// numbered from 0 to 959 as in the Scharnagl numbering,
+/// in which number 518 is the starting position of regular chess
+std::vector<piece> get_chess960_pieces(
+  int index,
+  race white_race = race::classic,
+  race black_race = race::classic
+);
+
 /// Get all the pieces in the starting position type
 std::vector<piece> get_starting_pieces(
   const starting_position_type t = starting_position_type::standard,
