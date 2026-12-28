@@ -94,6 +94,7 @@ SFML
 SNIC
 Saira
 Saraj
+Scharnagl
 Scoresheets
 Starcraft
 Steamworks

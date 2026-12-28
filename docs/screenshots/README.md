@@ -8,8 +8,8 @@
 
 Also new:
 
-- A demo of the game can be played online, in a web browser,
-  at the [Play online](../play_online.md) page and on itch.io
+- A demo of the game could be played online, in a web browser.
+  It was removed again in the next version
 - The pieces take much less space: 3 MB instead of 20 MB
 
 ## v0.27

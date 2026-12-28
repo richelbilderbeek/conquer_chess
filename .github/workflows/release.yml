@@ -156,13 +156,13 @@ jobs:
             || gh release create "${GITHUB_REF_NAME}" --verify-tag --title "${GITHUB_REF_NAME}" --generate-notes
           gh release upload "${GITHUB_REF_NAME}" builds/* --clobber
 
-  # R23.10: upload the online version (R39) to itch.io, with itch.io's command-line tool butler,
-  # to the channel 'html5', which itch.io can show in the web browser.
-  # On a pull request, only build it and check that butler can be installed.
+  # R23.10: upload the builds to itch.io, with itch.io's command-line tool butler,
+  # one channel per platform.
+  # On a pull request, only check that butler can be installed.
   # Needs the repository secret BUTLER_API_KEY, and, if the itch.io project
   # is not richelbilderbeek/conquer-chess, the repository variable ITCH_IO_GAME
   itch_io:
-    needs: [check_version]
+    needs: [check_version, build_linux, build_windows_and_macos]
     runs-on: ubuntu-latest
     env:
       BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
@@ -170,9 +170,6 @@ jobs:
       # butler at a fixed version (R2.9)
       BUTLER_VERSION: 15.32.0
     steps:
-      - name: Checkout source
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
       - name: Install butler
         run: |
           curl --fail --silent --show-error --location \
@@ -182,26 +179,31 @@ jobs:
           chmod +x butler/butler
           ./butler/butler -V
 
-      # R39.2: the online version is built from the C++ code, as WebAssembly
-      - name: Build the online version
-        run: ./scripts/build_web.sh
+      - name: Download the builds
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: builds
+          pattern: conquer_chess_{linux,windows,macos}
+          merge-multiple: true
 
-      - name: Collect the online version
-        run: |
-          mkdir -p itch/html5
-          cp -r docs/play/index.html docs/play/play.js \
-            docs/play/conquer_chess_web.js docs/play/conquer_chess_web.wasm \
-            docs/play/images itch/html5/
-          ls -lR itch/html5 | head -20
-
-      - name: Upload the online version to itch.io
+      - name: Upload the builds to itch.io
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
           if [ -z "${BUTLER_API_KEY}" ]; then
-            echo "No BUTLER_API_KEY secret: the online version is not uploaded to itch.io"
+            echo "No BUTLER_API_KEY secret: the builds are not uploaded to itch.io"
             exit 0
           fi
-          ./butler/butler push itch/html5 "${ITCH_IO_GAME}:html5" --userversion "${GITHUB_REF_NAME}"
+          ls -l builds
+          # One folder per platform, as itch.io has a channel per platform
+          mkdir -p itch/linux itch/windows itch/mac
+          tar -xzf builds/conquer_chess_linux.tar.gz -C itch/linux
+          unzip -q builds/conquer_chess_windows.zip -d itch/windows
+          unzip -q builds/conquer_chess_macos.zip -d itch/mac
+          for channel in linux windows mac
+          do
+            ./butler/butler push "itch/${channel}" "${ITCH_IO_GAME}:${channel}" --userversion "${GITHUB_REF_NAME}"
+          done
 
   # R23.11: the Linux build for Steam, made with Steam Runtime 3 (Sniper)
   build_linux_steam:

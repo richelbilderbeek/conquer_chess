@@ -12,9 +12,6 @@ on:
       - "**.h"
       - "resources/**"
       - "patches/**"
-      - "web/**"
-      - "docs/play/**"
-      - scripts/build_web.sh
       - scripts/get_code_cov.sh
   pull_request:
     paths:
@@ -24,9 +21,6 @@ on:
       - "**.h"
       - "resources/**"
       - "patches/**"
-      - "web/**"
-      - "docs/play/**"
-      - scripts/build_web.sh
       - scripts/get_code_cov.sh
 
 # The token of the repository can only read (R8.17)
@@ -99,27 +93,3 @@ jobs:
         run: |
           cmake -S . -B build_game -DCMAKE_BUILD_TYPE=Release
           cmake --build build_game -j$(nproc)
-
-  # R39.2: the online version can be built with WebAssembly
-  check_web_build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
-      - name: Build the online version
-        run: ./scripts/build_web.sh
-
-      - name: Test the online version
-        run: |
-          node --check docs/play/play.js
-          node web/test_web_api.js
-
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: web
-          path: |
-            docs/play/index.html
-            docs/play/play.js
-            docs/play/conquer_chess_web.js
-            docs/play/conquer_chess_web.wasm
-            docs/play/images

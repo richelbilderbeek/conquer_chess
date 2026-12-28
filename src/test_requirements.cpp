@@ -10,7 +10,6 @@
 #include "error_screen.h"
 #include "version.h"
 #include "piece_filename.h"
-#include "web_game.h"
 #include "crash_report.h"
 #include "map_filenames.h"
 #include "screen_coordinate.h"
@@ -71,6 +70,7 @@
 #include <SFML/Window/Event.hpp>
 
 #include <cctype>
+#include <set>
 #include <ios>
 #include <csignal>
 #include <cstdio>
@@ -262,6 +262,72 @@ void test_checkmate_with_three_checks()
     // Does not crash in debug mode. It is no checkmate, as the king can go to f7
     assert(!is_checkmate(pieces, chess_color::black, check_checkmate_method::claude));
   }
+  /// Tests R9.33: In debug mode, the in-game check of R9.22 is also skipped when the king is in check
+  /// by two pieces along diagonals, or by two pieces along files or ranks:
+  /// the disservin algorithm counts these as one check.
+  /// This checkmate was found in a game of Chess960:
+  /// the black king is in check by the bishop on d3 and the queen on g6
+  {
+    const std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::pawn, "a2"), piece(chess_color::black, piece_type::pawn, "a7"),
+      piece(chess_color::white, piece_type::knight, "b1"), piece(chess_color::white, piece_type::pawn, "a4"),
+      piece(chess_color::black, piece_type::pawn, "b5"), piece(chess_color::white, piece_type::queen, "g6"),
+      piece(chess_color::white, piece_type::pawn, "c3"), piece(chess_color::black, piece_type::pawn, "c5"),
+      piece(chess_color::white, piece_type::bishop, "d3"), piece(chess_color::white, piece_type::pawn, "d2"),
+      piece(chess_color::black, piece_type::bishop, "f4"), piece(chess_color::white, piece_type::rook, "e1"),
+      piece(chess_color::black, piece_type::rook, "f8"), piece(chess_color::black, piece_type::pawn, "e5"),
+      piece(chess_color::white, piece_type::king, "f2"), piece(chess_color::black, piece_type::king, "f5"),
+      piece(chess_color::black, piece_type::pawn, "f7"), piece(chess_color::black, piece_type::bishop, "g8"),
+      piece(chess_color::black, piece_type::pawn, "g5"), piece(chess_color::white, piece_type::rook, "g1"),
+      piece(chess_color::white, piece_type::pawn, "h4"), piece(chess_color::black, piece_type::rook, "h7")
+    };
+    assert(has_two_checks_along_the_same_kind_of_line(pieces, chess_color::black));
+    assert(!has_two_checks_along_the_same_kind_of_line(pieces, chess_color::white));
+    assert(is_checkmate_claude(pieces, chess_color::black));
+    // Does not crash in debug mode
+    assert(is_checkmate(pieces, chess_color::black, check_checkmate_method::claude));
+    // Two rooks along a file and a rank
+    const std::vector<piece> rooks{
+      piece(chess_color::white, piece_type::king, "a1"),
+      piece(chess_color::white, piece_type::rook, "e1"),
+      piece(chess_color::white, piece_type::rook, "a5"),
+      piece(chess_color::black, piece_type::king, "e5")
+    };
+    assert(has_two_checks_along_the_same_kind_of_line(rooks, chess_color::black));
+    // A rook and a bishop are along different kinds of lines
+    const std::vector<piece> rook_and_bishop{
+      piece(chess_color::white, piece_type::king, "a1"),
+      piece(chess_color::white, piece_type::rook, "e1"),
+      piece(chess_color::white, piece_type::bishop, "b2"),
+      piece(chess_color::black, piece_type::king, "e5")
+    };
+    assert(!has_two_checks_along_the_same_kind_of_line(rook_and_bishop, chess_color::black));
+    // A knight checks along no line
+    const std::vector<piece> knight_and_bishop{
+      piece(chess_color::white, piece_type::king, "a1"),
+      piece(chess_color::white, piece_type::knight, "f3"),
+      piece(chess_color::white, piece_type::bishop, "b2"),
+      piece(chess_color::black, piece_type::king, "e5")
+    };
+    assert(!has_two_checks_along_the_same_kind_of_line(knight_and_bishop, chess_color::black));
+    // Without kings
+    assert(!has_two_checks_along_the_same_kind_of_line(std::vector<piece>(), chess_color::black));
+    assert(!are_kings_adjacent(std::vector<piece>()));
+  }
+  /// Tests R9.32: In debug mode, the in-game check of R9.22 is also skipped
+  /// when the two kings are next to each other
+  {
+    const std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::king, "d5"),
+      piece(chess_color::white, piece_type::queen, "e8"),
+      piece(chess_color::black, piece_type::king, "d6"),
+      piece(chess_color::black, piece_type::queen, "h4")
+    };
+    assert(are_kings_adjacent(pieces));
+    assert(!are_kings_adjacent(get_standard_starting_pieces()));
+    // Does not crash in debug mode
+    static_cast<void>(is_checkmate(pieces, chess_color::white, check_checkmate_method::claude));
+  }
 #endif // NDEBUG
 }
 
@@ -381,73 +447,6 @@ void test_crash_reports()
 #endif // NDEBUG
 }
 
-void test_online_version()
-{
-#ifndef NDEBUG
-  /// Tests R39.3: The online version uses the same game logic as the downloadable game
-  {
-    const web_game g;
-    assert(g.get_game_controller().get_game().get_pieces().size() == 32);
-  }
-  /// Tests R39.4: In the online version, the player plays white against the AI opponent:
-  /// the player clicks a piece, then the square to move or attack it to
-  {
-    web_game g;
-    assert(!is_ai(g.get_game_controller().get_lobby_options(), side::lhs));
-    assert(is_ai(g.get_game_controller().get_lobby_options(), side::rhs));
-    assert(g.get_game_controller().get_lobby_options().get_color(side::lhs) == chess_color::white);
-    // The targets of a piece, to show where it can go
-    const std::string targets{g.get_targets("e2")};
-    assert(targets.find("\"e3\"") != std::string::npos);
-    assert(targets.find("\"e4\"") != std::string::npos);
-    assert(g.get_targets("e7") == "[]"); // Not a piece of the player
-    assert(g.get_targets("e5") == "[]"); // No piece
-    // Moving
-    assert(!g.do_action("e2", "e5")); // Not a valid move
-    assert(!g.do_action("e7", "e5")); // Not a piece of the player
-    assert(g.do_action("e2", "e4"));
-    for (int i{0}; i != 20; ++i) { g.tick(0.1); }
-    assert(get_piece_at(g.get_game_controller().get_game(), square("e4")).get_type() == piece_type::pawn);
-  }
-  /// Tests R39.5: The online version shows the board, the pieces with their health,
-  /// the moves in progress, and the winner
-  {
-    web_game g;
-    const std::string state{g.get_state()};
-    assert(state.find("\"pieces\":[") != std::string::npos);
-    assert(state.find("\"square\":\"e1\"") != std::string::npos);
-    assert(state.find("\"type\":\"king\"") != std::string::npos);
-    assert(state.find("\"race\":") != std::string::npos);
-    assert(state.find("\"health\":") != std::string::npos);
-    assert(state.find("\"winner\":\"\"") != std::string::npos);
-    assert(g.do_action("g1", "f3"));
-    g.tick(0.1);
-    const std::string moving{g.get_state()};
-    assert(moving.find("\"action\":\"move\"") != std::string::npos);
-    assert(moving.find("\"to\":\"f3\"") != std::string::npos);
-    // A very long time step is cut into smaller ones
-    g.tick(10.0);
-    // The AI plays: after some time, black has moved
-    for (int i{0}; i != 100; ++i) { g.tick(0.1); }
-    const auto& pieces{g.get_game_controller().get_game().get_pieces()};
-    assert(std::any_of(std::begin(pieces), std::end(pieces), [](const piece& p) { return p.get_color() == chess_color::black && p.has_moved(); }));
-  }
-  /// Tests R39.5: the winner is shown
-  {
-    web_game g(create_game_with_starting_position(starting_position_type::before_scholars_mate), 42);
-    assert(g.do_action("h5", "f7")); // Scholar's mate
-    for (int i{0}; i != 100; ++i) { g.tick(0.1); }
-    assert(g.get_state().find("\"winner\":\"white\"") != std::string::npos);
-  }
-  {
-    web_game g;
-    for (int i{0}; i != 100; ++i) { g.tick(0.1); }
-    const auto& pieces{g.get_game_controller().get_game().get_pieces()};
-    assert(std::any_of(std::begin(pieces), std::end(pieces), [](const piece& p) { return p.get_color() == chess_color::black && p.has_moved(); }));
-  }
-#endif // NDEBUG
-}
-
 void test_transparent_pieces()
 {
 #ifndef NDEBUG
@@ -472,6 +471,88 @@ void test_transparent_pieces()
         }
       }
     }
+  }
+#endif // NDEBUG
+}
+
+/// The back rank of white, as text, such as 'RNBQKBNR'
+std::string get_white_back_rank(const std::vector<piece>& pieces)
+{
+  std::string s;
+  for (const char file: std::string("abcdefgh"))
+  {
+    const square sq(std::string(1, file) + "1");
+    const auto p{std::find_if(std::begin(pieces), std::end(pieces), [&sq](const piece& q) { return q.get_current_square() == sq; })};
+    assert(p != std::end(pieces));
+    assert(p->get_color() == chess_color::white);
+    s += static_cast<char>(std::toupper(to_fen_char(*p)));
+  }
+  return s;
+}
+
+void test_chess960()
+{
+#ifndef NDEBUG
+  /// Tests R40.1: Chess960 can be chosen as the starting position, like the other starting positions
+  {
+    const auto types{get_all_starting_position_types()};
+    assert(std::find(std::begin(types), std::end(types), starting_position_type::chess960) != std::end(types));
+    assert(to_human_str(starting_position_type::chess960) == "Chess960");
+    assert(get_starting_pieces(starting_position_type::chess960).size() == 32);
+  }
+  /// Tests R40.3: The 960 starting positions are numbered from 0 to 959 as in the Scharnagl numbering,
+  /// in which number 518 is the starting position of regular chess
+  {
+    assert(get_white_back_rank(get_chess960_pieces(518)) == "RNBQKBNR");
+    assert(get_white_back_rank(get_chess960_pieces(0)) == "BBQNNRKR");
+    assert(get_white_back_rank(get_chess960_pieces(959)) == "RKRNNQBB");
+  }
+  /// Tests `FII.2`: the starting position of Chess960:
+  /// `FII.2.1`: the king is placed somewhere between the two rooks,
+  /// `FII.2.2`: the bishops are placed on opposite-coloured squares,
+  /// `FII.2.3`: the black pieces are placed opposite the white pieces.
+  /// White pawns are placed on the second rank as in regular chess
+  {
+    std::set<std::string> back_ranks;
+    for (int i{0}; i != 960; ++i)
+    {
+      const auto pieces{get_chess960_pieces(i)};
+      assert(pieces.size() == 32);
+      const std::string r{get_white_back_rank(pieces)};
+      back_ranks.insert(r);
+      // FII.2.1
+      const auto k{r.find('K')};
+      assert(r.find('R') < k && r.rfind('R') > k);
+      // FII.2.2
+      const auto b1{r.find('B')};
+      const auto b2{r.rfind('B')};
+      assert(b1 != b2 && (b1 % 2) != (b2 % 2));
+      // FII.2.3 and the pawns
+      for (const auto& p: pieces)
+      {
+        const int x{p.get_current_square().get_x()};
+        const int y{p.get_current_square().get_y()};
+        if (p.get_type() == piece_type::pawn)
+        {
+          assert(x == (p.get_color() == chess_color::white ? 1 : 6));
+          continue;
+        }
+        assert(x == (p.get_color() == chess_color::white ? 0 : 7));
+        assert(static_cast<char>(std::toupper(to_fen_char(p))) == r[static_cast<std::size_t>(y)]);
+      }
+    }
+    // All 960 are different
+    assert(back_ranks.size() == 960);
+  }
+  /// Tests R40.2 and `FII.1`: in a game of Chess960, the starting position is one of the 960 starting positions,
+  /// picked at random
+  {
+    std::set<std::string> back_ranks;
+    for (int i{0}; i != 10; ++i)
+    {
+      back_ranks.insert(get_white_back_rank(get_starting_pieces(starting_position_type::chess960)));
+    }
+    assert(back_ranks.size() > 1);
   }
 #endif // NDEBUG
 }
@@ -1415,8 +1496,8 @@ void test_requirements()
     assert(is_ai(o, side::rhs));
   }
   test_replay_with_captures();
+  test_chess960();
   test_transparent_pieces();
-  test_online_version();
   test_crash_reports();
   test_maps();
   test_race_logo_in_lobby();
