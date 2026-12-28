@@ -1,5 +1,21 @@
 # Screenshots
 
+## v0.24
+
+[![Red and blue selectors](v0_24/selector.jpg)](v0_24/selector.jpg)
+
+> The selector of the left player is red, the selector of the right player is blue
+
+[![Overlapping controls](v0_24/controls_overlap.jpg)](v0_24/controls_overlap.jpg)
+
+> Both players may use the same keys, or the same mouse:
+> the 'Controls' screen shows a warning
+
+Also new:
+
+- Viewing a replay of a game with captures no longer crashes the game
+- The 'Graphics' page of the website is in the 'Misc' section
+
 ## v0.23
 
 [![Two AI opponents](v0_23/ai_vs_ai.jpg)](v0_23/ai_vs_ai.jpg)
