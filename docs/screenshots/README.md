@@ -1,5 +1,17 @@
 # Screenshots
 
+## v0.28
+
+[![Transparent pieces](v0_28/transparent_pieces.jpg)](v0_28/transparent_pieces.jpg)
+
+> The pieces have a transparent background
+
+Also new:
+
+- A demo of the game can be played online, in a web browser,
+  at the [Play online](../play_online.md) page and on itch.io
+- The pieces take much less space: 3 MB instead of 20 MB
+
 ## v0.27
 
 [![The new piece sets](v0_27/piece_sets.jpg)](v0_27/piece_sets.jpg)
