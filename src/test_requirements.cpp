@@ -9,6 +9,7 @@
 #include "end_of_game.h"
 #include "error_screen.h"
 #include "version.h"
+#include "piece_filename.h"
 #include "web_game.h"
 #include "crash_report.h"
 #include "map_filenames.h"
@@ -70,6 +71,7 @@
 #include <SFML/Window/Event.hpp>
 
 #include <cctype>
+#include <ios>
 #include <csignal>
 #include <cstdio>
 #include <cstddef>
@@ -442,6 +444,34 @@ void test_online_version()
     for (int i{0}; i != 100; ++i) { g.tick(0.1); }
     const auto& pieces{g.get_game_controller().get_game().get_pieces()};
     assert(std::any_of(std::begin(pieces), std::end(pieces), [](const piece& p) { return p.get_color() == chess_color::black && p.has_moved(); }));
+  }
+#endif // NDEBUG
+}
+
+void test_transparent_pieces()
+{
+#ifndef NDEBUG
+  /// Tests R37.4: Pieces have a transparent background
+  {
+    for (const auto r: get_all_races())
+    {
+      for (const auto c: get_all_chess_colors())
+      {
+        for (const auto t: get_all_piece_types())
+        {
+          const std::string filename{get_piece_filename(r, c, t)};
+          // A PNG, with an alpha channel: the color type of a PNG is at byte 25,
+          // where 4 is grayscale with alpha, and 6 is color with alpha
+          assert(filename.size() > 4 && filename.substr(filename.size() - 4) == ".png");
+          std::ifstream f(filename, std::ios::binary);
+          assert(f.good());
+          std::string header(26, '\0');
+          f.read(header.data(), 26);
+          const int color_type{static_cast<unsigned char>(header[25])};
+          assert(color_type == 4 || color_type == 6);
+        }
+      }
+    }
   }
 #endif // NDEBUG
 }
@@ -1385,6 +1415,7 @@ void test_requirements()
     assert(is_ai(o, side::rhs));
   }
   test_replay_with_captures();
+  test_transparent_pieces();
   test_online_version();
   test_crash_reports();
   test_maps();

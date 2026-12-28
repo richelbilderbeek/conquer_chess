@@ -1,4 +1,6 @@
 #include "piece_textures.h"
+
+#include "piece_filename.h"
 #include "chess_color.h"
 #include "piece_type.h"
 #include "race.h"
@@ -11,7 +13,6 @@
 
 #include <cassert>
 #include <filesystem>
-#include <sstream>
 
 piece_textures::piece_textures()
 {
@@ -39,20 +40,7 @@ std::string piece_textures::get_filename(
   const piece_type type
 ) noexcept
 {
-  std::stringstream s;
-  s
-    << "resources/textures/pieces/"
-    << r << "_" << color << "_" << type
-  ;
-  if (r == race::classic)
-  {
-    s << "_with_contour.png";
-  }
-  else
-  {
-    s << ".jpg";
-  }
-  return s.str();
+  return get_piece_filename(r, color, type);
 }
 
 sf::Texture& piece_textures::get_piece(
