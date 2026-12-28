@@ -142,6 +142,8 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: builds
+          # Not the Steam build, which is for Steam only (R23.11)
+          pattern: conquer_chess_{linux,windows,macos}
           merge-multiple: true
 
       - name: Create the release and attach the builds
@@ -202,3 +204,74 @@ jobs:
           do
             ./butler/butler push "itch/${channel}" "${ITCH_IO_GAME}:${channel}" --userversion "${GITHUB_REF_NAME}"
           done
+
+  # R23.11: the Linux build for Steam, made with Steam Runtime 3 (Sniper)
+  build_linux_steam:
+    uses: ./.github/workflows/build_linux_steam.yml
+
+  # R23.11: upload the Linux and Windows builds to Steam, with Valve's steamcmd.
+  # A build is set live only on the Steam branch in the repository variable STEAM_BRANCH, if any.
+  # Needs the repository secrets STEAM_USERNAME and STEAM_CONFIG_VDF
+  steam:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [check_version, build_linux_steam, build_windows_and_macos]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the secrets
+        id: secrets
+        env:
+          STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+          STEAM_CONFIG_VDF: ${{ secrets.STEAM_CONFIG_VDF }}
+        run: |
+          if [ -z "${STEAM_USERNAME}" ] || [ -z "${STEAM_CONFIG_VDF}" ]; then
+            echo "No STEAM_USERNAME or STEAM_CONFIG_VDF secret: the builds are not uploaded to Steam"
+            echo "ok=false" >> "${GITHUB_OUTPUT}"
+          else
+            echo "ok=true" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Checkout source
+        if: steps.secrets.outputs.ok == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Download the Linux build for Steam
+        if: steps.secrets.outputs.ok == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: conquer_chess_steam
+          path: downloads
+
+      - name: Download the Windows build
+        if: steps.secrets.outputs.ok == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: conquer_chess_windows
+          path: downloads
+
+      # The same files as in steam/depot_build_3873941.vdf and steam/depot_build_3873942.vdf
+      - name: Put the builds in their depot folders
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          mkdir -p steam_upload/linux steam_upload/windows steam_build
+          tar -xzf downloads/conquer_chess_steam.tar.gz -C steam_build
+          cp -r steam_build/linux64/. steam_upload/linux/
+          cp -r resources steam_upload/linux/
+          unzip -q downloads/conquer_chess_windows.zip -d downloads/windows
+          cp -r downloads/windows/conquer_chess/. steam_upload/windows/
+          ls steam_upload/linux | head
+          ls steam_upload/windows | head
+
+      - name: Upload the builds to Steam
+        if: steps.secrets.outputs.ok == 'true'
+        uses: game-ci/steam-deploy@e7611639217c867b632617692cdfe82aab92e12e # v3.3.2
+        with:
+          username: ${{ secrets.STEAM_USERNAME }}
+          configVdf: ${{ secrets.STEAM_CONFIG_VDF }}
+          appId: 3873940
+          buildDescription: ${{ github.ref_name }}
+          rootPath: steam_upload
+          depot1Path: linux
+          depot1Id: 3873941
+          depot2Path: windows
+          depot2Id: 3873942
+          releaseBranch: ${{ vars.STEAM_BRANCH }}

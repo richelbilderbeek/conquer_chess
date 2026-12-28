@@ -1,5 +1,18 @@
 # Steam
 
+Each release uploads the Linux and Windows builds to Steam (R23.11):
+see the `steam` job in
+[the release workflow](https://github.com/richelbilderbeek/conquer_chess/blob/main/.github/workflows/release.yml).
+It needs these repository secrets:
+
+- `STEAM_USERNAME`: the Steam account that uploads, such as `richelbilderbeek`
+- `STEAM_CONFIG_VDF`: the login of that account:
+  log in with `steamcmd` once (with Steam Guard),
+  then encode its `config/config.vdf` with `base64 -w 0`
+
+A build is set live only on the Steam branch in the repository variable `STEAM_BRANCH`,
+if any. Uploading by hand, as below, works too.
+
 ## Sniper
 
 ```bash
