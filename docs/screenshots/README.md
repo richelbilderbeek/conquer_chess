@@ -7,12 +7,14 @@
 > The pieces of Kingdom, Rooxx and Spawn are redone:
 > each piece shows its chess symbol, and a white piece looks like its black version
 
-[![The new pieces in a game](v0_27/matching_pieces.jpg)](v0_27/matching_pieces.jpg)
+[![The new pieces in a game](v0_27/transparent_pieces.jpg)](v0_27/transparent_pieces.jpg)
 
-> Kingdom against Spawn
+> Kingdom against Spawn: the pieces have a transparent background
 
 Also new:
 
+- A demo of the game can be played online, in a web browser,
+  at the [Play online](../play_online.md) page
 - CMake is the only build system
 - Each release is also uploaded to itch.io
 
