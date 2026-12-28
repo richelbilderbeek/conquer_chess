@@ -16,6 +16,7 @@
 #include <string>
 #include <utility>
 #include <tuple>
+#include <random>
 #include <vector>
 
 // Ignore warnings on Windows, thanks https://stackoverflow.com/a/5850405/3364162
@@ -35,6 +36,7 @@
 #include <algorithm>
 #include <cassert>
 #include <cstddef>
+#include <cstdlib>
 #include <numeric>
 #include <iostream>
 #include <ostream>
@@ -1034,6 +1036,64 @@ std::vector<piece> get_starting_pieces(
 }
 */
 
+std::vector<piece> get_chess960_pieces(const int index, const race white_race, const race black_race)
+{
+  // R40.3: the Scharnagl numbering
+  assert(index >= 0 && index < 960); // NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
+  std::vector<piece_type> rank(8, piece_type::pawn); // pawn: an empty square. NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
+  int n{index};
+  // The bishop on a light square, on b, d, f or h
+  rank[static_cast<std::size_t>(((n % 4) * 2) + 1)] = piece_type::bishop;
+  n /= 4;
+  // The bishop on a dark square, on a, c, e or g
+  rank[static_cast<std::size_t>((n % 4) * 2)] = piece_type::bishop;
+  n /= 4;
+  // Put a piece on the i-th empty square, counting from 0
+  const auto put_on_empty = [&rank](const int i, const piece_type t)
+  {
+    int count{0};
+    for (auto& square_type: rank)
+    {
+      if (square_type != piece_type::pawn)
+      {
+        continue;
+      }
+      if (count == i)
+      {
+        square_type = t;
+        return;
+      }
+      ++count;
+    }
+  };
+  // The queen, on one of the 6 empty squares
+  put_on_empty(n % 6, piece_type::queen); // NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
+  n /= 6; // NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
+  // The knights, on two of the 5 empty squares
+  const std::vector<std::pair<int, int>> knights{{0, 1}, {0, 2}, {0, 3}, {0, 4}, {1, 2}, {1, 3}, {1, 4}, {2, 3}, {2, 4}, {3, 4}};
+  const auto& k{knights[static_cast<std::size_t>(n)]};
+  // Put the second knight first, so that the first knight's empty square stays the same
+  put_on_empty(k.second, piece_type::knight);
+  put_on_empty(k.first, piece_type::knight);
+  // On the remaining 3 squares: a rook, the king and a rook (FII.2.1)
+  put_on_empty(0, piece_type::rook);
+  put_on_empty(0, piece_type::king);
+  put_on_empty(0, piece_type::rook);
+
+  std::vector<piece> pieces;
+  pieces.reserve(32); // NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
+  for (int file{0}; file != 8; ++file) // NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
+  {
+    const piece_type t{rank[static_cast<std::size_t>(file)]};
+    // FII.2.3: the black pieces are placed opposite the white pieces
+    pieces.emplace_back(chess_color::white, t, square(0, file), white_race);
+    pieces.emplace_back(chess_color::white, piece_type::pawn, square(1, file), white_race);
+    pieces.emplace_back(chess_color::black, t, square(7, file), black_race); // NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
+    pieces.emplace_back(chess_color::black, piece_type::pawn, square(6, file), black_race); // NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
+  }
+  return pieces;
+}
+
 std::vector<piece> get_starting_pieces(
   const starting_position_type t,
   const race white_race,
@@ -1048,6 +1108,13 @@ std::vector<piece> get_starting_pieces(
       return get_pieces_before_scholars_mate(white_race, black_race);
     case starting_position_type::bishop_and_knight_end_game:
       return get_pieces_bishop_and_knight_end_game(white_race, black_race);
+    case starting_position_type::chess960:
+    {
+      // R40.2: one of the 960 starting positions, picked at random
+      static std::mt19937 rng{std::random_device{}()};
+      std::uniform_int_distribution<int> distribution(0, 959); // NOLINT(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
+      return get_chess960_pieces(distribution(rng), white_race, black_race);
+    }
     case starting_position_type::kasparov_vs_topalov:
       return get_pieces_kasparov_vs_topalov(white_race, black_race);
     case starting_position_type::kings_only:
@@ -1173,9 +1240,13 @@ bool is_checkmate(
   // In debug mode, check in-game that both ways give the same answer,
   // whichever way is used (R9.22).
   // If not, assume 'disservin' is correct and write a test for it (R9.29).
-  // R9.31: 'disservin' cannot handle a king in check by more than 2 pieces
+  // R9.31: 'disservin' cannot handle a king in check by more than 2 pieces.
+  // R9.32: nor two kings next to each other.
+  // R9.33: nor two checks along diagonals, or along files or ranks
   assert(
     count_checks(pieces, player_in_checkmate) > 2
+    || are_kings_adjacent(pieces)
+    || has_two_checks_along_the_same_kind_of_line(pieces, player_in_checkmate)
     || is_checkmate_agreed(
       pieces,
       player_in_checkmate,
@@ -1569,6 +1640,60 @@ bool is_square_attacked(
         && is_piece_looking_at_square(pieces, p.get_current_square(), s);
     }
   );
+}
+
+bool are_kings_adjacent(const std::vector<piece>& pieces)
+{
+  // R9.32: possible in real-time chess, not in regular chess
+  if (!has_king(pieces, chess_color::white) || !has_king(pieces, chess_color::black))
+  {
+    return false;
+  }
+  const square w{get_current_king_square(pieces, chess_color::white)};
+  const square b{get_current_king_square(pieces, chess_color::black)};
+  return std::abs(w.get_x() - b.get_x()) <= 1 && std::abs(w.get_y() - b.get_y()) <= 1;
+}
+
+bool has_two_checks_along_the_same_kind_of_line(
+  const std::vector<piece>& pieces,
+  const chess_color player_color
+)
+{
+  // R9.33: two checks along diagonals, or two along files or ranks
+  if (!has_king(pieces, player_color))
+  {
+    return false;
+  }
+  const square king_square{get_current_king_square(pieces, player_color)};
+  int n_diagonal{0};
+  int n_straight{0};
+  for (const auto& p: pieces)
+  {
+    if (p.get_color() == player_color
+      || !is_piece_looking_at_square(pieces, p.get_current_square(), king_square)
+    )
+    {
+      continue;
+    }
+    const piece_type t{p.get_type()};
+    if (t != piece_type::bishop && t != piece_type::rook && t != piece_type::queen)
+    {
+      continue;
+    }
+    const bool is_straight{
+      p.get_current_square().get_x() == king_square.get_x()
+      || p.get_current_square().get_y() == king_square.get_y()
+    };
+    if (is_straight)
+    {
+      ++n_straight;
+    }
+    else
+    {
+      ++n_diagonal;
+    }
+  }
+  return n_diagonal >= 2 || n_straight >= 2;
 }
 
 int count_checks(

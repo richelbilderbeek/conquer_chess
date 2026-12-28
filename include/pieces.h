@@ -296,6 +296,15 @@ std::vector<piece> get_pieces_ready_to_not_castle(
   const race black_race = race::classic
 ) noexcept;
 
+/// Get the pieces of one of the 960 starting positions of Chess960 (R40.3),
+/// numbered from 0 to 959 as in the Scharnagl numbering,
+/// in which number 518 is the starting position of regular chess
+std::vector<piece> get_chess960_pieces(
+  int index,
+  race white_race = race::classic,
+  race black_race = race::classic
+);
+
 /// Get all the pieces in the starting position type
 std::vector<piece> get_starting_pieces(
   const starting_position_type t = starting_position_type::standard,
@@ -316,6 +325,14 @@ bool has_king(
   const std::vector<piece>& pieces,
   const chess_color c
 );
+
+/// Are the two kings next to each other? (R9.32).
+/// This can happen in real-time chess, but not in regular chess
+bool are_kings_adjacent(const std::vector<piece>& pieces);
+
+/// Is the king of the player in check by two pieces along diagonals,
+/// or by two pieces along files or ranks? (R9.33)
+bool has_two_checks_along_the_same_kind_of_line(const std::vector<piece>& pieces, chess_color player_color);
 
 /// Count the number of pieces that check the king of the player (R9.31).
 /// In regular chess, this is at most 2

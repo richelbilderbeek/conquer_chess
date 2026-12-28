@@ -11,6 +11,7 @@ enum class starting_position_type
   before_en_passant,
   before_scholars_mate,
   bishop_and_knight_end_game,
+  chess960, // R40.1: one of the 960 starting positions of Chess960, picked at random
   kasparov_vs_topalov,
   kings_only,
   pawn_all_out_assault,
