@@ -2,6 +2,8 @@ name: Build Linux (Steam Runtime 3 Sniper)
 
 on:
   workflow_dispatch:
+  # R23.11: the release workflow uses this build, to upload it to Steam
+  workflow_call:
   push:
     branches:
       - main
