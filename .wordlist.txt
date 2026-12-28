@@ -26,6 +26,7 @@ Dom
 Doxygen
 Elin
 Elo
+Emscripten
 Engström
 FA
 FB
@@ -107,6 +108,7 @@ UPPMAX's
 Umeå
 Uppsala
 VPN
+WebAssembly
 WinSCP
 Yay
 Zensical
