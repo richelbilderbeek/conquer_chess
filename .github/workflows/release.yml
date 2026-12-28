@@ -153,3 +153,50 @@ jobs:
           gh release view "${GITHUB_REF_NAME}" > /dev/null 2>&1 \
             || gh release create "${GITHUB_REF_NAME}" --verify-tag --title "${GITHUB_REF_NAME}" --generate-notes
           gh release upload "${GITHUB_REF_NAME}" builds/* --clobber
+
+  # R23.10: upload the builds to itch.io, with itch.io's command-line tool butler.
+  # On a pull request, only check that butler can be installed.
+  # Needs the repository secret BUTLER_API_KEY, and, if the itch.io project
+  # is not richelbilderbeek/conquer-chess, the repository variable ITCH_IO_GAME
+  itch_io:
+    needs: [check_version, build_linux, build_windows_and_macos]
+    runs-on: ubuntu-latest
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+      ITCH_IO_GAME: ${{ vars.ITCH_IO_GAME || 'richelbilderbeek/conquer-chess' }}
+      # butler at a fixed version (R2.9)
+      BUTLER_VERSION: 15.32.0
+    steps:
+      - name: Install butler
+        run: |
+          curl --fail --silent --show-error --location \
+            --output butler.zip \
+            "https://broth.itch.zone/butler/linux-amd64/${BUTLER_VERSION}/archive/default"
+          unzip -q butler.zip -d butler
+          chmod +x butler/butler
+          ./butler/butler -V
+
+      - name: Download the builds
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: builds
+          merge-multiple: true
+
+      - name: Upload the builds to itch.io
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          if [ -z "${BUTLER_API_KEY}" ]; then
+            echo "No BUTLER_API_KEY secret: the builds are not uploaded to itch.io"
+            exit 0
+          fi
+          ls -l builds
+          # One folder per platform, as itch.io has a channel per platform
+          mkdir -p itch/linux itch/windows itch/mac
+          tar -xzf builds/conquer_chess_linux.tar.gz -C itch/linux
+          unzip -q builds/conquer_chess_windows.zip -d itch/windows
+          unzip -q builds/conquer_chess_macos.zip -d itch/mac
+          for channel in linux windows mac
+          do
+            ./butler/butler push "itch/${channel}" "${ITCH_IO_GAME}:${channel}" --userversion "${GITHUB_REF_NAME}"
+          done
