@@ -256,6 +256,11 @@ std::string to_human_str(const race c) noexcept
   return s;
 }
 
+std::string get_race_logo_filename(const race)
+{
+  return "";
+}
+
 std::string to_str(const race c) noexcept
 {
   return std::string(magic_enum::enum_name(c));

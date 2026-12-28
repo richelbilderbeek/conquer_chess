@@ -9,6 +9,7 @@
 #include "end_of_game.h"
 #include "error_screen.h"
 #include "version.h"
+#include "screen_coordinate.h"
 #include "sfml_helper.h"
 #include "check_checkmate_method.h"
 #include "replay_file.h"
@@ -288,6 +289,24 @@ void test_overlapping_controls()
     assert(get_overlapping_controls_warning(physical_controllers({k, r})) == "Warning: both players use W");
     const physical_controller m{create_default_mouse_controller()};
     assert(get_overlapping_controls_warning(physical_controllers({m, m})) == "Warning: both players use the mouse");
+  }
+#endif // NDEBUG
+}
+
+void test_race_logo_in_lobby()
+{
+#ifndef NDEBUG
+  /// Tests R19.16: The player's currently selected race is shown by showing the logo of its race,
+  /// as well as the name of the race in a big font in the lower third of the image
+  {
+    for (const auto r: get_all_races())
+    {
+      const std::string filename{get_race_logo_filename(r)};
+      assert(filename.find(to_str(r)) != std::string::npos);
+      assert(std::ifstream(filename).good());
+    }
+    const screen_rect r(screen_coordinate(0, 0), screen_coordinate(300, 90));
+    assert(get_lower_third(r) == screen_rect(screen_coordinate(0, 60), screen_coordinate(300, 90)));
   }
 #endif // NDEBUG
 }
@@ -1231,6 +1250,7 @@ void test_requirements()
     assert(is_ai(o, side::rhs));
   }
   test_replay_with_captures();
+  test_race_logo_in_lobby();
   test_overlapping_controls();
   test_checkmate_with_three_checks();
   /// Tests R38.3: The color of the Selector of the left-side player is red,

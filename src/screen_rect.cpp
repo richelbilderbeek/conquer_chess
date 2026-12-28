@@ -171,6 +171,11 @@ screen_rect get_lower_fourth(const screen_rect& r)
   return get_lower_half(get_lower_half(r));
 }
 
+screen_rect get_lower_third(const screen_rect& r)
+{
+  return r;
+}
+
 screen_rect get_lower_half(const screen_rect& r)
 {
   const screen_coordinate top_left(
