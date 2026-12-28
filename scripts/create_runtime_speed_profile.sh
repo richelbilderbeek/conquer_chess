@@ -6,10 +6,10 @@
 # To keep the history of the run-time speed, put the history
 # of the website at build/profile/runtime_speed_profiles.csv first
 #
-# This needs a release build without graphics, made with:
+# This needs a release build without a window, measured with gprof, made with:
 #
-#   qmake "DEFINES+=LOGIC_ONLY" game.pro
-#   make release
+#   cmake -S . -B build/cmake -DCMAKE_BUILD_TYPE=Release -DCONQUER_CHESS_LOGIC_ONLY=ON -DCONQUER_CHESS_PROFILE=ON
+#   cmake --build build/cmake
 #
 # Usage, from the project root:
 #

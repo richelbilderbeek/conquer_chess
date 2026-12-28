@@ -21,14 +21,14 @@ Chess variant.
 To build Conquer Chess, do, in the root of this repository:
 
 ```console
-qmake game.pro
-make release
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
 ```
 
 You can now run the game with:
 
 ```console
-./conquer_chess
+./build/conquer_chess
 ```
 
 ## Files used by continuous integration scripts
@@ -43,12 +43,10 @@ You can now run the game with:
 | [`.markdownlint.jsonc`](.markdownlint.jsonc)| Configuration of the Markdown linter, use `markdownlint "**/*.md"` to do Markdown linting locally. The name of this file is a default name. |
 | [`.markdownlintignore`](.markdownlintignore)| Files ignored by the Markdown linter, use `markdownlint "**/*.md"` to do Markdown linting locally. The name of this file is a default name. |
 | [`.wordlist.txt`](.wordlist.txt)            | Whitelisted words for the spell checker, use `pyspelling -c .spellcheck.yml` to do spell check locally                                      |
-| [`CMakeLists.txt`](CMakeLists.txt)          | CMake file for the Windows build                                                                                                            |
+| [`CMakeLists.txt`](CMakeLists.txt)          | CMake file, to build the game (R2.13)                                                                                                            |
 | [`codecov.yml`](codecov.yml)                | [Codecov](https://codecov.io) settings                                                                                                      |
 | [`cpp_code_style`](cpp_code_style)          | C++ code style file, unsure if it is applied anywhere                                                                                       |
 | [`Doxyfile`](Doxyfile)                      | Doxygen documentation file                                                                                                                  |
-| [`game.pri`](game.pri)                      | Conquer Chess project include file                                                                                                          |
-| [`game.pro`](game.pro)                      | Conquer Chess project file                                                                                                                  |
 | [`zensical.toml`](zensical.toml)                | Conquer Chess Zensical website settings                                                                                                     |
 | [`mlc_config.json`](mlc_config.json)        | Configuration of the link checker, use `markdown-link-check --config mlc_config.json --quiet docs/**/*.md` to do link checking locally      |
 | [`qt_quick_style.xml`](qt_quick_style.xml)  | C++ code style file, unsure if it is applied anywhere                                                                                       |

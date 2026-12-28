@@ -24,7 +24,7 @@ on:
       - scripts/create_runtime_speed_profile.sh
       - scripts/create_runtime_speed_profile_page.py
       - scripts/create_file_sizes_page.py
-      - game.pro
+      - CMakeLists.txt
 
 permissions:
   contents: read
@@ -59,18 +59,11 @@ jobs:
           sudo cmake --install /tmp/SFML/build
           sudo ldconfig
 
-      # The libraries are downloaded at fixed commits (R2.9)
-      - name: Download the libraries
-        run: ./scripts/download_dependencies.sh
-
-      # Until richelbilderbeek/SFGraphing has the SFML 3 port
-      - name: Port SFGraphing to SFML 3, if needed
-        run: ./patches/sfgraphing/apply_patch.sh ../SFGraphing
-
-      - name: Build a release version without graphics
+      # R2.13: a release build without a window, measured with gprof
+      - name: Build a release version without a window
         run: |
-          qmake "DEFINES+=LOGIC_ONLY" game.pro
-          make --silent release -j$(nproc)
+          cmake -S . -B build/cmake -DCMAKE_BUILD_TYPE=Release -DCONQUER_CHESS_LOGIC_ONLY=ON -DCONQUER_CHESS_PROFILE=ON
+          cmake --build build/cmake -j$(nproc)
 
       # R5.4: keep the history of the run-time speed, which is stored
       # on the website. If it cannot be downloaded, the history starts anew
@@ -85,7 +78,7 @@ jobs:
       - name: Create the run-time speed profile page
         run: |
           pip install gprof2dot matplotlib
-          ./scripts/create_runtime_speed_profile.sh ./conquer_chess
+          ./scripts/create_runtime_speed_profile.sh ./build/cmake/conquer_chess
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

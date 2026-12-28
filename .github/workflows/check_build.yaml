@@ -1,26 +1,24 @@
-# Check that the program can be built
+# Check that the game can be built with CMake, the only build system (R2.13):
+# the game logic and its tests, without a window and without Qt (R2.14),
+# with a code coverage of 100%, and the full game
 name: Check build
 
-# Check links on the 3rd day of the month.
-# 3rd as the first letter of this repo is the 3rd letter in the alphabet.
 on:
   push:
     paths:
       - .github/workflows/check_build.yaml
+      - CMakeLists.txt
       - "**.cpp"
       - "**.h"
-      - "**.pro"
-      - "**.pri"
       - "resources/**"
       - "patches/**"
       - scripts/get_code_cov.sh
   pull_request:
     paths:
       - .github/workflows/check_build.yaml
+      - CMakeLists.txt
       - "**.cpp"
       - "**.h"
-      - "**.pro"
-      - "**.pri"
       - "resources/**"
       - "patches/**"
       - scripts/get_code_cov.sh
@@ -33,13 +31,8 @@ jobs:
   check_build:
     # ubuntu-24.04, as newer GCC versions report some multi-line calls as uncovered
     runs-on: ubuntu-24.04
-    env:
-      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-
-      - name: Install Qt
-        uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
 
       - name: Install SFML 3 dependencies
         run: |
@@ -55,46 +48,39 @@ jobs:
           sudo cmake --install /tmp/SFML/build
           sudo ldconfig
 
-      - name: Install Codecov
-        run: sudo pip install codecov
+      # R2.14: the game logic and its tests, without a window and without Qt
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCONQUER_CHESS_LOGIC_ONLY=ON -DCONQUER_CHESS_COVERAGE=ON -DCONQUER_CHESS_WARNINGS_AS_ERRORS=ON
 
-      # The libraries are downloaded at fixed commits (R2.9)
-      - name: Download the libraries
-        run: ./scripts/download_dependencies.sh
+      - name: Build
+        run: cmake --build build -j$(nproc)
 
-      # Until richelbilderbeek/SFGraphing has the SFML 3 port
-      - name: Port SFGraphing to SFML 3, if needed
-        run: ./patches/sfgraphing/apply_patch.sh ../SFGraphing
-
-      - name: qmake
-        run: qmake "DEFINES+=LOGIC_ONLY" game.pro
-
-      - name: make
-        run: make debug
-
-      - name: Run tests
-        run: ./conquer_chess --test
+      - name: Test
+        run: ./build/conquer_chess --test
 
       - name: Show help
-        run: ./conquer_chess --help
+        run: ./build/conquer_chess --help
 
-      - name: Try to profile in debug mode
-        run: ./conquer_chess --profile --no_test
+      - name: Profile
+        run: ./build/conquer_chess --profile --no_test
 
-      - name: Redirect asserts to a log file
-        run: ./conquer_chess --assert_to_log --no_test
+      - name: Assert to log
+        run: ./build/conquer_chess --assert_to_log --no_test
 
-      - name: play a standard random game
-        run: ./conquer_chess --play_standard_random_game --no_test
+      - name: Play a standard random game
+        run: ./build/conquer_chess --play_standard_random_game --no_test
 
-      - name: Measure code coverage, fail if below 100%
+      - name: Code coverage must be 100%
         run: |
           set -o pipefail
           pip install gcovr
-          gcovr --root . --object-directory debug --filter 'src/' --filter 'include/' --exclude-noncode-lines --merge-lines --txt - --fail-under-line 100 | grep -v ' 100%$'
+          gcovr --root . --object-directory build --filter 'src/' --filter 'include/' --exclude-noncode-lines --merge-lines --txt - --fail-under-line 100 | grep -v ' 100%$'
+
+      - name: Install Codecov
+        run: sudo pip install codecov
 
       - name: Measure codecov 1
-        run: ./scripts/get_code_cov.sh
+        run: ./scripts/get_code_cov.sh build/CMakeFiles/conquer_chess.dir/src
 
       - name: Measure codecov 2
         run: codecov
@@ -102,11 +88,8 @@ jobs:
       - name: Measure codecov 3
         run: bash <(curl -s https://codecov.io/bash)
 
-      - name: clean for release build
-        run: make clean
-
-      - name: qmake
-        run: qmake game.pro
-
-      - name: make
-        run: make release --silent
+      # The full game, with a window, as the players use it
+      - name: Build the game
+        run: |
+          cmake -S . -B build_game -DCMAKE_BUILD_TYPE=Release
+          cmake --build build_game -j$(nproc)

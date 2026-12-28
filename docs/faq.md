@@ -182,13 +182,11 @@ cd conquer_chess
 The script downloads the libraries next to the `conquer_chess` folder,
 each at a fixed commit.
 
-Additionally, install Qt Creator and SFML:
+Additionally, install CMake and SFML 3, as described in [Build and run](build_and_run.md).
 
-```bash
-sudo apt install libsfml-dev qtcreator
-```
-
-Start Qt Creator and open the Qt Creator project [`game.pro`](https://github.com/richelbilderbeek/conquer_chess/blob/main/game.pro).
+Then open [`CMakeLists.txt`](https://github.com/richelbilderbeek/conquer_chess/blob/main/CMakeLists.txt)
+in an IDE that supports CMake, such as Qt Creator or Visual Studio Code,
+or build the game as described in [Build and run](build_and_run.md).
 
 ### How do you upload the Linux executable?
 

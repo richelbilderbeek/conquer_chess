@@ -10,7 +10,6 @@ on:
       # - "**.md" # Done by Markdown checker
       - "**.cpp"
       - "**.h"
-      - "**.pro"
       - "**.pri"
   pull_request:
     paths:
@@ -18,7 +17,6 @@ on:
       # - "**.md" # Done by Markdown checker
       - "**.cpp"
       - "**.h"
-      - "**.pro"
       - "**.pri"
   schedule:
     - cron: "0 0 3 * *"

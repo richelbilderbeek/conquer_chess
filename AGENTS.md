@@ -44,7 +44,9 @@ Humans can find the same instructions in
 - Build without any compiler warnings in debug mode (R2.6)
   and without any clang-tidy errors (R2.7,
   see [`./scripts/run_clang_tidy.sh`](scripts/run_clang_tidy.sh))
-- Run all tests with `./conquer_chess --test` from the repository root
+- Run all tests from the repository root, with a debug build made by CMake (R2.13):
+  `cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCONQUER_CHESS_LOGIC_ONLY=ON`,
+  `cmake --build build` and `./build/conquer_chess --test`
 - When you change the documentation, run the same checks as the CI scripts
   in `.github/workflows`: markdownlint, the link check
   ([`scripts/check_website_links.py`](scripts/check_website_links.py))

@@ -25,14 +25,16 @@ if [[ "$PWD" =~ scripts$ ]]; then
     exit 42
 fi
 
-cd build/Desktop-Release
+echo "Building the game, measured with gprof (R2.13)."
+cmake -S . -B build/profile_game -DCMAKE_BUILD_TYPE=Release -DCONQUER_CHESS_PROFILE=ON
+cmake --build build/profile_game
 
 echo "Starting the program. Close the program when done."
 # Run the program, do not use the '--profile' flag
-./conquer_chess
+./build/profile_game/conquer_chess
 
 echo "Writing the gprof log to 'gprof.log'."
-gprof conquer_chess > gprof.log
+gprof build/profile_game/conquer_chess > gprof.log
 
 echo "Read the 20 top lines of 'gprof.log'" 
 head gprof.log -n 20

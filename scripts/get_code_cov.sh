@@ -1,8 +1,11 @@
 #!/bin/bash
 
+# The folder with the object files, as created by CMake (R2.13)
+object_dir="${1:-build/CMakeFiles/conquer_chess.dir/src}"
+
 echo "Copying gcov files to root folder"
-cp debug/*.gcda .
-cp debug/*.gcno .
+cp "${object_dir}"/*.gcda .
+cp "${object_dir}"/*.gcno .
 
 echo "Extracting coverage info from the gcov files"
 for filename in $(find . | grep -E '\.cpp$');
