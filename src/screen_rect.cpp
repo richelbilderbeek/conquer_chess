@@ -173,7 +173,12 @@ screen_rect get_lower_fourth(const screen_rect& r)
 
 screen_rect get_lower_third(const screen_rect& r)
 {
-  return r;
+  // R19.16: the lower third of the image
+  const int height{r.get_br().get_y() - r.get_tl().get_y()};
+  return screen_rect(
+    screen_coordinate(r.get_tl().get_x(), r.get_br().get_y() - (height / 3)),
+    r.get_br()
+  );
 }
 
 screen_rect get_lower_half(const screen_rect& r)
