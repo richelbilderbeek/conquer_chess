@@ -1,5 +1,7 @@
 #include "sfml_helper.h"
 
+#include "side.h"
+
 #include "chess_color.h"
 #include "magic_enum/magic_enum.hpp" // https://github.com/Neargye/magic_enum
 #include "piece_action_type.h"
@@ -648,6 +650,12 @@ std::string to_one_char_str(const sf::Keyboard::Key k)
       assert(s.length() == 1);
       return s;
   }
+}
+
+sf::Color get_selector_color(const side player_side) noexcept
+{
+  // R38.3: red for the left player, blue for the right player
+  return player_side == side::lhs ? sf::Color::Red : sf::Color::Blue;
 }
 
 sf::Color to_sfml_color(const chess_color color) noexcept
