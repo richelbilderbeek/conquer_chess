@@ -12,7 +12,6 @@ nav = [
   { "Screenshots" = "screenshots/README.md" },
   { "Build and run" = "build_and_run.md" },
   { "Gameplay" = "gameplay.md" },
-  { "Play online" = "play_online.md" },
   { "Lauch on Steam" = "launch_on_steam/README.md" },
   { "Report a bug" = "report_a_bug.md" },
   { "Community" = "community.md" },

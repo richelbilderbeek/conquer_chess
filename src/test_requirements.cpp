@@ -10,7 +10,6 @@
 #include "error_screen.h"
 #include "version.h"
 #include "piece_filename.h"
-#include "web_game.h"
 #include "crash_report.h"
 #include "map_filenames.h"
 #include "screen_coordinate.h"
@@ -444,73 +443,6 @@ void test_crash_reports()
     assert(report.value() == create_crash_report_text(SIGSEGV));
     // Removed after reading
     assert(!read_and_remove_crash_report().has_value());
-  }
-#endif // NDEBUG
-}
-
-void test_online_version()
-{
-#ifndef NDEBUG
-  /// Tests R39.3: The online version uses the same game logic as the downloadable game
-  {
-    const web_game g;
-    assert(g.get_game_controller().get_game().get_pieces().size() == 32);
-  }
-  /// Tests R39.4: In the online version, the player plays white against the AI opponent:
-  /// the player clicks a piece, then the square to move or attack it to
-  {
-    web_game g;
-    assert(!is_ai(g.get_game_controller().get_lobby_options(), side::lhs));
-    assert(is_ai(g.get_game_controller().get_lobby_options(), side::rhs));
-    assert(g.get_game_controller().get_lobby_options().get_color(side::lhs) == chess_color::white);
-    // The targets of a piece, to show where it can go
-    const std::string targets{g.get_targets("e2")};
-    assert(targets.find("\"e3\"") != std::string::npos);
-    assert(targets.find("\"e4\"") != std::string::npos);
-    assert(g.get_targets("e7") == "[]"); // Not a piece of the player
-    assert(g.get_targets("e5") == "[]"); // No piece
-    // Moving
-    assert(!g.do_action("e2", "e5")); // Not a valid move
-    assert(!g.do_action("e7", "e5")); // Not a piece of the player
-    assert(g.do_action("e2", "e4"));
-    for (int i{0}; i != 20; ++i) { g.tick(0.1); }
-    assert(get_piece_at(g.get_game_controller().get_game(), square("e4")).get_type() == piece_type::pawn);
-  }
-  /// Tests R39.5: The online version shows the board, the pieces with their health,
-  /// the moves in progress, and the winner
-  {
-    web_game g;
-    const std::string state{g.get_state()};
-    assert(state.find("\"pieces\":[") != std::string::npos);
-    assert(state.find("\"square\":\"e1\"") != std::string::npos);
-    assert(state.find("\"type\":\"king\"") != std::string::npos);
-    assert(state.find("\"race\":") != std::string::npos);
-    assert(state.find("\"health\":") != std::string::npos);
-    assert(state.find("\"winner\":\"\"") != std::string::npos);
-    assert(g.do_action("g1", "f3"));
-    g.tick(0.1);
-    const std::string moving{g.get_state()};
-    assert(moving.find("\"action\":\"move\"") != std::string::npos);
-    assert(moving.find("\"to\":\"f3\"") != std::string::npos);
-    // A very long time step is cut into smaller ones
-    g.tick(10.0);
-    // The AI plays: after some time, black has moved
-    for (int i{0}; i != 100; ++i) { g.tick(0.1); }
-    const auto& pieces{g.get_game_controller().get_game().get_pieces()};
-    assert(std::any_of(std::begin(pieces), std::end(pieces), [](const piece& p) { return p.get_color() == chess_color::black && p.has_moved(); }));
-  }
-  /// Tests R39.5: the winner is shown
-  {
-    web_game g(create_game_with_starting_position(starting_position_type::before_scholars_mate), 42);
-    assert(g.do_action("h5", "f7")); // Scholar's mate
-    for (int i{0}; i != 100; ++i) { g.tick(0.1); }
-    assert(g.get_state().find("\"winner\":\"white\"") != std::string::npos);
-  }
-  {
-    web_game g;
-    for (int i{0}; i != 100; ++i) { g.tick(0.1); }
-    const auto& pieces{g.get_game_controller().get_game().get_pieces()};
-    assert(std::any_of(std::begin(pieces), std::end(pieces), [](const piece& p) { return p.get_color() == chess_color::black && p.has_moved(); }));
   }
 #endif // NDEBUG
 }
@@ -1566,7 +1498,6 @@ void test_requirements()
   test_replay_with_captures();
   test_chess960();
   test_transparent_pieces();
-  test_online_version();
   test_crash_reports();
   test_maps();
   test_race_logo_in_lobby();
