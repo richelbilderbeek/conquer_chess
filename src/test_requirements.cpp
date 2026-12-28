@@ -263,6 +263,26 @@ void test_checkmate_with_three_checks()
     // Does not crash in debug mode. It is no checkmate, as the king can go to f7
     assert(!is_checkmate(pieces, chess_color::black, check_checkmate_method::claude));
   }
+  /// Tests R9.22: the 'disservin' algorithm gets a position without castling rights,
+  /// as castling is never possible when in check. Before, it got 'KQkq',
+  /// which made it find a move in this checkmate, found in a game of Chess960
+  {
+    const std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::pawn, "a2"), piece(chess_color::black, piece_type::pawn, "a7"),
+      piece(chess_color::white, piece_type::knight, "b1"), piece(chess_color::white, piece_type::pawn, "a4"),
+      piece(chess_color::black, piece_type::pawn, "b5"), piece(chess_color::white, piece_type::queen, "g6"),
+      piece(chess_color::white, piece_type::pawn, "c3"), piece(chess_color::black, piece_type::pawn, "c5"),
+      piece(chess_color::white, piece_type::bishop, "d3"), piece(chess_color::white, piece_type::pawn, "d2"),
+      piece(chess_color::black, piece_type::bishop, "f4"), piece(chess_color::white, piece_type::rook, "e1"),
+      piece(chess_color::black, piece_type::rook, "f8"), piece(chess_color::black, piece_type::pawn, "e5"),
+      piece(chess_color::white, piece_type::king, "f2"), piece(chess_color::black, piece_type::king, "f5"),
+      piece(chess_color::black, piece_type::pawn, "f7"), piece(chess_color::black, piece_type::bishop, "g8"),
+      piece(chess_color::black, piece_type::pawn, "g5"), piece(chess_color::white, piece_type::rook, "g1"),
+      piece(chess_color::white, piece_type::pawn, "h4"), piece(chess_color::black, piece_type::rook, "h7")
+    };
+    assert(is_checkmate_claude(pieces, chess_color::black));
+    assert(is_checkmate_disservin(pieces, chess_color::black));
+  }
   /// Tests R9.32: In debug mode, the in-game check of R9.22 is also skipped
   /// when the two kings are next to each other
   {
