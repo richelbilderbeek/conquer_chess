@@ -366,7 +366,7 @@ void test_crash_reports()
   /// Tests R30.6: When the game starts and finds a crash report, it shows the crash report
   /// at the 'Error' screen, after which the crash report is removed
   {
-    std::remove(get_crash_report_filename().c_str());
+    static_cast<void>(std::remove(get_crash_report_filename().c_str()));
     assert(!read_and_remove_crash_report().has_value());
     write_crash_report(SIGSEGV);
     const auto report{read_and_remove_crash_report()};

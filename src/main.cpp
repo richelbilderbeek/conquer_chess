@@ -43,6 +43,7 @@
 #include "replay_overview.h"
 #include "ai.h"
 #include "controls_view_layout.h"
+#include "crash_report.h"
 #include "delta_t.h"
 #include "diagnostics_file.h"
 #include "error_screen.h"
@@ -139,6 +140,12 @@
 #include <sstream>
 
 void handle_abort_signal(int /* signal */);
+
+#ifndef LOGIC_ONLY
+/// Handle a crash, such as a segmentation fault:
+/// write a crash report and let the crash happen (R30.5)
+extern "C" void handle_crash_signal(int signal_number);
+#endif // LOGIC_ONLY
 
 /// Summarize the durations of frames, in milliseconds,
 /// as used by the run-time speed profile (R5.3)
@@ -324,6 +331,23 @@ void handle_abort_signal(int /* signal */)
 }
 
 
+#ifndef LOGIC_ONLY
+extern "C" void handle_crash_signal(int signal_number)
+{
+  // R30.5: write a crash report.
+  // Writing a file in a signal handler is not guaranteed to work,
+  // yet the game is about to crash anyway
+  write_crash_report(signal_number); // NOLINT(bugprone-signal-handler,cert-msc54-cpp)
+  if (signal_number == SIGABRT)
+  {
+    handle_abort_signal(signal_number); // NOLINT(bugprone-signal-handler,cert-msc54-cpp)
+  }
+  // Let the crash happen as it would have without this handler
+  static_cast<void>(std::signal(signal_number, SIG_DFL));
+  static_cast<void>(std::raise(signal_number));
+}
+#endif // LOGIC_ONLY
+
 void play_standard_random_game()
 {
   const int n_turns{8123};
@@ -372,10 +396,6 @@ int main(int argc, char **argv) //!OCLINT tests may be long
 
   if (options.get_do_assert_to_log())
   {
-    // Set up the signal handler for SIGABRT
-    // From https://www.geeksforgeeks.org/cpp/how-to-handle-sigabrt-signal-in-cpp/
-    static_cast<void>(std::signal(SIGABRT, handle_abort_signal));
-
     // Redirect errors to the error log filename:
     // errors will be appended
     // stderr is owned by the C library, not by this program
@@ -401,6 +421,16 @@ int main(int argc, char **argv) //!OCLINT tests may be long
   }
 
   #ifndef LOGIC_ONLY
+  // R30.5: write a crash report when the game crashes
+  for (const int signal_number: { SIGSEGV, SIGABRT, SIGFPE, SIGILL })
+  {
+    static_cast<void>(std::signal(signal_number, handle_crash_signal));
+  }
+  // R30.6: show the crash report of the previous run, if any, so it can be reported
+  if (const auto crash_report{read_and_remove_crash_report()}; crash_report.has_value())
+  {
+    show_error_screen(crash_report.value());
+  }
   std::clog << "Starting game\n";
   try
   {
