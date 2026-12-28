@@ -215,10 +215,11 @@ loading_screen_textures& game_resources::get_loading_screen_textures()
 }
 
 sf::Texture& get_map_texture(
-  const race r
+  const race r,
+  const int index
 )
 {
-  return game_resources::get().get_map_textures().get_map(r);
+  return game_resources::get().get_map_textures().get_map(r, index);
 }
 race_logo_textures& game_resources::get_race_logo_textures()
 {

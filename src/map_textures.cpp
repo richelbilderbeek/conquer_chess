@@ -1,41 +1,39 @@
-#include "map_textures.h"
-#include "race.h"
-#include <SFML/Graphics/Texture.hpp>
-#include <stdexcept>
-#include <string>
-
 #ifndef LOGIC_ONLY
 
-#include <cassert>
-#include <sstream>
+#include "map_textures.h"
+
+#include "map_filenames.h"
+#include "race.h"
+
+#include <SFML/Graphics/Texture.hpp>
+
+#include <stdexcept>
+#include <string>
+#include <utility>
 
 map_textures::map_textures()
 {
   for (const auto r: get_all_races())
   {
-    const std::string filename{get_filename(r)};
-    if (!m_textures[r].loadFromFile(filename))
+    // R36.4: each race has two maps
+    int index{0};
+    for (const std::string& filename: get_map_filenames(r))
     {
-      auto msg{"Cannot find image file '" + filename + "'"};
-      throw std::runtime_error(msg);
+      if (!m_textures[std::make_pair(r, index)].loadFromFile(filename))
+      {
+        throw std::runtime_error("Cannot find image file '" + filename + "'");
+      }
+      ++index;
     }
   }
 }
 
-std::string map_textures::get_filename(
-  const race r
-) noexcept
-{
-  std::stringstream s;
-  s << "resources/textures/maps/" << r << "_map.jpg";
-  return s.str();
-}
-
 sf::Texture& map_textures::get_map(
-  const race race
+  const race r,
+  const int index
 )
 {
-  return m_textures[race];
+  return m_textures.at(std::make_pair(r, index));
 }
 
 #endif // LOGIC_ONLY

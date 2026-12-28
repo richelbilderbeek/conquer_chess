@@ -200,7 +200,8 @@ sf::Texture& get_quit_texture(game_resources& r);
 
 /// Get the map for a race
 sf::Texture& get_map_texture(
-  const race r
+  const race r,
+  const int index = 0
 );
 
 sf::Texture& get_start_texture();

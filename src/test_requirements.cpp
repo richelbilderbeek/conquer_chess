@@ -9,6 +9,7 @@
 #include "end_of_game.h"
 #include "error_screen.h"
 #include "version.h"
+#include "map_filenames.h"
 #include "screen_coordinate.h"
 #include "sfml_helper.h"
 #include "check_checkmate_method.h"
@@ -67,6 +68,7 @@
 #include <SFML/Window/Event.hpp>
 
 #include <cctype>
+#include <cstddef>
 #include <random>
 #include <filesystem>
 #include <type_traits>
@@ -307,6 +309,38 @@ void test_race_logo_in_lobby()
     }
     const screen_rect r(screen_coordinate(0, 0), screen_coordinate(300, 90));
     assert(get_lower_third(r) == screen_rect(screen_coordinate(0, 60), screen_coordinate(300, 90)));
+  }
+#endif // NDEBUG
+}
+
+void test_maps()
+{
+#ifndef NDEBUG
+  /// Tests R36.4: Each race has two maps
+  {
+    for (const auto r: get_all_races())
+    {
+      const auto filenames{get_map_filenames(r)};
+      assert(filenames.size() == 2);
+      for (const auto& filename: filenames)
+      {
+        assert(filename.find(to_str(r)) != std::string::npos);
+        assert(std::ifstream(filename).good());
+      }
+    }
+  }
+  /// Tests R36.6: At the start of a game, one of the maps of the race of the white player
+  /// is picked at random, as the background of the 'Game' screen
+  {
+    std::default_random_engine rng(42);
+    std::vector<int> n_picked(2, 0);
+    for (int i{0}; i != 100; ++i)
+    {
+      const int index{pick_map_index(race::kingdom, rng)};
+      assert(index >= 0 && index < 2);
+      ++n_picked[static_cast<std::size_t>(index)];
+    }
+    assert(n_picked[0] > 0 && n_picked[1] > 0);
   }
 #endif // NDEBUG
 }
@@ -1250,6 +1284,7 @@ void test_requirements()
     assert(is_ai(o, side::rhs));
   }
   test_replay_with_captures();
+  test_maps();
   test_race_logo_in_lobby();
   test_overlapping_controls();
   test_checkmate_with_three_checks();

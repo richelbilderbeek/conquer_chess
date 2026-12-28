@@ -20,7 +20,7 @@
 | ![Piece](kingdom_black_knight.jpg) | `kingdom_black_knight.jpg` | `black knight, chess, genetron, starcraft 2, symbol, human, full body view, simple`                               |
 | ![Piece](kingdom_black_pawn.jpg)   | `kingdom_black_pawn.jpg`   | `starcraft 2, genetron, a black pawn, symbol, symbolic, full view, one chesspiece, simple, bulky, metal`          |
 | ![Piece](kingdom_black_queen.jpg)  | `kingdom_black_queen.jpg`  | `starcraft 2, genetron, a black queen, symbol, symbolic, pawn, full view, single piece`                           |
-| ![Piece](kingdom_black_rook.jpg)   | `kingdom_black_rook.jpg`   | `black rook, chess, symbol, genetron, starcraft 2, simple`                                                        |
+| ![Piece](kingdom_black_rook.jpg)   | `kingdom_black_rook.jpg`   | `gpt-image-2.6-sunburst`, as the black version of the Kingdom white rook, with the Kingdom black king and bishop as style references |
 | ![Piece](kingdom_white_bishop.jpg) | `kingdom_white_bishop.jpg` | `starcraft 2, genetron, a white bishop, chess, symbol, symbolic, full view, single piece`                         |
 | ![Piece](kingdom_white_king.jpg)   | `kingdom_white_king.jpg`   | `starcraft 2, genetron, a white king, chess, symbol, symbolic, full view, single piece, metal`                    |
 | ![Piece](kingdom_white_knight.jpg) | `kingdom_white_knight.jpg` | `white knight, chess, genetron, starcraft 2, symbol`                                                              |
