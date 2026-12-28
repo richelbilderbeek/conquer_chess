@@ -136,7 +136,7 @@ void controls_bar::draw()
     show_spacer();
     show_key(sf::Keyboard::Key::Right);
     show_button(sf::Mouse::Button::Left);
-    show_text("Increse", label_increase_width);
+    show_text("Increase", label_increase_width);
     show_spacer();
   }
 
