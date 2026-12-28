@@ -26,7 +26,7 @@
 | ![Piece](kingdom_white_knight.jpg) | `kingdom_white_knight.jpg` | `white knight, chess, genetron, starcraft 2, symbol`                                                              |
 | ![Piece](kingdom_white_pawn.jpg)   | `kingdom_white_pawn.jpg`   | `starcraft 2, genetron, a white pawn, symbol, symbolic, pawn, full view`                                          |
 | ![Piece](kingdom_white_queen.jpg)  | `kingdom_white_queen.jpg`  | `starcraft 2, genetron, a white queen, symbol, symbolic, full view, one chesspiece, simple, bulky, metal`         |
-| ![Piece](kingdom_white_rook.jpg)   | `kingdom_white_rook.jpg`   | `white rook, chess, symbol, genetron, starcraft 2, simple`                                                        |
+| ![Piece](kingdom_white_rook.jpg)   | `kingdom_white_rook.jpg`   | `gpt-image-2.6-sunburst`, with the Kingdom white queen, knight and bishop as style references: `a chess rook, a castle tower with crenellated battlements, silver-white heraldic emblem with purple and blue gems` |
 | ![Piece](spawn_black_king.jpg)     | `spawn_black_king.jpg`     | `starcraft 2, xayid, a black king, symbol, symbolic, full view, one chesspiece, simple`                           |
 | ![Piece](spawn_black_knight.jpg)   | `spawn_black_knight.jpg`   | `black knight, chess, xayid, starcraft 2, symbol`                                                                 |
 | ![Piece](spawn_black_pawn.jpg)     | `spawn_black_pawn.jpg`     | `starcraft 2, xayid, a black pawn, chess, symbol, symbolic, full view, single piece, one chesspiece`              |

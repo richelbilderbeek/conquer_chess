@@ -510,3 +510,11 @@ White portrait|Black portrait|Piece
 [![Obsolete Classic white bishop portrait](images/obsolete/classic_white_bishop_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_white_bishop_portrait.jpg)|[![Obsolete Classic black bishop portrait](images/obsolete/classic_black_bishop_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_black_bishop_portrait.jpg)|Bishop
 [![Obsolete Classic white knight portrait](images/obsolete/classic_white_knight_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_white_knight_portrait.jpg)|[![Obsolete Classic black knight portrait](images/obsolete/classic_black_knight_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_black_knight_portrait.jpg)|Knight
 [![Obsolete Classic white pawn portrait](images/obsolete/classic_white_pawn_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_white_pawn_portrait.jpg)|[![Obsolete Classic black pawn portrait](images/obsolete/classic_black_pawn_portrait.jpg){ width="64" height="64" }](https://github.com/richelbilderbeek/conquer_chess/blob/main/resources/textures/portraits/obsolete/classic_black_pawn_portrait.jpg)|Pawn
+
+### Kingdom white rook
+
+This was the Kingdom white rook. It showed two pieces,
+of which neither looked like a rook
+([issue #353](https://github.com/richelbilderbeek/conquer_chess/issues/353)).
+
+[![Obsolete Kingdom white rook](obsolete/kingdom_white_rook.jpg){ width="64" height="64" }](obsolete/kingdom_white_rook.jpg)
