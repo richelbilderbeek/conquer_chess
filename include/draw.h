@@ -16,6 +16,7 @@
 #include "starting_position_type.h"
 #include "when_to_make_a_move_law.h"
 #include <SFML/Graphics/Color.hpp>
+#include "theme.h"
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/System/String.hpp>
 #include <SFML/Window/Keyboard.hpp>
@@ -204,7 +205,7 @@ void draw_options_video_and_audio_button(const screen_rect& sr);
 /// Draw a thick, red outline at the edges of this rectangle
 void draw_outline(
   const screen_rect& sr,
-  const sf::Color& outline_color = sf::Color::Red,
+  const sf::Color& outline_color = get_accent_color(get_current_theme()),
   const int outline_thickness = 5
 );
 

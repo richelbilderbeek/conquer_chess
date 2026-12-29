@@ -11,6 +11,7 @@
 #include "chess_clock.h"
 #include "chess_color.h"
 #include "draw.h"
+#include "theme.h"
 #include "game_resources.h"
 #include "layout.h"
 #include "program_state.h"
@@ -50,7 +51,7 @@ void clock_view::draw_impl()
     artwork_textures::get_all_races(1),
     m_layout.get_background()
   );
-  draw_outline(m_layout.get_menu_panel());
+  draw_outline(m_layout.get_menu_panel(), get_primary_color(get_current_theme()));
   // R10.2: the name of the screen at the top-center, on the lighter chess square background
   draw_texture(get_strip_texture(chess_color::white), m_layout.get_title());
   draw_big_text(sf::String("Clock"), m_layout.get_title());

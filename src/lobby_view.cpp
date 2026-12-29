@@ -21,6 +21,7 @@
 #include "screen_coordinate.h"
 
 #include "draw.h"
+#include "theme.h"
 #include "game_options.h"
 #include "game_resources.h"
 #include "race_logo_textures.h"
@@ -427,7 +428,7 @@ void draw_layout_panels(lobby_view& v)
   {
     sf::RectangleShape rectangle;
     set_rect(rectangle, screen_rect);
-    rectangle.setFillColor(dark_grey);
+    rectangle.setFillColor(get_panel_color(get_current_theme()));
     get_render_window().draw(rectangle);
   }
 }

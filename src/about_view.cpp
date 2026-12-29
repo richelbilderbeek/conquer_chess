@@ -20,6 +20,7 @@
 #include "about.h"
 #include "open_url.h"
 #include "draw.h"
+#include "theme.h"
 #include "screen_coordinate.h"
 #include "game_resources.h"
 #include "sfml_helper.h"
@@ -171,7 +172,7 @@ void draw_layout_panels(about_view& v)
   {
     sf::RectangleShape rectangle;
     set_rect(rectangle, screen_rect);
-    rectangle.setFillColor(dark_grey);
+    rectangle.setFillColor(get_panel_color(get_current_theme()));
     get_render_window().draw(rectangle);
   }
 }
@@ -179,7 +180,8 @@ void draw_layout_panels(about_view& v)
 void draw_panel(about_view& v)
 {
   draw_outline(
-    v.get_layout().get_panel_outline()
+    v.get_layout().get_panel_outline(),
+    get_primary_color(get_current_theme())
   );
 
 }

@@ -22,6 +22,7 @@
 #include "screen_coordinate.h"
 #include "physical_controllers.h"
 #include "draw.h"
+#include "theme.h"
 #include "render_window.h"
 #include "action_number.h"
 #include "game_resources.h"
@@ -397,7 +398,7 @@ void draw_layout_panels(controls_view& v, const side s)
   {
     sf::RectangleShape rectangle;
     set_rect(rectangle, screen_rect);
-    rectangle.setFillColor(dark_grey);
+    rectangle.setFillColor(get_panel_color(get_current_theme()));
     get_render_window().draw(rectangle);
   }
 }

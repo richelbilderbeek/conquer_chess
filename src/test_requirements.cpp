@@ -61,6 +61,8 @@
 #include "piece_type.h"
 #include "pieces.h"
 #include "race.h"
+#include "theme.h"
+#include "menu_view_layout.h"
 #include "square.h"
 
 #include <SFML/Window/Keyboard.hpp>
@@ -71,6 +73,7 @@
 
 #include <cctype>
 #include <set>
+#include <tuple>
 #include <ios>
 #include <csignal>
 #include <cstdio>
@@ -505,6 +508,67 @@ void test_races()
     assert(get_protected_attack_speed_factor(r) == 1.0);
     assert(get_protected_movement_speed_factor(r) == 1.0);
     assert(get_protected_health_regeneration_rate(r) == 0.0);
+  }
+#endif // NDEBUG
+}
+
+void test_themes()
+{
+#ifndef NDEBUG
+  /// Tests R42.1: The game has the same four themes as the website: Classic, Kingdom, Rooxx and Spawn
+  {
+    const auto themes{get_all_themes()};
+    assert(themes.size() == 4);
+    assert(to_human_str(themes[0]) == "Classic");
+    assert(to_human_str(themes[1]) == "Kingdom");
+    assert(to_human_str(themes[2]) == "Rooxx");
+    assert(to_human_str(themes[3]) == "Spawn");
+    // The colors of the website, see zensical.toml
+    assert(get_primary_color(theme::classic) == sf::Color(0x00, 0x00, 0x00));
+    assert(get_primary_color(theme::kingdom) == sf::Color(0x3F, 0x51, 0xB5));
+    assert(get_primary_color(theme::rooxx) == sf::Color(0x60, 0x7D, 0x8B));
+    assert(get_primary_color(theme::spawn) == sf::Color(0x67, 0x3A, 0xB7));
+    assert(get_accent_color(theme::classic) == sf::Color(0x53, 0x6D, 0xFE));
+    assert(get_accent_color(theme::kingdom) == sf::Color(0xFF, 0xD7, 0x40));
+    assert(get_accent_color(theme::rooxx) == sf::Color(0x18, 0xFF, 0xFF));
+    assert(get_accent_color(theme::spawn) == sf::Color(0xEE, 0xFF, 0x41));
+    assert(!is_dark(theme::classic));
+    assert(!is_dark(theme::kingdom));
+    assert(is_dark(theme::rooxx));
+    assert(is_dark(theme::spawn));
+  }
+  /// Tests R42.2: The player can set the theme in the main menu, in a similar way as the website,
+  /// i.e. by clicking a subtle icon
+  {
+    const screen_rect screen(screen_coordinate(0, 0), screen_coordinate(1600, 900));
+    const menu_view_layout layout(screen);
+    const auto& icon{layout.get_theme_icon()};
+    // Subtle: small and at the top-right corner, away from the menu
+    assert(is_in(icon, screen));
+    assert(get_width(icon) < get_height(layout.get_start()));
+    assert(get_center(icon).get_x() > get_width(screen) * 3 / 4);
+    assert(get_center(icon).get_y() < get_height(screen) / 4);
+    assert(!is_in(get_center(icon), layout.get_menu_panel()));
+    // Clicking it shows the next theme, cycling through all of them
+    const auto before{get_current_theme()};
+    std::set<theme> seen;
+    for (int i{0}; i != 4; ++i)
+    {
+      seen.insert(get_current_theme());
+      set_current_theme(get_next(get_current_theme()));
+    }
+    assert(seen.size() == 4);
+    assert(get_current_theme() == before);
+  }
+  /// Tests R42.3: A theme only changes the colors of the user interface
+  {
+    std::set<std::tuple<int, int, int>> accents;
+    for (const auto t: get_all_themes())
+    {
+      const auto c{get_accent_color(t)};
+      accents.insert(std::make_tuple(c.r, c.g, c.b));
+    }
+    assert(accents.size() == 4);
   }
 #endif // NDEBUG
 }
@@ -1535,6 +1599,7 @@ void test_requirements()
   test_replay_with_captures();
   test_chess960();
   test_races();
+  test_themes();
   test_transparent_pieces();
   test_crash_reports();
   test_maps();

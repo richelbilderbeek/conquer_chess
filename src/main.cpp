@@ -76,6 +76,7 @@
 #include "lobby_view_layout.h"
 #include "menu_view_item.h"
 #include "menu_view_layout.h"
+#include "theme.h"
 #include "menu_view_options_item.h"
 #include "options_menu_view_layout.h"
 #include "message.h"
@@ -237,6 +238,7 @@ void test()
   test_log();
   test_menu_view_item();
   test_menu_view_layout();
+  test_theme();
   test_message();
   test_message_type();
   test_mouse_bindings();
