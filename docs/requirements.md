@@ -27,6 +27,7 @@ The requirements of these requirements.
 | R1.3 | The requirements first show the Conquer Chess requirements, after which it shows the FIDE requirements. For each type of requirements, the section headings are prefixed with their type (e.g. R for CC requirements, F for FIDE requirements) and then numbered successively, starting at their 1, such as 'R1. Requirements' for the first CC requirement. The requirements of a section start with the number of their section, such as `R1.`, and are numbered successively, as are their parts | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/docs/requirements.md) |
 | R1.4 | There are two types of Conquer Chess requirements. Conquer Chess requirements that have no overlap with FIDE requirements are called 'Regular Conquer Chess requirements' and are prefixed with an R (e.g. [R1.1](#r1-requirements)). Conquer Chess requirements that overlap with FIDE requirements are called 'Conquer Chess laws' and are put between the FIDE requirements. For example, a Conquer Chess law close to [`F1.1`](#f1-the-nature-and-objectives-of-the-game-of-chess) is named [`F1.1.CC.x`](#f1-the-nature-and-objectives-of-the-game-of-chess), where `CC` is short of 'Conquer Chess' and `x` is the index of this specific item. For example, the first Conquer Chess law close to [`F1.1`](#f1-the-nature-and-objectives-of-the-game-of-chess) is named [`F1.1.CC.0`](#f1-the-nature-and-objectives-of-the-game-of-chess) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/docs/requirements.md), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_rules.cpp#L108) |
 | R1.5 | Each requirement that is done and that is about the game's code is tested by one minimal test, of which the documentation says which requirement it tests, such as `/// Tests R1.2: ...` | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L655), [2](screenshots/screens/main_menu.jpg), [3](screenshots/screens/lobby.jpg), [4](screenshots/screens/game.jpg), [5](screenshots/screens/error.jpg) |
+| R1.6 | If a requirement mentions something, an (internal) link must be provided. This includes sections of requirements and website pages ([issue #400](https://github.com/richelbilderbeek/conquer_chess/issues/400)) | To do | x |
 
 ### R2. Technical
 
@@ -202,6 +203,7 @@ These requirements come from the 'FAQ' and 'Gameplay' pages.
 | R9.31 | In debug mode, the in-game check of [`R9.22`](#r9-game) is skipped for positions that cannot occur in regular chess and that the `disservin` algorithm cannot handle: a king that is in check by more than 2 pieces ([issue #350](https://github.com/richelbilderbeek/conquer_chess/issues/350)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L252), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/pieces.cpp#L1243) |
 | R9.32 | In debug mode, the in-game check of [`R9.22`](#r9-game) is also skipped when the two kings are next to each other, which can happen in real-time chess, but not in regular chess ([issue #128](https://github.com/richelbilderbeek/conquer_chess/issues/128)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L320), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/pieces.cpp#L1647) |
 | R9.33 | In debug mode, the in-game check of [`R9.22`](#r9-game) is also skipped when the king is in check by two pieces along diagonals, or by two pieces along files or ranks: the `disservin` algorithm counts these as one check ([issue #128](https://github.com/richelbilderbeek/conquer_chess/issues/128)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L268), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/pieces.cpp#L1662) |
+| R9.34 | Conquer Chess supports all Laws of Chess that can apply to a real-time computer game (formerly R24.1, [issue #397](https://github.com/richelbilderbeek/conquer_chess/issues/397)) | To do | x |
 
 ### R10. Screens
 
@@ -388,6 +390,10 @@ These are the starting positions:
 | R19.14 | The bottom row changes to 'Not ready' whenever a change is made in any of the two rows above it ([issue #325](https://github.com/richelbilderbeek/conquer_chess/issues/325)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/lobby_view.cpp#L120) |
 | R19.15 | If a player uses the name 'AI', this means that in the game that player is controlled by an AI opponent (see [R35](#r35-ai-opponent), [issue #343](https://github.com/richelbilderbeek/conquer_chess/issues/343)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L1517), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/ai.cpp#L21) |
 | R19.16 | The player's currently selected race is shown by showing the logo of its race, as well as the name of the race in a big font in the lower third of the image ([issue #352](https://github.com/richelbilderbeek/conquer_chess/issues/352)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L376), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/lobby_view.cpp#L348), [3](screenshots/screens/lobby.jpg) |
+| R19.17 | Player names are always shown to fit within the edit box, following regular edit box behavior ([issue #393](https://github.com/richelbilderbeek/conquer_chess/issues/393)) | To do | x |
+| R19.18 | By default, the left player name is 'AI', to allow for a quick game against an AI (see [R19.15](#r19-lobby-screen)) ([issue #393](https://github.com/richelbilderbeek/conquer_chess/issues/393)) | To do | x |
+| R19.19 | When the 'Lobby' screen starts, the cursor is on the 'Ready' button, to allow for a quick start ([issue #393](https://github.com/richelbilderbeek/conquer_chess/issues/393)) | To do | x |
+| R19.20 | The colors, races and names persist in a game session, allowing for a quick rematch ([issue #393](https://github.com/richelbilderbeek/conquer_chess/issues/393)) | To do | x |
 
 ### R20. Game screen
 
@@ -428,6 +434,7 @@ These are the starting positions:
 | R21.5 | The 'Replay' screen shows the date and time the match was played ([issue #326](https://github.com/richelbilderbeek/conquer_chess/issues/326)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L1433), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/save_game.cpp#L76), [3](screenshots/screens/replay_info.jpg) |
 | R21.6 | The 'Replay' screen fits in a window of 1600 x 900 pixels: the board, the statistics and the in-game statistics are not covered by the Controls Bar | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L1471), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/replay_view_layout.cpp#L14), [3](screenshots/screens/replay.jpg) |
 | R21.7 | A replay contains all actions of the game, including the actions of pieces that are captured later, so that viewing any replay does not crash the game ([issue #350](https://github.com/richelbilderbeek/conquer_chess/issues/350)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L207), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/game.cpp#L1362), [3](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/replay.cpp#L87) |
+| R21.8 | A replay starts at the start of the replay, i.e. the match is always replayed from the starting position ([issue #394](https://github.com/richelbilderbeek/conquer_chess/issues/394)) | To do | x |
 
 ### R22. Controls
 
@@ -461,6 +468,7 @@ These requirements come from the 'Build and run', 'Launch on Steam', 'Report a b
 | R23.9 | Conquer Chess is available on itch.io, as a download for Linux, Windows and macOS ([issue #373](https://github.com/richelbilderbeek/conquer_chess/issues/373)) | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/373) |
 | R23.10 | Each release also uploads the Linux, Windows and macOS builds to itch.io, with `butler`, the command-line tool of itch.io ([issue #373](https://github.com/richelbilderbeek/conquer_chess/issues/373)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/.github/workflows/release.yml#L159), [2](https://github.com/richelbilderbeek/conquer_chess/actions/runs/52358380009) |
 | R23.11 | Each release also uploads the Linux and Windows builds to Steam, to the app 3873940: the Linux build made with Steam Runtime 3 (Sniper) to depot 3873941, the Windows build to depot 3873942. A build is set live only on the Steam branch named in the repository variable `STEAM_BRANCH`, if any: setting a build live for the players is done in Steamworks ([issue #254](https://github.com/richelbilderbeek/conquer_chess/issues/254)) | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/254) |
+| R23.12 | It is clearly documented on the website at which path the error log of the game is (see [R23.6](#r23-platforms-and-distribution)), for all operating systems that are supported. In case there are more paths possible, the most likely is shown first ([issue #396](https://github.com/richelbilderbeek/conquer_chess/issues/396)) | To do | x |
 
 ### R24. Future features
 
@@ -468,11 +476,8 @@ These requirements come from the 'Roadmap' page, and from the 'Help as a graphic
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R24.1 | Conquer Chess supports all Laws of Chess that can apply to a real-time computer game | To do | - |
 | R24.2 | Conquer Chess has a first set of extensions to the Laws of Chess that can be balance tested | To do | - |
-| R24.3 | Conquer Chess allows Chess960 | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/128) |
 | R24.4 | Conquer Chess allows a match played on multiple boards | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/122) |
-| R24.5 | Conquer Chess has a computer opponent | Done | [1](#r35-ai-opponent), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/ai.cpp#L27) |
 | R24.6 | Conquer Chess allows online 1 versus 1 games, with an online Elo rating system | To do | - |
 | R24.7 | Conquer Chess has Steam achievements | To do | - |
 | R24.8 | The textures, songs and sound effects, which are placeholders now, are replaced by human-created ones when the status of the game is ready for it | To do | - |
@@ -584,7 +589,7 @@ These requirements are based on [the description of the in-game statistics](game
 | R33.7 | The statistics are updated continuously during the game | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/game_view.cpp#L151) |
 | R33.8 | The 'Replay' screen shows how these statistics changed over time | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/replay_view.cpp#L81), [2](screenshots/screens/replay.jpg) |
 
-### R34. Board
+### R34. Board visualisation
 
 These requirements are from [issue #336](https://github.com/richelbilderbeek/conquer_chess/issues/336).
 
@@ -592,10 +597,7 @@ These requirements are from [issue #336](https://github.com/richelbilderbeek/con
 |----|-------------|--------|-------|
 | R34.1 | The goal of the Board is to display all pieces, their statuses and their actions, as well as let the player interact with the pieces | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/draw_board.cpp#L59), [2](screenshots/screens/game_layout.jpg) |
 | R34.2 | The Board is the central element of the 'Game' screen | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L134), [2](screenshots/screens/game_layout.jpg) |
-| R34.3 | The piece and its added features combined fit in a square | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L1485), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/include/square_layout.h#L60) |
-| R34.4 | A piece always shows its health above it, indicated by a horizontal bar. Rooxx pieces additionally always show its shield charge, as a horizontal bar below the health bar ([issue #388](https://github.com/richelbilderbeek/conquer_chess/issues/388)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L1491), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/draw_board.cpp#L146), [3](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/square_layout.cpp#L63) |
-| R34.5 | A piece shows its active status effects as a small icon at its bottom-right corner | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L1503), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/draw_board.cpp#L115) |
-| R34.6 | The only active status effect for now is if a piece is protected, i.e. if there is another friendly piece looking at it | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L1510), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/draw_board.cpp#L109) |
+| R34.3 | The goal of the Board visualisation is to display the state of the game ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | Done | x |
 
 ### R35. AI opponent
 
@@ -605,6 +607,7 @@ These requirements are from [issue #343](https://github.com/richelbilderbeek/con
 |----|-------------|--------|-------|
 | R35.1 | The game allows to play against 1 AI opponent, or to let 2 AI opponents play against each other | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L1534), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/ai.cpp#L52), [3](screenshots/screens/ai_vs_ai.jpg) |
 | R35.2 | The current AI plays random moves, which is good enough for now | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L1525), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/ai.cpp#L27) |
+| R35.3 | Conquer Chess has a computer opponent (formerly R24.5, [issue #399](https://github.com/richelbilderbeek/conquer_chess/issues/399)) | Done | x |
 
 ### R36. Maps
 
@@ -651,6 +654,7 @@ These requirements are from [issue #128](https://github.com/richelbilderbeek/con
 | R40.2 | In a game of Chess960, the starting position is one of the 960 starting positions of Chess960, picked at random | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L630), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/pieces.cpp#L1113) |
 | R40.3 | The 960 starting positions are numbered from 0 to 959 as in the Scharnagl numbering, in which number 518 is the starting position of regular chess | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L586), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/pieces.cpp#L1041) |
 | R40.4 | Castling in Chess960 follows [FII.3](#fii-chess960-rules) | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/128) |
+| R40.5 | Conquer Chess allows Chess960: it is possible to play Chess960 (formerly R24.3, [issue #398](https://github.com/richelbilderbeek/conquer_chess/issues/398)) | Done | x |
 
 ### R41. Races
 
@@ -671,6 +675,25 @@ These requirements are from [issue #128](https://github.com/richelbilderbeek/con
 | R42.1 | The game has the same four themes as the website: Classic, Kingdom, Rooxx and Spawn ([issue #390](https://github.com/richelbilderbeek/conquer_chess/issues/390)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L518), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/include/theme.h#L14) |
 | R42.2 | The player can set the theme in the main menu, in a similar way as the website, i.e. by clicking a subtle icon ([issue #390](https://github.com/richelbilderbeek/conquer_chess/issues/390)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L540), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/menu_view.cpp#L276) |
 | R42.3 | A theme only changes the colors of the user interface, such as the panels, outlines and the highlight of the selected item. The artwork stays the same in every theme ([issue #390](https://github.com/richelbilderbeek/conquer_chess/issues/390)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L563), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/menu_view.cpp#L125) |
+
+### R43. Piece visualisation
+
+These requirements are from [issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401), which split them from [R34](#r34-board-visualisation).
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R43.1 | The piece and its added features combined fit in a square (formerly R34.3) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L1485), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/include/square_layout.h#L60) |
+| R43.2 | A piece always shows its health above it, indicated by a horizontal bar. Rooxx pieces additionally always show its shield charge, as a horizontal bar below the health bar ([issue #388](https://github.com/richelbilderbeek/conquer_chess/issues/388)) (formerly R34.4) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L1491), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/draw_board.cpp#L146), [3](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/square_layout.cpp#L63) |
+| R43.3 | A piece shows its active status effects as a small icon at its bottom-right corner (formerly R34.5) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L1503), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/draw_board.cpp#L115) |
+| R43.4 | The only active status effect for now is if a piece is protected, i.e. if there is another friendly piece looking at it (formerly R34.6) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/test_requirements.cpp#L1510), [2](https://github.com/richelbilderbeek/conquer_chess/blob/7ecefd1dbdc5b4dc666bebeb4832dbbb8cbf4e2e/src/draw_board.cpp#L109) |
+| R43.5 | The piece must display its most important internal state, or changes thereof, visually ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | Done | x |
+| R43.6 | An important internal state that must be displayed is the piece type ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | Done | x |
+| R43.7 | An important internal state that must be displayed is the piece color ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | Done | x |
+| R43.8 | An important internal state that must be displayed is the piece health ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | Done | x |
+| R43.9 | An important internal state that must be displayed is the piece shield charge (if Rooxx) ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | Done | x |
+| R43.10 | An important internal state that must be displayed is if the piece is protected ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | Done | x |
+| R43.11 | An important internal state that must be displayed is if the piece is regenerating its health (for Spawn, and for Kingdom when protected) ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | To do | x |
+| R43.12 | An important internal state that must be displayed is if the piece is regenerating its shield (for Rooxx) ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | To do | x |
 
 ## FIDE requirements
 
