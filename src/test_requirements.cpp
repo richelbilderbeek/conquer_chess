@@ -1414,10 +1414,17 @@ void test_requirements()
       assert(is_in(layout.get_health_bar_outline(), layout.get_square()));
       assert(is_in(layout.get_is_protected(), layout.get_square()));
     }
-    /// Tests R34.4: A piece always shows its health above it, indicated by a horizontal bar
+    /// Tests R34.4: A piece always shows its health above it, indicated by a horizontal bar.
+    /// Rooxx pieces additionally always show its shield charge, as a horizontal bar below the health bar
     {
       assert(layout.get_health_bar_outline().get_br().get_y() <= layout.get_piece().get_tl().get_y());
       assert(get_width(layout.get_health_bar_outline()) > get_height(layout.get_health_bar_outline()));
+      // Rooxx pieces additionally always show its shield charge, as a horizontal bar below the health bar
+      const auto health_bar{layout.get_health_bar_value(1.0, race::rooxx)};
+      const auto shield_bar{layout.get_shield_bar_value(1.0)};
+      assert(shield_bar.get_tl().get_y() >= health_bar.get_br().get_y());
+      assert(get_width(shield_bar) > get_height(shield_bar));
+      assert(is_in(shield_bar, layout.get_health_bar_outline()));
     }
     /// Tests R34.5: A piece shows its active status effects as a small icon at its bottom-right corner
     {
