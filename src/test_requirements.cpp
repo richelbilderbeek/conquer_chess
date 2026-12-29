@@ -1482,13 +1482,13 @@ void test_requirements()
   // The Board (R34)
   {
     const square_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(100, 100)));
-    /// Tests R34.3: The piece and its added features combined fit in a square
+    /// Tests R43.1: The piece and its added features combined fit in a square
     {
       assert(is_in(layout.get_piece(), layout.get_square()));
       assert(is_in(layout.get_health_bar_outline(), layout.get_square()));
       assert(is_in(layout.get_is_protected(), layout.get_square()));
     }
-    /// Tests R34.4: A piece always shows its health above it, indicated by a horizontal bar.
+    /// Tests R43.2: A piece always shows its health above it, indicated by a horizontal bar.
     /// Rooxx pieces additionally always show its shield charge, as a horizontal bar below the health bar
     {
       assert(layout.get_health_bar_outline().get_br().get_y() <= layout.get_piece().get_tl().get_y());
@@ -1500,14 +1500,14 @@ void test_requirements()
       assert(get_width(shield_bar) > get_height(shield_bar));
       assert(is_in(shield_bar, layout.get_health_bar_outline()));
     }
-    /// Tests R34.5: A piece shows its active status effects as a small icon at its bottom-right corner
+    /// Tests R43.3: A piece shows its active status effects as a small icon at its bottom-right corner
     {
       assert(get_width(layout.get_is_protected()) < get_width(layout.get_piece()) / 2);
       assert(get_center(layout.get_is_protected()).get_x() > get_center(layout.get_piece()).get_x());
       assert(get_center(layout.get_is_protected()).get_y() > get_center(layout.get_piece()).get_y());
     }
   }
-  /// Tests R34.6: The only active status effect for now is if a piece is protected,
+  /// Tests R43.4: The only active status effect for now is if a piece is protected,
   /// i.e. if there is another friendly piece looking at it
   {
     const auto pieces{get_standard_starting_pieces()};
