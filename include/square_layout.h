@@ -57,6 +57,9 @@
 ///
 /// - 1: symbol to show if the piece is protected
 /// ```
+///
+/// Left of symbol 1, there are the symbols to show if the piece is
+/// regenerating its health (R43.11) and if it is regenerating its shield (R43.12)
 class square_layout
 {
 public:
@@ -78,11 +81,19 @@ public:
   const screen_rect& get_piece() const noexcept { return m_piece; }
   const screen_rect& get_is_protected() const noexcept { return m_is_protected; }
 
+  /// The symbol to show if the piece is regenerating its health (R43.11)
+  const screen_rect& get_is_regenerating_health() const noexcept { return m_is_regenerating_health; }
+
+  /// The symbol to show if the piece is regenerating its shield (R43.12)
+  const screen_rect& get_is_regenerating_shield() const noexcept { return m_is_regenerating_shield; }
+
 private:
 
 
   screen_rect m_health_bar;
   screen_rect m_is_protected;
+  screen_rect m_is_regenerating_health;
+  screen_rect m_is_regenerating_shield;
   screen_rect m_piece;
   screen_rect m_square;
 };
