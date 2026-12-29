@@ -8,11 +8,17 @@
 
 #include <random>
 
-/// Is a player an AI opponent, because his/her name is 'AI'? (R19.15)
+/// Is a player an AI opponent, because his/her name is 'AI'? (R35.4)
 bool is_ai(const lobby_options& o, const side s);
 
 /// Let the AI of a color do one random action, if it can (R35.2).
 /// Returns true if an action is done
+/// Let the AI do an action, following its simple rules (R35.2):
+/// a piece of low value attacks a piece of higher value (R35.6),
+/// else it does a random action.
+/// Returns true if an action was added
+bool do_ai_action(game_controller& c, const chess_color color, std::default_random_engine& rng);
+
 bool do_random_ai_action(game_controller& c, const chess_color color, std::default_random_engine& rng);
 
 /// Let each AI opponent do a random action, if none of its pieces is busy (R35.1)

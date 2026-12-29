@@ -216,7 +216,7 @@ std::ostream& operator<<(std::ostream& os, const lobby_options& options) noexcep
 
 lobby_options create_default_lobby_options()
 {
-  // R19.18: by default, the right player name is 'AI', to allow for a quick game against an AI
+  // R35.5: by default, the right player name is 'AI', to allow for a quick game against an AI
   lobby_options o;
   o.set_name("AI", side::rhs);
   return o;
