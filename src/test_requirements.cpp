@@ -533,12 +533,12 @@ void test_quick_lobby()
     // Else, the start is shown
     assert(fit_text_start("Bartholomew", get_width, 50.0F) == "Barth");
   }
-  /// Tests R19.18: By default, the left player name is 'AI', to allow for a quick game against an AI
+  /// Tests R19.18: By default, the right player name is 'AI', to allow for a quick game against an AI
   {
     const auto o{create_default_lobby_options()};
-    assert(o.get_name(side::lhs) == "AI");
-    assert(is_ai(o, side::lhs));
-    assert(!is_ai(o, side::rhs));
+    assert(o.get_name(side::rhs) == "AI");
+    assert(is_ai(o, side::rhs));
+    assert(!is_ai(o, side::lhs));
   }
   /// Tests R19.19: When the Lobby screen starts, the cursor is on the 'Ready' button, to allow for a quick start
   {
