@@ -25,6 +25,9 @@
 /// Draw an About menu button on the main window
 void draw_about_button(const screen_rect& sr);
 
+/// Get the width of a text, as drawn by draw_text
+float get_text_width(const sf::String& s, const int character_size);
+
 /// Draw the text on the main window.
 ///
 /// Use Ariel font, 48 pixels, black letters and bold face

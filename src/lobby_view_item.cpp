@@ -17,6 +17,12 @@ std::vector<lobby_view_item> get_all_lobby_view_items() noexcept
   return v;
 }
 
+lobby_view_item get_initial_lobby_view_item() noexcept
+{
+  // R19.19: the cursor is on the 'Ready' button, to allow for a quick start
+  return lobby_view_item::start;
+}
+
 lobby_view_item get_next(const lobby_view_item item)
 {
   const auto v{get_all_lobby_view_items()};
