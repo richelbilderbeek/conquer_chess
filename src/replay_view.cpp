@@ -106,6 +106,7 @@ void replay_view::start_impl()
 {
   assert(!is_active());
   set_is_active(true);
+  // R21.8: a replay always starts from the starting position
   m_replay.reset();
 }
 
