@@ -242,3 +242,6 @@ webpage
 wordlist
 www
 yml
+methodic
+playstyle
+playstyles
