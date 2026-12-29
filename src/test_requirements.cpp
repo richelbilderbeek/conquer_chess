@@ -226,6 +226,14 @@ void test_replay_with_captures()
     while (!r.is_done()) { r.do_move(delta_t(0.1)); }
     for (int i{0}; i != 100; ++i) { r.do_move(delta_t(0.1)); }
     assert(get_piece_at(r.get_game(), square("d5")).get_color() == chess_color::white);
+    /// Tests R21.8: A replay starts at the start of the replay,
+    /// i.e. the match is always replayed from the starting position
+    r.reset();
+    assert(r.get_index() == 0);
+    assert(r.get_game().get_in_game_time() == in_game_time(0.0));
+    assert(get_piece_at(r.get_game(), square("e2")).get_color() == chess_color::white);
+    assert(get_piece_at(r.get_game(), square("d7")).get_color() == chess_color::black);
+    assert(!is_piece_at(r.get_game(), square("d5")));
   }
   // R21.7: a replay may differ a bit from the original game, as these use different time steps.
   // Actions that do not fit the replay, such as an action by a piece that is not there, are skipped
