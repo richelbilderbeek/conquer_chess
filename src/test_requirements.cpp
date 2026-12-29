@@ -62,6 +62,7 @@
 #include "pieces.h"
 #include "race.h"
 #include "theme.h"
+#include "fit_text.h"
 #include "menu_view_layout.h"
 #include "square.h"
 
@@ -516,6 +517,32 @@ void test_races()
     assert(get_protected_attack_speed_factor(r) == 1.0);
     assert(get_protected_movement_speed_factor(r) == 1.0);
     assert(get_protected_health_regeneration_rate(r) == 0.0);
+  }
+#endif // NDEBUG
+}
+
+void test_quick_lobby()
+{
+#ifndef NDEBUG
+  /// Tests R19.17: Player names are always shown to fit within the edit box, following regular edit box behavior
+  {
+    const auto get_width{[](const sf::String& s) { return 10.0F * static_cast<float>(s.getSize()); }};
+    assert(fit_text_end("Alice", get_width, 100.0F) == "Alice");
+    // While editing, the end with the cursor is shown
+    assert(fit_text_end("Bartholomew_", get_width, 50.0F) == "omew_");
+    // Else, the start is shown
+    assert(fit_text_start("Bartholomew", get_width, 50.0F) == "Barth");
+  }
+  /// Tests R19.18: By default, the left player name is 'AI', to allow for a quick game against an AI
+  {
+    const auto o{create_default_lobby_options()};
+    assert(o.get_name(side::lhs) == "AI");
+    assert(is_ai(o, side::lhs));
+    assert(!is_ai(o, side::rhs));
+  }
+  /// Tests R19.19: When the Lobby screen starts, the cursor is on the 'Ready' button, to allow for a quick start
+  {
+    assert(get_initial_lobby_view_item() == lobby_view_item::start);
   }
 #endif // NDEBUG
 }
@@ -1608,6 +1635,7 @@ void test_requirements()
   test_chess960();
   test_races();
   test_themes();
+  test_quick_lobby();
   test_transparent_pieces();
   test_crash_reports();
   test_maps();

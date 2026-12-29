@@ -21,6 +21,7 @@
 #include "screen_coordinate.h"
 
 #include "draw.h"
+#include "fit_text.h"
 #include "theme.h"
 #include "game_options.h"
 #include "game_resources.h"
@@ -39,15 +40,21 @@ namespace {
 constexpr int fancy_outer_character_size{64};
 constexpr int fancy_inner_character_size{60};
 
+/// The character sizes of the outer and inner text of a player name,
+/// smaller, so that a name of a regular length fits in its edit box (R19.17)
+constexpr int name_outer_character_size{48};
+constexpr int name_inner_character_size{45};
+
 /// The number of portraits of Themba
 constexpr int n_themba_portraits{5};
 
 } // namespace
 
 lobby_view::lobby_view()
-  : m_lhs_cursor{lobby_view_item::color},
+  : m_lhs_cursor{get_initial_lobby_view_item()},
     m_lhs_start{false},
-    m_rhs_cursor{lobby_view_item::color},
+    m_rhs_cursor{get_initial_lobby_view_item()},
+    m_lobby_options{create_default_lobby_options()},
     m_rhs_start{false}
 {
   m_controls_bar.set_draw_up_down(false);
@@ -316,8 +323,15 @@ void draw_name_panel(lobby_view& v, const side player_side)
   // R19.4: the name of the player, with a cursor while typing it
   const auto& r{v.get_layout().get_name(player_side)};
   const bool is_editing{v.get_editing_name() == player_side};
-  const std::string name{v.get_lobby_options().get_name(player_side) + (is_editing ? "_" : "")};
-  draw_fancy_text(name, r, fancy_outer_character_size, fancy_inner_character_size);
+  const sf::String name{sf::String::fromUtf8(v.get_lobby_options().get_name(player_side).begin(), v.get_lobby_options().get_name(player_side).end()) + (is_editing ? "_" : "")};
+  // R19.17: the name always fits within the edit box, as in a regular edit box:
+  // while editing, the end with the cursor is shown, else the start
+  const float max_width{static_cast<float>(get_width(r)) * 0.9F};
+  const auto get_name_width{[](const sf::String& s) { return get_text_width(s, name_outer_character_size); }};
+  const sf::String shown{
+    is_editing ? fit_text_end(name, get_name_width, max_width) : fit_text_start(name, get_name_width, max_width)
+  };
+  draw_fancy_text(shown, r, name_outer_character_size, name_inner_character_size);
 }
 
 void draw_color_panel(lobby_view& v, const side player_side)
@@ -491,8 +505,11 @@ void lobby_view::start_impl()
     m_clock.value().restart();
   }
   m_clock = {};
-  m_lhs_cursor = lobby_view_item::color;
-  m_rhs_cursor = lobby_view_item::color;
+  // R19.19: start at the 'Ready' button.
+  // R19.20: the colors, races and names (in m_lobby_options) are kept
+  // during a game session, allowing for a quick rematch
+  m_lhs_cursor = get_initial_lobby_view_item();
+  m_rhs_cursor = get_initial_lobby_view_item();
   m_lhs_start = false;
   m_rhs_start = false;
   m_has_accepted = false;
