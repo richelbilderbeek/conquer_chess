@@ -490,6 +490,25 @@ std::string get_white_back_rank(const std::vector<piece>& pieces)
   return s;
 }
 
+void test_races()
+{
+#ifndef NDEBUG
+  /// Tests R41.3 and R41.7: The Classic race has no special features, as to match a classic chess piece set
+  {
+    const race r{race::classic};
+    assert(get_attack_speed(r) == 1.0);
+    assert(get_movement_speed(r) == 1.0);
+    assert(get_max_health(r) == 1.0);
+    assert(get_max_shield(r) == 0.0);
+    assert(get_health_regeneration_rate(r) == 0.0);
+    assert(get_shield_regeneration_rate(r) == 0.0);
+    assert(get_protected_attack_speed_factor(r) == 1.0);
+    assert(get_protected_movement_speed_factor(r) == 1.0);
+    assert(get_protected_health_regeneration_rate(r) == 0.0);
+  }
+#endif // NDEBUG
+}
+
 void test_chess960()
 {
 #ifndef NDEBUG
@@ -563,6 +582,7 @@ void test_requirements()
 {
 #ifndef NDEBUG
   /// Tests R9.4: There are four races: Classic, Kingdom, Rooxx and Spawn
+  /// Tests R41.1: The game has 4 races: Classic, Rooxx, Kingdom and Spawn
   /// Tests `F1.2.CC.3`: Races are: Classic, Kingdom, Rooxx and Spawn
   {
     const auto races{get_all_races()};
@@ -1497,6 +1517,7 @@ void test_requirements()
   }
   test_replay_with_captures();
   test_chess960();
+  test_races();
   test_transparent_pieces();
   test_crash_reports();
   test_maps();
