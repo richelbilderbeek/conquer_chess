@@ -116,6 +116,40 @@ void draw_pieces(
         sf::Color::Blue
       );
     }
+    // R43.11: show the piece is regenerating its health, with a green plus
+    if (is_regenerating_health(piece, game.get_pieces()))
+    {
+      draw_plus(square_layout.get_is_regenerating_health(), sf::Color::Green);
+    }
+    // R43.12: show the piece is regenerating its shield, with a cyan plus
+    if (piece.get_race() == race::rooxx && is_regenerating_shield(piece))
+    {
+      draw_plus(square_layout.get_is_regenerating_shield(), sf::Color::Cyan);
+    }
+  }
+}
+
+void draw_plus(const screen_rect& r, const sf::Color& c)
+{
+  // A plus with a black outline, so that it is visible on any square
+  const int w{get_width(r)};
+  const int h{get_height(r)};
+  const int thickness{std::max(2, w / 4)};
+  const screen_rect horizontal(
+    screen_coordinate(r.get_tl().get_x(), r.get_tl().get_y() + ((h - thickness) / 2)),
+    screen_coordinate(r.get_br().get_x(), r.get_tl().get_y() + ((h + thickness) / 2))
+  );
+  const screen_rect vertical(
+    screen_coordinate(r.get_tl().get_x() + ((w - thickness) / 2), r.get_tl().get_y()),
+    screen_coordinate(r.get_tl().get_x() + ((w + thickness) / 2), r.get_br().get_y())
+  );
+  for (const auto& part: { horizontal, vertical })
+  {
+    draw_outline(part, sf::Color::Black, 1);
+  }
+  for (const auto& part: { horizontal, vertical })
+  {
+    draw_rectangle(part, c);
   }
 }
 

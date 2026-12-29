@@ -246,6 +246,15 @@ double get_f_health(const piece& p) noexcept;
 /// Assumes the piece is a Rooxx
 double get_f_shield(const piece& p);
 
+/// Is the piece regenerating its health (R43.11)?
+/// Spawn pieces regenerate their health, and Kingdom pieces do so when protected,
+/// as long as their health is not full
+bool is_regenerating_health(const piece& p, const std::vector<piece>& pieces);
+
+/// Is the piece regenerating its shield (R43.12)?
+/// Rooxx pieces regenerate their shield, as long as their shield is not full
+bool is_regenerating_shield(const piece& p);
+
 /// Get the square that this piece occupies now
 square get_occupied_square(const piece& p) noexcept;
 

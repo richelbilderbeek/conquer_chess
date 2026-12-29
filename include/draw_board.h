@@ -6,6 +6,9 @@
 #include "ccfwd.h"
 
 #include "piece.h"
+#include "screen_rect.h"
+
+#include <SFML/Graphics/Color.hpp>
 
 #include <vector>
 
@@ -33,6 +36,9 @@ void draw_unit_paths(
   const std::vector<piece>& pieces,
   const board_layout& layout
 );
+
+/// Draw a plus symbol, such as to show a piece regenerates its health (R43.11)
+void draw_plus(const screen_rect& r, const sf::Color& c);
 
 #endif // LOGIC_ONLY
 

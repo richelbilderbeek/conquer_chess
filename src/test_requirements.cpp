@@ -1542,12 +1542,45 @@ void test_requirements()
       assert(get_center(layout.get_is_protected()).get_y() > get_center(layout.get_piece()).get_y());
     }
   }
-  /// Tests R43.4: The only active status effect for now is if a piece is protected,
+  /// Tests R43.4: One active status effect is if a piece is protected,
   /// i.e. if there is another friendly piece looking at it
   {
     const auto pieces{get_standard_starting_pieces()};
     assert(is_square_protected(pieces, square("b2"), chess_color::white)); // Protected by the bishop on c1
     assert(!is_square_protected(pieces, square("a1"), chess_color::white)); // The rook is not protected
+  }
+  /// Tests R43.11: An important internal state that must be displayed is
+  /// if the piece is regenerating its health (for Spawn, and for Kingdom when protected)
+  {
+    std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::pawn, square("b2"), race::spawn),
+      piece(chess_color::white, piece_type::pawn, square("d2"), race::kingdom),
+      piece(chess_color::white, piece_type::bishop, square("c1"), race::kingdom),
+      piece(chess_color::white, piece_type::pawn, square("h4"), race::kingdom),
+      piece(chess_color::white, piece_type::pawn, square("a4"), race::classic)
+    };
+    // With full health, no piece regenerates its health
+    for (const auto& p: pieces) { assert(!is_regenerating_health(p, pieces)); }
+    for (auto& p: pieces) { p.receive_damage(0.1); }
+    assert(is_regenerating_health(pieces[0], pieces)); // Spawn
+    assert(is_regenerating_health(pieces[1], pieces)); // Kingdom, protected by the bishop
+    assert(!is_regenerating_health(pieces[3], pieces)); // Kingdom, not protected
+    assert(!is_regenerating_health(pieces[4], pieces)); // Classic
+    // The layout has a place for this symbol, in the square, left of the symbol for protectedness
+    const square_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(100, 100)));
+    assert(is_in(layout.get_is_regenerating_health(), layout.get_square()));
+    assert(layout.get_is_regenerating_health().get_br().get_x() <= layout.get_is_protected().get_tl().get_x());
+  }
+  /// Tests R43.12: An important internal state that must be displayed is
+  /// if the piece is regenerating its shield (for Rooxx)
+  {
+    piece p(chess_color::white, piece_type::pawn, square("b2"), race::rooxx);
+    assert(!is_regenerating_shield(p)); // Full shield
+    p.receive_damage(0.1);
+    assert(is_regenerating_shield(p));
+    const square_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(100, 100)));
+    assert(is_in(layout.get_is_regenerating_shield(), layout.get_square()));
+    assert(layout.get_is_regenerating_shield().get_br().get_x() <= layout.get_is_regenerating_health().get_tl().get_x());
   }
   /// Tests R19.15: If a player uses the name 'AI', this means that in the game that player is controlled by an AI opponent
   {
