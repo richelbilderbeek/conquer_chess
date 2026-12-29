@@ -657,6 +657,15 @@ void draw_text(
   get_render_window().draw(text);
 }
 
+float get_text_width(const sf::String& s, const int character_size)
+{
+  sf::Text text(get_arial_font());
+  text.setStyle(sf::Text::Bold);
+  text.setString(s);
+  text.setCharacterSize(character_size);
+  return text.getLocalBounds().size.x;
+}
+
 void draw_texts(
   const std::vector<sf::String>& s,
   const screen_rect& r,
