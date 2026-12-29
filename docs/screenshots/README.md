@@ -1,5 +1,27 @@
 # Screenshots
 
+## v0.30
+
+[![The main menu in the Rooxx theme](v0_30/rooxx_theme.jpg)](v0_30/rooxx_theme.jpg)
+
+> The main menu in the Rooxx theme.
+> The icon at the top-right switches to the next theme
+
+[![The lobby](v0_30/lobby.jpg)](v0_30/lobby.jpg)
+
+> The lobby: the right player is 'AI' by default and both cursors start at 'Ready'
+
+Also new:
+
+- Four themes, as on the website: Classic, Kingdom, Rooxx and Spawn
+- A quicker lobby: long names fit, the right player is 'AI',
+  the cursors start at 'Ready', and choices are kept for a rematch
+- Pieces show if they regenerate their health (a green plus)
+  or their shield (a cyan plus)
+- Chess960 is in the table of starting positions,
+  and each new game gets a new random position
+- The website shows where the error log is, for each operating system
+
 ## v0.29
 
 [![Chess960](v0_29/chess960.jpg)](v0_29/chess960.jpg)
