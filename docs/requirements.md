@@ -317,6 +317,7 @@ flowchart LR
 | R16.1 | In the 'Laws' screen, the player can determine the law when to make a move. Its values are shown at [`F1.2`](#f1-the-nature-and-objectives-of-the-game-of-chess) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/8c5f9911d9d8f1d1575e9d450794289276980bf8/src/settings.cpp#L94), [2](https://github.com/richelbilderbeek/conquer_chess/blob/8c5f9911d9d8f1d1575e9d450794289276980bf8/src/test_rules.cpp#L76) |
 | R16.2 | In the 'Laws' screen, the player can pick a starting position, as shown in the table below | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/8c5f9911d9d8f1d1575e9d450794289276980bf8/src/settings.cpp#L95), [2](https://github.com/richelbilderbeek/conquer_chess/blob/8c5f9911d9d8f1d1575e9d450794289276980bf8/src/game_options.cpp#L101) |
 | R16.3 | In the 'Laws' screen, there is an option 'Selecting a piece means touching a piece' with the values 'Yes' and 'No'. By default, this is 'No', to accommodate beginners (see [`F4.2.2`](#f4-the-act-of-moving-the-pieces)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/8c5f9911d9d8f1d1575e9d450794289276980bf8/src/settings.cpp#L96), [2](https://github.com/richelbilderbeek/conquer_chess/blob/8c5f9911d9d8f1d1575e9d450794289276980bf8/src/game_options.cpp#L137) |
+| R16.4 | When the starting position is Chess960 (see [R40](#r40-chess960)), each new game starts with a random Chess960 starting position ([issue #392](https://github.com/richelbilderbeek/conquer_chess/issues/392)) | Done | x |
 
 These are the starting positions:
 
@@ -325,6 +326,7 @@ These are the starting positions:
 | Before en passant | [![Before en passant](images/starting_positions/before_en_passant.svg)](images/starting_positions/before_en_passant.svg) |
 | Before scholars mate | [![Before scholars mate](images/starting_positions/before_scholars_mate.svg)](images/starting_positions/before_scholars_mate.svg) |
 | Bishop and knight end game | [![Bishop and knight end game](images/starting_positions/bishop_and_knight_end_game.svg)](images/starting_positions/bishop_and_knight_end_game.svg) |
+| Chess960 | [![Chess960](images/starting_positions/chess960.svg)](images/starting_positions/chess960.svg) <br> One of the 960 Chess960 starting positions, picked at random for each new game ([R40](#r40-chess960)). Shown is number 0 |
 | Kasparov vs Topalov | [![Kasparov vs Topalov](images/starting_positions/kasparov_vs_topalov.svg)](images/starting_positions/kasparov_vs_topalov.svg) |
 | Kings only | [![Kings only](images/starting_positions/kings_only.svg)](images/starting_positions/kings_only.svg) |
 | Pawn all out assault | [![Pawn all out assault](images/starting_positions/pawn_all_out_assault.svg)](images/starting_positions/pawn_all_out_assault.svg) |
@@ -661,6 +663,13 @@ These requirements are from [issue #128](https://github.com/richelbilderbeek/con
 | R41.5 | The Kingdom race suits a pragmatic, unsophisticated and direct playstyle | To do | [1](https://github.com/richelbilderbeek/conquer_chess/blob/8c5f9911d9d8f1d1575e9d450794289276980bf8/src/race.cpp#L23) |
 | R41.6 | The Spawn race suits a playstyle of speed, aggressiveness and recklessness | To do | [1](https://github.com/richelbilderbeek/conquer_chess/blob/8c5f9911d9d8f1d1575e9d450794289276980bf8/src/race.cpp#L23) |
 | R41.7 | The Classic race has no special features, as to match a classic chess piece set | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/8c5f9911d9d8f1d1575e9d450794289276980bf8/src/test_requirements.cpp#L496), [2](https://github.com/richelbilderbeek/conquer_chess/blob/8c5f9911d9d8f1d1575e9d450794289276980bf8/src/race.cpp#L24) |
+
+### R42. Themes
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R42.1 | The game has the same four themes as the website: Classic, Kingdom, Rooxx and Spawn ([issue #390](https://github.com/richelbilderbeek/conquer_chess/issues/390)) | To do | x |
+| R42.2 | The player can set the theme in the main menu, in a similar way as the website, i.e. by clicking a subtle icon ([issue #390](https://github.com/richelbilderbeek/conquer_chess/issues/390)) | To do | x |
 
 ## FIDE requirements
 
