@@ -650,6 +650,18 @@ These requirements are from [issue #128](https://github.com/richelbilderbeek/con
 | R40.3 | The 960 starting positions are numbered from 0 to 959 as in the Scharnagl numbering, in which number 518 is the starting position of regular chess | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/2ccb90cdf902e72d8d8dce549f5aa11bf81cfab0/src/test_requirements.cpp#L503), [2](https://github.com/richelbilderbeek/conquer_chess/blob/2ccb90cdf902e72d8d8dce549f5aa11bf81cfab0/src/pieces.cpp#L1041) |
 | R40.4 | Castling in Chess960 follows [FII.3](#fii-chess960-rules) | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/128) |
 
+### R41. Races
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R41.1 | The game has 4 races: Classic, Rooxx, Kingdom and Spawn | Done | x |
+| R41.2 | The goal of races is to allow different playstyles to thrive | To do | x |
+| R41.3 | The Classic race suits the classic chess player | Done | x |
+| R41.4 | The Rooxx race suits an analytic, planning and methodic playstyle | To do | x |
+| R41.5 | The Kingdom race suits a pragmatic, unsophisticated and direct playstyle | To do | x |
+| R41.6 | The Spawn race suits a playstyle of speed, aggressiveness and recklessness | To do | x |
+| R41.7 | The Classic race has no special features, as to match a classic chess piece set | Done | x |
+
 ## FIDE requirements
 
 These are the rules of Conquer Chess.
