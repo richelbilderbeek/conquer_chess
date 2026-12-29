@@ -573,6 +573,16 @@ void test_chess960()
     }
     assert(back_ranks.size() > 1);
   }
+  /// Tests R16.4: When the starting position is Chess960, each new game starts with a random Chess960 starting position
+  {
+    std::set<std::string> back_ranks;
+    for (int i{0}; i != 10; ++i)
+    {
+      const auto g{create_game_with_starting_position(starting_position_type::chess960)};
+      back_ranks.insert(get_white_back_rank(g.get_pieces()));
+    }
+    assert(back_ranks.size() > 1);
+  }
 #endif // NDEBUG
 }
 
