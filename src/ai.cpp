@@ -6,6 +6,8 @@
 #include "lobby_options.h"
 #include "piece.h"
 #include "piece_action.h"
+#include "piece_type.h"
+#include "piece_action_type.h"
 #include "side.h"
 #include "when_to_make_a_move_law.h"
 
@@ -18,7 +20,7 @@
 
 bool is_ai(const lobby_options& o, const side s)
 {
-  // R19.15: the name 'AI' means an AI opponent
+  // R35.4: the name 'AI' means an AI opponent
   return o.get_name(s) == "AI";
 }
 
@@ -47,6 +49,51 @@ bool do_random_ai_action(game_controller& c, const chess_color color, std::defau
   return true;
 }
 
+bool do_ai_action(game_controller& c, const chess_color color, std::default_random_engine& rng)
+{
+  // R35.2: the current AI opponent has some simple rules,
+  // and does a random move when no rule applies
+  if (!can_move_now(c, color))
+  {
+    return false;
+  }
+  // R35.6: always use a piece of low value to attack a piece of higher value
+  const auto all_actions{collect_all_piece_actions(c.get_game(), color)};
+  std::vector<piece_action> attacks;
+  std::copy_if(
+    std::begin(all_actions),
+    std::end(all_actions),
+    std::back_inserter(attacks),
+    [&c](const piece_action& a)
+    {
+      return a.get_action_type() == piece_action_type::attack
+        && get_piece_at(c.get_game(), a.get_from()).get_actions().empty()
+        && is_piece_at(c.get_game(), a.get_to())
+        && get_piece_value(a.get_piece_type()) < get_piece_value(get_piece_at(c.get_game(), a.get_to()).get_type())
+      ;
+    }
+  );
+  if (!attacks.empty())
+  {
+    // Attack the piece of the highest value
+    const auto best{
+      std::max_element(
+        std::begin(attacks),
+        std::end(attacks),
+        [&c](const piece_action& lhs, const piece_action& rhs)
+        {
+          return get_piece_value(get_piece_at(c.get_game(), lhs.get_to()).get_type())
+            < get_piece_value(get_piece_at(c.get_game(), rhs.get_to()).get_type())
+          ;
+        }
+      )
+    };
+    get_piece_at(c.get_game(), best->get_from()).add_action(*best);
+    return true;
+  }
+  return do_random_ai_action(c, color, rng);
+}
+
 void tick_ai(game_controller& c, std::default_random_engine& rng)
 {
   // R35.1: each AI opponent moves when none of its pieces is busy
@@ -67,7 +114,7 @@ void tick_ai(game_controller& c, std::default_random_engine& rng)
     };
     if (!is_busy)
     {
-      do_random_ai_action(c, color, rng);
+      do_ai_action(c, color, rng);
     }
   }
 }

@@ -77,7 +77,7 @@ void test_lobby_options();
 std::ostream& operator<<(std::ostream& os, const lobby_options& options) noexcept;
 
 /// The lobby options when the game starts.
-/// R19.18: the right player is 'AI', to allow for a quick game against an AI
+/// R35.5: the right player is 'AI', to allow for a quick game against an AI
 lobby_options create_default_lobby_options();
 
 /// The lobby options to playtest quicker, used when pressing F1 at the main menu (R12.8)

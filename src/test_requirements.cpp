@@ -533,7 +533,7 @@ void test_quick_lobby()
     // Else, the start is shown
     assert(fit_text_start("Bartholomew", get_width, 50.0F) == "Barth");
   }
-  /// Tests R19.18: By default, the right player name is 'AI', to allow for a quick game against an AI
+  /// Tests R35.5: By default, the right player name is 'AI', to allow for a quick game against an AI
   {
     const auto o{create_default_lobby_options()};
     assert(o.get_name(side::rhs) == "AI");
@@ -543,6 +543,27 @@ void test_quick_lobby()
   /// Tests R19.19: When the Lobby screen starts, the cursor is on the 'Ready' button, to allow for a quick start
   {
     assert(get_initial_lobby_view_item() == lobby_view_item::start);
+  }
+#endif // NDEBUG
+}
+
+void test_ai_rules()
+{
+#ifndef NDEBUG
+  /// Tests R35.6: The current AI opponent will always use a piece of low value to attack a piece of higher value
+  {
+    // The white pawn on e4 can attack the black queen on d5 or the black pawn on f5
+    const game g{create_game_from_fen_string(fen_string("4k3/8/8/3q1p2/4P3/8/8/4K3 w - - 0 1"))};
+    for (int seed{0}; seed != 10; ++seed)
+    {
+      game_controller c(g, lobby_options());
+      std::default_random_engine rng(seed);
+      assert(do_ai_action(c, chess_color::white, rng));
+      const auto actions{get_piece_at(c.get_game(), square("e4")).get_actions()};
+      assert(actions.size() == 1);
+      assert(actions[0].get_action_type() == piece_action_type::attack);
+      assert(actions[0].get_to() == square("d5"));
+    }
   }
 #endif // NDEBUG
 }
@@ -1582,7 +1603,7 @@ void test_requirements()
     assert(is_in(layout.get_is_regenerating_shield(), layout.get_square()));
     assert(layout.get_is_regenerating_shield().get_br().get_x() <= layout.get_is_regenerating_health().get_tl().get_x());
   }
-  /// Tests R19.15: If a player uses the name 'AI', this means that in the game that player is controlled by an AI opponent
+  /// Tests R35.4: If a player uses the name 'AI', this means that in the game that player is controlled by an AI opponent
   {
     lobby_options o;
     assert(!is_ai(o, side::lhs));
@@ -1590,11 +1611,12 @@ void test_requirements()
     assert(is_ai(o, side::lhs));
     assert(!is_ai(o, side::rhs));
   }
-  /// Tests R35.2: The current AI plays random moves, which is good enough for now
+  /// Tests R35.2: The current AI opponent has some simple rules,
+  /// and plays a random move when none of these apply, which is good enough for now
   {
     game_controller c;
     std::default_random_engine rng(42);
-    assert(do_random_ai_action(c, chess_color::white, rng));
+    assert(do_ai_action(c, chess_color::white, rng));
     const auto& pieces{c.get_game().get_pieces()};
     assert(std::any_of(std::begin(pieces), std::end(pieces), [](const piece& p) { return p.get_color() == chess_color::white && !p.get_actions().empty(); }));
     assert(std::none_of(std::begin(pieces), std::end(pieces), [](const piece& p) { return p.get_color() == chess_color::black && !p.get_actions().empty(); }));
@@ -1668,6 +1690,7 @@ void test_requirements()
   test_chess960();
   test_races();
   test_themes();
+  test_ai_rules();
   test_quick_lobby();
   test_transparent_pieces();
   test_crash_reports();
