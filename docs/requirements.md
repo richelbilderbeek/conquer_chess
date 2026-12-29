@@ -670,6 +670,7 @@ These requirements are from [issue #128](https://github.com/richelbilderbeek/con
 |----|-------------|--------|-------|
 | R42.1 | The game has the same four themes as the website: Classic, Kingdom, Rooxx and Spawn ([issue #390](https://github.com/richelbilderbeek/conquer_chess/issues/390)) | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/390) |
 | R42.2 | The player can set the theme in the main menu, in a similar way as the website, i.e. by clicking a subtle icon ([issue #390](https://github.com/richelbilderbeek/conquer_chess/issues/390)) | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/390) |
+| R42.3 | A theme only changes the colors of the user interface, such as the panels, outlines and the highlight of the selected item. The artwork stays the same in every theme ([issue #390](https://github.com/richelbilderbeek/conquer_chess/issues/390)) | To do | x |
 
 ## FIDE requirements
 
