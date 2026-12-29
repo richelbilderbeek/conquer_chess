@@ -246,3 +246,4 @@ methodic
 playstyle
 playstyles
 visualisation
+Flatpak
