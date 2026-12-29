@@ -245,3 +245,4 @@ yml
 methodic
 playstyle
 playstyles
+visualisation
