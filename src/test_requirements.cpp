@@ -552,8 +552,9 @@ void test_ai_rules()
 #ifndef NDEBUG
   /// Tests R35.6: The current AI opponent will always use a piece of low value to attack a piece of higher value
   {
-    // The white pawn on e4 can attack the black queen on d5 or the black pawn on f5
-    const game g{create_game_from_fen_string(fen_string("4k3/8/8/3q1p2/4P3/8/8/4K3 w - - 0 1"))};
+    // The white pawn on e4 can attack the black queen on d5 or the black rook on f5.
+    // Both have a higher value than the pawn: the AI attacks the queen, the piece with the highest value
+    const game g{create_game_from_fen_string(fen_string("4k3/8/8/3q1r2/4P3/8/8/4K3 w - - 0 1"))};
     for (int seed{0}; seed != 10; ++seed)
     {
       game_controller c(g, lobby_options());
