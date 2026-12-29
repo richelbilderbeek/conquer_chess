@@ -16,6 +16,8 @@
 #ifndef LOGIC_ONLY
 
 #include "draw.h"
+#include "race.h"
+#include "theme.h"
 #include "game_resources.h"
 #include "game_options.h"
 #include "render_window.h"
@@ -74,6 +76,8 @@ void menu_view::draw_impl()
 
   draw_selected_panel(*this);
 
+  draw_theme_icon(*this);
+
 }
 
 void draw_about_panel(menu_view& v)
@@ -94,7 +98,17 @@ void draw_background_image(menu_view& v)
 
 void draw_menu_outline(menu_view& v)
 {
-  draw_outline(v.get_layout().get_menu_panel());
+  draw_outline(v.get_layout().get_menu_panel(), get_primary_color(get_current_theme()));
+}
+
+void draw_theme_icon(menu_view& v)
+{
+  // R42.2: as on the website, the icon shows the theme a click switches to
+  const race r{get_race(get_next(get_current_theme()))};
+  draw_texture(
+    game_resources::get().get_race_logo_textures().get_logo(r),
+    v.get_layout().get_theme_icon()
+  );
 }
 
 void draw_options_panel(menu_view& v)
@@ -108,7 +122,7 @@ void draw_layout_panels(menu_view& v)
   {
     sf::RectangleShape rectangle;
     set_rect(rectangle, screen_rect);
-    rectangle.setFillColor(dark_grey);
+    rectangle.setFillColor(get_panel_color(get_current_theme()));
     get_render_window().draw(rectangle);
   }
 
@@ -188,6 +202,7 @@ bool menu_view::process_key_pressed(const sf::Keyboard::Key key_pressed)
     case sf::Keyboard::Key::R: return activate(menu_view_item::replays);
     case sf::Keyboard::Key::S: return activate(menu_view_item::start);
     case sf::Keyboard::Key::Q: return activate(menu_view_item::quit);
+    case sf::Keyboard::Key::T: set_next_theme(); break;
     // Developer shortcuts
     case sf::Keyboard::Key::F1:
       // R12.8: a game to playtest quicker
@@ -226,7 +241,13 @@ bool menu_view::process_event_impl(sf::Event& event)
   {
     if (pressed->button == sf::Mouse::Button::Left)
     {
-      const auto item{get_item_at(screen_coordinate(pressed->position.x, pressed->position.y))};
+      const screen_coordinate pos(pressed->position.x, pressed->position.y);
+      if (is_in(pos, m_layout.get_theme_icon()))
+      {
+        set_next_theme();
+        return false;
+      }
+      const auto item{get_item_at(pos)};
       if (item.has_value())
       {
         return activate(item.value());
@@ -248,6 +269,13 @@ void menu_view::process_resize_event_impl(sf::Event& event)
     get_default_margin_width()
   );
   m_controls_bar.set_screen_rect(w);
+}
+
+void menu_view::set_next_theme() // NOLINT(readability-convert-member-functions-to-static): part of the menu
+{
+  // R42.2: set the theme by clicking a subtle icon, as on the website
+  set_current_theme(get_next(get_current_theme()));
+  game_resources::get().get_sound_effects().play_hide();
 }
 
 void menu_view::set_selected(const menu_view_item i)

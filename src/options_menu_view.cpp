@@ -9,6 +9,7 @@
 
 #include "chess_color.h"
 #include "draw.h"
+#include "theme.h"
 #include "game_resources.h"
 #include "layout.h"
 #include "menu_view_options_item.h"
@@ -59,7 +60,7 @@ void options_menu_view::draw_impl()
     artwork_textures::get_all_races(1),
     m_layout.get_background()
   );
-  draw_outline(m_layout.get_menu_panel());
+  draw_outline(m_layout.get_menu_panel(), get_primary_color(get_current_theme()));
   draw_texture(get_strip_texture(chess_color::white), m_layout.get_title());
   draw_big_text(sf::String("Options"), m_layout.get_title());
   for (const auto item: get_all_menu_view_options_items())

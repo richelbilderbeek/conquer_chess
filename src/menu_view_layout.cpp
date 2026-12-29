@@ -69,6 +69,12 @@ menu_view_layout::menu_view_layout(
     screen_coordinate(x1, y1),
     screen_coordinate(x4, y)
   );
+  // R42.2: a subtle icon at the top-right, as on the website
+  const int icon_size{32};
+  m_theme_icon = screen_rect(
+    screen_coordinate(x10 - icon_size, top),
+    screen_coordinate(x10, top + icon_size)
+  );
 }
 
 std::vector<screen_rect> get_panels(const menu_view_layout& layout)

@@ -50,6 +50,9 @@ public:
 
   /// Sets the selected item.
   /// If the selected item changes, play sound
+  /// Set the next theme (R42.2)
+  void set_next_theme();
+
   void set_selected(const menu_view_item i);
 
   /// Start displaying this window
@@ -113,6 +116,9 @@ void draw_options_panel(menu_view& v);
 
 
 void draw_quit_panel(menu_view& v);
+
+/// Draw the subtle icon to set the next theme (R42.2)
+void draw_theme_icon(menu_view& v);
 void draw_selected_panel(menu_view& v);
 void draw_subtitle_panel(menu_view& v);
 void draw_start_panel(menu_view& v);
