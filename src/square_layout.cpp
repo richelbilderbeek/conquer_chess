@@ -46,6 +46,20 @@ square_layout::square_layout(const screen_rect& r)
       screen_coordinate(x2, y2)
     );
   }
+  // R43.11 and R43.12: is regenerating health, is regenerating shield,
+  // left of the symbol that shows if the piece is protected
+  {
+    const int icon_width{get_width(m_is_protected)};
+    const int gap{4};
+    m_is_regenerating_health = screen_rect(
+      m_is_protected.get_tl() - screen_coordinate(icon_width + gap, 0),
+      m_is_protected.get_br() - screen_coordinate(icon_width + gap, 0)
+    );
+    m_is_regenerating_shield = screen_rect(
+      m_is_regenerating_health.get_tl() - screen_coordinate(icon_width + gap, 0),
+      m_is_regenerating_health.get_br() - screen_coordinate(icon_width + gap, 0)
+    );
+  }
 }
 
 screen_rect square_layout::get_health_bar_value(const double f, const race r) const

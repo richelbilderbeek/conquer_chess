@@ -363,6 +363,29 @@ double piece::get_max_shield() const
   return m_max_shield;
 }
 
+bool is_regenerating_health(const piece& p, const std::vector<piece>& pieces)
+{
+  if (is_dead(p) || get_f_health(p) >= 1.0)
+  {
+    return false;
+  }
+  if (::get_health_regeneration_rate(p.get_race()) > 0.0)
+  {
+    return true;
+  }
+  return ::get_protected_health_regeneration_rate(p.get_race()) > 0.0
+    && is_square_protected(pieces, p.get_current_square(), p.get_color())
+  ;
+}
+
+bool is_regenerating_shield(const piece& p)
+{
+  return !is_dead(p)
+    && ::get_shield_regeneration_rate(p.get_race()) > 0.0
+    && get_f_shield(p) < 1.0
+  ;
+}
+
 square get_occupied_square(const piece& p) noexcept
 {
   return p.get_current_square();
