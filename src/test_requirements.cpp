@@ -626,6 +626,9 @@ void test_game_controllers()
 #endif // NDEBUG
 }
 
+/// Play a game in which white wins, by capturing the black king
+game_controller play_game_won_by_white(const lobby_options& o);
+
 void test_replay_after_match()
 {
 #ifndef NDEBUG
@@ -666,6 +669,26 @@ void test_replay_after_match()
     const game_controller c(g, lobby_options());
     const replay r{create_replay_of_game(c)};
     assert(get_white_back_rank(r.get_game().get_pieces()) == get_white_back_rank(g.get_pieces()));
+  }
+  /// Tests R27.11: At the 'End of game' screen, starting the replay by pressing 'R'
+  /// does not crash nor freeze the game
+  {
+    // The replay of a game that ended by capturing a king is done in a finite time,
+    // so that extracting its statistics (as the 'Replay' screen does) does not freeze
+    // A game in which the white queen on d7 captures the black king on e8,
+    // after which black still started an action, as can happen in a real-time game.
+    // The replay stops at the winner (R21.9), so it never reaches that last action
+    action_history h;
+    h.add_action(in_game_time(0.0), piece_action(chess_color::white, piece_type::queen, piece_action_type::attack, square("d7"), square("e8")));
+    h.add_action(in_game_time(10.0), piece_action(chess_color::black, piece_type::pawn, piece_action_type::move, square("h7"), square("h6")));
+    const replay r(h, game_controller(create_game_from_fen_string(fen_string("4k3/3Q3p/8/8/8/8/8/4K3 w - - 0 1")), lobby_options()));
+    replay copy{r};
+    for (int i{0}; i != 1000 && !copy.is_done(); ++i)
+    {
+      copy.do_move(delta_t(0.02));
+    }
+    assert(copy.is_done());
+    assert(!extract_game_statistics_in_time(r, delta_t(0.02)).get().empty());
   }
 #endif // NDEBUG
 }
