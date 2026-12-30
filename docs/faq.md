@@ -90,6 +90,21 @@ For example, one can say that 'it takes 8 seconds per chess move'.
 
 Each player can control the game with a keyboard or a mouse,
 with a maximum of 1 mouse user.
+A keyboard player can also use a game controller.
+
+### Game controller
+
+A player that uses a keyboard can also use a game controller,
+such as a gamepad, in a game:
+
+- The D-pad or the left stick moves the cursor:
+  one square each time it is pushed in a direction
+- Buttons 0 to 3 do actions 1 to 4.
+  On many game controllers, these are the A, B, X and Y buttons
+- The left player uses the first game controller,
+  the right player the second
+
+The menus still need a keyboard or a mouse.
 
 ### Keyboard controls
 

@@ -35,6 +35,7 @@
 #include "chess_move.h"
 #include "castling_type.h"
 #include "action_history.h"
+#include "user_input_type.h"
 #include "user_inputs.h"
 #include "user_input.h"
 #include "game_controller.h"
@@ -84,6 +85,8 @@
 #include <type_traits>
 #include <fstream>
 #include <iterator>
+
+#include <SFML/Window/Joystick.hpp>
 
 #include <cassert>
 #include <string>
@@ -565,6 +568,57 @@ void test_ai_rules()
       assert(actions[0].get_action_type() == piece_action_type::attack);
       assert(actions[0].get_to() == square("d5"));
     }
+  }
+#endif // NDEBUG
+}
+
+void test_game_controllers()
+{
+#ifndef NDEBUG
+  const game_view_layout layout;
+  /// Tests R17.11: A player that uses a keyboard can also use a game controller, such as a gamepad, in a game
+  /// Tests R17.12: With a game controller, the D-pad or left stick moves the cursor one square each time
+  /// it is pushed in a direction, and buttons 0 to 3 (A, B, X and Y on many game controllers) do actions 1 to 4
+  {
+    const physical_controller c{create_left_keyboard_controller()};
+    for (unsigned int button{0}; button != 4; ++button)
+    {
+      const auto inputs{c.process_input(create_joystick_button_pressed_event(0, button), side::lhs, layout)};
+      assert(count_user_inputs(inputs) == 1);
+    }
+    assert(to_user_input_type_from_joystick_button(0) == user_input_type::press_action_1);
+    assert(to_user_input_type_from_joystick_button(3) == user_input_type::press_action_4);
+    assert(!to_user_input_type_from_joystick_button(4).has_value());
+    assert(is_empty(c.process_input(create_joystick_button_pressed_event(0, 4), side::lhs, layout)));
+    // Pushing the stick right moves the cursor right once, also when held
+    const auto right{c.process_input(create_joystick_moved_event(0, sf::Joystick::Axis::X, 100.0F), side::lhs, layout)};
+    assert(count_user_inputs(right) == 1);
+    assert(right.get_user_inputs()[0].get_user_input_type() == user_input_type::press_right);
+    assert(is_empty(c.process_input(create_joystick_moved_event(0, sf::Joystick::Axis::X, 90.0F), side::lhs, layout)));
+    // Between the thresholds, nothing happens
+    assert(is_empty(c.process_input(create_joystick_moved_event(0, sf::Joystick::Axis::X, 40.0F), side::lhs, layout)));
+    // After releasing the stick, it can be pushed again
+    assert(is_empty(c.process_input(create_joystick_moved_event(0, sf::Joystick::Axis::X, 0.0F), side::lhs, layout)));
+    assert(count_user_inputs(c.process_input(create_joystick_moved_event(0, sf::Joystick::Axis::X, 100.0F), side::lhs, layout)) == 1);
+    // The D-pad: left, up and down
+    assert(c.process_input(create_joystick_moved_event(0, sf::Joystick::Axis::PovX, -100.0F), side::lhs, layout).get_user_inputs()[0].get_user_input_type() == user_input_type::press_left);
+    assert(c.process_input(create_joystick_moved_event(0, sf::Joystick::Axis::PovY, -100.0F), side::lhs, layout).get_user_inputs()[0].get_user_input_type() == user_input_type::press_up);
+    assert(c.process_input(create_joystick_moved_event(0, sf::Joystick::Axis::Y, 100.0F), side::lhs, layout).get_user_inputs()[0].get_user_input_type() == user_input_type::press_down);
+    // Other axes, such as the right stick, do nothing
+    assert(is_empty(c.process_input(create_joystick_moved_event(0, sf::Joystick::Axis::U, 100.0F), side::lhs, layout)));
+  }
+  /// Tests R17.13: The left player uses the first game controller, the right player the second
+  {
+    assert(get_joystick_id(side::lhs) == 0);
+    assert(get_joystick_id(side::rhs) == 1);
+    const physical_controller lhs{create_left_keyboard_controller()};
+    const physical_controller rhs{create_right_keyboard_controller()};
+    assert(is_empty(lhs.process_input(create_joystick_button_pressed_event(1, 0), side::lhs, layout)));
+    assert(!is_empty(rhs.process_input(create_joystick_button_pressed_event(1, 0), side::rhs, layout)));
+    assert(is_empty(rhs.process_input(create_joystick_moved_event(0, sf::Joystick::Axis::X, 100.0F), side::rhs, layout)));
+    // A mouse player does not use a game controller
+    const physical_controller mouse{create_default_mouse_controller()};
+    assert(is_empty(mouse.process_input(create_joystick_button_pressed_event(0, 0), side::lhs, layout)));
   }
 #endif // NDEBUG
 }
@@ -1824,6 +1878,7 @@ void test_requirements()
   test_chess960_castling();
   test_races();
   test_themes();
+  test_game_controllers();
   test_ai_rules();
   test_quick_lobby();
   test_transparent_pieces();
