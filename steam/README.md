@@ -12,7 +12,7 @@ It needs these repository secrets:
 
 - `STEAM_SDK_TOKEN` (for Steam achievements, R44):
   a token that can read the private repository
-  [richelbilderbeek/conquer_chess_steam](https://github.com/richelbilderbeek/conquer_chess_steam),
+  `richelbilderbeek/conquer_chess_steam`,
   which has the Steamworks SDK.
   Without it, the Linux build for Steam is made without Steam achievements
 
