@@ -247,3 +247,4 @@ playstyle
 playstyles
 visualisation
 Flatpak
+gamepad
