@@ -17,7 +17,6 @@ nav = [
   { "Community" = "community.md" },
   { "Misc" = [
     { "Acknowledgements" = "acknowledgements.md" },
-    { "AI communication" = "ai_communication/README.md" },
     { "Architecture" = "developer_guide/architecture/README.md" },
     { "Chess engines" = "chess_engines.md" },
     { "Code of conduct" = "code_of_conduct.md" },

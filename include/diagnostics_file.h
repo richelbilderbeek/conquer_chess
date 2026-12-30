@@ -3,9 +3,14 @@
 
 #include "ccfwd.h"
 
+#include <filesystem>
 #include <string>
 
 std::string get_default_diagnostics_filename()  noexcept;
+
+/// Get the text that shows where the crash log and the replays are stored,
+/// to help users submit bug reports (R23.14)
+std::string get_file_paths_text(const std::filesystem::path& game_folder);
 
 /// Work on a diagnostics file
 ///

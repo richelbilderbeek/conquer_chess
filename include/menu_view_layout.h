@@ -86,6 +86,9 @@ public:
   /// The subtle icon to click to set the next theme (R42.2),
   /// at the top-right of the screen, as on the website
   const auto& get_theme_icon() const noexcept { return m_theme_icon; }
+
+  /// The thick outline around the theme icon, so it is clearly visible (R12.9)
+  const auto& get_theme_icon_outline() const noexcept { return m_theme_icon_outline; }
   const auto& get_title() const noexcept { return m_title; }
 
 private:
@@ -99,6 +102,7 @@ private:
   screen_rect m_start;
   screen_rect m_subtitle;
   screen_rect m_theme_icon;
+  screen_rect m_theme_icon_outline;
   screen_rect m_title;
 };
 

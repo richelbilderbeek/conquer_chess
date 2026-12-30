@@ -115,10 +115,9 @@ game_statistics_in_time extract_game_statistics_in_time(
 )
 {
   game_statistics_in_time s;
-  replay r(
-    r_original.get_action_history().get_value(),
-    game_controller()
-  );
+  // R27.11: start from the same starting position as the replay
+  replay r(r_original);
+  r.reset();
   assert(get_in_game_time(r) == in_game_time(0.0));
   while (!r.is_done())
   {
@@ -205,6 +204,12 @@ replay get_played_kasparov_vs_topalov()
 
 bool replay::is_done() const noexcept
 {
+  // R27.11: the replay ends at the moment the match ended (R21.9),
+  // even if actions were started after that moment
+  if (get_game().get_winner().has_value())
+  {
+    return true;
+  }
   assert(m_index >= 0);
   const int n_moves{get_n_moves(*this)};
   assert(m_index <= n_moves);

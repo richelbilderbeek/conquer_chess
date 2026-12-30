@@ -25,6 +25,12 @@ bool is_ai(const lobby_options& o, const side s)
   return o.get_name(s) == "AI";
 }
 
+bool is_ready_after_change(const lobby_options& o, const side s)
+{
+  // R19.25: when the name of a player is set to 'AI', that player is ready
+  return is_ai(o, s);
+}
+
 void add_ai_action(game_controller& c, const piece_action& action)
 {
   if (action.get_action_type() == piece_action_type::castle_kingside

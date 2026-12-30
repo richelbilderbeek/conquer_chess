@@ -18,7 +18,6 @@ Usage, from the project root:
 
 Files that are not checked:
 
-- the AI communication files, as these can only be added to (R8.3)
 - the 'Documentation' page, which is created by a script
 """
 import collections
@@ -29,7 +28,7 @@ import sys
 
 REPO_URL = 'https://github.com/richelbilderbeek/conquer_chess/blob/main/'
 SCRIPT_EXTENSIONS = ('.sh', '.py', '.R')
-SKIPPED = ('docs/ai_communication/', 'docs/documentation.md')
+SKIPPED = ('docs/documentation.md',)
 
 # A link, an image, or an image that is a link
 LINK_RE = re.compile(r'\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)|!?\[[^\]]*\]\([^)]*\)|<https?://[^>]*>')

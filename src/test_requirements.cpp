@@ -1,5 +1,6 @@
 #include "test_requirements.h"
 
+#include "line_edit.h"
 #include "action_number.h"
 #include "chess_color.h"
 #include "game_speed.h"
@@ -625,6 +626,9 @@ void test_game_controllers()
 #endif // NDEBUG
 }
 
+/// Play a game in which white wins, by capturing the black king
+game_controller play_game_won_by_white(const lobby_options& o);
+
 void test_replay_after_match()
 {
 #ifndef NDEBUG
@@ -665,6 +669,26 @@ void test_replay_after_match()
     const game_controller c(g, lobby_options());
     const replay r{create_replay_of_game(c)};
     assert(get_white_back_rank(r.get_game().get_pieces()) == get_white_back_rank(g.get_pieces()));
+  }
+  /// Tests R27.11: At the 'End of game' screen, starting the replay by pressing 'R'
+  /// does not crash nor freeze the game
+  {
+    // The replay of a game that ended by capturing a king is done in a finite time,
+    // so that extracting its statistics (as the 'Replay' screen does) does not freeze
+    // A game in which the white queen on d7 captures the black king on e8,
+    // after which black still started an action, as can happen in a real-time game.
+    // The replay stops at the winner (R21.9), so it never reaches that last action
+    action_history h;
+    h.add_action(in_game_time(0.0), piece_action(chess_color::white, piece_type::queen, piece_action_type::attack, square("d7"), square("e8")));
+    h.add_action(in_game_time(10.0), piece_action(chess_color::black, piece_type::pawn, piece_action_type::move, square("h7"), square("h6")));
+    const replay r(h, game_controller(create_game_from_fen_string(fen_string("4k3/3Q3p/8/8/8/8/8/4K3 w - - 0 1")), lobby_options()));
+    replay copy{r};
+    for (int i{0}; i != 1000 && !copy.is_done(); ++i)
+    {
+      copy.do_move(delta_t(0.02));
+    }
+    assert(copy.is_done());
+    assert(!extract_game_statistics_in_time(r, delta_t(0.02)).get().empty());
   }
 #endif // NDEBUG
 }
@@ -751,6 +775,31 @@ void test_steam_achievements()
     assert(c.get_game().get_winner() == chess_color::white);
     assert(c.get_game().get_in_game_time().get() <= get_fast_checkmate_max_time());
     assert(has_achievement(collect_earned_achievements(c, starting_position_type::standard), achievement::fast_checkmate));
+  }
+  /// Tests R45.1: The game has the achievements in the table above, with these API names and names
+  {
+    assert(get_all_achievements().size() == 7);
+    assert(to_steam_api_name(achievement::win_game) == "ACH_WIN_GAME");
+    assert(to_human_str(achievement::win_game) == "Conqueror");
+    assert(to_steam_api_name(achievement::win_with_classic) == "ACH_WIN_CLASSIC");
+    assert(to_human_str(achievement::win_with_classic) == "Classic conqueror");
+    assert(to_steam_api_name(achievement::win_with_rooxx) == "ACH_WIN_ROOXX");
+    assert(to_human_str(achievement::win_with_rooxx) == "Rooxx conqueror");
+    assert(to_steam_api_name(achievement::win_with_kingdom) == "ACH_WIN_KINGDOM");
+    assert(to_human_str(achievement::win_with_kingdom) == "Kingdom conqueror");
+    assert(to_steam_api_name(achievement::win_with_spawn) == "ACH_WIN_SPAWN");
+    assert(to_human_str(achievement::win_with_spawn) == "Spawn conqueror");
+    assert(to_steam_api_name(achievement::win_chess960) == "ACH_WIN_CHESS960");
+    assert(to_human_str(achievement::win_chess960) == "Chess960 conqueror");
+    assert(to_steam_api_name(achievement::fast_checkmate) == "ACH_FAST_CHECKMATE");
+    assert(to_human_str(achievement::fast_checkmate) == "Blitz");
+  }
+  /// Tests R45.2: Only a human player earns achievements, an AI earns none
+  {
+    assert(!collect_earned_achievements(play_game_won_by_white(lobby_options()), starting_position_type::standard).empty());
+    lobby_options o;
+    o.set_name("AI", o.get_side(chess_color::white));
+    assert(collect_earned_achievements(play_game_won_by_white(o), starting_position_type::standard).empty());
   }
 #endif // NDEBUG
 }
@@ -2004,6 +2053,48 @@ void test_requirements()
     assert(o.get_color(side::rhs) == chess_color::black);
     assert(o.get_race(side::rhs) == race::spawn);
     assert(is_ai(o, side::rhs));
+  }
+  /// Tests R12.9: The icon to pick the UI theme is clearly visible.
+  /// To do so, in a similar fashion as a selected button, it has a thick outline around it
+  {
+    const screen_rect screen(screen_coordinate(0, 0), screen_coordinate(1600, 900));
+    const menu_view_layout layout(screen);
+    const auto& icon{layout.get_theme_icon()};
+    const auto& outline{layout.get_theme_icon_outline()};
+    // The outline is around the icon, so it does not cover the icon
+    assert(outline.get_tl().get_x() < icon.get_tl().get_x());
+    assert(outline.get_tl().get_y() < icon.get_tl().get_y());
+    assert(outline.get_br().get_x() > icon.get_br().get_x());
+    assert(outline.get_br().get_y() > icon.get_br().get_y());
+    assert(is_in(outline, screen));
+  }
+  /// Tests R19.21: The line edit where the player names are set uses a simple font to optimize readability
+  {
+    assert(get_line_edit_font_name() == "arial");
+  }
+  /// Tests R19.22: The line edit where the player names are set looks similar to a standard line edit,
+  /// to make it recognizable
+  {
+    // A thin, light border
+    assert(get_line_edit_border_thickness() > 0);
+    assert(get_line_edit_border_thickness() <= 2);
+    assert(get_line_edit_border_color().r > 128);
+    // A text cursor at the end while editing, and none otherwise
+    assert(get_line_edit_text("AI", true) == "AI|");
+    assert(get_line_edit_text("AI", false) == "AI");
+  }
+  /// Tests R19.23: The line edit where the player names are set has a plain black background
+  {
+    assert(get_line_edit_background_color() == sf::Color::Black);
+    assert(get_line_edit_text_color() == sf::Color::White);
+  }
+  /// Tests R19.25: When the name of a player is set to 'AI', the bottom button of that player is set to 'Ready'
+  {
+    lobby_options o;
+    o.set_name("AI", side::rhs);
+    o.set_name("Richel", side::lhs);
+    assert(is_ready_after_change(o, side::rhs));
+    assert(!is_ready_after_change(o, side::lhs));
   }
   test_replay_with_captures();
   test_chess960();

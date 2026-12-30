@@ -395,6 +395,9 @@ int main(int argc, char **argv) //!OCLINT tests may be long
   // Find the resources, wherever the game is started from (R2.4)
   std::filesystem::current_path(find_game_folder(std::filesystem::current_path()));
 
+  // R23.14: to help users submit bug reports, show where the crash log and replays are stored
+  std::cout << get_file_paths_text(std::filesystem::current_path());
+
   diagnostics_file file;
 
   // Compile date, current time
