@@ -10,6 +10,12 @@ It needs these repository secrets:
   log in with `steamcmd` once (with Steam Guard),
   then encode its `config/config.vdf` with `base64 -w 0`
 
+- `STEAM_SDK_TOKEN` (for Steam achievements, R44):
+  a token that can read the private repository
+  [richelbilderbeek/conquer_chess_steam](https://github.com/richelbilderbeek/conquer_chess_steam),
+  which has the Steamworks SDK.
+  Without it, the Linux build for Steam is made without Steam achievements
+
 A build is set live only on the Steam branch in the repository variable `STEAM_BRANCH`,
 if any. Uploading by hand, as below, works too.
 

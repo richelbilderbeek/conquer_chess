@@ -208,6 +208,9 @@ jobs:
   # R23.11: the Linux build for Steam, made with Steam Runtime 3 (Sniper)
   build_linux_steam:
     uses: ./.github/workflows/build_linux_steam.yml
+    # R44.3: to read the Steamworks SDK from its private repository
+    secrets:
+      STEAM_SDK_TOKEN: ${{ secrets.STEAM_SDK_TOKEN }}
 
   # R23.11: upload the Linux and Windows builds to Steam, with Valve's steamcmd.
   # A build is set live only on the Steam branch in the repository variable STEAM_BRANCH, if any.

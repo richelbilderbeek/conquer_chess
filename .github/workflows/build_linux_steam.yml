@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   # R23.11: the release workflow uses this build, to upload it to Steam
   workflow_call:
+    secrets:
+      STEAM_SDK_TOKEN:
+        required: false
   push:
     branches:
       - main
@@ -66,11 +69,46 @@ jobs:
           cmake --build /tmp/SFML/build -j$(nproc)
           cmake --install /tmp/SFML/build
 
+      # R44.2, R44.3: the Steamworks SDK is in a private repository,
+      # that is read with the STEAM_SDK_TOKEN secret.
+      # Without this secret (such as in a pull request from a fork),
+      # the game is built without Steam
+      - name: Check for the Steamworks SDK token
+        id: sdk
+        env:
+          STEAM_SDK_TOKEN: ${{ secrets.STEAM_SDK_TOKEN }}
+        run: |
+          if [ -z "${STEAM_SDK_TOKEN}" ]; then
+            echo "No STEAM_SDK_TOKEN secret: building without Steam"
+            echo "ok=false" >> "${GITHUB_OUTPUT}"
+          else
+            echo "ok=true" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Checkout the Steamworks SDK
+        if: steps.sdk.outputs.ok == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: richelbilderbeek/conquer_chess_steam
+          token: ${{ secrets.STEAM_SDK_TOKEN }}
+          path: steamworks
+          persist-credentials: false
+
+      - name: Unzip the Steamworks SDK
+        if: steps.sdk.outputs.ok == 'true'
+        run: |
+          unzip -q steamworks/steamworks_sdk_*.zip -d steamworks
+          ls steamworks/sdk
+
       - name: Build Conquer Chess
         run: |
+          STEAM_FLAGS=""
+          if [ "${{ steps.sdk.outputs.ok }}" = "true" ]; then
+            STEAM_FLAGS="-DCONQUER_CHESS_STEAM=ON -DSTEAMWORKS_SDK_DIR=${GITHUB_WORKSPACE}/steamworks/sdk"
+          fi
           mkdir -p build
           cd build
-          cmake .. -DCMAKE_BUILD_TYPE=Release -DSFML_DIR=/usr/local/lib/cmake/SFML
+          cmake .. -DCMAKE_BUILD_TYPE=Release -DSFML_DIR=/usr/local/lib/cmake/SFML ${STEAM_FLAGS}
           make -j$(nproc)
 
       - name: Save ldd diagnostic
@@ -88,6 +126,8 @@ jobs:
           cp /usr/local/lib/libsfml* steam_build/linux64/ || true
           # Copy libFLAC shared libraries (needed libFLAC.so.8)
           cp /usr/lib/x86_64-linux-gnu/libFLAC.so* steam_build/linux64/ || true
+          # R44.4: ship the Steam library with the game, if built with Steam
+          cp build/libsteam_api.so steam_build/linux64/ || true
           # set rpath so the binary prefers local dir
           patchelf --set-rpath '$ORIGIN' steam_build/linux64/conquer_chess || true
           # create a small launcher wrapper (fallback)
