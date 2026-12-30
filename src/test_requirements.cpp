@@ -70,6 +70,7 @@
 #include "menu_view_layout.h"
 #include "square.h"
 
+#include <SFML/Graphics/Rect.hpp>
 #include <SFML/Window/Keyboard.hpp>
 #include <SFML/Window/Mouse.hpp>
 #include <utility>
@@ -2087,6 +2088,23 @@ void test_requirements()
   {
     assert(get_line_edit_background_color() == sf::Color::Black);
     assert(get_line_edit_text_color() == sf::Color::White);
+  }
+  /// Tests R19.26: The lobby title is displayed with cool artwork as its background, and
+  /// Tests R19.27: The race logos in the third row fill the full rectangle:
+  /// the part of the image that fills a rectangle, keeping the image's proportions
+  {
+    // A square image in a wide rectangle: its middle rows
+    const sf::IntRect r{get_cover_rect(sf::Vector2u(400, 400), 200, 100)};
+    assert(r.size.x == 400);
+    assert(r.size.y == 200);
+    assert(r.position.x == 0);
+    assert(r.position.y == 100);
+    // A wide image in a square rectangle: its middle columns
+    const sf::IntRect s{get_cover_rect(sf::Vector2u(400, 200), 100, 100)};
+    assert(s.size.x == 200);
+    assert(s.size.y == 200);
+    assert(s.position.x == 100);
+    assert(s.position.y == 0);
   }
   /// Tests R19.25: When the name of a player is set to 'AI', the bottom button of that player is set to 'Ready'
   {

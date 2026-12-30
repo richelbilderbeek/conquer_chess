@@ -63,6 +63,11 @@ void set_text_position(sf::Text& text, const screen_rect& screen_rect);
 #endif // LOGIC_ONLY
 
 /// Tes these function
+/// Get the part of an image of the given size that fills a rectangle
+/// of the given width and height, while keeping the image's proportions,
+/// i.e. the middle part of the image (R19.26, R19.27)
+sf::IntRect get_cover_rect(const sf::Vector2u& texture_size, const int target_width, const int target_height);
+
 void test_sfml_helper();
 
 /// Convert an SFML key to a filename, as used by \link{input_prompt_textures}

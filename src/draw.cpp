@@ -710,6 +710,15 @@ void draw_texture(sf::Texture& t, const screen_rect& sr, const sf::Color& fill_c
   get_render_window().draw(rectangle);
 }
 
+void draw_texture_cover(sf::Texture& t, const screen_rect& sr)
+{
+  sf::RectangleShape rectangle;
+  set_rect(rectangle, sr);
+  rectangle.setTexture(&t);
+  rectangle.setTextureRect(get_cover_rect(t.getSize(), get_width(sr), get_height(sr)));
+  get_render_window().draw(rectangle);
+}
+
 void draw_texture(sf::Texture& t, const screen_coordinate& c, const screen_coordinate& size)
 {
   const int w = size.get_x();

@@ -1,6 +1,7 @@
 #include "lobby_view.h"
 
 #include "ai.h"
+#include "artwork_textures.h"
 #include "line_edit.h"
 #include "chess_color.h"
 #include "delta_t.h"
@@ -33,7 +34,6 @@
 #include "lobby_options.h"
 #include "sfml_helper.h"
 
-#include <algorithm>
 #include <cassert>
 #include <cmath>
 #include <optional>
@@ -276,24 +276,6 @@ void lobby_view::process_resize_event_impl(sf::Event& event)
   m_controls_bar.set_screen_rect(window_rect);
 }
 
-void draw_instructions(lobby_view& v, const side player_side)
-{
-  // R19.3: describe what the players need to do
-  const auto& r{v.get_layout().get_instructions(player_side)};
-  draw_texture(get_strip_texture(chess_color::white), r);
-  draw_normal_texts(
-    {
-      sf::String("1. Pick a color"),
-      sf::String("2. Pick a race"),
-      sf::String("3. Press 'Ready'"),
-      sf::String(""),
-      sf::String("The game starts when"),
-      sf::String("both players are ready")
-    },
-    r
-  );
-}
-
 void lobby_view::draw_impl()
 {
   draw_background(*this);
@@ -311,8 +293,7 @@ void lobby_view::draw_impl()
   draw_ready_panel(*this, side::rhs);
   draw_selected_panel(*this, side::lhs);
   draw_selected_panel(*this, side::rhs);
-  draw_instructions(*this, side::lhs);
-  draw_instructions(*this, side::rhs);
+  // R19.28: there is no text telling users what to do
 
   m_controls_bar.draw();
 
@@ -404,21 +385,8 @@ void draw_race_panel(lobby_view& v, const side player_side)
   // R19.16: the logo of the race, with its name in big letters in the lower third
   const auto screen_rect{v.get_layout().get_race(player_side)};
   const race player_race{v.get_lobby_options().get_race(player_side)};
-  sf::RectangleShape background;
-  set_rect(background, screen_rect);
-  background.setFillColor(sf::Color::Black);
-  get_render_window().draw(background);
-
-  // The logo is square, in the middle of the panel
-  const int width{screen_rect.get_br().get_x() - screen_rect.get_tl().get_x()};
-  const int height{screen_rect.get_br().get_y() - screen_rect.get_tl().get_y()};
-  const int size{std::min(width, height)};
-  const int left{screen_rect.get_tl().get_x() + ((width - size) / 2)};
-  const int top{screen_rect.get_tl().get_y() + ((height - size) / 2)};
-  draw_texture(
-    game_resources::get().get_race_logo_textures().get_logo(player_race),
-    ::screen_rect(screen_coordinate(left, top), screen_coordinate(left + size, top + size))
-  );
+  // R19.27: the logo fills the full rectangle, keeping its proportions
+  draw_texture_cover(game_resources::get().get_race_logo_textures().get_logo(player_race), screen_rect);
 
   // As big as fits in the lower third
   const auto text_rect{get_lower_third(screen_rect)};
@@ -527,17 +495,13 @@ void draw_ready_panel(lobby_view& v, const side player_side)
 void draw_lobby_title(lobby_view& v)
 {
   // R10.2: the name of the screen at the top-center.
-  // R19.24: on a cool background that fits the style of the game, not a light chess square:
-  // a dark panel, as the line edits below it, with a thick outline in the accent color of the theme
+  // R19.24 and R19.26: with cool artwork as its background, not a light chess square
   const auto screen_rect{v.get_layout().get_title()};
-  sf::RectangleShape rectangle;
-  set_rect(rectangle, screen_rect);
-  rectangle.setFillColor(get_panel_color(theme::spawn));
-  get_render_window().draw(rectangle);
+  draw_texture_cover(artwork_textures::get_all_races(1), screen_rect);
   draw_outline(screen_rect);
-  constexpr int title_character_size{48};
-  draw_text(sf::String("Lobby"), screen_rect, title_character_size, sf::Color::White);
-
+  constexpr int outer_size{64};
+  constexpr int inner_size{60};
+  draw_fancy_text(sf::String("Lobby"), screen_rect, outer_size, inner_size);
 }
 
 void lobby_view::start_impl()
