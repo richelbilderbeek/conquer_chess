@@ -284,88 +284,29 @@ void game_controller::apply_action_type_attack_en_passant_to_game(game& g, const
 
 void game_controller::apply_action_type_castle_kingside_to_game(game& g, const side player_side)
 {
-  const chess_color player_color{m_lobby_options.get_color(player_side)};
-  const game_coordinate cursor_pos{get_cursor_pos(player_side)};
-  assert(is_coordinat_on_board(cursor_pos));
-
-  const square king_square{get_initial_king_square(player_color)};
-
-  const bool is_castle_kingside{
-       is_piece_at(g, king_square)
-    && get_piece_at(g, king_square).get_color() == player_color
-    // && get_piece_at(c, king_square).is_selected()
-    && can_castle_kingside(get_piece_at(g, king_square), g)
-  };
-  assert(is_castle_kingside);
-
-  // Unselect all pieces
-  //unselect_all_pieces(g, player_color);
-
-  // King starts promoting
-
-  const square king_target_square{get_king_target_square(player_color, piece_action_type::castle_kingside)};
-  get_piece_at(g, king_square).add_action(
-    piece_action(
-      player_color,
-      piece_type::king,
-      piece_action_type::castle_kingside,
-      king_square,
-      king_target_square
-    )
-  );
-
-  // Rook starts promoting
-  const square rook_target_square{get_rook_target_square(player_color, piece_action_type::castle_kingside)};
-  get_piece_at(g, get_initial_rook_square(player_color, castling_type::king_side)).add_action(
-    piece_action(
-      player_color,
-      piece_type::rook,
-      piece_action_type::castle_kingside,
-      get_initial_rook_square(player_color, castling_type::king_side),
-      rook_target_square
-    )
-  );
+  apply_action_type_castle_to_game(g, player_side, castling_type::king_side);
 }
-
 
 void game_controller::apply_action_type_castle_queenside_to_game(game& g, const side player_side)
 {
+  apply_action_type_castle_to_game(g, player_side, castling_type::queen_side);
+}
+
+void game_controller::apply_action_type_castle_to_game(game& g, const side player_side, const castling_type ct)
+{
+  // R40.4: castling follows the Chess960 rules (FII.3),
+  // of which regular castling is a special case
   const chess_color player_color{m_lobby_options.get_color(player_side)};
-  const game_coordinate cursor_pos{get_cursor_pos(player_side)};
-  assert(is_coordinat_on_board(cursor_pos));
-
-  const square king_square{get_initial_king_square(player_color)};
-
-  const bool is_castle_queenside{
-       is_piece_at(g, king_square)
-    && get_piece_at(g, king_square).get_color() == player_color
-    // && get_piece_at(c, king_square).is_selected()
-    && can_castle_queenside(get_piece_at(g, king_square), g)
+  const auto& pieces{g.get_pieces()};
+  const auto king_iter{
+    std::find_if(
+      std::begin(pieces),
+      std::end(pieces),
+      [player_color](const piece& p) { return p.get_type() == piece_type::king && p.get_color() == player_color; }
+    )
   };
-  assert(is_castle_queenside);
-
-  // King start castling
-  const square king_target_square{get_king_target_square(player_color, piece_action_type::castle_queenside)};
-  get_piece_at(g, get_initial_king_square(player_color)).add_action(
-    piece_action(
-      player_color,
-      piece_type::king,
-      piece_action_type::castle_queenside,
-      get_initial_king_square(player_color),
-      king_target_square
-    )
-  );
-  // Rook starts castling
-  const square rook_target_square{get_rook_target_square(player_color, piece_action_type::castle_queenside)};
-  get_piece_at(g, get_initial_rook_square(player_color, castling_type::queen_side)).add_action(
-    piece_action(
-      player_color,
-      piece_type::rook,
-      piece_action_type::castle_queenside,
-      get_initial_rook_square(player_color, castling_type::queen_side),
-      rook_target_square
-    )
-  );
+  assert(king_iter != std::end(pieces));
+  start_castling(g, king_iter->get_current_square(), ct);
 }
 
 

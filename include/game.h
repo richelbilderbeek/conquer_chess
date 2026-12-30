@@ -5,6 +5,7 @@
 #include "ccfwd.h"
 #include "message.h"
 #include "piece.h"
+#include "castling_type.h"
 #include "pieces.h"
 #include "action_history.h"
 #include "starting_position_type.h"
@@ -100,11 +101,27 @@ private:
   ) noexcept;
 };
 
+/// Can this piece castle? Follows the Chess960 castling rules (FII.3),
+/// of which the regular castling rules are a special case
+bool can_castle(const piece& p, const game& g, const castling_type ct);
+
+/// Get the square of the rook a king castles with,
+/// i.e. an unmoved rook on the same rank, at the side to castle to (FII.3).
+/// Returns an empty optional if there is no such rook
+std::optional<square> get_castling_rook_square(
+  const game& g,
+  const piece& king,
+  const castling_type ct
+);
+
+/// Start castling: both the king and its castling rook get an action (FII.3.2)
+void start_castling(game& g, const square& king_square, const castling_type ct);
+
 /// Can this piece castle kingside?
-bool can_castle_kingside(const piece& p, const game& g) noexcept;
+bool can_castle_kingside(const piece& p, const game& g);
 
 /// Can this piece castle queenside?
-bool can_castle_queenside(const piece& p, const game& g) noexcept;
+bool can_castle_queenside(const piece& p, const game& g);
 
 /// Can a piece_action_type::attack action be done?
 /// This is not an en-passant

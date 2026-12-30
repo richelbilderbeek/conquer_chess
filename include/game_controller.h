@@ -1,6 +1,7 @@
 #ifndef GAME_CONTROLLER_H
 #define GAME_CONTROLLER_H
 
+#include "castling_type.h"
 #include "ccfwd.h"
 #include "piece_action_type.h"
 #include "game_coordinate.h"
@@ -176,6 +177,9 @@ private:
   void apply_action_type_attack_en_passant_to_game(game& g, const side s);
   void apply_action_type_castle_kingside_to_game(game& g, const side player_side);
   void apply_action_type_castle_queenside_to_game(game& g, const side player_side);
+
+  /// Castle, following the Chess960 castling rules (FII.3)
+  void apply_action_type_castle_to_game(game& g, const side player_side, const castling_type ct);
   void apply_action_type_move_to_game(game& g, const side player_side);
   void apply_action_type_promote_to_game(game& g, const piece_type promote_to_type, const side player_side);
   void apply_action_type_select_to_game(game& g, const side player_side);

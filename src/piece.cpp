@@ -1,7 +1,6 @@
 #include "piece.h"
 
 #include "action_history.h"
-#include "castling_type.h"
 #include "chess_color.h"
 #include "delta_t.h"
 #include "game.h"
@@ -1234,9 +1233,11 @@ void piece::tick(
       remove_first(m_actions);
       break;
     case piece_action_type::castle_kingside:
+      m_has_moved = true; // R40.4: a castling piece may not move, yet has castled
       tick_castle_kingside(*this, dt, g);
       break;
     case piece_action_type::castle_queenside:
+      m_has_moved = true; // R40.4: a castling piece may not move, yet has castled
       tick_castle_queenside(*this, dt, g);
       break;
     case piece_action_type::promote_to_knight:
@@ -1359,24 +1360,42 @@ void tick_attack_en_passant(
 /// on its starting square or on the square it castles to?
 bool has_castling_rook(const piece& king, const piece_action& castling, const game& g)
 {
+  // R40.4: in Chess960, the rook can start anywhere at the side of the king
   assert(king.get_type() == piece_type::king);
-  const castling_type ct{
-    castling.get_action_type() == piece_action_type::castle_kingside
-    ? castling_type::king_side
-    : castling_type::queen_side
-  };
-  const square rook_from{get_initial_rook_square(king.get_color(), ct)};
   const square rook_to{get_rook_target_square(king.get_color(), castling.get_action_type())};
-  const auto is_own_rook_at = [&g, &king](const square& s)
-  {
-    if (!is_piece_at(g, s))
+  const auto& pieces{g.get_pieces()};
+  return std::any_of(
+    std::begin(pieces),
+    std::end(pieces),
+    [&king, &castling, &rook_to](const piece& other)
     {
-      return false;
+      if (other.get_color() != king.get_color() || other.get_type() != piece_type::rook)
+      {
+        return false;
+      }
+      if (other.get_current_square() == rook_to)
+      {
+        return true;
+      }
+      if (!other.get_actions().empty()
+        && other.get_actions()[0].get_action_type() == castling.get_action_type()
+      )
+      {
+        return true;
+      }
+      // An unmoved rook, at the side of the king to castle to,
+      // that has not started castling yet
+      const square& from{castling.get_from()};
+      const square& s{other.get_current_square()};
+      return !has_moved(other)
+        && s.get_x() == from.get_x()
+        && (castling.get_action_type() == piece_action_type::castle_kingside
+          ? s.get_y() > from.get_y()
+          : s.get_y() < from.get_y()
+        )
+      ;
     }
-    const piece& other{get_piece_at(g, s)};
-    return other.get_color() == king.get_color() && other.get_type() == piece_type::rook;
-  };
-  return is_own_rook_at(rook_from) || is_own_rook_at(rook_to);
+  );
 }
 
 /// Is a castling, that is still in its first half, blocked?
@@ -1396,14 +1415,18 @@ bool is_castling_blocked(const piece& p, const piece_action& castling, const gam
   const square king_to{get_king_target_square(color, castling.get_action_type())};
   const square rook_to{get_rook_target_square(color, castling.get_action_type())};
   // The castling king or rook may already be at its target square
-  const auto is_occupied_by_other = [&g, color](const square& s, const piece_type castling_piece)
+  // R40.4: in Chess960, the target square may be occupied by the
+  // castling partner, which moves away during the castling
+  const auto is_occupied_by_other = [&g, color](const square& s, const piece_type /* castling_piece */)
   {
     if (!is_piece_at(g, s))
     {
       return false;
     }
     const piece& other{get_piece_at(g, s)};
-    return other.get_color() != color || other.get_type() != castling_piece;
+    return other.get_color() != color
+      || (other.get_type() != piece_type::king && other.get_type() != piece_type::rook)
+    ;
   };
   if (is_occupied_by_other(king_to, piece_type::king)
     || is_occupied_by_other(rook_to, piece_type::rook)
@@ -1423,7 +1446,36 @@ void cancel_castling(piece& p, const piece_action& castling)
   p.add_message(message_type::cannot);
 }
 
-void tick_castle_kingside(
+namespace {
+
+/// Is a square occupied by a piece that is not part of this castling,
+/// i.e. not the castling piece itself, nor its castling partner (R40.4)
+bool is_occupied_by_non_castling_piece(const square& s, const piece& p, const piece_action_type castling, const game& g)
+{
+  const auto& pieces{g.get_pieces()};
+  return std::any_of(
+    std::begin(pieces),
+    std::end(pieces),
+    [&s, &p, castling](const piece& other)
+    {
+      if (other.get_current_square() != s || other.get_id() == p.get_id())
+      {
+        return false;
+      }
+      const bool is_partner{
+        other.get_color() == p.get_color()
+        && (other.get_type() == piece_type::king || other.get_type() == piece_type::rook)
+        && !other.get_actions().empty()
+        && other.get_actions()[0].get_action_type() == castling
+      };
+      return !is_partner;
+    }
+  );
+}
+
+/// Castle, kingside or queenside, following the Chess960 rules (FII.3),
+/// of which regular castling is a special case
+void tick_castle(
   piece& p,
   const delta_t& dt,
   game& g
@@ -1432,7 +1484,8 @@ void tick_castle_kingside(
   assert(!p.get_actions().empty());
   // A copy, as the actions may be cleared below
   const auto first_action{p.get_actions()[0]};
-  assert(first_action.get_action_type() == piece_action_type::castle_kingside);
+  const piece_action_type castling{first_action.get_action_type()};
+  assert(castling == piece_action_type::castle_kingside || castling == piece_action_type::castle_queenside);
 
   // When the rook has been captured, the king cannot castle anymore.
   // When a target square is occupied or attacked, castling fails
@@ -1453,11 +1506,8 @@ void tick_castle_kingside(
   // Are we done with the action?
   if (new_progress >= 1.0)
   {
-    // Can this piece now be captured by en passant?
-    // Or should it be found in a piece's history ..?
-
     // The whole goal of the operation
-    assert(p.get_current_square() == first_action.get_to());
+    p.set_current_square(first_action.get_to());
     p.set_current_action_progress(delta_t(0.0));
     remove_first(p.get_actions());
     if (p.get_actions().empty())
@@ -1472,30 +1522,28 @@ void tick_castle_kingside(
   assert(f >= 0.0);
   assert(f <= 1.0);
 
-  // Allow for duplicate squares
-  const auto occupied_squares{get_occupied_squares(g)};
-  const bool is_target_occupied{is_occupied(first_action.get_to(), occupied_squares)};
+  // If over halfway, occupy the target square.
+  // In Chess960, the castling partner may still be there,
+  // as it moves away at the same time (R40.4)
+  if (f >= half_chess_move
+    && !is_occupied_by_non_castling_piece(first_action.get_to(), p, castling, g)
+  )
+  {
+    p.set_current_square(first_action.get_to());
+  }
+}
 
-  if (is_target_occupied)
-  {
-    // Castling has been cancelled by is_castling_blocked
-    // if the target became occupied in the first half
-    assert(p.get_current_square() == first_action.get_to());
-    // Moving the last half
-    assert(f > half_chess_move);
-  }
-  else
-  {
-    assert(!is_target_occupied);
-    if (f >= half_chess_move)
-    {
-      // If over halfway, occupy target
-      assert(!is_occupied(first_action.get_to(), get_unique_occupied_squares(g)));
-      p.set_current_square(first_action.get_to());
-      // Maybe cannot check, as p is not fully updated in game?
-      // assert(is_occupied(first_action.get_to(), get_occupied_squares(g)));
-    }
-  }
+} // namespace
+
+void tick_castle_kingside(
+  piece& p,
+  const delta_t& dt,
+  game& g
+)
+{
+  assert(!p.get_actions().empty());
+  assert(p.get_actions()[0].get_action_type() == piece_action_type::castle_kingside);
+  tick_castle(p, dt, g);
 }
 
 void tick_castle_queenside(
@@ -1505,73 +1553,10 @@ void tick_castle_queenside(
 )
 {
   assert(!p.get_actions().empty());
-  // A copy, as the actions may be cleared below
-  const auto first_action{p.get_actions()[0]};
-  assert(first_action.get_action_type() == piece_action_type::castle_queenside);
-
-  // When the rook has been captured, the king cannot castle anymore.
-  // When a target square is occupied or attacked, castling fails
-  if ((p.get_type() == piece_type::king && !has_castling_rook(p, first_action, g))
-    || is_castling_blocked(p, first_action, g)
-  )
-  {
-    cancel_castling(p, first_action);
-    return;
-  }
-
-  // Increase the progress of the action
-  const double new_progress{
-    p.get_current_action_progress().get() + dt.get()
-  };
-  assert(new_progress >= 0.0);
-
-  // Are we done with the action?
-  if (new_progress >= 1.0)
-  {
-    // Can this piece now be captured by en passant?
-    // Or should it be found in a piece's history ..?
-
-    // The whole goal of the operation
-    assert(p.get_current_square() == first_action.get_to());
-    p.set_current_action_progress(delta_t(0.0));
-    remove_first(p.get_actions());
-    if (p.get_actions().empty())
-    {
-      p.add_message(message_type::done);
-    }
-    return;
-  }
-
-  p.set_current_action_progress(p.get_current_action_progress() + dt);
-  const double f{std::min(1.0, new_progress)}; // The fraction of the action done
-  assert(f >= 0.0);
-  assert(f <= 1.0);
-
-  // Allow for duplicate squares
-  const auto occupied_squares{get_occupied_squares(g)};
-  const bool is_target_occupied{is_occupied(first_action.get_to(), occupied_squares)};
-
-  if (is_target_occupied)
-  {
-    // Castling has been cancelled by is_castling_blocked
-    // if the target became occupied in the first half
-    assert(p.get_current_square() == first_action.get_to());
-    // Moving the last half
-    assert(f > half_chess_move);
-  }
-  else
-  {
-    assert(!is_target_occupied);
-    if (f >= half_chess_move)
-    {
-      // If over halfway, occupy target
-      assert(!is_occupied(first_action.get_to(), get_unique_occupied_squares(g)));
-      p.set_current_square(first_action.get_to());
-      // Maybe cannot check, as p is not fully updated in game?
-      // assert(is_occupied(first_action.get_to(), get_occupied_squares(g)));
-    }
-  }
+  assert(p.get_actions()[0].get_action_type() == piece_action_type::castle_queenside);
+  tick_castle(p, dt, g);
 }
+
 void tick_move(
   piece& p,
   const delta_t& dt,

@@ -630,6 +630,138 @@ void test_themes()
 #endif // NDEBUG
 }
 
+/// Castle in a position, following the Chess960 castling rules,
+/// return the position after castling
+game castle_chess960(const std::string& fen, const castling_type ct)
+{
+  game_controller c(create_game_from_fen_string(fen_string(fen)), lobby_options());
+  game& g{c.get_game()};
+  const auto& pieces{g.get_pieces()};
+  const square king_square{
+    std::find_if(std::begin(pieces), std::end(pieces), [](const piece& p) { return p.get_type() == piece_type::king && p.get_color() == chess_color::white; })->get_current_square()
+  };
+  start_castling(g, king_square, ct);
+  for (int i{0}; i != 20; ++i)
+  {
+    c.tick(delta_t(0.1));
+  }
+  return c.get_game();
+}
+
+void test_chess960_castling()
+{
+#ifndef NDEBUG
+  // The Chess960 castling rules: `FII.3`, `FII.3.1`, `FII.3.2`.
+  // `FII.3.2.5` and `FII.3.2.6`: after castling, the king and rook are on the
+  // same squares as in regular chess.
+  // `FII.3.2.7`: in some starting positions, the king or rook does not move
+  // during castling, see `FII.3.2.3` and `FII.3.2.4`.
+  // The tests below also test `FII.3.2.1`, `FII.3.2.2`, `FII.3.2.3` and `FII.3.2.4`
+  /// Tests R40.4: Castling in Chess960 follows FII.3
+  /// Tests FII.3.1: the king and rook end on the same squares as in regular chess:
+  /// the king on g1 and the rook on f1 when castling kingside,
+  /// the king on c1 and the rook on d1 when castling queenside
+  /// Tests FII.3.2.1: double-move castling, here: king b1 and rook a1, queenside
+  {
+    const auto g{castle_chess960("4k3/8/8/8/8/8/8/RK6 w - - 0 1", castling_type::queen_side)};
+    assert(get_piece_at(g, square("c1")).get_type() == piece_type::king);
+    assert(get_piece_at(g, square("d1")).get_type() == piece_type::rook);
+    // A king that has castled cannot castle again
+    assert(!can_castle(get_piece_at(g, square("c1")), g, castling_type::queen_side));
+    assert(!can_castle(get_piece_at(g, square("c1")), g, castling_type::king_side));
+  }
+  /// Tests FII.3.2.2: transposition castling, here: king f1 and rook g1, kingside
+  {
+    const auto g{castle_chess960("4k3/8/8/8/8/8/8/5KR1 w - - 0 1", castling_type::king_side)};
+    assert(get_piece_at(g, square("g1")).get_type() == piece_type::king);
+    assert(get_piece_at(g, square("f1")).get_type() == piece_type::rook);
+  }
+  /// Tests FII.3.2.3: king-move-only castling, here: king e1 and rook f1, kingside
+  {
+    const auto g{castle_chess960("4k3/8/8/8/8/8/8/4KR2 w - - 0 1", castling_type::king_side)};
+    assert(get_piece_at(g, square("g1")).get_type() == piece_type::king);
+    assert(get_piece_at(g, square("f1")).get_type() == piece_type::rook);
+  }
+  /// Tests FII.3.2.4: rook-move-only castling, here: king g1 and rook h1, kingside
+  {
+    const auto g{castle_chess960("4k3/8/8/8/8/8/8/6KR w - - 0 1", castling_type::king_side)};
+    assert(get_piece_at(g, square("g1")).get_type() == piece_type::king);
+    assert(get_piece_at(g, square("f1")).get_type() == piece_type::rook);
+    assert(!is_piece_at(g, square("h1")));
+  }
+  /// Tests R40.4: with two unmoved rooks at one side, the king castles with the outer one,
+  /// as in the starting position, where the other rook is in the way
+  {
+    const auto g{create_game_from_fen_string(fen_string("4k3/8/8/8/8/8/8/4KR1R w - - 0 1"))};
+    assert(get_castling_rook_square(g, get_piece_at(g, square("e1")), castling_type::king_side) == square("h1"));
+    assert(!can_castle(get_piece_at(g, square("e1")), g, castling_type::king_side));
+    assert(!get_castling_rook_square(g, get_piece_at(g, square("e1")), castling_type::queen_side).has_value());
+  }
+  /// Tests R40.4: when the AI castles, the rook castles too
+  {
+    game_controller c(create_game_from_fen_string(fen_string("4k3/8/8/8/8/8/8/RK6 w - - 0 1")), lobby_options());
+    add_ai_action(c, piece_action(chess_color::white, piece_type::king, piece_action_type::castle_queenside, square("b1"), square("c1")));
+    for (int i{0}; i != 20; ++i)
+    {
+      c.tick(delta_t(0.1));
+    }
+    assert(get_piece_at(c.get_game(), square("c1")).get_type() == piece_type::king);
+    assert(get_piece_at(c.get_game(), square("d1")).get_type() == piece_type::rook);
+  }
+  /// Tests FII.3.3: all squares between the king's and rook's initial and final
+  /// squares must be vacant, except for the king and castling rook
+  {
+    const auto g{create_game_from_fen_string(fen_string("4k3/8/8/8/8/8/8/RK1N4 w - - 0 1"))};
+    assert(!can_castle(get_piece_at(g, square("b1")), g, castling_type::queen_side));
+  }
+  /// Tests FII.3.3: the king may not pass over or land on an attacked square
+  {
+    const auto g{create_game_from_fen_string(fen_string("2r1k3/8/8/8/8/8/8/RK6 w - - 0 1"))};
+    assert(!can_castle(get_piece_at(g, square("b1")), g, castling_type::queen_side));
+  }
+  /// Tests FII.3: castling is possible to both sides in each of the 960 starting positions,
+  /// once all pieces between the king and the castling rook are gone,
+  /// which includes the other rook
+  {
+    for (int index{0}; index != 960; ++index)
+    {
+      for (const auto ct: { castling_type::king_side, castling_type::queen_side })
+      {
+        auto pieces{get_chess960_pieces(index, race::classic, race::classic)};
+        const auto king_y{
+          std::find_if(std::begin(pieces), std::end(pieces), [](const piece& p) { return p.get_type() == piece_type::king; })->get_current_square().get_y()
+        };
+        // Keep the kings, the pawns and the rooks at the side to castle to
+        pieces.erase(
+          std::remove_if(
+            std::begin(pieces),
+            std::end(pieces),
+            [ct, king_y](const piece& p)
+            {
+              if (p.get_type() == piece_type::rook)
+              {
+                const int y{p.get_current_square().get_y()};
+                return ct == castling_type::king_side ? y < king_y : y > king_y;
+              }
+              return p.get_type() != piece_type::king && p.get_type() != piece_type::pawn;
+            }
+          ),
+          std::end(pieces)
+        );
+        const game g(pieces);
+        for (const auto& p: pieces)
+        {
+          if (p.get_type() == piece_type::king)
+          {
+            assert(can_castle(p, g, ct));
+          }
+        }
+      }
+    }
+  }
+#endif // NDEBUG
+}
+
 void test_chess960()
 {
 #ifndef NDEBUG
@@ -1689,6 +1821,7 @@ void test_requirements()
   }
   test_replay_with_captures();
   test_chess960();
+  test_chess960_castling();
   test_races();
   test_themes();
   test_ai_rules();

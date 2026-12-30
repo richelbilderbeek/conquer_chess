@@ -91,7 +91,10 @@ action_history create_action_history_from_pgn(const pgn_game_string& s)
         const auto maybe_castling_type{m.get_castling_type()};
         assert(maybe_castling_type.has_value());
         const castling_type ct{maybe_castling_type.value()};
-        const square rook_from{get_initial_rook_square(piece_color, ct)};
+        // R40.4: in Chess960, the rook may start on any square at that side of the king
+        const auto maybe_rook_from{get_castling_rook_square(c.get_game(), get_piece_at(c.get_game(), from), ct)};
+        assert(maybe_rook_from.has_value());
+        const square rook_from{maybe_rook_from.value()};
         const piece_action rook_action(
           piece_color,
           piece_type::rook,
