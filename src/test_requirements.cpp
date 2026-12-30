@@ -1,4 +1,5 @@
 #include "test_requirements.h"
+#include "diagnostics_file.h"
 
 #include "action_number.h"
 #include "chess_color.h"
@@ -2043,6 +2044,13 @@ void test_requirements()
     assert(outline.get_br().get_x() > icon.get_br().get_x());
     assert(outline.get_br().get_y() > icon.get_br().get_y());
     assert(is_in(outline, screen));
+  }
+  /// Tests R23.14: To help users submit bug reports, whenever the game is started from the terminal,
+  /// the program produces output to show the paths where the crash log and the replays will be stored
+  {
+    const std::string text{get_file_paths_text(std::filesystem::path("/home/user/conquer_chess"))};
+    assert(text.find("/home/user/conquer_chess/conquer_chess_error.txt") != std::string::npos);
+    assert(text.find("/home/user/conquer_chess/replays") != std::string::npos);
   }
   test_replay_with_captures();
   test_chess960();
