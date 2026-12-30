@@ -248,3 +248,4 @@ playstyles
 visualisation
 Flatpak
 SDK
+gamepad
