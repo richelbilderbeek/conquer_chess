@@ -712,6 +712,26 @@ These requirements are from [issue #417](https://github.com/richelbilderbeek/con
 | R44.8 | A player gets an achievement when checkmating the opponent within 2 minutes of in-game time ([issue #417](https://github.com/richelbilderbeek/conquer_chess/issues/417)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/cda547008558cc6d3efbbaaa32d99cec7cf8bf1f/src/test_requirements.cpp#L740), [2](https://github.com/richelbilderbeek/conquer_chess/blob/cda547008558cc6d3efbbaaa32d99cec7cf8bf1f/src/achievement.cpp#L54) |
 | R44.9 | The achievements are entered in Steamworks, with the same names as in these requirements ([issue #417](https://github.com/richelbilderbeek/conquer_chess/issues/417)) | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/417) |
 
+### R45. Achievements
+
+These are all the achievements in Conquer Chess.
+How the game gives these on Steam is in [R44](#r44-steam-achievements).
+
+| API name | Name | Earned by |
+|----------|------|-----------|
+| `ACH_WIN_GAME` | Conqueror | Winning a game |
+| `ACH_WIN_CLASSIC` | Classic conqueror | Winning a game with the Classic race |
+| `ACH_WIN_ROOXX` | Rooxx conqueror | Winning a game with the Rooxx race |
+| `ACH_WIN_KINGDOM` | Kingdom conqueror | Winning a game with the Kingdom race |
+| `ACH_WIN_SPAWN` | Spawn conqueror | Winning a game with the Spawn race |
+| `ACH_WIN_CHESS960` | Chess960 conqueror | Winning a game of Chess960 |
+| `ACH_FAST_CHECKMATE` | Blitz | Checkmating the opponent within 2 minutes |
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R45.1 | The game has the achievements in the table above, with these API names and names | Done | x |
+| R45.2 | Only a human player earns achievements, an AI earns none | Done | x |
+
 ## FIDE requirements
 
 These are the rules of Conquer Chess.

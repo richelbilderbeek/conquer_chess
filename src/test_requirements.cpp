@@ -752,6 +752,31 @@ void test_steam_achievements()
     assert(c.get_game().get_in_game_time().get() <= get_fast_checkmate_max_time());
     assert(has_achievement(collect_earned_achievements(c, starting_position_type::standard), achievement::fast_checkmate));
   }
+  /// Tests R45.1: The game has the achievements in the table above, with these API names and names
+  {
+    const std::vector<std::tuple<achievement, std::string, std::string>> v{
+      { achievement::win_game, "ACH_WIN_GAME", "Conqueror" },
+      { achievement::win_with_classic, "ACH_WIN_CLASSIC", "Classic conqueror" },
+      { achievement::win_with_rooxx, "ACH_WIN_ROOXX", "Rooxx conqueror" },
+      { achievement::win_with_kingdom, "ACH_WIN_KINGDOM", "Kingdom conqueror" },
+      { achievement::win_with_spawn, "ACH_WIN_SPAWN", "Spawn conqueror" },
+      { achievement::win_chess960, "ACH_WIN_CHESS960", "Chess960 conqueror" },
+      { achievement::fast_checkmate, "ACH_FAST_CHECKMATE", "Blitz" }
+    };
+    assert(get_all_achievements().size() == v.size());
+    for (const auto& [a, api_name, name]: v)
+    {
+      assert(to_steam_api_name(a) == api_name);
+      assert(to_human_str(a) == name);
+    }
+  }
+  /// Tests R45.2: Only a human player earns achievements, an AI earns none
+  {
+    assert(!collect_earned_achievements(play_game_won_by_white(lobby_options()), starting_position_type::standard).empty());
+    lobby_options o;
+    o.set_name("AI", o.get_side(chess_color::white));
+    assert(collect_earned_achievements(play_game_won_by_white(o), starting_position_type::standard).empty());
+  }
 #endif // NDEBUG
 }
 
