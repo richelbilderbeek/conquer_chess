@@ -75,3 +75,9 @@ You can now run the game with:
 ./build/conquer_chess
 ```
 
+Or build and run the game in one go with:
+
+```console
+./docs/scripts/build_and_run.sh
+```
+
