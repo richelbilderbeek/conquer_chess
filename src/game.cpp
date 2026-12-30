@@ -59,6 +59,7 @@ constexpr double max_tick_in_seconds{0.25};
 
 game::game(const std::vector<piece>& pieces)
   : m_pieces{pieces},
+    m_initial_pieces{pieces},
     m_in_game_time{0.0}
 {
   check_if_there_is_a_winner();

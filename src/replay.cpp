@@ -25,7 +25,7 @@ replay::replay(
   const game_controller& c
 ) :
     m_action_history{r},
-    m_game_controller{game_controller(game(), c.get_lobby_options())},
+    m_game_controller{c},
     m_index{0},
     m_initial_game_controller{c}
 {
@@ -50,6 +50,11 @@ bool is_action_possible(const game& g, const piece_action& a)
 
 void replay::do_move(const delta_t& dt)
 {
+  // R21.9: the replay ends at the moment the match ended
+  if (m_game_controller.get_game().get_winner().has_value())
+  {
+    return;
+  }
 
   const auto& g{m_game_controller.get_game()};
 
@@ -170,6 +175,15 @@ replay get_example_replay()
 {
   // R9.16: a game from the Lichess database
   return replay(create_action_history_from_pgn(get_replay_1_as_pgn_str()), game_controller());
+}
+
+replay create_replay_of_game(const game_controller& c)
+{
+  // R21.9: start at the start of the match, from its starting position
+  return replay(
+    create_action_history_from_game(c.get_game()),
+    game_controller(game(c.get_game().get_initial_pieces()), c.get_lobby_options())
+  );
 }
 
 replay get_played_kasparov_vs_topalov()

@@ -87,6 +87,10 @@ replay get_played_scholars_mate();
 /// before any game has been played (R9.16)
 replay get_example_replay();
 
+/// Create the replay of a game that has just been played (R21.9):
+/// it starts at the start of the match, from its starting position
+replay create_replay_of_game(const game_controller& c);
+
 replay get_played_kasparov_vs_topalov();
 
 

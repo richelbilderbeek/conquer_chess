@@ -164,10 +164,8 @@ const std::vector<piece>& get_pieces(const game_view& v) noexcept
 
 replay game_view::get_replay() const
 {
-  return replay(
-    create_action_history_from_game(m_game_controller.get_game()),
-    m_game_controller
-  );
+  // R21.9: the replay starts at the start of the match
+  return create_replay_of_game(m_game_controller);
 }
 
 void game_view::play_pieces_sound_effects()

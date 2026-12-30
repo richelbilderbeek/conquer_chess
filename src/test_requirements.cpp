@@ -623,6 +623,50 @@ void test_game_controllers()
 #endif // NDEBUG
 }
 
+void test_replay_after_match()
+{
+#ifndef NDEBUG
+  /// Tests R21.9: Directly after a match, when a player watches the replay of the game
+  /// that has just been played, the replay starts at the start of the match
+  /// and ends at the moment the match ended
+  {
+    // The white rook on a8 captures the black king on e8
+    game_controller c(create_game_from_fen_string(fen_string("R3k3/8/8/8/8/8/8/4K3 w - - 0 1")), lobby_options());
+    get_piece_at(c.get_game(), square("a8")).add_action(
+      piece_action(chess_color::white, piece_type::rook, piece_action_type::attack, square("a8"), square("e8"))
+    );
+    for (int i{0}; i != 100 && !c.get_game().get_winner().has_value(); ++i)
+    {
+      c.tick(delta_t(0.1));
+    }
+    assert(c.get_game().get_winner() == chess_color::white);
+    assert(c.get_game().get_in_game_time() > in_game_time(0.0));
+    replay r{create_replay_of_game(c)};
+    // The replay starts at the start of the match
+    assert(r.get_game().get_in_game_time() == in_game_time(0.0));
+    assert(get_piece_at(r.get_game(), square("a8")).get_type() == piece_type::rook);
+    assert(get_piece_at(r.get_game(), square("e8")).get_type() == piece_type::king);
+    // The replay ends at the moment the match ended
+    for (int i{0}; i != 100; ++i)
+    {
+      r.do_move(delta_t(0.1));
+    }
+    assert(r.get_game().get_winner() == chess_color::white);
+    const auto end_time{r.get_game().get_in_game_time()};
+    assert(end_time <= c.get_game().get_in_game_time());
+    r.do_move(delta_t(0.1));
+    assert(r.get_game().get_in_game_time() == end_time);
+  }
+  /// Tests R21.9: a replay of a game of Chess960 starts from its starting position
+  {
+    const game g(get_chess960_pieces(0));
+    const game_controller c(g, lobby_options());
+    const replay r{create_replay_of_game(c)};
+    assert(get_white_back_rank(r.get_game().get_pieces()) == get_white_back_rank(g.get_pieces()));
+  }
+#endif // NDEBUG
+}
+
 void test_themes()
 {
 #ifndef NDEBUG
@@ -1878,6 +1922,7 @@ void test_requirements()
   test_chess960_castling();
   test_races();
   test_themes();
+  test_replay_after_match();
   test_game_controllers();
   test_ai_rules();
   test_quick_lobby();
