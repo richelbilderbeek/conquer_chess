@@ -77,6 +77,8 @@
 #include "menu_view_item.h"
 #include "menu_view_layout.h"
 #include "theme.h"
+#include "achievement.h"
+#include "steam.h"
 #include "fit_text.h"
 #include "menu_view_options_item.h"
 #include "options_menu_view_layout.h"
@@ -241,6 +243,8 @@ void test()
   test_menu_view_layout();
   test_theme();
   test_fit_text();
+  test_achievement();
+  test_steam();
   test_message();
   test_message_type();
   test_mouse_bindings();
@@ -438,8 +442,11 @@ int main(int argc, char **argv) //!OCLINT tests may be long
   std::clog << "Starting game\n";
   try
   {
+    // R44.2: start Steam, which only does something in a build for Steam
+    init_steam();
     main_window v(options);
     v.exec();
+    shutdown_steam();
   }
   catch (const std::exception& e)
   {

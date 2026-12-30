@@ -1,4 +1,5 @@
 #include "main_window.h"
+#include "steam.h"
 #include "sfml_helper.h"
 #include "cc_cli_options.h"
 #include "delta_t.h"
@@ -129,6 +130,7 @@ void main_window::exec()
 
   while (get_render_window().isOpen())
   {
+    run_steam_callbacks(); // R44.2
     // Process user input and play game until instructed to exit
     const bool must_quit{process_events()};
     if (must_quit)

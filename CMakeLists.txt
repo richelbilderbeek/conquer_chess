@@ -21,6 +21,12 @@ option(CONQUER_CHESS_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 # R5: measure the run-time speed profile with gprof, for GCC
 option(CONQUER_CHESS_PROFILE "Measure the run-time speed profile with gprof" OFF)
 
+# R44.2: build for Steam, with Steam achievements, using the Steamworks SDK.
+# The Steamworks SDK is in a private repository (R44.3):
+# set STEAMWORKS_SDK_DIR to its 'sdk' folder
+option(CONQUER_CHESS_STEAM "Build for Steam, with the Steamworks SDK" OFF)
+set(STEAMWORKS_SDK_DIR "" CACHE PATH "The 'sdk' folder of the Steamworks SDK")
+
 # -------------------------------------------------------------------
 # Dependencies via FetchContent
 # -------------------------------------------------------------------
@@ -122,6 +128,30 @@ endif()
 
 # Link SFGraphing as well
 target_link_libraries(conquer_chess PRIVATE SFGraphing)
+
+# R44.2: the build for Steam
+if(CONQUER_CHESS_STEAM)
+    if(NOT EXISTS "${STEAMWORKS_SDK_DIR}/public/steam/steam_api.h")
+        message(FATAL_ERROR "STEAMWORKS_SDK_DIR must be the 'sdk' folder of the Steamworks SDK")
+    endif()
+    target_compile_definitions(conquer_chess PRIVATE CONQUER_CHESS_STEAM)
+    target_include_directories(conquer_chess SYSTEM PRIVATE "${STEAMWORKS_SDK_DIR}/public")
+    if(WIN32)
+        set(STEAM_API_DIR "${STEAMWORKS_SDK_DIR}/redistributable_bin/win64")
+        target_link_libraries(conquer_chess PRIVATE "${STEAM_API_DIR}/steam_api64.lib")
+        set(STEAM_API_SHARED_LIBRARY "${STEAM_API_DIR}/steam_api64.dll")
+    elseif(APPLE)
+        set(STEAM_API_SHARED_LIBRARY "${STEAMWORKS_SDK_DIR}/redistributable_bin/osx/libsteam_api.dylib")
+        target_link_libraries(conquer_chess PRIVATE "${STEAM_API_SHARED_LIBRARY}")
+    else()
+        set(STEAM_API_SHARED_LIBRARY "${STEAMWORKS_SDK_DIR}/redistributable_bin/linux64/libsteam_api.so")
+        target_link_libraries(conquer_chess PRIVATE "${STEAM_API_SHARED_LIBRARY}")
+        # Find libsteam_api.so next to the executable
+        set_target_properties(conquer_chess PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIGIN")
+    endif()
+    # R44.4: ship the Steam library with the game
+    file(COPY "${STEAM_API_SHARED_LIBRARY}" DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
+endif()
 
 
 if(MSVC)
