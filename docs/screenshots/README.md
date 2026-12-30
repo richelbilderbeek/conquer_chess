@@ -1,5 +1,27 @@
 # Screenshots
 
+## v0.31
+
+[![The main menu](v0_31/main_menu.jpg)](v0_31/main_menu.jpg)
+
+> The main menu: the icon at the top-right that switches the theme
+> now has a thick outline, so it is clearly visible
+
+[![The lobby](v0_31/lobby.jpg)](v0_31/lobby.jpg)
+
+> The lobby: the names are in standard line edits,
+> the title has a dark background, and the 'AI' player is always ready
+
+Also new:
+
+- Steam achievements, for the Linux build on Steam
+- Watching the replay at the end of a game no longer freezes the game
+- The AI attacks pieces of higher value
+- Castling in Chess960
+- Game controllers can be used by players that use the keyboard
+- When started from a terminal, the game shows
+  where the crash log and the replays are stored
+
 ## v0.30
 
 [![The main menu in the Rooxx theme](v0_30/rooxx_theme.jpg)](v0_30/rooxx_theme.jpg)
