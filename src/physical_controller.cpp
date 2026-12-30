@@ -9,11 +9,17 @@
 #include "sfml_helper.h"
 #include "side.h"
 #include "user_input.h"
+#include "user_input_type.h"
 #include "user_inputs.h"
 #include <SFML/Window/Event.hpp>
 #include <SFML/Window/Keyboard.hpp>
 #include <SFML/Window/Mouse.hpp>
+#include <SFML/Window/Joystick.hpp>
+
 #include <cassert>
+#include <cstddef>
+#include <optional>
+#include <cmath>
 #include <iostream>
 #include <sstream>
 #include <string>
@@ -44,6 +50,35 @@ physical_controller create_default_mouse_controller() noexcept
     create_right_keyboard_key_bindings(),
     mouse_bindings()
   );
+}
+
+sf::Event create_joystick_button_pressed_event(const unsigned int joystick_id, const unsigned int button)
+{
+  return sf::Event::JoystickButtonPressed{joystick_id, button};
+}
+
+sf::Event create_joystick_moved_event(const unsigned int joystick_id, const sf::Joystick::Axis axis, const float position)
+{
+  return sf::Event::JoystickMoved{joystick_id, axis, position};
+}
+
+unsigned int get_joystick_id(const side player_side) noexcept
+{
+  // R17.13: the left player uses the first game controller, the right player the second
+  return player_side == side::lhs ? 0 : 1;
+}
+
+std::optional<user_input_type> to_user_input_type_from_joystick_button(const unsigned int button) noexcept
+{
+  // R17.12: buttons 0 to 3 (A, B, X and Y on many game controllers) do actions 1 to 4
+  switch (button)
+  {
+    case 0: return user_input_type::press_action_1;
+    case 1: return user_input_type::press_action_2;
+    case 2: return user_input_type::press_action_3;
+    case 3: return user_input_type::press_action_4;
+    default: return {};
+  }
 }
 
 sf::Event create_key_pressed_event(const sf::Keyboard::Key k)
@@ -197,6 +232,15 @@ user_inputs physical_controller::process_input(
     {
       return process_key_press(event, player_side);
     }
+    // R17.11: a player that uses a keyboard can also use a game controller
+    if (event.is<sf::Event::JoystickButtonPressed>())
+    {
+      return process_joystick_button_pressed(event, player_side);
+    }
+    if (event.is<sf::Event::JoystickMoved>())
+    {
+      return process_joystick_moved(event, player_side);
+    }
   }
   else
   {
@@ -212,6 +256,78 @@ user_inputs physical_controller::process_input(
   }
   // Ignore the rest
   return {};
+}
+
+user_inputs physical_controller::process_joystick_button_pressed(
+  const sf::Event& event,
+  const side player_side
+)
+{
+  const auto* const pressed{event.getIf<sf::Event::JoystickButtonPressed>()};
+  assert(pressed);
+  // R17.13: each player uses his/her own game controller
+  if (pressed->joystickId != get_joystick_id(player_side))
+  {
+    return {};
+  }
+  const auto t{to_user_input_type_from_joystick_button(pressed->button)};
+  if (!t.has_value())
+  {
+    return {};
+  }
+  return user_inputs({ user_input(t.value(), player_side) });
+}
+
+user_inputs physical_controller::process_joystick_moved(
+  const sf::Event& event,
+  const side player_side
+) const
+{
+  const auto* const moved{event.getIf<sf::Event::JoystickMoved>()};
+  assert(moved);
+  // R17.13: each player uses his/her own game controller
+  if (moved->joystickId != get_joystick_id(player_side))
+  {
+    return {};
+  }
+  // R17.12: the D-pad or left stick moves the cursor,
+  // one square each time it is pushed in a direction
+  const bool is_horizontal{moved->axis == sf::Joystick::Axis::X || moved->axis == sf::Joystick::Axis::PovX};
+  const bool is_vertical{moved->axis == sf::Joystick::Axis::Y || moved->axis == sf::Joystick::Axis::PovY};
+  if (!is_horizontal && !is_vertical)
+  {
+    return {};
+  }
+  constexpr float push_threshold{50.0F};
+  constexpr float release_threshold{25.0F};
+  int& last_direction{m_axis_directions.at(static_cast<std::size_t>(moved->axis))};
+  if (std::abs(moved->position) < release_threshold)
+  {
+    last_direction = 0;
+    return {};
+  }
+  if (std::abs(moved->position) < push_threshold)
+  {
+    return {};
+  }
+  const int direction{moved->position > 0.0F ? 1 : -1};
+  if (direction == last_direction)
+  {
+    // Still pushed in the same direction
+    return {};
+  }
+  last_direction = direction;
+  // Up is negative, as for SFML's Y axis
+  user_input_type t{user_input_type::press_up};
+  if (is_horizontal)
+  {
+    t = direction > 0 ? user_input_type::press_right : user_input_type::press_left;
+  }
+  else if (direction > 0)
+  {
+    t = user_input_type::press_down;
+  }
+  return user_inputs({ user_input(t, player_side) });
 }
 
 user_inputs physical_controller::process_key_press(
