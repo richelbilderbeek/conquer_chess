@@ -752,6 +752,31 @@ void test_steam_achievements()
     assert(c.get_game().get_in_game_time().get() <= get_fast_checkmate_max_time());
     assert(has_achievement(collect_earned_achievements(c, starting_position_type::standard), achievement::fast_checkmate));
   }
+  /// Tests R45.1: The game has the achievements in the table above, with these API names and names
+  {
+    assert(get_all_achievements().size() == 7);
+    assert(to_steam_api_name(achievement::win_game) == "ACH_WIN_GAME");
+    assert(to_human_str(achievement::win_game) == "Conqueror");
+    assert(to_steam_api_name(achievement::win_with_classic) == "ACH_WIN_CLASSIC");
+    assert(to_human_str(achievement::win_with_classic) == "Classic conqueror");
+    assert(to_steam_api_name(achievement::win_with_rooxx) == "ACH_WIN_ROOXX");
+    assert(to_human_str(achievement::win_with_rooxx) == "Rooxx conqueror");
+    assert(to_steam_api_name(achievement::win_with_kingdom) == "ACH_WIN_KINGDOM");
+    assert(to_human_str(achievement::win_with_kingdom) == "Kingdom conqueror");
+    assert(to_steam_api_name(achievement::win_with_spawn) == "ACH_WIN_SPAWN");
+    assert(to_human_str(achievement::win_with_spawn) == "Spawn conqueror");
+    assert(to_steam_api_name(achievement::win_chess960) == "ACH_WIN_CHESS960");
+    assert(to_human_str(achievement::win_chess960) == "Chess960 conqueror");
+    assert(to_steam_api_name(achievement::fast_checkmate) == "ACH_FAST_CHECKMATE");
+    assert(to_human_str(achievement::fast_checkmate) == "Blitz");
+  }
+  /// Tests R45.2: Only a human player earns achievements, an AI earns none
+  {
+    assert(!collect_earned_achievements(play_game_won_by_white(lobby_options()), starting_position_type::standard).empty());
+    lobby_options o;
+    o.set_name("AI", o.get_side(chess_color::white));
+    assert(collect_earned_achievements(play_game_won_by_white(o), starting_position_type::standard).empty());
+  }
 #endif // NDEBUG
 }
 
