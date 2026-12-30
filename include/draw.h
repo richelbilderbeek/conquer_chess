@@ -268,6 +268,10 @@ void draw_texts(
 /// Draw the texture on the main window scaled to that size
 void draw_texture(sf::Texture& t, const screen_rect& r, const sf::Color& fill_color = sf::Color::Transparent);
 
+/// Draw a texture that fills the full rectangle, keeping its proportions,
+/// by showing only its middle part (R19.26, R19.27)
+void draw_texture_cover(sf::Texture& t, const screen_rect& r);
+
 constexpr int get_normal_character_size() noexcept { return 32; }
 
 #endif // LOGIC_ONLY

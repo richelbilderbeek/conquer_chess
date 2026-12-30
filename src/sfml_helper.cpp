@@ -1,5 +1,7 @@
 #include "sfml_helper.h"
 
+#include <SFML/Graphics/Rect.hpp>
+
 #include "side.h"
 
 #include "chess_color.h"
@@ -246,6 +248,23 @@ void set_text_position(sf::Text& text, const screen_rect& screen_rect)
 
 }
 #endif // LOGIC_ONLY
+
+sf::IntRect get_cover_rect(const sf::Vector2u& texture_size, const int target_width, const int target_height)
+{
+  assert(target_width > 0);
+  assert(target_height > 0);
+  const double texture_width{static_cast<double>(texture_size.x)};
+  const double texture_height{static_cast<double>(texture_size.y)};
+  const double target_ratio{static_cast<double>(target_width) / static_cast<double>(target_height)};
+  constexpr double half{0.5};
+  // Use the full width or the full height of the image, whichever is limiting
+  const double width{std::min(texture_width, texture_height * target_ratio)};
+  const double height{width / target_ratio};
+  return {
+    sf::Vector2i(static_cast<int>((texture_width - width) * half), static_cast<int>((texture_height - height) * half)),
+    sf::Vector2i(static_cast<int>(width), static_cast<int>(height))
+  };
+}
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
 void test_sfml_helper()

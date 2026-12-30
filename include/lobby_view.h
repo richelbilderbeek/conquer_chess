@@ -151,8 +151,6 @@ void draw_selected_panel(lobby_view& v, const side player_side);
 void draw_lobby_title(lobby_view& v);
 
 
-/// Draw the panel that describes what the players need to do (R19.3)
-void draw_instructions(lobby_view& v, const side player_side);
 
 #endif // LOGIC_ONLY
 
