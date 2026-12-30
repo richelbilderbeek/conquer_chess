@@ -274,6 +274,7 @@ flowchart LR
 | R12.6 | In the main menu, activating the 'About' button takes the player to the ['About' screen](#r13-about-screen) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a6d0749d71806e07e1f8a2d555116e239717d655/src/menu_view.cpp#L169) |
 | R12.7 | On the main menu screen, activating 'Replays' takes the user to the ['Replay overview' screen](#r28-replay-overview-screen) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a6d0749d71806e07e1f8a2d555116e239717d655/src/menu_view.cpp#L167) |
 | R12.8 | If at the main menu screen, the F1 key is pressed, the game starts a game with (1) a left player with the name Richèl, color white and race Kingdom, (2) a right player with the name AI, color black and race Spawn. The goal of this is to playtest quicker ([issue #346](https://github.com/richelbilderbeek/conquer_chess/issues/346)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a6d0749d71806e07e1f8a2d555116e239717d655/src/test_requirements.cpp#L2020), [2](https://github.com/richelbilderbeek/conquer_chess/blob/a6d0749d71806e07e1f8a2d555116e239717d655/src/lobby_options.cpp#L227), [3](https://github.com/richelbilderbeek/conquer_chess/blob/a6d0749d71806e07e1f8a2d555116e239717d655/src/menu_view.cpp#L208), [4](screenshots/screens/playtest.jpg) |
+| R12.9 | The icon to pick the UI theme is clearly visible. To do so, in a similar fashion as a selected button, it has a thick outline around it | Done | x |
 
 ### R13. About screen
 
