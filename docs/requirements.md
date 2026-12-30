@@ -477,7 +477,6 @@ These requirements come from the 'Roadmap' page, and from the 'Help as a graphic
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R24.2 | Conquer Chess has a first set of extensions to the Laws of Chess that can be balance tested | To do | - |
-| R24.4 | Conquer Chess allows a match played on multiple boards | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/122) |
 | R24.6 | Conquer Chess allows online 1 versus 1 games, with an online Elo rating system | To do | - |
 | R24.8 | The textures, songs and sound effects, which are placeholders now, are replaced by human-created ones when the status of the game is ready for it | To do | - |
 
