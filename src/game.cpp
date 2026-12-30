@@ -453,7 +453,7 @@ std::vector<piece_action> collect_all_piece_actions(const game& g)
     collect_attacked_squares(actions)
   };
 
-  // 3. Prevent king moving into or through (by castling) check
+  // 3. Prevent king moving into check
   const auto new_end{
     std::remove_if(
       std::begin(actions),
@@ -469,20 +469,7 @@ std::vector<piece_action> collect_all_piece_actions(const game& g)
             return is_square_attacked_by(attacked_squares, action.get_to(), enemy_color);
           }
         }
-        else if (action.get_action_type() == piece_action_type::castle_kingside
-          || action.get_action_type() == piece_action_type::castle_queenside
-        )
-        {
-          // F3.8.2.1: the king may not pass over or land on an attacked square
-          const chess_color enemy_color{get_other_color(action.get_color())};
-          for (const auto& s: get_castling_path(action.get_from(), action.get_to()))
-          {
-            if (is_square_attacked_by(attacked_squares, s, enemy_color))
-            {
-              return true;
-            }
-          }
-        }
+        // Castling through or into check is already prevented by 'can_castle' (F3.8.2.1)
         return false;
       }
     )
