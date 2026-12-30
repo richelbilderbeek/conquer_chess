@@ -42,6 +42,10 @@ public:
 
   const auto& get_winner() const noexcept { return m_winner; }
 
+  /// The pieces at the start of the game, so that a replay of the game
+  /// starts from the same position, also in Chess960 (R21.9)
+  const auto& get_initial_pieces() const noexcept { return m_initial_pieces; }
+
   /// The actions done by the pieces that have been captured (R21.7)
   const auto& get_captured_pieces_action_history() const noexcept { return m_captured_pieces_action_history; }
 
@@ -56,6 +60,9 @@ private:
 
   /// All pieces in the game
   std::vector<piece> m_pieces;
+
+  /// The pieces at the start of the game (R21.9)
+  std::vector<piece> m_initial_pieces;
 
   /// The actions done by the pieces that have been captured (R21.7)
   action_history m_captured_pieces_action_history;
