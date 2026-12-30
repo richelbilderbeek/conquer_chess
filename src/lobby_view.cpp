@@ -1,4 +1,7 @@
 #include "lobby_view.h"
+
+#include "ai.h"
+#include "line_edit.h"
 #include "chess_color.h"
 #include "delta_t.h"
 #include "layout.h"
@@ -11,6 +14,7 @@
 #include "side.h"
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Graphics/Text.hpp>
 #include <SFML/Window/Event.hpp>
 #include <SFML/Window/Keyboard.hpp>
 #include <string>
@@ -42,8 +46,7 @@ constexpr int fancy_inner_character_size{60};
 
 /// The character sizes of the outer and inner text of a player name,
 /// smaller, so that a name of a regular length fits in its edit box (R19.17)
-constexpr int name_outer_character_size{48};
-constexpr int name_inner_character_size{45};
+constexpr int name_character_size{40};
 
 /// The number of portraits of Themba
 constexpr int n_themba_portraits{5};
@@ -94,6 +97,14 @@ lobby_view_item lobby_view::get_selected(const side player_side) const noexcept
   return m_rhs_cursor;
 }
 
+void lobby_view::reset_ready()
+{
+  // R19.14: a change makes the players not ready.
+  // R19.25: when the name of a player is set to 'AI', that player is ready
+  m_lhs_start = is_ready_after_change(m_lobby_options, side::lhs);
+  m_rhs_start = is_ready_after_change(m_lobby_options, side::rhs);
+}
+
 bool lobby_view::get_start(const side player_side) const noexcept
 {
   if (player_side == side::lhs)
@@ -124,16 +135,14 @@ void lobby_view::select(const side player_side)
         get_next(m_lobby_options.get_color(player_side)),
         player_side
       );
-      m_lhs_start = false;
-      m_rhs_start = false;
+      reset_ready();
       break;
     case lobby_view_item::race:
       m_lobby_options.set_race(
         get_next(m_lobby_options.get_race(player_side)),
         player_side
       );
-      m_lhs_start = false;
-      m_rhs_start = false;
+      reset_ready();
       break;
     case lobby_view_item::start:
       if (player_side == side::lhs)
@@ -163,6 +172,8 @@ void lobby_view::process_name_event(const sf::Event& event)
     {
       m_lobby_options.set_name(to_human_str(s), s);
     }
+    // R19.14 and R19.25: a change makes the players not ready, except an AI
+    reset_ready();
     return;
   }
   if (const auto* const text{event.getIf<sf::Event::TextEntered>()}; text != nullptr)
@@ -323,15 +334,46 @@ void draw_name_panel(lobby_view& v, const side player_side)
   // R19.4: the name of the player, with a cursor while typing it
   const auto& r{v.get_layout().get_name(player_side)};
   const bool is_editing{v.get_editing_name() == player_side};
-  const sf::String name{sf::String::fromUtf8(v.get_lobby_options().get_name(player_side).begin(), v.get_lobby_options().get_name(player_side).end()) + (is_editing ? "_" : "")};
+  const std::string& player_name{v.get_lobby_options().get_name(player_side)};
+  const std::string text{get_line_edit_text(player_name, is_editing)};
+  const sf::String name{sf::String::fromUtf8(text.begin(), text.end())};
+
+  // R19.22: it looks like a standard line edit, with a thin, light border.
+  // R19.23: with a plain black background
+  sf::RectangleShape box;
+  set_rect(box, r);
+  box.setFillColor(get_line_edit_background_color());
+  box.setOutlineColor(get_line_edit_border_color());
+  box.setOutlineThickness(-static_cast<float>(get_line_edit_border_thickness()));
+  get_render_window().draw(box);
+
+  // R19.21: a simple font, to optimize readability
+  const auto get_name_width{
+    [](const sf::String& s)
+    {
+      const sf::Text t(get_arial_font(), s, name_character_size);
+      return t.getLocalBounds().size.x;
+    }
+  };
   // R19.17: the name always fits within the edit box, as in a regular edit box:
   // while editing, the end with the cursor is shown, else the start
-  const float max_width{static_cast<float>(get_width(r)) * 0.9F};
-  const auto get_name_width{[](const sf::String& s) { return get_text_width(s, name_outer_character_size); }};
+  constexpr float half{0.5F};
+  const float padding{static_cast<float>(get_height(r)) * 0.2F};
+  const float max_width{static_cast<float>(get_width(r)) - (padding + padding)};
   const sf::String shown{
     is_editing ? fit_text_end(name, get_name_width, max_width) : fit_text_start(name, get_name_width, max_width)
   };
-  draw_fancy_text(shown, r, name_outer_character_size, name_inner_character_size);
+  sf::Text t(get_arial_font(), shown, name_character_size);
+  t.setFillColor(get_line_edit_text_color());
+  // Left-aligned and vertically centered, as in a standard line edit
+  const auto bounds{t.getLocalBounds()};
+  t.setPosition(
+    sf::Vector2f(
+      static_cast<float>(r.get_tl().get_x()) + padding - bounds.position.x,
+      static_cast<float>(r.get_tl().get_y()) + ((static_cast<float>(get_height(r)) - bounds.size.y) * half) - bounds.position.y
+    )
+  );
+  get_render_window().draw(t);
 }
 
 void draw_color_panel(lobby_view& v, const side player_side)
@@ -484,10 +526,17 @@ void draw_ready_panel(lobby_view& v, const side player_side)
 
 void draw_lobby_title(lobby_view& v)
 {
-  // R10.2: the name of the screen at the top-center, on the lighter chess square background
+  // R10.2: the name of the screen at the top-center.
+  // R19.24: on a cool background that fits the style of the game, not a light chess square:
+  // a dark panel, as the line edits below it, with a thick outline in the accent color of the theme
   const auto screen_rect{v.get_layout().get_title()};
-  draw_texture(get_strip_texture(chess_color::white), screen_rect);
-  draw_big_text(sf::String("Lobby"), screen_rect);
+  sf::RectangleShape rectangle;
+  set_rect(rectangle, screen_rect);
+  rectangle.setFillColor(get_panel_color(theme::spawn));
+  get_render_window().draw(rectangle);
+  draw_outline(screen_rect);
+  constexpr int title_character_size{48};
+  draw_text(sf::String("Lobby"), screen_rect, title_character_size, sf::Color::White);
 
 }
 
@@ -510,8 +559,8 @@ void lobby_view::start_impl()
   // during a game session, allowing for a quick rematch
   m_lhs_cursor = get_initial_lobby_view_item();
   m_rhs_cursor = get_initial_lobby_view_item();
-  m_lhs_start = false;
-  m_rhs_start = false;
+  // R19.25: an AI is ready
+  reset_ready();
   m_has_accepted = false;
   assert(!is_active());
   set_is_active(true);
