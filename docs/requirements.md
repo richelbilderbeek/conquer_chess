@@ -477,7 +477,6 @@ These requirements come from the 'Roadmap' page, and from the 'Help as a graphic
 | R24.2 | Conquer Chess has a first set of extensions to the Laws of Chess that can be balance tested | To do | - |
 | R24.4 | Conquer Chess allows a match played on multiple boards | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/122) |
 | R24.6 | Conquer Chess allows online 1 versus 1 games, with an online Elo rating system | To do | - |
-| R24.7 | Conquer Chess has Steam achievements | To do | - |
 | R24.8 | The textures, songs and sound effects, which are placeholders now, are replaced by human-created ones when the status of the game is ready for it | To do | - |
 
 ### R25. Controls Bar
@@ -695,6 +694,22 @@ These requirements are from [issue #401](https://github.com/richelbilderbeek/con
 | R43.10 | An important internal state that must be displayed is if the piece is protected ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/536469c5e86ebaac249baa8177996dea6ae7c341/src/test_requirements.cpp#L1699), [2](https://github.com/richelbilderbeek/conquer_chess/blob/536469c5e86ebaac249baa8177996dea6ae7c341/src/draw_board.cpp#L109) |
 | R43.11 | An important internal state that must be displayed is if the piece is regenerating its health (for Spawn, and for Kingdom when protected) ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/536469c5e86ebaac249baa8177996dea6ae7c341/src/test_requirements.cpp#L1706), [2](https://github.com/richelbilderbeek/conquer_chess/blob/536469c5e86ebaac249baa8177996dea6ae7c341/src/draw_board.cpp#L119) |
 | R43.12 | An important internal state that must be displayed is if the piece is regenerating its shield (for Rooxx) ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/536469c5e86ebaac249baa8177996dea6ae7c341/src/test_requirements.cpp#L1728), [2](https://github.com/richelbilderbeek/conquer_chess/blob/536469c5e86ebaac249baa8177996dea6ae7c341/src/draw_board.cpp#L124) |
+
+### R44. Steam achievements
+
+These requirements are from [issue #417](https://github.com/richelbilderbeek/conquer_chess/issues/417).
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R44.1 | Conquer Chess has Steam achievements (formerly R24.7) | To do | x |
+| R44.2 | The game uses the Steamworks SDK only in the build for Steam: the builds for itch.io and GitHub work without Steam ([issue #417](https://github.com/richelbilderbeek/conquer_chess/issues/417)) | To do | x |
+| R44.3 | The Steamworks SDK is only put in the public repository if its licence allows this. Else, the release build gets it from a private place ([issue #417](https://github.com/richelbilderbeek/conquer_chess/issues/417)) | To do | x |
+| R44.4 | The release build for Steam ships the Steam library (`steam_api`) with the game ([issue #417](https://github.com/richelbilderbeek/conquer_chess/issues/417)) | To do | x |
+| R44.5 | A player gets an achievement when winning a game ([issue #417](https://github.com/richelbilderbeek/conquer_chess/issues/417)) | To do | x |
+| R44.6 | A player gets an achievement when winning a game with each race: Classic, Rooxx, Kingdom and Spawn, i.e. 4 achievements ([issue #417](https://github.com/richelbilderbeek/conquer_chess/issues/417)) | To do | x |
+| R44.7 | A player gets an achievement when winning a game of Chess960 ([issue #417](https://github.com/richelbilderbeek/conquer_chess/issues/417)) | To do | x |
+| R44.8 | A player gets an achievement when checkmating the opponent within 2 minutes of in-game time ([issue #417](https://github.com/richelbilderbeek/conquer_chess/issues/417)) | To do | x |
+| R44.9 | The achievements are entered in Steamworks, with the same names as in these requirements ([issue #417](https://github.com/richelbilderbeek/conquer_chess/issues/417)) | To do | x |
 
 ## FIDE requirements
 
