@@ -732,6 +732,12 @@ How the game gives these on Steam is in [R44](#r44-steam-achievements).
 | R45.1 | The game has the achievements in the table above, with these API names and names | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/86b29da774987e621be4bf0f4673450b5cde3541/src/test_requirements.cpp#L755), [2](https://github.com/richelbilderbeek/conquer_chess/blob/86b29da774987e621be4bf0f4673450b5cde3541/src/achievement.cpp#L158) |
 | R45.2 | Only a human player earns achievements, an AI earns none | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/86b29da774987e621be4bf0f4673450b5cde3541/src/test_requirements.cpp#L773), [2](https://github.com/richelbilderbeek/conquer_chess/blob/86b29da774987e621be4bf0f4673450b5cde3541/src/achievement.cpp#L30) |
 
+### R46. Scripts
+
+| ID | Requirement | Status | Proof |
+|----|-------------|--------|-------|
+| R46.1 | There exists a script called `docs/scripts/build_and_run.sh` that builds and runs the game | Done | x |
+
 ## FIDE requirements
 
 These are the rules of Conquer Chess.
