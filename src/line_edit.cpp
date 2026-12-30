@@ -1,5 +1,10 @@
 #include "line_edit.h"
 
+#include <SFML/Graphics/Color.hpp>
+
+#include <cstdint>
+#include <string>
+
 sf::Color get_line_edit_background_color() noexcept
 {
   // R19.23: a plain black background

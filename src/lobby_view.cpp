@@ -14,6 +14,7 @@
 #include "side.h"
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Graphics/Text.hpp>
 #include <SFML/Window/Event.hpp>
 #include <SFML/Window/Keyboard.hpp>
 #include <string>
@@ -356,8 +357,9 @@ void draw_name_panel(lobby_view& v, const side player_side)
   };
   // R19.17: the name always fits within the edit box, as in a regular edit box:
   // while editing, the end with the cursor is shown, else the start
+  constexpr float half{0.5F};
   const float padding{static_cast<float>(get_height(r)) * 0.2F};
-  const float max_width{static_cast<float>(get_width(r)) - (2.0F * padding)};
+  const float max_width{static_cast<float>(get_width(r)) - (padding + padding)};
   const sf::String shown{
     is_editing ? fit_text_end(name, get_name_width, max_width) : fit_text_start(name, get_name_width, max_width)
   };
@@ -368,7 +370,7 @@ void draw_name_panel(lobby_view& v, const side player_side)
   t.setPosition(
     sf::Vector2f(
       static_cast<float>(r.get_tl().get_x()) + padding - bounds.position.x,
-      static_cast<float>(r.get_tl().get_y()) + ((static_cast<float>(get_height(r)) - bounds.size.y) / 2.0F) - bounds.position.y
+      static_cast<float>(r.get_tl().get_y()) + ((static_cast<float>(get_height(r)) - bounds.size.y) * half) - bounds.position.y
     )
   );
   get_render_window().draw(t);
