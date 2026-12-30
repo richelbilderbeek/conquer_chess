@@ -1,5 +1,7 @@
 #include "diagnostics_file.h"
 
+#include "replay_file.h"
+
 #include "cc_cli_options.h"
 #include "sfml_helper.h"
 
@@ -92,6 +94,17 @@ void diagnostics_file::add_screen_size(const int width, const int height)
 std::string get_default_diagnostics_filename()  noexcept
 {
   return "conquer_chess_error.txt";
+}
+
+std::string get_file_paths_text(const std::filesystem::path& game_folder)
+{
+  // R23.14: show the paths where the crash log and the replays will be stored
+  std::stringstream s;
+  s
+    << "Crash log: " << (game_folder / get_default_diagnostics_filename()).string() << '\n'
+    << "Replays: " << (game_folder / get_replays_folder()).string() << '\n'
+  ;
+  return s.str();
 }
 
 // Tests use literal values, and assume values are present, and can be long: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
