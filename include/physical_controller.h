@@ -6,8 +6,12 @@
 #include "mouse_bindings.h"
 #include "physical_controller_type.h"
 #include "side.h"
+#include <SFML/Window/Joystick.hpp>
+#include "user_input_type.h"
 
 #include <iosfwd>
+#include <optional>
+#include <array>
 
 /// A physical controller.
 ///
@@ -62,6 +66,22 @@ private:
 
   physical_controller_type m_type;
 
+  /// The last direction of each joystick axis: -1, 0 or 1,
+  /// so that holding a stick or D-pad moves the cursor once (R17.12)
+  mutable std::array<int, sf::Joystick::AxisCount> m_axis_directions{};
+
+  /// Process a button press on a game controller (R17.11)
+  static user_inputs process_joystick_button_pressed(
+    const sf::Event& event,
+    const side player_side
+  );
+
+  /// Process a move of a stick or D-pad on a game controller (R17.11)
+  user_inputs process_joystick_moved(
+    const sf::Event& event,
+    const side player_side
+  ) const;
+
   /// Process a key press from a keyboard
   user_inputs process_key_press(
     const sf::Event& event,
@@ -81,6 +101,20 @@ private:
     const game_view_layout& layout
   );
 };
+
+/// Create an sf::Event with type sf::Event::JoystickButtonPressed
+[[nodiscard]] sf::Event create_joystick_button_pressed_event(const unsigned int joystick_id, const unsigned int button);
+
+/// Create an sf::Event with type sf::Event::JoystickMoved
+[[nodiscard]] sf::Event create_joystick_moved_event(const unsigned int joystick_id, const sf::Joystick::Axis axis, const float position);
+
+/// Get the ID of the game controller a player uses (R17.13):
+/// the left player uses the first, the right player the second
+[[nodiscard]] unsigned int get_joystick_id(const side player_side) noexcept;
+
+/// Convert a button on a game controller to an action, if any (R17.12):
+/// buttons 0 to 3 (A, B, X and Y on many game controllers) do actions 1 to 4
+[[nodiscard]] std::optional<user_input_type> to_user_input_type_from_joystick_button(const unsigned int button) noexcept;
 
 /// Create a default keyboard controller,
 /// which is the left keyboard controller
