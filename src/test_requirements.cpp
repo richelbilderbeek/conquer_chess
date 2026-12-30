@@ -754,21 +754,21 @@ void test_steam_achievements()
   }
   /// Tests R45.1: The game has the achievements in the table above, with these API names and names
   {
-    const std::vector<std::tuple<achievement, std::string, std::string>> v{
-      { achievement::win_game, "ACH_WIN_GAME", "Conqueror" },
-      { achievement::win_with_classic, "ACH_WIN_CLASSIC", "Classic conqueror" },
-      { achievement::win_with_rooxx, "ACH_WIN_ROOXX", "Rooxx conqueror" },
-      { achievement::win_with_kingdom, "ACH_WIN_KINGDOM", "Kingdom conqueror" },
-      { achievement::win_with_spawn, "ACH_WIN_SPAWN", "Spawn conqueror" },
-      { achievement::win_chess960, "ACH_WIN_CHESS960", "Chess960 conqueror" },
-      { achievement::fast_checkmate, "ACH_FAST_CHECKMATE", "Blitz" }
-    };
-    assert(get_all_achievements().size() == v.size());
-    for (const auto& [a, api_name, name]: v)
-    {
-      assert(to_steam_api_name(a) == api_name);
-      assert(to_human_str(a) == name);
-    }
+    assert(get_all_achievements().size() == 7);
+    assert(to_steam_api_name(achievement::win_game) == "ACH_WIN_GAME");
+    assert(to_human_str(achievement::win_game) == "Conqueror");
+    assert(to_steam_api_name(achievement::win_with_classic) == "ACH_WIN_CLASSIC");
+    assert(to_human_str(achievement::win_with_classic) == "Classic conqueror");
+    assert(to_steam_api_name(achievement::win_with_rooxx) == "ACH_WIN_ROOXX");
+    assert(to_human_str(achievement::win_with_rooxx) == "Rooxx conqueror");
+    assert(to_steam_api_name(achievement::win_with_kingdom) == "ACH_WIN_KINGDOM");
+    assert(to_human_str(achievement::win_with_kingdom) == "Kingdom conqueror");
+    assert(to_steam_api_name(achievement::win_with_spawn) == "ACH_WIN_SPAWN");
+    assert(to_human_str(achievement::win_with_spawn) == "Spawn conqueror");
+    assert(to_steam_api_name(achievement::win_chess960) == "ACH_WIN_CHESS960");
+    assert(to_human_str(achievement::win_chess960) == "Chess960 conqueror");
+    assert(to_steam_api_name(achievement::fast_checkmate) == "ACH_FAST_CHECKMATE");
+    assert(to_human_str(achievement::fast_checkmate) == "Blitz");
   }
   /// Tests R45.2: Only a human player earns achievements, an AI earns none
   {
