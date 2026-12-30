@@ -1,5 +1,8 @@
 #include "game_view.h"
 
+#include "achievement.h"
+#include "steam.h"
+
 #include "map_filenames.h"
 #include "chess_clock.h"
 #include "game_speed.h"
@@ -112,6 +115,11 @@ void game_view::tick_impl(delta_t dt)
     if (!m_game_over_clock.has_value())
     {
       m_game_over_clock = sf::Clock();
+      // R44.5 to R44.8: a human player that wins earns achievements
+      for (const auto a: collect_earned_achievements(m_game_controller, m_game_options.get_starting_position()))
+      {
+        unlock_achievement(a);
+      }
     }
     if (m_game_over_clock.value().getElapsedTime().asSeconds() > seconds_to_show_result)
     {

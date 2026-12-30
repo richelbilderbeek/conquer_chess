@@ -63,6 +63,8 @@
 #include "pieces.h"
 #include "race.h"
 #include "theme.h"
+#include "achievement.h"
+#include "steam.h"
 #include "fit_text.h"
 #include "menu_view_layout.h"
 #include "square.h"
@@ -663,6 +665,92 @@ void test_replay_after_match()
     const game_controller c(g, lobby_options());
     const replay r{create_replay_of_game(c)};
     assert(get_white_back_rank(r.get_game().get_pieces()) == get_white_back_rank(g.get_pieces()));
+  }
+#endif // NDEBUG
+}
+
+/// Play a game in which white wins, by capturing the black king
+game_controller play_game_won_by_white(const lobby_options& o)
+{
+  // The white rook on a8 captures the black king on e8
+  game_controller c(create_game_from_fen_string(fen_string("R3k3/8/8/8/8/8/8/4K3 w - - 0 1")), o);
+  get_piece_at(c.get_game(), square("a8")).add_action(
+    piece_action(chess_color::white, piece_type::rook, piece_action_type::attack, square("a8"), square("e8"))
+  );
+  for (int i{0}; i != 100 && !c.get_game().get_winner().has_value(); ++i)
+  {
+    c.tick(delta_t(0.1));
+  }
+  assert(c.get_game().get_winner() == chess_color::white);
+  return c;
+}
+
+bool has_achievement(const std::vector<achievement>& v, const achievement a)
+{
+  return std::find(std::begin(v), std::end(v), a) != std::end(v);
+}
+
+void test_steam_achievements()
+{
+#ifndef NDEBUG
+  /// Tests R44.2: The game uses the Steamworks SDK only in the build for Steam:
+  /// the builds for itch.io and GitHub work without Steam
+  {
+#ifndef CONQUER_CHESS_STEAM
+    assert(!is_steam_build());
+#endif // CONQUER_CHESS_STEAM
+    unlock_achievement(achievement::win_game); // Works without Steam
+  }
+  /// Tests R44.5: A player gets an achievement when winning a game
+  {
+    const auto c{play_game_won_by_white(lobby_options())};
+    const auto v{collect_earned_achievements(c, starting_position_type::standard)};
+    assert(has_achievement(v, achievement::win_game));
+    assert(!has_achievement(v, achievement::win_chess960));
+    // Capturing the king is no checkmate
+    assert(!has_achievement(v, achievement::fast_checkmate));
+    // An AI earns no achievements
+    lobby_options o;
+    o.set_name("AI", o.get_side(chess_color::white));
+    assert(collect_earned_achievements(play_game_won_by_white(o), starting_position_type::standard).empty());
+  }
+  /// Tests R44.6: A player gets an achievement when winning a game with each race:
+  /// Classic, Rooxx, Kingdom and Spawn, i.e. 4 achievements
+  {
+    const std::vector<std::pair<race, achievement>> v{
+      { race::classic, achievement::win_with_classic },
+      { race::rooxx, achievement::win_with_rooxx },
+      { race::kingdom, achievement::win_with_kingdom },
+      { race::spawn, achievement::win_with_spawn }
+    };
+    for (const auto& [r, a]: v)
+    {
+      lobby_options o;
+      o.set_race(r, o.get_side(chess_color::white));
+      const auto earned{collect_earned_achievements(play_game_won_by_white(o), starting_position_type::standard)};
+      assert(has_achievement(earned, a));
+      assert(std::count_if(std::begin(earned), std::end(earned), [](const achievement e) { return e == achievement::win_with_classic || e == achievement::win_with_rooxx || e == achievement::win_with_kingdom || e == achievement::win_with_spawn; }) == 1);
+    }
+  }
+  /// Tests R44.7: A player gets an achievement when winning a game of Chess960
+  {
+    const auto c{play_game_won_by_white(lobby_options())};
+    assert(has_achievement(collect_earned_achievements(c, starting_position_type::chess960), achievement::win_chess960));
+  }
+  /// Tests R44.8: A player gets an achievement when checkmating the opponent within 2 minutes of in-game time
+  {
+    // Back-rank mate: the white rook moves from a1 to a8
+    game_controller c(create_game_from_fen_string(fen_string("6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1")), lobby_options());
+    get_piece_at(c.get_game(), square("a1")).add_action(
+      piece_action(chess_color::white, piece_type::rook, piece_action_type::move, square("a1"), square("a8"))
+    );
+    for (int i{0}; i != 100 && !c.get_game().get_winner().has_value(); ++i)
+    {
+      c.tick(delta_t(0.1));
+    }
+    assert(c.get_game().get_winner() == chess_color::white);
+    assert(c.get_game().get_in_game_time().get() <= get_fast_checkmate_max_time());
+    assert(has_achievement(collect_earned_achievements(c, starting_position_type::standard), achievement::fast_checkmate));
   }
 #endif // NDEBUG
 }
@@ -1922,6 +2010,7 @@ void test_requirements()
   test_chess960_castling();
   test_races();
   test_themes();
+  test_steam_achievements();
   test_replay_after_match();
   test_game_controllers();
   test_ai_rules();
