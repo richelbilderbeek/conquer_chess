@@ -1,5 +1,6 @@
 #include "test_requirements.h"
 
+#include "line_edit.h"
 #include "action_number.h"
 #include "chess_color.h"
 #include "game_speed.h"
@@ -2066,6 +2067,34 @@ void test_requirements()
     assert(outline.get_br().get_x() > icon.get_br().get_x());
     assert(outline.get_br().get_y() > icon.get_br().get_y());
     assert(is_in(outline, screen));
+  }
+  /// Tests R19.21: The line edit where the player names are set uses a simple font to optimize readability
+  {
+    assert(get_line_edit_font_name() == "arial");
+  }
+  /// Tests R19.22: The line edit where the player names are set looks similar to a standard line edit,
+  /// to make it recognizable
+  {
+    // A thin, light border
+    assert(get_line_edit_border_thickness() > 0);
+    assert(get_line_edit_border_thickness() <= 2);
+    assert(get_line_edit_border_color().r > 128);
+    // A text cursor at the end while editing, and none otherwise
+    assert(get_line_edit_text("AI", true) == "AI|");
+    assert(get_line_edit_text("AI", false) == "AI");
+  }
+  /// Tests R19.23: The line edit where the player names are set has a plain black background
+  {
+    assert(get_line_edit_background_color() == sf::Color::Black);
+    assert(get_line_edit_text_color() == sf::Color::White);
+  }
+  /// Tests R19.25: When the name of a player is set to 'AI', the bottom button of that player is set to 'Ready'
+  {
+    lobby_options o;
+    o.set_name("AI", side::rhs);
+    o.set_name("Richel", side::lhs);
+    assert(is_ready_after_change(o, side::rhs));
+    assert(!is_ready_after_change(o, side::lhs));
   }
   test_replay_with_captures();
   test_chess960();

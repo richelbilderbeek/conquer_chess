@@ -12,6 +12,10 @@
 /// Is a player an AI opponent, because his/her name is 'AI'? (R35.4)
 bool is_ai(const lobby_options& o, const side s);
 
+/// Is a player ready in the lobby, after a change in the lobby?
+/// An AI opponent always is (R19.25), a human player is not (R19.14)
+bool is_ready_after_change(const lobby_options& o, const side s);
+
 /// Let the AI of a color do one random action, if it can (R35.2).
 /// Returns true if an action is done
 /// Let the AI add an action to a piece.

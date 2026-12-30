@@ -69,6 +69,9 @@ public:
 
 private:
 
+  /// After a change, the players are not ready (R19.14), except an AI (R19.25)
+  void reset_ready();
+
   /// The player at the given side selects the item under his/her cursor
   void select(const side player_side);
 

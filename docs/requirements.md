@@ -238,7 +238,7 @@ flowchart LR
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
 | R10.1 | Each screen of the game has its own section in these requirements: R11 to R21, R27, R28 and R30 | Done | See the sections below |
-| R10.2 | All menu screens, except the main menu, show their name at the top-center of the screen, in a font of the same size, on the lighter chess square background, as the ['Options' screen](#r14-options-screen) does. The ['About' screen](#r13-about-screen) is an exception, as it shows the logo of the game | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/50312faef714f1da966f264c64521deaac8eee9a/src/settings_view.cpp#L66), [2](https://github.com/richelbilderbeek/conquer_chess/blob/50312faef714f1da966f264c64521deaac8eee9a/src/clock_view.cpp#L55), [3](screenshots/screens/laws.jpg) |
+| R10.2 | All menu screens, except the main menu, show their name at the top-center of the screen, in a font of the same size, on the lighter chess square background, as the ['Options' screen](#r14-options-screen) does. The ['Lobby' screen](#r19-lobby-screen) is an exception, as its title has a darker background (see [R19.24](#r19-lobby-screen)). The ['About' screen](#r13-about-screen) is an exception, as it shows the logo of the game | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/50312faef714f1da966f264c64521deaac8eee9a/src/settings_view.cpp#L66), [2](https://github.com/richelbilderbeek/conquer_chess/blob/50312faef714f1da966f264c64521deaac8eee9a/src/clock_view.cpp#L55), [3](screenshots/screens/laws.jpg) |
 | R10.3 | All screens show the most important visual interactions at all times, using the Controls Bar | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/50312faef714f1da966f264c64521deaac8eee9a/src/loading_view.cpp#L155), [2](screenshots/screens/loading.jpg) |
 | R10.4 | This section shows a figure with the possible transitions between the screens | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/50312faef714f1da966f264c64521deaac8eee9a/docs/requirements.md#L209) |
 
@@ -386,11 +386,11 @@ These are the starting positions:
 | R19.17 | Player names are always shown to fit within the edit box, following regular edit box behavior ([issue #393](https://github.com/richelbilderbeek/conquer_chess/issues/393)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/50312faef714f1da966f264c64521deaac8eee9a/src/test_requirements.cpp#L532), [2](https://github.com/richelbilderbeek/conquer_chess/blob/50312faef714f1da966f264c64521deaac8eee9a/src/lobby_view.cpp#L327) |
 | R19.19 | When the ['Lobby' screen](#r19-lobby-screen) starts, the cursor is on the 'Ready' button, to allow for a quick start ([issue #393](https://github.com/richelbilderbeek/conquer_chess/issues/393)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/50312faef714f1da966f264c64521deaac8eee9a/src/test_requirements.cpp#L548), [2](https://github.com/richelbilderbeek/conquer_chess/blob/50312faef714f1da966f264c64521deaac8eee9a/src/lobby_view_item.cpp#L22) |
 | R19.20 | The colors, races and names persist in a game session, allowing for a quick rematch ([issue #393](https://github.com/richelbilderbeek/conquer_chess/issues/393)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/50312faef714f1da966f264c64521deaac8eee9a/src/lobby_view.cpp#L509) |
-| R19.21 | The line edit where the player names are set uses a simple font to optimize readability | To do | - |
-| R19.22 | The line edit where the player names are set looks similar to a standard line edit, to make it recognizable | To do | - |
-| R19.23 | The line edit where the player names are set has a plain black background | To do | - |
-| R19.24 | The title panel displays the title of the lobby with a cool background that fits the style of the game, i.e. not a light chess square | To do | - |
-| R19.25 | When the name of a player is set to 'AI', the bottom button of that player is set to 'Ready' | To do | - |
+| R19.21 | The line edit where the player names are set uses a simple font to optimize readability | Done | - |
+| R19.22 | The line edit where the player names are set looks similar to a standard line edit, to make it recognizable | Done | - |
+| R19.23 | The line edit where the player names are set has a plain black background | Done | - |
+| R19.24 | The title panel displays the title of the lobby with a cool background that fits the style of the game, i.e. not a light chess square | Done | - |
+| R19.25 | When the name of a player is set to 'AI', the bottom button of that player is set to 'Ready' | Done | - |
 
 ### R20. Game screen
 
