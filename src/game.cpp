@@ -2,6 +2,7 @@
 
 #include "action_history.h"
 #include "board_to_text_options.h"
+#include "castling_type.h"
 #include "ccfwd.h"
 #include "chess_color.h"
 #include "delta_t.h"
@@ -26,6 +27,7 @@
 #include <cmath>
 #include <iostream>
 #include <iterator>
+#include <optional>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -62,91 +64,78 @@ game::game(const std::vector<piece>& pieces)
   check_if_there_is_a_winner();
 }
 
-bool can_castle_kingside(const piece& p, const game& g) noexcept
+namespace {
+
+/// The squares from 'from' to 'to', both inclusive,
+/// where 'from' and 'to' may be the same square
+std::vector<square> get_castling_path(const square& from, const square& to)
 {
-  if (p.get_type() != piece_type::king)
+  if (from == to)
   {
-    return false;
+    return { from };
   }
-  const chess_color player_color{p.get_color()};
-  const chess_color enemy_color{get_other_color(player_color)};
-  assert(p.get_type() == piece_type::king);
-  const auto king_square{p.get_current_square()};
-  if (king_square != get_initial_king_square(player_color))
-  {
-    return false;
-  }
-  if (has_moved(p))
-  {
-    return false;
-  }
-  assert(to_str(king_square) == "e1" || to_str(king_square) == "e8");
-  const int number_index{king_square.get_x()};
-  assert(number_index == 0 || number_index == 7); // For 1 or 8
-  const int letter_index{king_square.get_y()};
-  assert(letter_index == 4); // For e
-  if (is_square_attacked(g.get_pieces(), king_square, enemy_color))
-  {
-    return false;
-  }
-  const auto rook_square(square(king_square.get_x(), 7));
-  assert(to_str(rook_square) == "h1" || to_str(rook_square) == "h8");
-  if (!is_piece_at(g, rook_square))
-  {
-    return false;
-  }
-  const auto rook{get_piece_at(g, rook_square)};
-  if (rook.get_type() != piece_type::rook)
-  {
-    return false;
-  }
-  if (has_moved(rook))
-  {
-    return false;
-  }
-
-  const auto f_pawn_square(square(king_square.get_x(), 5));
-  assert(to_str(f_pawn_square) == "f1" || to_str(f_pawn_square) == "f8");
-  if (!is_empty(g, f_pawn_square))
-  {
-    return false;
-  }
-  if (is_square_attacked(g.get_pieces(), f_pawn_square, enemy_color))
-  {
-    return false;
-  }
-  const auto g_pawn_square(square(king_square.get_x(), 6));
-  assert(to_str(g_pawn_square) == "g1" || to_str(g_pawn_square) == "g8");
-  if (!is_empty(g, g_pawn_square))
-  {
-    return false;
-  }
-  if (is_square_attacked(g.get_pieces(), g_pawn_square, enemy_color))
-  {
-    return false;
-  }
-
-  // Do not check for moving through check or into check,
-  // this would give recursions
-  return true;
+  return get_intermediate_squares(from, to);
 }
 
-bool can_castle_queenside(const piece& p, const game& g) noexcept
+} // namespace
+
+std::optional<square> get_castling_rook_square(
+  const game& g,
+  const piece& king,
+  const castling_type ct
+)
 {
-  if (p.get_type() != piece_type::king)
+  // R40.4 and FII.3: in Chess960, the rooks can start on any square
+  // of the back rank, at the side of the king that it castles to
+  assert(king.get_type() == piece_type::king);
+  const square& king_square{king.get_current_square()};
+  std::optional<square> rook_square;
+  for (const auto& p: g.get_pieces())
+  {
+    if (p.get_type() != piece_type::rook
+      || p.get_color() != king.get_color()
+      || has_moved(p)
+    )
+    {
+      continue;
+    }
+    const square& s{p.get_current_square()};
+    if (s.get_x() != king_square.get_x())
+    {
+      continue;
+    }
+    const bool is_at_side{
+      ct == castling_type::king_side
+      ? s.get_y() > king_square.get_y()
+      : s.get_y() < king_square.get_y()
+    };
+    if (!is_at_side)
+    {
+      continue;
+    }
+    // Take the rook that is the farthest away from the king,
+    // as in the starting position
+    if (!rook_square.has_value()
+      || std::abs(s.get_y() - king_square.get_y()) > std::abs(rook_square.value().get_y() - king_square.get_y())
+    )
+    {
+      rook_square = s;
+    }
+  }
+  return rook_square;
+}
+
+bool can_castle(const piece& p, const game& g, const castling_type ct)
+{
+  if (p.get_type() != piece_type::king || has_moved(p))
   {
     return false;
   }
-  assert(p.get_type() == piece_type::king);
   const chess_color player_color{p.get_color()};
   const chess_color enemy_color{get_other_color(player_color)};
-  const auto king_square{p.get_current_square()};
-  if (king_square != get_initial_king_square(player_color))
-  {
-    return false;
-  }
-  assert(to_str(king_square) == "e1" || to_str(king_square) == "e8");
-  if (has_moved(p))
+  const square& king_square{p.get_current_square()};
+  // The king must be on its first rank
+  if (king_square.get_x() != get_initial_king_square(player_color).get_x())
   {
     return false;
   }
@@ -154,56 +143,75 @@ bool can_castle_queenside(const piece& p, const game& g) noexcept
   {
     return false;
   }
-  const auto rook_square(square(king_square.get_x(), 0));
-  assert(to_str(rook_square) == "a1" || to_str(rook_square) == "a8");
-  if (!is_piece_at(g, rook_square))
+  const auto maybe_rook_square{get_castling_rook_square(g, p, ct)};
+  if (!maybe_rook_square.has_value())
   {
     return false;
   }
-  const auto rook{get_piece_at(g, rook_square)};
-  if (rook.get_type() != piece_type::rook)
+  const square& rook_square{maybe_rook_square.value()};
+  const piece_action_type at{
+    ct == castling_type::king_side
+    ? piece_action_type::castle_kingside
+    : piece_action_type::castle_queenside
+  };
+  const square king_to{get_king_target_square(player_color, at)};
+  const square rook_to{get_rook_target_square(player_color, at)};
+  // FII.3: all the squares between the king's initial and final squares
+  // (including the final square), and all of the squares between the rook's
+  // initial and final squares (including the final square),
+  // must be vacant except for the king and castling rook
+  for (const auto& path: { get_castling_path(king_square, king_to), get_castling_path(rook_square, rook_to) })
   {
-    return false;
+    for (const auto& s: path)
+    {
+      if (s != king_square && s != rook_square && !is_empty(g, s))
+      {
+        return false;
+      }
+    }
   }
-  if (has_moved(rook))
-  {
-    return false;
-  }
+  // F3.8.2.1: the king may not pass over or land on a square that is attacked
+  const auto king_path{get_castling_path(king_square, king_to)};
+  return std::none_of(
+    std::begin(king_path),
+    std::end(king_path),
+    [&g, enemy_color](const square& s) { return is_square_attacked(g.get_pieces(), s, enemy_color); }
+  );
+}
 
-  const auto b_pawn_square(square(king_square.get_x(), 1));
-  assert(to_str(b_pawn_square) == "b1" || to_str(b_pawn_square) == "b8");
-  if (!is_empty(g, b_pawn_square))
-  {
-    return false;
-  }
-  if (is_square_attacked(g.get_pieces(), b_pawn_square, enemy_color))
-  {
-    return false;
-  }
-  const auto c_pawn_square(square(king_square.get_x(), 2));
-  assert(to_str(c_pawn_square) == "c1" || to_str(c_pawn_square) == "c8");
-  if (!is_empty(g, c_pawn_square))
-  {
-    return false;
-  }
-  if (is_square_attacked(g.get_pieces(), c_pawn_square, enemy_color))
-  {
-    return false;
-  }
-  const auto d_pawn_square(square(king_square.get_x(), 3));
-  assert(to_str(d_pawn_square) == "d1" || to_str(d_pawn_square) == "d8");
-  if (!is_empty(g, d_pawn_square))
-  {
-    return false;
-  }
-  if (is_square_attacked(g.get_pieces(), d_pawn_square, enemy_color))
-  {
-    return false;
-  }
+void start_castling(game& g, const square& king_square, const castling_type ct)
+{
+  // R40.4: castling follows the Chess960 rules (FII.3),
+  // of which regular castling is a special case
+  const piece& king{get_piece_at(g, king_square)};
+  assert(can_castle(king, g, ct));
+  const chess_color color{king.get_color()};
+  const auto maybe_rook_square{get_castling_rook_square(g, king, ct)};
+  assert(maybe_rook_square.has_value());
+  const square rook_square{maybe_rook_square.value_or(king_square)};
+  const piece_action_type at{
+    ct == castling_type::king_side
+    ? piece_action_type::castle_kingside
+    : piece_action_type::castle_queenside
+  };
+  // FII.3.2: both pieces get an action, also when one of these does not move,
+  // so that both have castled
+  get_piece_at(g, king_square).add_action(
+    piece_action(color, piece_type::king, at, king_square, get_king_target_square(color, at))
+  );
+  get_piece_at(g, rook_square).add_action(
+    piece_action(color, piece_type::rook, at, rook_square, get_rook_target_square(color, at))
+  );
+}
 
-  // Do not check for moving through check or into check,
-  // this would give recursions
-  return true;
+bool can_castle_kingside(const piece& p, const game& g)
+{
+  return can_castle(p, g, castling_type::king_side);
+}
+
+bool can_castle_queenside(const piece& p, const game& g)
+{
+  return can_castle(p, g, castling_type::queen_side);
 }
 
 bool can_do_attack(
@@ -254,12 +262,7 @@ bool can_do_castle_kingside(
 )
 {
   assert(player_color == selected_piece.get_color());
-  const square king_square{get_initial_king_square(player_color)};
-  if (selected_piece.get_current_square() != king_square)
-  {
-    return false;
-  }
-  return can_castle_kingside(get_piece_at(g, king_square), g);
+  return can_castle_kingside(get_piece_at(g, selected_piece.get_current_square()), g);
 }
 
 bool can_do_castle_queenside(
@@ -269,12 +272,7 @@ bool can_do_castle_queenside(
 )
 {
   assert(player_color == selected_piece.get_color());
-  const square king_square{get_initial_king_square(player_color)};
-  if (selected_piece.get_current_square() != king_square)
-  {
-    return false;
-  }
-  return can_castle_queenside(get_piece_at(g, king_square), g);
+  return can_castle_queenside(get_piece_at(g, selected_piece.get_current_square()), g);
 }
 
 bool can_do_en_passant(
@@ -471,27 +469,19 @@ std::vector<piece_action> collect_all_piece_actions(const game& g)
             return is_square_attacked_by(attacked_squares, action.get_to(), enemy_color);
           }
         }
-        else if (action.get_action_type() == piece_action_type::castle_kingside)
+        else if (action.get_action_type() == piece_action_type::castle_kingside
+          || action.get_action_type() == piece_action_type::castle_queenside
+        )
         {
-          const square king_square{action.get_from()};
+          // F3.8.2.1: the king may not pass over or land on an attacked square
           const chess_color enemy_color{get_other_color(action.get_color())};
-          const square f_pawn_square{square(king_square.get_x(), 5)};
-          const square g_pawn_square{square(king_square.get_x(), 6)};
-          return is_square_attacked_by(attacked_squares, f_pawn_square, enemy_color)
-            || is_square_attacked_by(attacked_squares, g_pawn_square, enemy_color)
-          ;
-        }
-        else if (action.get_action_type() == piece_action_type::castle_queenside)
-        {
-          const square king_square{action.get_from()};
-          const chess_color enemy_color{get_other_color(action.get_color())};
-          const square b_pawn_square{square(king_square.get_x(), 1)};
-          const square c_pawn_square{square(king_square.get_x(), 2)};
-          const square d_pawn_square{square(king_square.get_x(), 3)};
-          return is_square_attacked_by(attacked_squares, b_pawn_square, enemy_color)
-            || is_square_attacked_by(attacked_squares, c_pawn_square, enemy_color)
-            || is_square_attacked_by(attacked_squares, d_pawn_square, enemy_color)
-          ;
+          for (const auto& s: get_castling_path(action.get_from(), action.get_to()))
+          {
+            if (is_square_attacked_by(attacked_squares, s, enemy_color))
+            {
+              return true;
+            }
+          }
         }
         return false;
       }
@@ -634,10 +624,7 @@ std::vector<piece_action> collect_all_king_actions(
   }
   if (can_castle_kingside(p, g))
   {
-    const square to{
-      p.get_current_square().get_x(),
-      p.get_current_square().get_y() + 2,
-    };
+    const square to{get_king_target_square(color, piece_action_type::castle_kingside)};
     actions.emplace_back(
         color, type, piece_action_type::castle_kingside, from, to
       
@@ -645,10 +632,7 @@ std::vector<piece_action> collect_all_king_actions(
   }
   if (can_castle_queenside(p, g))
   {
-    const square to{
-      p.get_current_square().get_x(),
-      p.get_current_square().get_y() - 2,
-    };
+    const square to{get_king_target_square(color, piece_action_type::castle_queenside)};
     actions.emplace_back(
         color, type, piece_action_type::castle_queenside, from, to
       

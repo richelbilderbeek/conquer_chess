@@ -1,4 +1,5 @@
 #include "ai.h"
+#include "castling_type.h"
 
 #include "chess_color.h"
 #include "game.h"
@@ -24,6 +25,23 @@ bool is_ai(const lobby_options& o, const side s)
   return o.get_name(s) == "AI";
 }
 
+void add_ai_action(game_controller& c, const piece_action& action)
+{
+  if (action.get_action_type() == piece_action_type::castle_kingside
+    || action.get_action_type() == piece_action_type::castle_queenside
+  )
+  {
+    // R40.4: the rook castles too
+    start_castling(
+      c.get_game(),
+      action.get_from(),
+      action.get_action_type() == piece_action_type::castle_kingside ? castling_type::king_side : castling_type::queen_side
+    );
+    return;
+  }
+  get_piece_at(c.get_game(), action.get_from()).add_action(action);
+}
+
 bool do_random_ai_action(game_controller& c, const chess_color color, std::default_random_engine& rng)
 {
   // R35.2: a random move, by a piece that is not busy
@@ -45,7 +63,7 @@ bool do_random_ai_action(game_controller& c, const chess_color color, std::defau
   }
   std::uniform_int_distribution<std::size_t> distribution(0, actions.size() - 1);
   const piece_action& action{actions[distribution(rng)]};
-  get_piece_at(c.get_game(), action.get_from()).add_action(action);
+  add_ai_action(c, action);
   return true;
 }
 
@@ -88,7 +106,7 @@ bool do_ai_action(game_controller& c, const chess_color color, std::default_rand
         }
       )
     };
-    get_piece_at(c.get_game(), best->get_from()).add_action(*best);
+    add_ai_action(c, *best);
     return true;
   }
   return do_random_ai_action(c, color, rng);

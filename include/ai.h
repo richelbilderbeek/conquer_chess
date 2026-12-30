@@ -4,6 +4,7 @@
 #include "chess_color.h"
 #include "game_controller.h"
 #include "lobby_options.h"
+#include "piece_action.h"
 #include "side.h"
 
 #include <random>
@@ -13,6 +14,10 @@ bool is_ai(const lobby_options& o, const side s);
 
 /// Let the AI of a color do one random action, if it can (R35.2).
 /// Returns true if an action is done
+/// Let the AI add an action to a piece.
+/// When castling, the rook gets an action too (R40.4)
+void add_ai_action(game_controller& c, const piece_action& action);
+
 /// Let the AI do an action, following its simple rules (R35.2):
 /// a piece of low value attacks a piece of higher value (R35.6),
 /// else it does a random action.
