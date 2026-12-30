@@ -109,6 +109,8 @@ void draw_theme_icon(menu_view& v)
     game_resources::get().get_race_logo_textures().get_logo(r),
     v.get_layout().get_theme_icon()
   );
+  // R12.9: the icon is clearly visible, with a thick outline as around a selected button
+  draw_outline(v.get_layout().get_theme_icon_outline());
 }
 
 void draw_options_panel(menu_view& v)

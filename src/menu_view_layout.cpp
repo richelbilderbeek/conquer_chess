@@ -75,6 +75,12 @@ menu_view_layout::menu_view_layout(
     screen_coordinate(x10 - icon_size, top),
     screen_coordinate(x10, top + icon_size)
   );
+  // R12.9: a thick outline around the icon, as around a selected button
+  const int outline_margin{8};
+  m_theme_icon_outline = screen_rect(
+    screen_coordinate(x10 - icon_size - outline_margin, top - outline_margin),
+    screen_coordinate(x10 + outline_margin, top + icon_size + outline_margin)
+  );
 }
 
 std::vector<screen_rect> get_panels(const menu_view_layout& layout)
