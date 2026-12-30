@@ -3,7 +3,6 @@
 #include "map_filenames.h"
 #include "chess_clock.h"
 #include "game_speed.h"
-#include "action_history.h"
 #include "action_number.h"
 #include "chess_color.h"
 #include "delta_t.h"
