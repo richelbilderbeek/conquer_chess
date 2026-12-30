@@ -2030,6 +2030,20 @@ void test_requirements()
     assert(o.get_race(side::rhs) == race::spawn);
     assert(is_ai(o, side::rhs));
   }
+  /// Tests R12.9: The icon to pick the UI theme is clearly visible.
+  /// To do so, in a similar fashion as a selected button, it has a thick outline around it
+  {
+    const screen_rect screen(screen_coordinate(0, 0), screen_coordinate(1600, 900));
+    const menu_view_layout layout(screen);
+    const auto& icon{layout.get_theme_icon()};
+    const auto& outline{layout.get_theme_icon_outline()};
+    // The outline is around the icon, so it does not cover the icon
+    assert(outline.get_tl().get_x() < icon.get_tl().get_x());
+    assert(outline.get_tl().get_y() < icon.get_tl().get_y());
+    assert(outline.get_br().get_x() > icon.get_br().get_x());
+    assert(outline.get_br().get_y() > icon.get_br().get_y());
+    assert(is_in(outline, screen));
+  }
   test_replay_with_captures();
   test_chess960();
   test_chess960_castling();
