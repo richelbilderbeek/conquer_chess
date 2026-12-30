@@ -736,7 +736,7 @@ How the game gives these on Steam is in [R44](#r44-steam-achievements).
 
 | ID | Requirement | Status | Proof |
 |----|-------------|--------|-------|
-| R46.1 | There exists a script called `docs/scripts/build_and_run.sh` that builds and runs the game | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a6d0749d71806e07e1f8a2d555116e239717d655/docs/scripts/build_and_run.sh#L16), [2](https://github.com/richelbilderbeek/conquer_chess/blob/a6d0749d71806e07e1f8a2d555116e239717d655/docs/build_and_run.md#L81) |
+| R46.1 | There exists a script called [`docs/scripts/build_and_run.sh`](https://github.com/richelbilderbeek/conquer_chess/blob/main/docs/scripts/build_and_run.sh) that builds and runs the game | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a6d0749d71806e07e1f8a2d555116e239717d655/docs/scripts/build_and_run.sh#L16), [2](https://github.com/richelbilderbeek/conquer_chess/blob/a6d0749d71806e07e1f8a2d555116e239717d655/docs/build_and_run.md#L81) |
 
 ## FIDE requirements
 
