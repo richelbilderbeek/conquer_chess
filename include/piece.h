@@ -246,6 +246,14 @@ double get_f_health(const piece& p) noexcept;
 /// Assumes the piece is a Rooxx
 double get_f_shield(const piece& p);
 
+/// Does the piece have an increased attack speed, which happens to Spawn when protected (R43.13)?
+/// @param pieces all pieces, to determine if the piece is protected
+bool has_increased_attack_speed(const piece& p, const std::vector<piece>& pieces);
+
+/// Does the piece have an increased movement speed, which happens to Rooxx when protected (R43.14)?
+/// @param pieces all pieces, to determine if the piece is protected
+bool has_increased_movement_speed(const piece& p, const std::vector<piece>& pieces);
+
 /// Is the piece regenerating its health (R43.11)?
 /// Spawn pieces regenerate their health, and Kingdom pieces do so when protected,
 /// as long as their health is not full

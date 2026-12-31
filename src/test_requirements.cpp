@@ -1,4 +1,5 @@
 #include "test_requirements.h"
+#include "balance.h"
 
 #include "line_edit.h"
 #include "action_number.h"
@@ -1077,6 +1078,61 @@ void test_chess960()
 
 } // namespace
 
+/// Tests R43.13, R43.14 and R43.15
+void test_race_indicators()
+{
+#ifndef NDEBUG
+  /// Tests R43.13: An important internal state that must be displayed is
+  /// if the piece has an increased attack rate (this happens to Spawn, when protected)
+  {
+    const std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::pawn, square("d2"), race::spawn),
+      piece(chess_color::white, piece_type::bishop, square("c1"), race::spawn),
+      piece(chess_color::white, piece_type::pawn, square("h4"), race::spawn),
+      piece(chess_color::white, piece_type::pawn, square("b2"), race::kingdom),
+      piece(chess_color::white, piece_type::bishop, square("a1"), race::kingdom)
+    };
+    assert(has_increased_attack_speed(pieces[0], pieces)); // Spawn, protected by the bishop
+    assert(!has_increased_attack_speed(pieces[2], pieces)); // Spawn, not protected
+    assert(!has_increased_attack_speed(pieces[3], pieces)); // Kingdom, protected
+    const square_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(100, 100)));
+    assert(is_in(layout.get_has_increased_attack_speed(), layout.get_square()));
+    // It does not overlap with the other symbols, that are below it
+    assert(layout.get_has_increased_attack_speed().get_br().get_y() <= layout.get_is_protected().get_tl().get_y());
+  }
+  /// Tests R43.14: An important internal state that must be displayed is
+  /// if the piece has an increased movement speed (this happens to Rooxx, when protected)
+  {
+    const std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::pawn, square("d2"), race::rooxx),
+      piece(chess_color::white, piece_type::bishop, square("c1"), race::rooxx),
+      piece(chess_color::white, piece_type::pawn, square("h4"), race::rooxx),
+      piece(chess_color::white, piece_type::pawn, square("b2"), race::spawn),
+      piece(chess_color::white, piece_type::bishop, square("a1"), race::spawn)
+    };
+    assert(has_increased_movement_speed(pieces[0], pieces)); // Rooxx, protected by the bishop
+    assert(!has_increased_movement_speed(pieces[2], pieces)); // Rooxx, not protected
+    assert(!has_increased_movement_speed(pieces[3], pieces)); // Spawn, protected
+    const square_layout layout(screen_rect(screen_coordinate(0, 0), screen_coordinate(100, 100)));
+    assert(is_in(layout.get_has_increased_movement_speed(), layout.get_square()));
+    assert(layout.get_has_increased_movement_speed().get_br().get_x() <= layout.get_has_increased_attack_speed().get_tl().get_x());
+    assert(layout.get_has_increased_movement_speed().get_br().get_y() <= layout.get_is_regenerating_health().get_tl().get_y());
+  }
+  /// Tests R43.15: An important internal state that must be displayed is
+  /// if the piece is healing (this happens to Kingdom, when protected)
+  {
+    std::vector<piece> pieces{
+      piece(chess_color::white, piece_type::pawn, square("d2"), race::kingdom),
+      piece(chess_color::white, piece_type::bishop, square("c1"), race::kingdom),
+      piece(chess_color::white, piece_type::pawn, square("h4"), race::kingdom)
+    };
+    for (auto& p: pieces) { p.receive_damage(0.1); }
+    assert(is_regenerating_health(pieces[0], pieces)); // Protected by the bishop: healing
+    assert(!is_regenerating_health(pieces[2], pieces)); // Not protected: not healing
+  }
+#endif // NDEBUG
+}
+
 void test_requirements()
 {
 #ifndef NDEBUG
@@ -1939,6 +1995,7 @@ void test_requirements()
     assert(is_square_protected(pieces, square("b2"), chess_color::white)); // Protected by the bishop on c1
     assert(!is_square_protected(pieces, square("a1"), chess_color::white)); // The rook is not protected
   }
+  test_balance();
   /// Tests R43.11: An important internal state that must be displayed is
   /// if the piece is regenerating its health (for Spawn, and for Kingdom when protected)
   {
@@ -1972,6 +2029,7 @@ void test_requirements()
     assert(is_in(layout.get_is_regenerating_shield(), layout.get_square()));
     assert(layout.get_is_regenerating_shield().get_br().get_x() <= layout.get_is_regenerating_health().get_tl().get_x());
   }
+  test_race_indicators();
   /// Tests R35.4: If a player uses the name 'AI', this means that in the game that player is controlled by an AI opponent
   {
     lobby_options o;

@@ -87,9 +87,16 @@ public:
   /// The symbol to show if the piece is regenerating its shield (R43.12)
   const screen_rect& get_is_regenerating_shield() const noexcept { return m_is_regenerating_shield; }
 
+  /// The symbol to show if the piece has an increased attack speed (R43.13)
+  const screen_rect& get_has_increased_attack_speed() const noexcept { return m_has_increased_attack_speed; }
+
+  /// The symbol to show if the piece has an increased movement speed (R43.14)
+  const screen_rect& get_has_increased_movement_speed() const noexcept { return m_has_increased_movement_speed; }
+
 private:
 
-
+  screen_rect m_has_increased_attack_speed;
+  screen_rect m_has_increased_movement_speed;
   screen_rect m_health_bar;
   screen_rect m_is_protected;
   screen_rect m_is_regenerating_health;

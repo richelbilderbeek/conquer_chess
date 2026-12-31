@@ -8,9 +8,11 @@
 #include "square.h"
 #include "square_layout.h"
 #include <SFML/Graphics/CircleShape.hpp>
+#include <SFML/Graphics/ConvexShape.hpp>
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/RectangleShape.hpp>
 #include <SFML/System/Angle.hpp>
+#include <SFML/System/Vector2.hpp>
 #include <stdexcept>
 #include <vector>
 
@@ -28,6 +30,7 @@
 
 #include <algorithm>
 #include <cassert>
+#include <cmath>
 #include <cstdint>
 #include <functional>
 #include <iterator>
@@ -126,6 +129,89 @@ void draw_pieces(
     {
       draw_plus(square_layout.get_is_regenerating_shield(), sf::Color::Cyan);
     }
+    // R43.13: show the piece has an increased attack speed, with orange crossed swords
+    if (has_increased_attack_speed(piece, game.get_pieces()))
+    {
+      draw_crossed_swords(square_layout.get_has_increased_attack_speed(), get_increased_attack_speed_color());
+    }
+    // R43.14: show the piece has an increased movement speed, with a yellow 'fast forward' symbol
+    if (has_increased_movement_speed(piece, game.get_pieces()))
+    {
+      draw_fast_forward(square_layout.get_has_increased_movement_speed(), sf::Color::Yellow);
+    }
+  }
+}
+
+sf::Color get_increased_attack_speed_color() noexcept
+{
+  constexpr std::uint8_t full{255};
+  constexpr std::uint8_t half{128};
+  return {full, half, 0};
+}
+
+void draw_crossed_swords(const screen_rect& r, const sf::Color& c)
+{
+  constexpr float half{0.5F};
+  constexpr float min_thickness{2.0F};
+  // Two crossed swords, each a blade with a crossguard near its hilt,
+  // with a black outline, so that they are visible on any square
+  const auto w{static_cast<float>(get_width(r))};
+  const auto h{static_cast<float>(get_height(r))};
+  const float length{std::sqrt((w * w) + (h * h))};
+  const float thickness{std::max(min_thickness, w / 6.0F)};
+  const float guard_length{length / 3.0F};
+  const float guard_offset{length / 4.0F};
+  const sf::Vector2f center(
+    static_cast<float>(r.get_tl().get_x()) + (w * half),
+    static_cast<float>(r.get_tl().get_y()) + (h * half)
+  );
+  constexpr float angle{45.0F};
+  constexpr float right_angle{90.0F};
+  for (const float degrees: { angle, -angle })
+  {
+    sf::RectangleShape blade(sf::Vector2f(length, thickness));
+    blade.setOrigin(sf::Vector2f(length * half, thickness * half));
+    blade.setPosition(center);
+    blade.setRotation(sf::degrees(degrees));
+    // The crossguard is perpendicular to the blade, near the lower end of the blade
+    const sf::Angle a{sf::degrees(degrees)};
+    const float side{degrees > 0.0F ? -1.0F : 1.0F};
+    const sf::Vector2f guard_center{
+      center + sf::Vector2f(std::cos(a.asRadians()), std::sin(a.asRadians())) * (side * guard_offset)
+    };
+    sf::RectangleShape guard(sf::Vector2f(guard_length, thickness));
+    guard.setOrigin(sf::Vector2f(guard_length * half, thickness * half));
+    guard.setPosition(guard_center);
+    guard.setRotation(sf::degrees(degrees + right_angle));
+    for (auto* shape: { &blade, &guard })
+    {
+      shape->setFillColor(c);
+      shape->setOutlineColor(sf::Color::Black);
+      shape->setOutlineThickness(1.0F);
+      get_render_window().draw(*shape);
+    }
+  }
+}
+
+void draw_fast_forward(const screen_rect& r, const sf::Color& c)
+{
+  constexpr float half{0.5F};
+  // Two triangles pointing to the right, with a black outline,
+  // so that they are visible on any square
+  const auto x{static_cast<float>(r.get_tl().get_x())};
+  const auto y{static_cast<float>(r.get_tl().get_y())};
+  const auto w{static_cast<float>(get_width(r))};
+  const auto h{static_cast<float>(get_height(r))};
+  for (const float left: { x, x + (w * half) })
+  {
+    sf::ConvexShape triangle(3);
+    triangle.setPoint(0, sf::Vector2f(left, y));
+    triangle.setPoint(1, sf::Vector2f(left + (w * half), y + (h * half)));
+    triangle.setPoint(2, sf::Vector2f(left, y + h));
+    triangle.setFillColor(c);
+    triangle.setOutlineColor(sf::Color::Black);
+    triangle.setOutlineThickness(1.0F);
+    get_render_window().draw(triangle);
   }
 }
 
