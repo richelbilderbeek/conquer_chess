@@ -1,9 +1,13 @@
 #include "balance.h"
 
+#include "chess_color.h"
+#include "delta_t.h"
 #include "game.h"
 #include "piece.h"
 #include "piece_action.h"
+#include "piece_action_type.h"
 #include "piece_type.h"
+#include "race.h"
 #include "square.h"
 
 #include <algorithm>
