@@ -72,12 +72,17 @@ void test_balance()
     const auto r{simulate_pawn_fight(race::classic, race::classic)};
     assert(!r.m_winner.has_value());
   }
-  // Two pawns of different races: one survives
+  constexpr double max_f_left{0.01};
+  for (const auto a: get_all_races())
   {
-    const auto r{simulate_pawn_fight(race::classic, race::spawn)};
-    assert(r.m_winner == chess_color::white);
-    assert(r.m_f_left > 0.0);
-    assert(r.m_f_left < 1.0);
+    for (const auto b: get_all_races())
+    {
+      // R41.8: When two unprotected fresh pawns of two races encounter each other,
+      // a mutual 1-on-1 fight between the two pawns must be close,
+      // i.e. the one pawn that survives only does so barely: with at most 1% left
+      const auto r{simulate_pawn_fight(a, b)};
+      assert(r.m_f_left <= max_f_left);
+    }
   }
 #endif // NDEBUG
 }
