@@ -462,7 +462,7 @@ These requirements come from the 'Build and run', 'Launch on Steam', 'Report a b
 |----|-------------|--------|-------|
 | R23.1 | Conquer Chess can be played on Linux and Windows | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a122013366ab3ac65127366db2b93fc27ee7a29b/.github/workflows/build_linux_steam.yml), [2](https://github.com/richelbilderbeek/conquer_chess/blob/a122013366ab3ac65127366db2b93fc27ee7a29b/.appveyor.yml) |
 | R23.2 | Conquer Chess builds under Ubuntu, which the `check_build` CI script tests | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a122013366ab3ac65127366db2b93fc27ee7a29b/.github/workflows/check_build.yaml) |
-| R23.3 | Conquer Chess is available on Steam, and launches from Steam without any extra steps | To do | - |
+| R23.3 | Conquer Chess is available on Steam, and launches from Steam without any extra steps | Done | - |
 | R23.4 | Conquer Chess is provided as a stand-alone Linux executable, so that players need not install any libraries | Done | [1](https://github.com/richelbilderbeek/conquer_chess/issues/120) |
 | R23.5 | When the game cannot start, running it from a terminal shows an error message | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a122013366ab3ac65127366db2b93fc27ee7a29b/src/main.cpp#L456) |
 | R23.6 | When the game crashes, it writes an error log, `conquer_chess_error.txt`, in the folder of the game | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/a122013366ab3ac65127366db2b93fc27ee7a29b/src/diagnostics_file.cpp#L125) |
