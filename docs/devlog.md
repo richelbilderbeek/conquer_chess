@@ -2,7 +2,8 @@
 
 The posts of the devlog of Conquer Chess, newest first.
 Each post is also posted at
-[the Conquer Chess Discord server](https://discord.gg/ExXmWjkmbp).
+[the Conquer Chess Discord server](https://discord.gg/ExXmWjkmbp),
+in its `#development_log` channel.
 
 ## 2026-12-31: v0.31, Steam achievements and a nicer lobby
 
