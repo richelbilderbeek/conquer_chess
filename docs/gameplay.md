@@ -57,8 +57,8 @@ damage:
 Race    |Maximum health [1] |Maximum shield [2]|Other features
 --------|-------------------|------------------|------------------
 Classic |1.0                |0.0               |None
-Kingdom |0.75               |0.0               |None
-Rooxx   |0.5                |0.5               |Regenerate 0.25 shield per chess move `[4]`
+Kingdom |1.0                |0.0               |None
+Rooxx   |0.4                |0.4               |Regenerates 0.1 shield per chess move `[4]`
 Spawn   |0.5                |0.0               |Regenerates 0.25 health per chess move `[3]`
 
 <!-- markdownlint-enable MD013 -->
@@ -75,8 +75,8 @@ Race    |Movement speed [1] |Attack speed [2]
 --------|-------------------|------------------
 Classic |1                  |1.0
 Kingdom |1.0                |1.0
-Rooxx   |0.9                |1.1
-Spawn   |1.1                |0.9
+Rooxx   |0.9                |1.125
+Spawn   |1.1                |1.5
 
 - `[1]` From [the requirements](requirements.md#fide-requirements) rule `F1.2.CC.8`
 - `[2]` From [the requirements](requirements.md#fide-requirements) rule `F1.2.CC.9`

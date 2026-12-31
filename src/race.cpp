@@ -23,15 +23,16 @@ std::vector<race> get_all_races() noexcept
 // These values balance the races: NOLINTBEGIN(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
 double get_attack_speed(const race r) noexcept
 {
+  // R41.8: these values make a fight between two pawns of different races close
   switch (r)
   {
     case race::classic: return 1.0;
-    case race::rooxx: return 1.1;
+    case race::rooxx: return 1.125;
     case race::kingdom: return 1.0;
     default:
     case race::spawn:
       assert(r == race::spawn);
-      return 0.9;
+      return 1.5;
   }
 }
 
@@ -42,11 +43,12 @@ double get_health_regeneration_rate(const race r) noexcept
 
 double get_max_health(const race r)
 {
+  // R41.8: these values make a fight between two pawns of different races close
   switch (r)
   {
     case race::classic: return 1.0;
-    case race::rooxx: return 0.5;
-    case race::kingdom: return 0.75;
+    case race::rooxx: return 0.4;
+    case race::kingdom: return 1.0;
     default:
     case race::spawn:
       assert(r == race::spawn);
@@ -59,7 +61,7 @@ double get_max_shield(const race r)
   switch (r)
   {
     case race::classic: return 0.0;
-    case race::rooxx: return 0.5;
+    case race::rooxx: return 0.4;
     case race::kingdom: return 0.0;
     default:
     case race::spawn:
@@ -100,7 +102,8 @@ double get_protected_health_regeneration_rate(const race r) noexcept
 
 double get_shield_regeneration_rate(const race r) noexcept
 {
-  return r == race::rooxx ? 0.25 : 0.0;
+  // R41.8: this value makes a fight between two pawns of different races close
+  return r == race::rooxx ? 0.1 : 0.0;
 }
 // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers)
 
@@ -141,8 +144,8 @@ void test_race()
   {
     assert(get_attack_speed(race::classic) == 1.0);
     assert(get_attack_speed(race::kingdom) == 1.0);
-    assert(get_attack_speed(race::rooxx) == 1.1);
-    assert(get_attack_speed(race::spawn) == 0.9);
+    assert(get_attack_speed(race::rooxx) == 1.125);
+    assert(get_attack_speed(race::spawn) == 1.5);
   }
   // get_health_regeneration_rate, rule `F1.2.CC.6`
   // `F1.2.CC.6`: A piece of the Spawn race can regenerate its health
@@ -156,7 +159,7 @@ void test_race()
   // `F1.2.CC.7`: A piece of the Rooxx race can regenerate its shield
   {
     assert(get_shield_regeneration_rate(race::classic) == 0.0);
-    assert(get_shield_regeneration_rate(race::rooxx) == 0.25);
+    assert(get_shield_regeneration_rate(race::rooxx) == 0.1);
     assert(get_shield_regeneration_rate(race::kingdom) == 0.0);
     assert(get_shield_regeneration_rate(race::spawn) == 0.0);
   }
@@ -188,15 +191,15 @@ void test_race()
   // `F1.2.CC.4`: All pieces of the a race have an equal amount of maximum health, where the maximum health level is defined...
   {
     assert(get_max_health(race::classic) == 1.0);
-    assert(get_max_health(race::rooxx) == 0.5);
-    assert(get_max_health(race::kingdom) == 0.75);
+    assert(get_max_health(race::rooxx) == 0.4);
+    assert(get_max_health(race::kingdom) == 1.0);
     assert(get_max_health(race::spawn) == 0.5);
   }
   // get_max_shield (`F1.2.CC.5`)
   // `F1.2.CC.5`: All pieces of the Rooxx race have a shield, other races do not have a shield
   {
     assert(get_max_shield(race::classic) == 0.0);
-    assert(get_max_shield(race::rooxx) == 0.5);
+    assert(get_max_shield(race::rooxx) == 0.4);
     assert(get_max_shield(race::kingdom) == 0.0);
     assert(get_max_shield(race::spawn) == 0.0);
 

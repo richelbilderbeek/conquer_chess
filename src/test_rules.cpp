@@ -149,11 +149,13 @@ void test_rule_1_2_cc()
       }
     );
     piece& king{get_piece_at(g, "e1")};
+    const double max_shield{get_max_shield(race::rooxx)};
+    const double rate{get_shield_regeneration_rate(race::rooxx)};
     king.receive_damage(0.25);
-    assert(is_about_equal(king.get_shield(), 0.25));
+    assert(is_about_equal(king.get_shield(), max_shield - 0.25));
     g.tick(delta_t(0.5));
-    assert(is_about_equal(get_piece_at(g, "e1").get_shield(), 0.375));
-    g.tick(delta_t(1.0));
+    assert(is_about_equal(get_piece_at(g, "e1").get_shield(), max_shield - 0.25 + (0.5 * rate)));
+    for (int i{0}; i != 10; ++i) { g.tick(delta_t(1.0)); }
     assert(is_about_equal(get_piece_at(g, "e1").get_shield(), get_max_shield(race::rooxx)));
   }
   /// `F1.2.CC.8` All pieces of a race take an equal amount of time to move
@@ -219,7 +221,8 @@ void test_rule_1_2_cc()
     get_piece_at(g, "b2").receive_damage(0.5);
     g.tick(delta_t(0.5));
     const double health{get_piece_at(g, "b2").get_health()};
-    assert(is_about_equal(health, is_protected ? 0.375 : 0.25));
+    const double health_after_damage{get_max_health(race::kingdom) - 0.5};
+    assert(is_about_equal(health, is_protected ? health_after_damage + (0.5 * 0.25) : health_after_damage));
   }
   /// Rooxx: increase movement speed by 20%
   for (const bool is_protected: { true, false })
@@ -260,7 +263,7 @@ void test_rule_1_2_cc()
     );
     g.tick(delta_t(0.25));
     const double damage{1.0 - get_piece_at(g, "a8").get_health()};
-    const double expected{0.25 * 0.9 * (is_protected ? 1.2 : 1.0)};
+    const double expected{0.25 * get_attack_speed(race::spawn) * (is_protected ? 1.2 : 1.0)};
     assert(is_about_equal(damage, expected));
   }
   // NOLINTEND(readability-magic-numbers,cppcoreguidelines-avoid-magic-numbers,bugprone-unchecked-optional-access,cert-msc32-c,cert-msc51-cpp,readability-function-size,google-readability-function-size,hicpp-function-size)
