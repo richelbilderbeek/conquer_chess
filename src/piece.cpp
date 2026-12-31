@@ -362,6 +362,22 @@ double piece::get_max_shield() const
   return m_max_shield;
 }
 
+bool has_increased_attack_speed(const piece& p, const std::vector<piece>& pieces)
+{
+  // R43.13: Spawn, when protected
+  return ::get_protected_attack_speed_factor(p.get_race()) > 1.0
+    && is_square_protected(pieces, p.get_current_square(), p.get_color())
+  ;
+}
+
+bool has_increased_movement_speed(const piece& p, const std::vector<piece>& pieces)
+{
+  // R43.14: Rooxx, when protected
+  return ::get_protected_movement_speed_factor(p.get_race()) > 1.0
+    && is_square_protected(pieces, p.get_current_square(), p.get_color())
+  ;
+}
+
 bool is_regenerating_health(const piece& p, const std::vector<piece>& pieces)
 {
   if (is_dead(p) || get_f_health(p) >= 1.0)

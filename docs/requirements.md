@@ -673,6 +673,7 @@ These requirements are from [issue #128](https://github.com/richelbilderbeek/con
 | R41.5 | The Kingdom race suits a pragmatic, unsophisticated and direct playstyle | To do | [1](https://github.com/richelbilderbeek/conquer_chess/blob/b205df4284599de8fb196921933cf9421c57d61f/src/race.cpp#L23) |
 | R41.6 | The Spawn race suits a playstyle of speed, aggressiveness and recklessness | To do | [1](https://github.com/richelbilderbeek/conquer_chess/blob/b205df4284599de8fb196921933cf9421c57d61f/src/race.cpp#L23) |
 | R41.7 | The Classic race has no special features, as to match a classic chess piece set | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/b205df4284599de8fb196921933cf9421c57d61f/src/test_requirements.cpp#L515), [2](https://github.com/richelbilderbeek/conquer_chess/blob/b205df4284599de8fb196921933cf9421c57d61f/src/race.cpp#L24) |
+| R41.8 | When two unprotected fresh pawns of two races encounter each other, a mutual 1-on-1 fight between the two pawns must be close, i.e. the one pawn that survives only does so barely | To do | - |
 
 ### R42. Themes
 
@@ -700,6 +701,9 @@ These requirements are from [issue #401](https://github.com/richelbilderbeek/con
 | R43.10 | An important internal state that must be displayed is if the piece is protected ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/b205df4284599de8fb196921933cf9421c57d61f/src/test_requirements.cpp#L1935), [2](https://github.com/richelbilderbeek/conquer_chess/blob/b205df4284599de8fb196921933cf9421c57d61f/src/draw_board.cpp#L109) |
 | R43.11 | An important internal state that must be displayed is if the piece is regenerating its health (for Spawn, and for Kingdom when protected) ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/b205df4284599de8fb196921933cf9421c57d61f/src/test_requirements.cpp#L1942), [2](https://github.com/richelbilderbeek/conquer_chess/blob/b205df4284599de8fb196921933cf9421c57d61f/src/draw_board.cpp#L119) |
 | R43.12 | An important internal state that must be displayed is if the piece is regenerating its shield (for Rooxx) ([issue #401](https://github.com/richelbilderbeek/conquer_chess/issues/401)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/b205df4284599de8fb196921933cf9421c57d61f/src/test_requirements.cpp#L1964), [2](https://github.com/richelbilderbeek/conquer_chess/blob/b205df4284599de8fb196921933cf9421c57d61f/src/draw_board.cpp#L124) |
+| R43.13 | An important internal state that must be displayed is if the piece has an increased attack rate (this happens to Spawn, when protected) | Done | - |
+| R43.14 | An important internal state that must be displayed is if the piece has an increased movement speed (this happens to Rooxx, when protected) | Done | - |
+| R43.15 | An important internal state that must be displayed is if the piece is healing (this happens to Kingdom, when protected) | Done | - |
 
 ### R44. Steam achievements
 

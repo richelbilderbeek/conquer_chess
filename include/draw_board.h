@@ -37,6 +37,12 @@ void draw_unit_paths(
   const board_layout& layout
 );
 
+/// Draw crossed swords, to show a piece has an increased attack speed (R43.13)
+void draw_crossed_swords(const screen_rect& r, const sf::Color& c);
+
+/// Draw a 'fast forward' symbol, to show a piece has an increased movement speed (R43.14)
+void draw_fast_forward(const screen_rect& r, const sf::Color& c);
+
 /// Draw a plus symbol, such as to show a piece regenerates its health (R43.11)
 void draw_plus(const screen_rect& r, const sf::Color& c);
 

@@ -59,6 +59,17 @@ square_layout::square_layout(const screen_rect& r)
       m_is_regenerating_health.get_tl() - screen_coordinate(icon_width + gap, 0),
       m_is_regenerating_health.get_br() - screen_coordinate(icon_width + gap, 0)
     );
+    // R43.13 and R43.14: has an increased attack speed, has an increased movement speed,
+    // in a row above the symbols for protectedness and regeneration
+    const screen_coordinate up(0, get_height(m_is_protected) + gap);
+    m_has_increased_attack_speed = screen_rect(
+      m_is_protected.get_tl() - up,
+      m_is_protected.get_br() - up
+    );
+    m_has_increased_movement_speed = screen_rect(
+      m_has_increased_attack_speed.get_tl() - screen_coordinate(icon_width + gap, 0),
+      m_has_increased_attack_speed.get_br() - screen_coordinate(icon_width + gap, 0)
+    );
   }
 }
 
