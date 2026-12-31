@@ -251,3 +251,5 @@ SDK
 gamepad
 DS
 devlogs
+devlog
+Devlog
