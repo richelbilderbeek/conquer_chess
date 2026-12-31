@@ -88,6 +88,7 @@ Requirements about the code of the game.
 | R4.21 | A page called 'Chess engines' describes both chess engines, `claude` and `disservin` (see [R9.18](#r9-game)), and documents each corner case where these disagreed, so that a human can check it: with a picture of the position, the outcome of both engines, and a link to the code where this position is tested | Done | [1](chess_engines.md), [2](chess_engines/rook_through_piece_position.png), [3](chess_engines/rook_through_piece_claude_before.png) |
 | R4.22 | The website has a section called 'Misc', that is visible in the main menu. Its subsections are ordered alphabetically ([issue #337](https://github.com/richelbilderbeek/conquer_chess/issues/337)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/5895703143f36626b96008ecdde15d66d7028f70/zensical.toml#L18), [2](requirements.md) |
 | R4.23 | The ['Graphics'](graphics_overview.md) page is in the 'Misc' section ([issue #354](https://github.com/richelbilderbeek/conquer_chess/issues/354)) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/5895703143f36626b96008ecdde15d66d7028f70/zensical.toml#L27) |
+| R4.24 | The website shows how users can find [the Conquer Chess Discord server](https://discord.gg/ExXmWjkmbp) | Done | - |
 
 ### R5. Runtime speed profile
 
@@ -136,6 +137,7 @@ These requirements come from [the guidelines for humans to contribute](contribut
 | R7.15 | The community meets at [the Conquer Chess Discord server](https://discord.gg/ExXmWjkmbp), where questions, ideas, graphics and audio can be shared too | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/5895703143f36626b96008ecdde15d66d7028f70/docs/community.md#L10) |
 | R7.16 | A bug report of a bug that happens before the game starts includes the error message shown when running the game from a terminal. A bug report of a crash includes the error log, see [R23.6](#r23-platforms-and-distribution) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/5895703143f36626b96008ecdde15d66d7028f70/docs/report_a_pre_game_bug.md), [2](https://github.com/richelbilderbeek/conquer_chess/blob/5895703143f36626b96008ecdde15d66d7028f70/docs/report_in_game_bug.md) |
 | R7.17 | If a suggestion conflicts with the current requirements, this is pointed out in a friendly way, with links to the requirements that are broken. It then adds: 'Do you still think this is a good idea? I will notify the repository owner, so he can take care of your reply' | Done | [1](contributing.md#accepting-contributions), [2](contributing.md#ai-powered-contributions), [3](https://github.com/richelbilderbeek/conquer_chess/blob/5895703143f36626b96008ecdde15d66d7028f70/AGENTS.md#L35) |
+| R7.18 | The devlogs are posted at [the Conquer Chess Discord server](https://discord.gg/ExXmWjkmbp) | To do | - |
 
 ### R8. AI collaboration
 
