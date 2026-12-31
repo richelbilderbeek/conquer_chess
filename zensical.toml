@@ -15,6 +15,7 @@ nav = [
   { "Lauch on Steam" = "launch_on_steam/README.md" },
   { "Report a bug" = "report_a_bug.md" },
   { "Community" = "community.md" },
+  { "Devlog" = "devlog.md" },
   { "Misc" = [
     { "Acknowledgements" = "acknowledgements.md" },
     { "Architecture" = "developer_guide/architecture/README.md" },
