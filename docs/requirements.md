@@ -138,6 +138,7 @@ These requirements come from [the guidelines for humans to contribute](contribut
 | R7.16 | A bug report of a bug that happens before the game starts includes the error message shown when running the game from a terminal. A bug report of a crash includes the error log, see [R23.6](#r23-platforms-and-distribution) | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/42fffe9cdb0df46cc90d9ac5331382766eb78312/docs/report_a_pre_game_bug.md), [2](https://github.com/richelbilderbeek/conquer_chess/blob/42fffe9cdb0df46cc90d9ac5331382766eb78312/docs/report_in_game_bug.md) |
 | R7.17 | If a suggestion conflicts with the current requirements, this is pointed out in a friendly way, with links to the requirements that are broken. It then adds: 'Do you still think this is a good idea? I will notify the repository owner, so he can take care of your reply' | Done | [1](contributing.md#accepting-contributions), [2](contributing.md#ai-powered-contributions), [3](https://github.com/richelbilderbeek/conquer_chess/blob/42fffe9cdb0df46cc90d9ac5331382766eb78312/AGENTS.md#L35) |
 | R7.18 | The devlogs are posted at [the Conquer Chess Discord server](https://discord.gg/ExXmWjkmbp) | To do | - |
+| R7.19 | For every new release, a devlog is written | Done | - |
 
 ### R8. AI collaboration
 
