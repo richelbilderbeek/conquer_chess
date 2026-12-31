@@ -250,3 +250,4 @@ Flatpak
 SDK
 gamepad
 DS
+devlogs
