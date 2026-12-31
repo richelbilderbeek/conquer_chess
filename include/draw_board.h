@@ -37,6 +37,9 @@ void draw_unit_paths(
   const board_layout& layout
 );
 
+/// The orange color of the symbol that shows a piece has an increased attack speed (R43.13)
+sf::Color get_increased_attack_speed_color() noexcept;
+
 /// Draw crossed swords, to show a piece has an increased attack speed (R43.13)
 void draw_crossed_swords(const screen_rect& r, const sf::Color& c);
 
