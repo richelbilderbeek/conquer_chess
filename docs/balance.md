@@ -88,25 +88,3 @@ in [`src/balance.cpp`](https://github.com/richelbilderbeek/conquer_chess/blob/ma
 and checks that each fight is close.
 In most pairings, both pawns are captured at the same moment.
 When a Rooxx pawn fights a Spawn pawn, the survivor keeps 0.1% to 0.3%.
-
-Before this balancing, the survivor kept up to 61%:
-
-<!-- markdownlint-disable MD013 --><!-- Tables cannot be split up over lines, hence will break 80 characters per line -->
-
-Pawns           |Survivor before|Left before|Survivor now|Left now
-----------------|---------------|-----------|------------|--------
-Classic, Rooxx  |Rooxx          |32%        |None        |0%
-Classic, Kingdom|Classic        |25%        |None        |0%
-Classic, Spawn  |Classic        |40%        |None        |0%
-Rooxx, Kingdom  |Rooxx          |48%        |None        |0%
-Rooxx, Spawn    |Rooxx          |61%        |Either      |0.1% to 0.3%
-Kingdom, Spawn  |Kingdom        |20%        |None        |0%
-
-<!-- markdownlint-enable MD013 -->
-
-The old numbers were:
-
-- Kingdom: a maximum health of 0.75
-- Rooxx: a maximum health of 0.5, a maximum shield of 0.5,
-  a shield regeneration of 0.25 and an attack speed of 1.1
-- Spawn: an attack speed of 0.9
