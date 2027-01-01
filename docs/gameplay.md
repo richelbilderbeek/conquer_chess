@@ -69,6 +69,9 @@ Spawn   |0.5                |0.0               |Regenerates 0.25 health per ches
 - `[4]` From [the requirements](requirements.md#fide-requirements) rule `F1.2.CC.7`
 
 
+Why the races have these numbers is described on the
+[Balance](balance.md) page.
+
 The second difference between the races is the ability to move and attack:
 
 Race    |Movement speed [1] |Attack speed [2]
