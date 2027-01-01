@@ -139,6 +139,7 @@ These requirements come from [the guidelines for humans to contribute](contribut
 | R7.17 | If a suggestion conflicts with the current requirements, this is pointed out in a friendly way, with links to the requirements that are broken. It then adds: 'Do you still think this is a good idea? I will notify the repository owner, so he can take care of your reply' | Done | [1](contributing.md#accepting-contributions), [2](contributing.md#ai-powered-contributions), [3](https://github.com/richelbilderbeek/conquer_chess/blob/4b8c063d9c374c13a06ada26c05a7550afb9fa69/AGENTS.md#L35) |
 | R7.18 | The devlogs are posted at [the Conquer Chess Discord server](https://discord.gg/ExXmWjkmbp), in its `#development_log` channel | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/4b8c063d9c374c13a06ada26c05a7550afb9fa69/docs/devlog.md#L6) |
 | R7.19 | For every new release, a devlog is written | Done | [1](https://github.com/richelbilderbeek/conquer_chess/blob/4b8c063d9c374c13a06ada26c05a7550afb9fa69/docs/devlog.md#L8) |
+| R7.20 | Upon a new release, the devlog post is posted to LinkedIn | To do | [1](https://github.com/richelbilderbeek/conquer_chess/issues/443) |
 
 ### R8. AI collaboration
 
